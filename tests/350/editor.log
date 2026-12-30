@@ -1,0 +1,14 @@
+OFFLINE Android bridge contract and editor integration only, not device tests
+画幅
+自拍成片镜像
+4:5
+拍摄记录
+查看与编辑
+按构图导出
+DECODE (640, 800) (35, 50, 205) (206, 50, 35)
+放入主画布
+warning [.WebGL-0x1d0400160200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x1d0400160200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+editor [640, 800, {'src': [[0.23333333333333334, 0], [0.7666666666666666, 0], [0.7666666666666666, 1], [0.23333333333333334, 1]], 'dst': [[0, 0], [640, 0], [640, 800], [0, 800]], 'flipX': True, 'gain': [1, 1, 1], 'amount': 0}]
+DECODE (640, 800) (35, 50, 205, 255) (206, 50, 35, 255)
+PASS front asymmetric JPEG, 4:5 crop, review, mirror, editor, PNG re-export. Original fixture 0eef5f15a3c787d4af9221e010f4fcc35ed9c35005e6ada899b2b8e4cbe5b7d0

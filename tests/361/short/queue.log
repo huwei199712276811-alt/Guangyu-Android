@@ -1,0 +1,14 @@
+submitted 4 stored 4 4 clock sensor-realtime arrival ms 708.325742 issue 未收到新帧，停止录制 · 纹理通知 3 次，首帧输入 373 ms，提交 4535 ms，步骤 8
+audioPackets 535
+audioGaps 0
+audioCaptureGaps 0
+audioFirstUs 173479
+audioLastUs 11565479
+audioEndDeltaUs -13812
+nonzeroInput True
+pcmPeakBlocks 750
+pcmLimitBlocks 750
+largestAudioWriteFrames 1024
+aacPrimingFrames 2048
+clockMaxLagUs 589187
+PASS queue and paired frame accounting only

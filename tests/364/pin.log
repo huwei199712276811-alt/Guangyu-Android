@@ -1,0 +1,3 @@
+PASS delayed JPEG after 10s. Unpinned ring expired, frozen window keeps 89 units by reference
+PASS changed timestamp reselected, pending post-roll, invalid shutter and gap over 300 ms
+PASS 1..5 independent encoded windows (synthetic, no physical capture)

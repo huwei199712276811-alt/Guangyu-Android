@@ -1,0 +1,29 @@
+OFFLINE Android bridge contract and editor integration only, not device tests
+镜头 · 多摄
+0 + 1
+专业
+手动曝光
+风格
+B
+画幅
+左右
+3:2
+裁满画框
+mock GL LUT sizes and composition [143748, 143748] [[0, 0.05706380208333333, 0.06486486486486487, 0.44293619791666666, 0.28730996621621624, 0.25, 0, 0.5, 1, 0, 0, 0, 0, 1, 0, 0.01, 0, 8, 0, 0, 0, 5, 0], [1, 0.5, 0.06486486486486487, 0.44293619791666666, 0.28730996621621624, 0.25, 0, 0.5, 1, 0, 1, 0, 0, 1, 0, 0.07, 1, 8, 0, 0, 0, 5, 0]]
+拍摄记录
+查看与编辑
+当前路成片直方图
+A 路 · 1200 × 800 · 编码前 · Y′ 709
+端点 255　960000 有效 · 视野内未提示 · 高光 0 (0.00%)　溢色 0 (0.00%)　暗部 0 (0.00%)
+临界 245　960000 有效 · 视野内未提示 · 高光 0 (0.00%)　溢色 0 (0.00%)　暗部 0 (0.00%)
+PASS 1200x800 full first-lane sRGB output; fixture only
+B
+风格
+自动修复
+反相负片
+输出
+独立图层
+warning [.WebGL-0x17ac00161e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x17ac00161e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+editor ['原始调色', 'A · 高级肤色', 'B · 红滤黑白']
+PASS isolated post-capture layers, bypass, threshold, strength, undo, redo and project round trip

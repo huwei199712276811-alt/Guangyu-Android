@@ -1,0 +1,4 @@
+1 ['物理 A 4 · 6 mm · 720×1280 · 目标 30 fps · A 路快门限制 ≤4.00 fps · 长间隔 5 · 已提交 A 720×1280 3.72 fps', 718.21875, 757, 765, 835, 844, 39, 39, True]
+2 ['物理 A 4 · 6 mm · 720×1280 · 目标 30 fps · A 路快门限制 ≤4.00 fps · 长间隔 5 · 已提交 A 720×1280 3.72 fps · B 720×1280 等待帧', 718.21875, 757, 765, 835, 844, 39, 39, True]
+4 ['物理 A 4 · 6 mm · 720×1280 · 目标 30 fps · A 路快门限制 ≤4.00 fps · 长间隔 5 · 已提交 A 720×1280 3.72 fps · B 720×1280 等待帧 · C 720×1280 3.68 fps · D 720×1280 3.68 fps', 703.828125, 757, 765, 835, 844, 53, 53, True]
+PASS mock bridge photo/video, source and result recipe, stale events, frame + JPEG, stop, private album, photo return

@@ -1,0 +1,41 @@
++ export APK=build/Guangyu-3.4.8-beta.6.apk
++ APK=build/Guangyu-3.4.8-beta.6.apk
++ d=tests/350
++ bash verify348.sh
++ APK=build/aligned.apk
++ bash verify348.sh
++ bash pin351.sh
++ python verify348baseline.py ../inputs/LUT-Studio-3.4.7-Android-Source.zip ../inputs/LUT-Studio-3.4.7.apk build/Guangyu-3.4.8-beta.6.apk
++ pid=1273
++ sleep 1
++ bash regress348.sh
++ grep -q '^check348 ' tests/348/status
++ kill -0 1273
++ sleep 2
++ grep -q '^check348 ' tests/348/status
++ kill -0 1273
++ sleep 2
++ grep -q '^check348 ' tests/348/status
++ kill -0 1273
++ sleep 2
++ grep -q '^check348 ' tests/348/status
++ kill -0 1273
++ sleep 2
++ grep -q '^check348 ' tests/348/status
++ kill -0 1273
++ sleep 2
++ grep -q '^check348 ' tests/348/status
++ bash check351.sh
++ python -u check350.py
++ python -u check350pro.py
++ python -u check350switch.py
++ python -u check350state.py
++ python -u check350editor.py
++ bash extra351.sh
++ python -u checkframespixels.py
++ wait 1273
++ python verify348host.py
+PASS 26 host test groups only. Independent beta signed. Physical tests outstanding. RESULT (5760, 3840) f37cfefb782acdd2ee9a2d06c8ee7968cad1820b5ac7c8681318c9a6d837a3c8 (63, 187, 67, 255) (162, 30, 44, 255)
++ python -u bench350.py
++ python verify351.py
+Verified archive and host logs, trace rows: 475 device NOT_RUN; stage 1 OPEN; G4 software partial, browser tests tracked separately
