@@ -1,0 +1,5 @@
+warning [.WebGL-0x5ac0038b000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[['基础', 70, 0], ['调色', 70, 70], ['LUT 胶片', 70, 140], ['图层', 70, 210], ['蒙版选区', 70, 280], ['智能识别', 70, 350], ['网页节点', 70, 420], ['素材', 70, 490], ['工程', 70, 560]]
+warning [.WebGL-0x5ac0038b000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+REOPEN [True, '测试组', [12, 0], 5, 2, True]
+PASS

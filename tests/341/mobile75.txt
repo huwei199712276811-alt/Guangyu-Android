@@ -1,0 +1,4 @@
+warning [.WebGL-0x1b04003be400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[['基础', 60, 0], ['选区', 60, 60], ['蒙版', 60, 120], ['调色', 60, 180], ['图层', 60, 240], ['素材', 60, 300]]
+REOPEN [True, '测试组', [12, 0], 5, 2, True]
+PASS

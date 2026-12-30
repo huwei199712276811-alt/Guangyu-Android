@@ -1,0 +1,1 @@
+PASS simulated local HTTPS page only, actual Java JS snippets, repeated file input and paste with 5 chunks, retained draft, ambiguous input rejection, wrong origin rejection

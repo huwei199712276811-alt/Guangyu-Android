@@ -1,0 +1,2 @@
+光屿调色 3.4.8-beta.6，versionCode 34806，第一阶段研发快照，未完成三阶段验收。原始 Beta 5 源码包 SHA-256 为 8ba31fa0d4369747f1837e2eae69f82ff811cbdfe38b7489e1831b2e660446ca。
+完整工程目录，保留原有历史文档和日志。本次重启后新增记录位于 tests/355，tests/354 含重启前的部分日志。签名私钥不在源码中。构建基线见 BUILD-351.md，当前构建入口为 bash build.sh。完整回归另需原始版、历史 APK 和原测试图片。光谱引擎可使用单独的 Zig 0.13.0 工具链，通过 darkroom/prepare-zig.sh 和 darkroom/compile.sh 重建。本次不含第二阶段和第三阶段的新开发。

@@ -1,0 +1,11 @@
+warning [.WebGL-0x3ca4003b6600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x3ca4003b6600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+channel 1 [59940, 0, 9, 243]
+channel 2 [59940, 0, 2, 247]
+channel 3 [59940, 0, 9, 244]
+channel 4 [59940, 0, 6, 245]
+channel 5 [35280, 0, 0, 255]
+warning [.WebGL-0x3ca4003b6600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x3ca4003b6600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+channel 6 [35280, 34603, 15, 243]
+PASS channels

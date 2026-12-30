@@ -1,0 +1,1 @@
+PASS navigation, exact upload hosts and ports, scheme/credential rejection, dimensions and ROI aspect

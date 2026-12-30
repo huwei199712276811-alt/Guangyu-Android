@@ -1,0 +1,2 @@
+Signer #1 certificate DN: CN=LUT Studio Test, O=Local Development
+Signer #1 certificate SHA-256 digest: 93b9ded8b8bbce190e6b27d3cf86bd6d2dbbbea035c41eaf4943bbd68b364ac2

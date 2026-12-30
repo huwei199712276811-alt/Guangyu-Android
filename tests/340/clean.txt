@@ -1,0 +1,2 @@
+43 APK entries compared, different entries: []
+PASS clean build and regenerated HTML, DEX, manifest, models and all packaged files

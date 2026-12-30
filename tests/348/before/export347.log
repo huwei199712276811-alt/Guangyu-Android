@@ -1,0 +1,6 @@
+warning [.WebGL-0x189c00164200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x189c00164200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x189c00164200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x189c00164200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+layers 12
+RESULT (5760, 3840) f37cfefb782acdd2ee9a2d06c8ee7968cad1820b5ac7c8681318c9a6d837a3c8 (63, 187, 67, 255) (162, 30, 44, 255)

@@ -1,0 +1,8 @@
+warning [.WebGL-0x2b1c003a6600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x2b1c003a6600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x2b1c003a6600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x2b1c003a6600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+start [[], [['489a123c55593fea07e155e849101009', 1, False]], [['e26fbb01961c45edc2126c1e9b52c17c', 1, False]]]
+after [None, [1, False], [2, True]]
+stats {'worker': {'skip': 3, 'mix': 0, 'compiled': 0, 'hits': 3, 'uploads': 0, 'downloads': 0, 'active': 3, 'bytes': 3881196}, 'retries': 0, 'fallback': 0, 'dirtySkipped': 0, 'dirtyFrames': 0, 'gpuSkipped': 9, 'gpuBuilds': 3, 'cpuSkipped': 0, 'cpuBuilds': 0}
+PASS independent mask on copied LUT, inversion and drawing, undo/redo, 22MP HQ

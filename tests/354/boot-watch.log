@@ -1,0 +1,12 @@
+cmd: Can't find service: settings
+cmd: Can't find service: settings
+12-30 00:35:51.134   611   657 W Watchdog:     at com.android.server.am.UserController.onSystemUserStarting(UserController.java:2945)
+12-30 00:35:51.188   611   657 W Watchdog:     at com.android.server.am.ActivityManagerService.systemReady(ActivityManagerService.java:9154)
+12-30 00:35:51.189   611   657 W Watchdog:     at com.android.server.SystemServer.startOtherServices(SystemServer.java:3028)
+12-30 00:35:51.190   611   657 W Watchdog:     at com.android.server.SystemServer.run(SystemServer.java:936)
+12-30 00:35:51.190   611   657 W Watchdog:     at com.android.server.SystemServer.main(SystemServer.java:657)
+12-30 00:35:51.265   611   657 W Watchdog:     at java.lang.reflect.Method.invoke(Native Method)
+12-30 00:35:51.352   611   657 W Watchdog:     at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-30 00:35:51.352   611   657 W Watchdog:     at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:864)
+12-30 00:35:51.353   611   657 W Watchdog: *** GOODBYE!
+12-30 00:36:47.114  1258  1258 I Watchdog: Pausing HandlerChecker: main thread for reason: packagemanagermain. Pause count: 1

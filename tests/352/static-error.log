@@ -1,0 +1,11 @@
+warning: [options] bootstrap class path not set in conjunction with -source 8
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+java/LightCamera.java:67: error: variable e is already defined in method onSensorChanged(SensorEvent)
+    for(Lane l:rig.lanes){l.display=display;l.turn=FrameGeometry.relative(l.sensor,display,l.front);if(l.clearRegion352()&&!rig.shared&&l.session!=null)try{l.update();}catch(Exception e){rig.fail("方向变化，无法清除原对焦区域，请重连");return;}}
+                                                                                                                                                                                        ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+1 error
+4 warnings

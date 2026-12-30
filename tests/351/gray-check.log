@@ -1,0 +1,5 @@
+eye hit [0, {'eye351': True, 'afMode': 4, 'hold': False, 'fx': 0.43, 'fy': 0.52, 'uvTurn': 90, 'seq351': 2}]
+PASS C05 projected eye + AF-C command, jitter, stale and empty face data
+PASS C07 missing physical ID suspends, returns once on same ID; no feedback loop
+PASS C07 stable window, null reset, 8 frames, tint, per physical ID isolation, delete; fixture only
+PASS T05 stale AF rejected, real sequence failure shown on host bridge

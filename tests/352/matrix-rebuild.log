@@ -1,0 +1,36 @@
+warning: [options] bootstrap class path not set in conjunction with -source 8
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+4 warnings
+package: name='studio.lut.guangyu.beta' versionCode='34805' versionName='3.4.8-beta.5' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Guangyu Android Beta, O=Guangyu Color
+Signer #1 certificate SHA-256 digest: e8115dbb3e5b101028dd09683cdee13d8817dcf1767d5ca92a11937dce6f02cf
+Signer #1 certificate SHA-1 digest: f756b0578521858ea842f637e696652ce911e8f8
+Signer #1 certificate MD5 digest: 3f22cd2265faf27ac5e2e041cc0ca57d
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: 099166f9026caf15a0e12d40c730ae607b2edcbc718a831f961350459c6306e2
+Signer #1 public key SHA-1 digest: 008d4a5ca9550c975f750172f7bf0dfef8d2b569
+Signer #1 public key MD5 digest: 241fbdf0614c12208e27ae803a816f39
+APK zipalign -c -P 16 4 passed
+package: name='studio.lut.guangyu.beta' versionCode='34805' versionName='3.4.8-beta.5' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+sdkVersion:'28'
+targetSdkVersion:'35'
+launchable-activity: name='studio.lut.printlab.MainActivity'  label='' icon=''
+native-code: 'arm64-v8a' 'x86_64'
+lib/arm64-v8a/libonnxruntime.so 18214224
+lib/arm64-v8a/libonnxruntime4j_jni.so 100600
+PASS packaged assets, DEX descriptors, CRC, Java services and native libraries
+APK bytes 97165405
+b0433e27000949ab5ca0e08e4d3d37dd7333827535574578fa74cae32d1b05eb  build/.candidate-hMdz1k1h.apk

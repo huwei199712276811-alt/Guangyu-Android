@@ -1,0 +1,46 @@
+{
+  "upstream": "https://github.com/JamesQiu2005/SpektraLab",
+  "commit": "2be4d3be0514486039ca9f97a4f2f8ce43354b43",
+  "profiles": {
+    "kodak_2383.json": {
+      "blob": "d04217d8a2365c67c40fcaa008c3cf94b8d91894",
+      "sha256": "273eda5e3c9f4a624c1ce65a8249e343fb227d49bcf9bab54167415ac6fd5540"
+    },
+    "kodak_portra_endura.json": {
+      "blob": "5ec687f9f966fb630c8ab242a86bfb0fbac215ef",
+      "sha256": "ad5ac4b98640c2d6ad0ba24c33ac880d927cbbf1c60551594f2a081cfc2d8d9a"
+    },
+    "kodak_vision3_500t.json": {
+      "blob": "d770189f958512c7a0e8e7f6d324ff39c7e7ce68",
+      "sha256": "d7beca68bf16db88dbb7373fd13a6a1150a57a911a54bb0309a760a6f9883329"
+    },
+    "kodak_ektar_100.json": {
+      "blob": "242e7e2ef2b041a878adfa82c38f306ff97e7f86",
+      "sha256": "60acbd46c75005771569eafb97f534a4495e9d4e1e9c1e419b90cea2676ec7cf"
+    },
+    "kodak_portra_400.json": {
+      "blob": "39f0fb62a8a55cdc3b9d22157cf72438bfab2199",
+      "sha256": "b5cdc73dbec8f462f488bca70bedf23fd13ce79969c0457e8ac2a2565d92bf5d"
+    },
+    "kodak_supra_endura.json": {
+      "blob": "12266ce6c6619025e63a250c5dfe1ef70d32c027",
+      "sha256": "8d49b240952c77b8302d6d7e652400e21bed595233f926bcc588481d100d2055"
+    },
+    "kodak_gold_200.json": {
+      "blob": "c4ee86767ca1ac69300537e443d9cacd4fd50e78",
+      "sha256": "aa8a0c1c7851fface3752f968cdf6c6d74a26fc9756a4460d3155d2382506b7c"
+    },
+    "fujifilm_c200.json": {
+      "blob": "a46e6413a5d2784a44fbd005738cab49cfffbbca",
+      "sha256": "30db07d88090aadc62e03d18c2c51f67a20a1673390c69f99933b7ed5406d2c8"
+    },
+    "fujifilm_pro_400h.json": {
+      "blob": "56838db62865ff06c033e731f760d5e28210e592",
+      "sha256": "da1be731ab79fb5535c43042494fa7298c942179abb68270b928aa012c629b31"
+    },
+    "fujifilm_crystal_archive_typeii.json": {
+      "blob": "a026b2b070fdac3652358573aff499b235faa562",
+      "sha256": "b613da2fc9cde092da450abe00b230c73d7ec6afc20fed2b4112e5b5fa77e80e"
+    }
+  }
+}

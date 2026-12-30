@@ -1,0 +1,20 @@
+
+1980
+12-30 00:43:09.187  1980  1980 I Watchdog: Pausing HandlerChecker: main thread for reason: moveab. Pause count: 1
+12-30 00:43:09.294  1980  1980 I Watchdog: Resuming HandlerChecker: main thread for reason: moveab. Pause count: 0
+12-30 00:43:35.582  1980  2010 I Watchdog: WAITED_UNTIL_PRE_WATCHDOG
+12-30 00:43:36.914  1980  1980 I Watchdog: Pausing HandlerChecker: main thread for reason: dexopt. Pause count: 1
+12-30 00:43:36.979  1980  1980 I Watchdog: Resuming HandlerChecker: main thread for reason: dexopt. Pause count: 0
+--------- beginning of system
+V/WindowManagerShell( 2367): Adding external interface from BubbleController with key extra_shell_bubbles
+V/WindowManagerShell( 2367): Adding dump callback for BubbleController
+V/WindowManagerShell( 2367): 	BubbleController init took 3087ms
+V/WindowManagerShell( 2367): Adding dump callback for SplitScreenController
+V/WindowManagerShell( 2367): Adding command class splitscreen for SplitScreenController
+V/WindowManagerShell( 2367): Adding external interface from SplitScreenController with key extra_shell_split_screen
+D/ShellSplitScreen( 2367): Creating main/side root task
+--------- beginning of main
+D/nativeloader( 2481): Configuring clns-shared-8 for other apk /apex/com.android.cellbroadcast/priv-app/CellBroadcastServiceModule@AE3A.240806.019/CellBroadcastServiceModule.apk. target_sdk_version=35, uses_libraries=, library_path=/apex/com.android.cellbroadcast/priv-app/CellBroadcastServiceModule@AE3A.240806.019/lib/x86_64:/apex/com.android.cellbroadcast/priv-app/CellBroadcastServiceModule@AE3A.240806.019/CellBroadcastServiceModule.apk!/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user_de/0/com.android.cellbroadcastservice:/apex/com.android.cellbroadcast/priv-app/CellBroadcastServiceModule@AE3A.240806.019:/system/lib64:/system_ext/lib64
+W/ssioncontroller( 2448): Suspending all threads took: 200.242ms
+--------- beginning of kernel
+I/logd    (    0): logdr: UID=2000 GID=2000 PID=2505 n tail=10 logMask=99 pid=0 start=0ns deadline=0ns

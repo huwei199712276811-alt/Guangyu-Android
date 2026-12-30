@@ -1,0 +1,10 @@
+warning [.WebGL-0x2dac00160200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x2dac00160200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x2dac00160200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x2dac00160200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+warning Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#conc
+eye [scale, pixel delta, hold, release, stable] [[0.8588235294117647, 1, 'block', 'none', True], [0.7476816608996539, 0.8823529411764071, 'block', 'none', True], [0.6597191125585182, 0.13148788927338728, 'block', 'none', True]]
+8 proofs complete
+border {'style': 'film', 'pad': 4, 'bottom': 3, 'text': ''}
+output (1264, 888) (16, 16, 16) (141, 54, 112)
+PASS eye after three pinches, up/cancel/blur, proofs and full resolution frame export

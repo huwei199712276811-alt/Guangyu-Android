@@ -1,0 +1,12 @@
+warning [.WebGL-0x1ab4003be400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[{'x': 359.90625, 'y': 666, 'width': 59.984375, 'height': 69, 'top': 666, 'right': 419.890625, 'bottom': 735, 'left': 359.90625}, '<button id="dock71" title="素材" type="button" aria-label="素材"><svg class="v32" width="20" height']
+['已导入 2 张', '已选 2 / 2']
+['正在准备 2 个图层…', [['原始调色', None], ['blue.png', None], ['gray.png', {'dst': [[700, 100], [1400, 100], [1400, 800], [700, 800]], 'src': [[0, 0], [1, 0], [1, 1], [0, 1]], 'gain': [1.1184169936197086, 0.9852721134268861, 0.8321555012051404], 'amount': 70}]]]
+[True, '拖角缩放，双指旋转缩放。点「等比」可解锁宽高。仅预览原片与当前素材。']
+undo 1
+redo 3
+geo {'dst': [[826.6447635615466, 162.17113825038348], [1400, 100], [1400, 800], [700, 800]], 'src': [[0.11924687770400962, 0.07112967259577509], [1, 0], [1, 1], [0, 1]], 'gain': [1.1184169936197086, 0.9852721134268861, 0.8321555012051404], 'amount': 80}
+(1400, 900) [(54, 48, 209), (54, 48, 209), (168, 148, 125), (148, 133, 117), (148, 133, 117), (148, 133, 117)]
+warning [.WebGL-0x1ab4003bd800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+reload True
+PASS import, favourites, grid, one-step history, two warp planes, white balance, project, full PNG, reload

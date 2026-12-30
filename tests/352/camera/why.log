@@ -1,0 +1,30 @@
+12-29 14:09:12.001   435  2635 I CameraService: makeClient: Camera2 API, rotationOverride 0
+12-29 14:09:12.732   349   349 W GCH_CameraDeviceSession: SetSessionCallback: Registering thermal callback failed: No such device(-19)
+12-29 14:09:12.933   435  2635 D cameraserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+12-29 14:09:13.005   435  2635 E Camera2-Metadata: acquire: Failed to validate metadata structure 0x0
+12-29 14:09:13.019   435  2635 W cameraserver: createSurfaceFromGbp: Camera 0: Overriding format 0x1 to IMPLEMENTATION_DEFINED
+12-29 14:09:13.123   435  3289 W cameraserver: createSurfaceFromGbp: Camera 0: Overriding format 0x1 to IMPLEMENTATION_DEFINED
+12-29 14:09:13.525  3354  3354 I RealCam352: ready {"lanes":[{"id":"0","pid":"","turn":90,"preview":"320x240","size":"640x480","raw":false}],"session":2,"ack347":tru
+12-29 14:09:54.750   835   886 V WindowManagerShell: Transition requested (#16): android.os.BinderProxy@fa6a61f TransitionRequestInfo { type = CLOSE, triggerTask = T
+12-29 14:09:56.819   550   583 V WindowManager: Sent Transition (#16) createdAt=12-29 14:09:54.711 via request=TransitionRequestInfo { type = CLOSE, triggerTask = Ta
+12-29 14:10:03.790   435  3402 E Camera3-PreviewFrameSpacer: queueBufferToClientLocked: Failed to queue buffer to client: Broken pipe(-32)
+12-29 14:10:03.803   435  3402 E Camera3-PreviewFrameSpacer: queueBufferToClientLocked: Failed to queue buffer to client: Broken pipe(-32)
+12-29 14:10:03.813   435  3402 E Camera3-PreviewFrameSpacer: queueBufferToClientLocked: Failed to queue buffer to client: Broken pipe(-32)
+12-29 14:10:03.853   435  3402 E Camera3-PreviewFrameSpacer: queueBufferToClientLocked: Failed to queue buffer to client: Broken pipe(-32)
+12-29 14:10:03.968   435  3402 E Camera3-PreviewFrameSpacer: queueBufferToClientLocked: Failed to queue buffer to client: Broken pipe(-32)
+12-29 14:10:05.146   435   435 D cameraserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+12-29 14:11:24.372   435  3406 I CameraService: makeClient: Camera2 API, rotationOverride 0
+12-29 14:11:24.569   349   349 W GCH_CameraDeviceSession: SetSessionCallback: Registering thermal callback failed: No such device(-19)
+12-29 14:11:24.690   435  3406 D cameraserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+12-29 14:11:24.778   435  3406 E Camera2-Metadata: acquire: Failed to validate metadata structure 0x0
+12-29 14:11:24.784   435  3406 W cameraserver: createSurfaceFromGbp: Camera 0: Overriding format 0x1 to IMPLEMENTATION_DEFINED
+12-29 14:11:24.828   435  3406 W cameraserver: createSurfaceFromGbp: Camera 0: Overriding format 0x1 to IMPLEMENTATION_DEFINED
+12-29 14:11:25.425  3608  3608 I RealCam352: ready {"lanes":[{"id":"0","pid":"","turn":90,"preview":"160x120","size":"640x480","raw":false}],"session":2,"ack347":tru
+12-29 14:12:24.066  3608  3608 I RealCam352: warn {"text":"未取得 JPEG，请改用视频截帧"}
+12-29 14:12:25.556   435  2635 D cameraserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+12-29 14:12:25.598  3608  3608 I RealCam352: error {"text":"本组未完整收到，已保存成功的一路，请重新开启取景"}
+    Device 0 maps to "0"
+    Device 1 maps to "1"
+  Device 0 is closed, no client instance
+  Device 1 is closed, no client instance
+  12-29 14:12:23 : Device 0 is open. Client instance dump:

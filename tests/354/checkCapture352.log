@@ -1,0 +1,12 @@
+detected incomplete
+detected geometry revision
+detected pose
+detected uv
+detected mirror flags
+detected source resolution
+detected unconfirmed physical ID
+detected timestamp
+detected EXIF
+detected file/length
+detected shot rotation
+PASS capture checker fixture + 11 negative cases. No physical camera used.

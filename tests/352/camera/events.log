@@ -1,0 +1,4 @@
+--------- beginning of main
+12-29 14:09:10.935  3354  3354 I RealCam352: matrix {"api":35,"model":"Android SDK built for x86_64","camera":[{"id":"0","parent":"0","optics":[{"eqEstimate":35.69495626028117,"horizontalDeg":51.732714908523015,"verticalDeg":39.96621503801579}],"noiseM
+12-29 14:09:13.525  3354  3354 I RealCam352: ready {"lanes":[{"id":"0","pid":"","turn":90,"preview":"320x240","size":"640x480","raw":false}],"session":2,"ack347":true,"shared":false,"rotation":0}
+12-29 14:09:16.291  3354  3354 I RealCam352: applied {"session":2,"rev":3}

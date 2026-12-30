@@ -1,0 +1,17 @@
+    versionCode=34804 minSdk=28 targetSdk=35
+    versionName=3.4.8-beta.4
+42fac97d37b0da6a8446c19b52d3fa5f62a0753cf432d73b8471a9910ad1173d  /data/app/~~IO6WTIYWkjPh-rnXL48uOg==/studio.lut.guangyu.beta-dk82n0mXdNO0IrAz-BU6Fw==/base.apk
+Performing Streamed Install
+Success
+    versionCode=34805 minSdk=28 targetSdk=35
+    versionName=3.4.8-beta.5
+1129e130eeabe9f1aa35aa9c625d6625b17e5d09266736b42f4427f41f63e4ed  /data/app/~~UZKf3xVjwjB4sBrrIWwemw==/studio.lut.guangyu.beta-nw3iuJsp2F74MTL1MXZdKg==/base.apk
+Starting: Intent { cmp=studio.lut.guangyu.beta/studio.lut.printlab.MainActivity }
+Status: timeout
+LaunchState: UNKNOWN (-1)
+Activity: studio.lut.guangyu.beta/studio.lut.printlab.MainActivity
+WaitTime: 18234
+Complete
+--------- beginning of crash
+12-29 13:58:12.873   949  1114 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1114 (bt_stack_manage), pid 949 (droid.bluetooth)
+12-29 14:00:03.598  1268  1495 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1495 (bt_stack_manage), pid 1268 (droid.bluetooth)

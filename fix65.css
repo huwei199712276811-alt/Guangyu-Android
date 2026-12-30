@@ -1,0 +1,57 @@
+body #maskPanel29 #panel43 #rails43 label.slider43{grid-template-columns:3em minmax(0,1fr) 5.1em;gap:5px;white-space:nowrap;font-size:13px}
+body #maskPanel29 #panel43 #rails43 label.slider43 output{white-space:nowrap;font-size:12px}
+body #tools43 button,#rails43,#tools43 button *{-webkit-user-select:none;user-select:none}
+body #maskPanel29 #tools43 #soft65{font-size:12px;white-space:nowrap;min-width:58px}
+body #person36 #cloudEntry65{margin:5px 0;width:100%;min-height:36px;color:#c6fa57;background:#beef5812;border:1px solid #c6fa5733;border-radius:13px}
+body :is(:is(#cloud65,#node69),#blurBox65){box-sizing:border-box;max-height:88dvh;overflow:auto;overscroll-behavior:contain;color:#f3f4f6;background:#161b22f7;border:1px solid #404953;border-radius:22px;padding:16px;width:min(94vw,440px);margin:auto auto max(12px,env(safe-area-inset-bottom))}
+body :is(:is(#cloud65,#node69),#blurBox65)::backdrop{background:#030507aa}
+body :is(:is(#cloud65,#node69),#blurBox65) p,#info65{font-size:13px;line-height:1.55;color:#c4cad3;margin:9px 0}
+body #info65{color:#d4f39b}
+body :is(#cloud65,#node69) #crop65{display:block;max-width:100%;max-height:30dvh;width:auto;height:auto;margin:10px auto;border-radius:12px;background:repeating-conic-gradient(#2b3341 0 25%,#19202c 0 50%) 0/16px 16px}
+body :is(#cloud65,#node69) #inputs65 label,.choices65{display:flex;align-items:center;justify-content:space-between;margin:8px 0;font-size:14px}
+body :is(#cloud65,#node69) #inputs65 label:last-child{justify-content:start;gap:9px}
+body :is(#cloud65,#node69) select{width:auto;font-size:13px;max-width:68%}
+body :is(:is(#cloud65,#node69),#blurBox65) .primary,body #result65 button{width:100%;min-height:44px;margin:4px 0;border-radius:14px}
+body :is(:is(#cloud65,#node69),#blurBox65) .primary{background:#c4fa56;color:#151a0e}
+body :is(#cloud65,#node69) [hidden]{display:none!important}
+
+body :is(#cloud65,#node69){padding:12px 14px 14px;max-height:95vh;max-height:95dvh;width:min(96vw,480px);margin:auto auto max(6px,env(safe-area-inset-bottom));background:linear-gradient(160deg,#1c2430,#12161cfb 58%);font-variant-numeric:tabular-nums}
+body :is(#cloud65,#node69) .bar43{margin:0 0 9px;padding:0;min-height:32px}
+:is(#cloud65,#node69) #area66{position:relative;display:table;max-width:100%;margin:auto;overflow:hidden;touch-action:none;user-select:none;border-radius:7px;line-height:0}
+:is(#cloud65,#node69) #photo66{display:block;width:auto;height:auto;max-width:calc(min(96vw,480px) - 32px);max-height:30vh;max-height:clamp(128px,31dvh,380px)}
+:is(#cloud65,#node69) #frame66{position:absolute;pointer-events:none;box-sizing:border-box;border:1px solid #f8fff6;box-shadow:0 0 0 2000px #03050bb8;background:linear-gradient(90deg,transparent 33%,#ffffff46 33%,#ffffff46 33.35%,transparent 33.35%,transparent 66.5%,#ffffff46 66.5%,#ffffff46 66.85%,transparent 66.85%),linear-gradient(transparent 33%,#ffffff46 33%,#ffffff46 33.5%,transparent 33.5%,transparent 66.5%,#ffffff46 66.5%,#ffffff46 67%,transparent 67%)}
+#frame66 b,#frame66 i{position:absolute;width:13px;height:13px;box-sizing:border-box;border:solid #ceff66;border-width:3px 0 0 3px;top:-1px;left:-1px}
+#frame66 b:nth-child(2){left:auto;right:-1px;transform:rotate(90deg)}
+#frame66 b:nth-child(3){top:auto;left:auto;right:-1px;bottom:-1px;transform:rotate(180deg)}
+#frame66 b:nth-child(4){top:auto;bottom:-1px;transform:rotate(270deg)}
+#frame66 i{height:3px;width:16px;left:calc(50% - 8px);background:white;border:none;border-radius:10px}
+#frame66 i:nth-child(6){top:auto;bottom:-1px}
+#frame66 i:nth-child(7),#frame66 i:nth-child(8){top:calc(50% - 8px);left:-1px;height:16px;width:3px}
+#frame66 i:nth-child(8){left:auto;right:-1px}
+#frame66.tiny66 i{display:none}
+#tip66{text-align:center;font-size:12px;color:#afbbc7;padding:6px 0}
+:is(#cloud65,#node69) :is(#modes66,#routes66,#pending66,.pairs66,#factor66){display:flex;align-items:center;gap:5px}
+:is(#cloud65,#node69) :is(#modes66,#routes66,#pending66) button{flex:1;min-width:0;padding:0 2px;height:35px;font-size:13px;border-radius:10px;background:#ffffff0e;white-space:nowrap}
+:is(#cloud65,#node69) #routes66{background:#080d1480;border-radius:13px;padding:3px}
+:is(#cloud65,#node69) #routes66 button{background:transparent}
+body :is(#cloud65,#node69) :is(#modes66,#routes66) button[aria-pressed=true],body :is(#cloud65,#node69) #resume66{background:#c4fa5624;color:#ccff69}
+:is(#cloud65,#node69) #factor66{font-size:13px;gap:10px;height:36px;color:#c8d1d9}
+:is(#cloud65,#node69) #factor66 input{flex:1;min-width:30px;margin:0;accent-color:#c4fa56}
+:is(#cloud65,#node69) #factor66 output{width:3.5em;text-align:right}
+body :is(#cloud65,#node69) #size65{font-size:12px;margin:2px 0 9px;color:#e7f0fa;text-align:center}
+body :is(#cloud65,#node69) #inputs65 .pairs66 label{flex:1;justify-content:space-evenly;gap:3px;min-width:0;white-space:nowrap;font-size:13px}
+body :is(#cloud65,#node69) #inputs65 select{flex:1;min-width:0;height:34px;padding:0 4px;border-radius:10px}
+body :is(#cloud65,#node69) #inputs65>label{font-size:13px;margin:3px 0}
+body :is(#cloud65,#node69) #note66,body :is(#cloud65,#node69) #info65{font-size:12px;line-height:1.45;margin:6px 0}
+body :is(#cloud65,#node69) #info65:empty{display:none}
+body :is(#cloud65,#node69) #sendBox65{position:sticky;bottom:-14px;background:#14191f;padding:1px 0 4px}
+body :is(#cloud65,#node69) #pending66{margin:8px 0}
+@media(max-height:520px){body :is(#cloud65,#node69) #sendBox65{position:static}}
+body :is(#cloud65,#node69) #export66{color:#ccff66;width:100%;border-radius:12px;min-height:36px;background:#c0f85410;margin-top:5px}
+:is(#cloud65,#node69) #tune68{padding:5px 9px;background:#ffffff08;border-radius:13px;margin-bottom:7px}
+#tune68 label{display:grid;grid-template-columns:4em minmax(0,1fr) 4em;align-items:center;gap:5px;min-height:35px;font-size:13px}
+#tune68 input{width:100%;margin:0;accent-color:#c4fa56}
+#tune68 output{text-align:right;color:#c4fa56}
+body :is(#cloud65,#node69) #siteRow68 label{margin:2px 0}
+body :is(#cloud65,#node69) #siteRow68 label:first-child{flex:1.4}
+body :is(#cloud65,#node69) #siteRow68 input{accent-color:#c4fa56}

@@ -1,0 +1,11 @@
+warning [.WebGL-0x382c003ba400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x382c003ba400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x382c003ba400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x382c003ba400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+pressed [120, 0, 'translate3d(120px, 0px, 0px) scale(1)', 'visible']
+held [(139, 102, 68), (139, 102, 68), (224, 59, 48)]
+done [(139, 102, 68), (139, 102, 68), (224, 59, 48)]
+settled [120, 0, True, 'none', ['paint43', 'erase43', 'soft65', 'neg62', 'pan43', 'shapes62', 'edge43', 'set43']]
+location 209
+stroke {"size":100,"hardness":65,"flow":100,"opacity":100,"spacing":12,"round30":100,"angle30":0,"smooth30":15,"gray":0,"points":[[580,450]],"after43":true}
+PASS 3 rapid pans, exposed strip sample, HQ and brush coordinates
