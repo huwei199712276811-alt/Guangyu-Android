@@ -1,0 +1,9 @@
+id ae46bfa8-cc2a-4f04-9fe7-602989c74bc5 issue 录音中断 · java.io.IOException: 音频队列超限 pausedToDrain None timing [{'lane': 0, 'minKnownStreamNs': 33331760, 'manualExposureNs': 33333333, 'requestedFrameNs': 66666667, 'lastReportedFrameNs': 0}]
+A.mp4 video 11 samples start/end 0.000000 30.552833 hash of decoded data 0d267219e694323b4514907655dbd9445e8f8c5e94e91bd1b1d4f4d52ca59089
+decoded PCM frames 439296 any signal True
+render.mp4 audio 429 samples start/end 0.000000 9.152000 hash of decoded data e0742ad100b583bfec6644d96aae8a2f38fb73d721dfa5c8502d49c9d13e6e9b
+render.mp4 video 11 samples start/end 0.000000 30.552833 hash of decoded data 7ef24081b04007a4b6c1352de8ec1c790f669ed7ce3d8514a1c70d11aaddd495
+frames 11 target 15 fps 0.328 pair skew ms 0.000000 worst interval ms 4650.933000
+audio start delta ms 0.000000 end delta ms -21400.833000 max packet interval ms 21.334000 PCM holes 0 peak 750 spill None
+independent JPEG []
+{"paired": true, "audio": false, "cadence": false, "jpeg": false}

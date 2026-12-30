@@ -1,0 +1,18 @@
+submitted 11 stored 11 11 clock sensor-realtime arrival ms 834.588432 issue 录音中断 · java.io.IOException: 音频队列超限
+audioPackets 429
+audioGaps 0
+audioCaptureGaps 0
+audioFirstUs 0
+audioLastUs 9130666
+audioEndDeltaUs -21400832
+nonzeroInput True
+pcmPeakBlocks 750
+pcmLimitBlocks 750
+largestAudioWriteFrames 1024
+aacPrimingFrames 2048
+clockMaxLagUs 1297125
+Traceback (most recent call last):
+  File "/workspace/scratch/e0af73e3fd98/next/tests/358/CheckQueue.py", line 11, in <module>
+    assert not m.get('issue') or '音频队列超限' not in m['issue']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
