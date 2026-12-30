@@ -1,0 +1,1 @@
+第一阶段开发快照，基于 Guangyu-3.4.8-beta.5-Source.zip (SHA256 8ba31fa0d4369747f1837e2eae69f82ff811cbdfe38b7489e1831b2e660446ca)。未完成三阶段验收，不作为最终交付。增量文件覆盖至 Beta 5 源码根目录。

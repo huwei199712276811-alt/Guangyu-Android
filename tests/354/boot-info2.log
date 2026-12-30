@@ -1,0 +1,8 @@
+
+1258 1838
+12-30 00:41:05.068  1258  1288 W Watchdog:     at com.android.server.SystemServer.main(SystemServer.java:657)
+12-30 00:41:05.069  1258  1288 W Watchdog:     at java.lang.reflect.Method.invoke(Native Method)
+12-30 00:41:05.069  1258  1288 W Watchdog:     at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-30 00:41:05.199  1258  1288 W Watchdog:     at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:864)
+12-30 00:41:05.230  1258  1288 W Watchdog: *** GOODBYE!
+ 00:41:20 up 12 min,  0 users,  load average: 10.96, 6.88, 3.29

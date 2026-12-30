@@ -1,0 +1,8 @@
++ export APK=build/Guangyu-3.4.8-beta.6.apk
++ APK=build/Guangyu-3.4.8-beta.6.apk
++ d=tests/350
++ bash build.sh
++ bash verify348.sh
++ APK=build/aligned.apk
++ bash verify348.sh
++ bash pin351.sh

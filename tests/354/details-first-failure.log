@@ -1,0 +1,12 @@
+5 viewports x 5 panels: shutter and preview visible
+12-formats {'x': 0, 'y': 48, 'width': 390, 'height': 329.171875}
+13-manual {'x': 0, 'y': 48, 'width': 390, 'height': 329.171875}
+14-optics {'x': 0, 'y': 48, 'width': 390, 'height': 329.171875}
+15-warnings {'x': 0, 'y': 48, 'width': 390, 'height': 329.171875}
+100 ratio changes, unchanged requested capture size
+16-creative-ev {'x': 0, 'y': 48, 'width': 390, 'height': 329.171875}
+Traceback (most recent call last):
+  File "/workspace/scratch/e0af73e3fd98/studio/check348details.py", line 102, in <module>
+    assert abs(ev("JSON.parse(localStorage['lg344.session347']).lanes[0].a")[key]-v)<.000001,n
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+KeyError: 'curve'
