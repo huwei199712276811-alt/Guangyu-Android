@@ -1,0 +1,22 @@
+body #panel43 .bar43{min-width:0;gap:4px}
+body #panel43 .bar43 strong{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+body #maskPanel29 #panel43 .bar43 button{padding:0 8px;font-size:12px;flex:none}
+body #maskPanel29 #panel43 #auto46{color:var(--accent);background:#b9fa5415}
+body #maskPanel29 #panel43,body #maskPanel29 #rails43,body #maskPanel29 #tools43{min-width:0;grid-template-columns:minmax(0,1fr)}
+body #maskPanel29 #tools43{grid-template-columns:repeat(5,minmax(0,1fr))}
+body #panel43 label.slider43{min-width:0;grid-template-columns:35px minmax(0,1fr) 49px}
+body #panel43 label.slider43 input{width:100%;max-width:100%}
+body #person36 #items38{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+body #person36 #items38 button{font-size:12px;min-height:33px}
+body #person36 #items38:has(>:nth-child(6):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
+#person36 #action46{display:flex;gap:6px;margin:6px 0}
+body #person36 #action46 button{flex:1;min-height:34px;font-size:12px}
+body #person36 #action46 button[hidden],body #person36 #face38[hidden]{display:none!important}
+body #person36 #action46 button[aria-pressed=true]{background:#c6fb581d;color:var(--accent)}
+body #person36 #who45 button[hidden]{display:none!important}
+@media(orientation:portrait){
+ body[data-tab23] dialog#person36[open]:has(#beauty38:not([hidden])):has(#faces38:not([hidden])){grid-template-rows:48px minmax(0,1fr) 31px min(292px,41dvh) 61px}
+}
+body #person36 #action46{margin:4px 0}
+body #person36 #action46 button{min-height:32px}
+body #person36 #edges39{margin:3px 0}

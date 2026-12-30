@@ -1,0 +1,10 @@
+PASS hard lock survives arbitrary positive refinement, for every 8-bit alpha
+PASS soft cap is idempotent; person and nonperson exact complement
+PASS independent prompt recovers missed interior occluder and protects hand
+PASS reject positive seed on person, disconnected island, and whole-frame mask
+PASS single ambiguous object proposal stays soft; two prompts lock; anchor veto
+PASS positive person evidence veto
+PASS seed candidates are exterior and spatially diverse
+PASS lock serialization, invalid payload rejection, and tile equality
+PASS assembled call sites: canonical mask, lock in native output and layer persistence
+PASS 9 test groups; synthetic arrays and code-path checks only.

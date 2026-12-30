@@ -1,0 +1,11 @@
+Guangyu-3.4.8-beta.5-Source.zip Counter({'same': 1814, 'different': 85})
+Guangyu-34805-AV-recovery.zip Counter({'same': 166, 'different': 72, 'absent': 34})
+Guangyu-34805-camera-recovery.zip Counter({'different': 29, 'same': 29})
+Guangyu-34806-AV357-Source.zip Counter({'same': 2167, 'different': 27})
+Guangyu-34806-AV358-delta.zip Counter({'same': 317, 'different': 16})
+verified recovery entries 2229 of 4310
+Traceback (most recent call last):
+  File "/workspace/scratch/e0af73e3fd98/studio/tests/359/reconcile.py", line 25, in <module>
+    assert len(found)==len(history)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

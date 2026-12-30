@@ -1,0 +1,2 @@
+PASS 1800 pressure points, identical visible stamps, visited dabs: 1043929 34705
+PASS synthetic 5760x3840 local alpha pass only 22118400 pixels, zero strip vs tile mismatches; 13821466 altered alpha values

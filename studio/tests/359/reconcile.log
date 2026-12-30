@@ -1,0 +1,9 @@
+Guangyu-3.4.8-beta.4-Source.zip Counter({'same': 1616, 'different': 133})
+Guangyu-3.4.8-beta.4-Tests.zip Counter({'same': 195, 'different': 103, 'absent': 34})
+Guangyu-3.4.8-beta.5-Source.zip Counter({'same': 1814, 'different': 85})
+Guangyu-34805-AV-recovery.zip Counter({'same': 168, 'different': 70, 'absent': 34})
+Guangyu-34805-camera-recovery.zip Counter({'different': 29, 'same': 29})
+Guangyu-34806-AV357-Source.zip Counter({'same': 2165, 'different': 29})
+Guangyu-34806-AV358-delta.zip Counter({'same': 314, 'different': 19})
+verified recovery entries 4310 of 4310
+indexed directives 8587 documents 8

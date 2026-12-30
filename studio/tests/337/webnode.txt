@@ -1,0 +1,39 @@
+warning [.WebGL-0x26d4000e1500]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning W1222 04:38:18.292000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1222 04:38:18.379000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning [.WebGL-0x26d4020af100]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning W1222 04:38:20.717000 1922656 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+warning W1222 04:38:20.829000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1222 04:38:20.960000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1222 04:38:20.977000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning [.WebGL-0x26d405044000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x26d405044000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+warning W1222 04:38:25.732000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1222 04:38:25.816000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1222 04:38:30.315000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1222 04:38:30.387000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1222 04:38:33.067000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1222 04:38:33.094000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1222 04:38:43.513000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1222 04:38:43.600000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1222 04:38:53.383000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1222 04:38:53.418000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1222 04:38:59.185000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1222 04:38:59.215000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+local ML ['已细化 · 519,632 像素', 691, 752]
+crop 全部人物 · 618 × 629 → 618 × 629
+locked 全部人物 · 369 × 375 → 369 × 375
+free [28.6541, 33.2447, 53.4009, 49.867] [28.6541, 33.2447, 39.6527, 49.867]
+return 返回 533 × 629 · 按原片位置回贴。新建后可重新绘制、反相、羽化或继续选区。
+png (691, 752) (291, 280, 558, 595)
+[[158, 123, 533, 629], 533, 629, 10208, '云抠图 · 全部人物']
+return controls {'feather': 4, 'black': 15, 'white': 255, 'gamma': 1.3, 'contrast': 0}
+PASS real local detection, crop UI, simulated WebNode panel cancel/restore/PNG alpha without API, local mismatch rejection and re-import, full-frame transparency, ROI and project reload

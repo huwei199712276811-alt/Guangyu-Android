@@ -1,0 +1,6 @@
+tests/352/mux/silent.mp4 dd2758799689f644eaf9beb88eca9af10ef8f3829afb072a7ac554438191d3cb
+h264 320 240 None 20 0.000000 4.020633 PTS increasing
+tests/352/mux/sound.mp4 2f538c07df7a9884ae414039cce3e02098f8629e8cb6224e5d03f266cffd94a4
+aac None None 48000 122 0.697500 6.298646 PTS increasing
+hevc 320 240 None 20 0.000000 7.949033 PTS increasing
+A-V delta at end -0.9528870000000005

@@ -1,0 +1,1 @@
+PASS local interception only. One claim, file event, feed suppressed, document replaced, previous Pin rejected, duplicate ignored, incremental IDs 202 303, cancel and login block.

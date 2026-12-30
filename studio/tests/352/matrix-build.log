@@ -1,0 +1,43 @@
+warning: [options] bootstrap class path not set in conjunction with -source 8
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+java/EncoderTrial352.java:62: error: cannot find symbol
+   if(view.trial352!=this)return;
+          ^
+  symbol:   variable trial352
+  location: variable view of type LightPreview
+java/EncoderTrial352.java:63: error: cannot find symbol
+   view.trial352=null;
+       ^
+  symbol:   variable trial352
+  location: variable view of type LightPreview
+java/LightCamera.java:133: error: cannot find symbol
+  if(gl!=null){gl.released=true;EncoderTrial352 t=gl.trial352;if(t!=null)t.stop("取景结束");root.removeView(gl);}
+                                                    ^
+  symbol:   variable trial352
+  location: variable gl of type LightPreview
+java/LightCamera.java:196: error: cannot find symbol
+    try{response.put("matrix",VideoMatrix352.read(c,pv)).put("timing",arr(gl.textureTimes[i].summary()));}
+                                                                            ^
+  symbol:   variable textureTimes
+  location: variable gl of type LightPreview
+java/LightCamera.java:206: error: cannot find symbol
+   EncoderTrial352 prev=gl.trial352;
+                          ^
+  symbol:   variable trial352
+  location: variable gl of type LightPreview
+java/LightCamera.java:215: error: cannot find symbol
+   gl.trial352=test;matrixWorker352.execute(test::begin);
+     ^
+  symbol:   variable trial352
+  location: variable gl of type LightPreview
+java/LightCamera.java:216: error: cannot find symbol
+   bg.postDelayed(()->{if(gl.trial352==test)test.stop("取景超时");},11000);
+                            ^
+  symbol:   variable trial352
+  location: variable gl of type LightPreview
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+7 errors
+4 warnings

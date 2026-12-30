@@ -1,0 +1,27 @@
+body #floater32 #launch44,body #floater32 #count43{display:none}
+body.brushMode43 #floater32 #launch44{display:flex;align-items:center;justify-content:center;padding:0 12px;min-width:94px;min-height:35px;margin:0 auto;background:#ffffff0b;border-radius:24px;border:1px solid #ffffff24;color:#ebf0f7;font-size:13px}
+body.brushMode43 #floater32 #launch44[aria-pressed=true]{background:#c4f85b21;color:#c5fa58;border-color:#c5fa5840}
+body.brushMode43 #floater32 #compare32{margin-left:0}
+body #review44{box-sizing:border-box;width:min(100%,580px);height:min(96dvh,960px);max-height:100dvh;max-width:100vw;padding:12px 13px max(env(safe-area-inset-bottom),14px);margin:auto;overflow:auto;border-radius:23px;color:#ecf0f6;background:#12161df7;backdrop-filter:blur(22px);border:1px solid #ffffff20;box-shadow:0 10px 40px #0005;touch-action:pan-y}
+body #review44[open]{display:flex;flex-direction:column;gap:7px;animation:pop43 .16s ease-out}
+#review44::backdrop{background:#05070ad9}
+#review44 .title44,#review44 #views44,#review44 #pins44{display:flex;align-items:center;gap:5px;flex:none}
+#review44 .title44{justify-content:space-between;font-size:16px;padding-bottom:3px}
+body #review44 button{background:#ffffff0a;border:none;color:#e4eaf0;min-width:0;min-height:40px;padding:4px 9px;font-size:13px;border-radius:14px;white-space:nowrap}
+#review44 :is(#views44,#pins44) button{flex:1}
+body #review44 button[aria-pressed=true]{background:#c3fa5425;color:#c6fb58}
+body #review44 #guard44[aria-pressed=true]{color:#75dcff;background:#62dfff22}
+#review44 button:disabled{opacity:.36}
+body #review44 #keep44{color:#142000;background:#c6fb58;font-weight:650;padding:4px 18px}
+#review44 #area44{position:relative;display:flex;align-items:center;justify-content:center;background:#06080b;flex:1 0 160px;min-height:0;overflow:hidden;border-radius:15px}
+#review44 #crop44{touch-action:none;max-width:100%;max-height:100%;width:auto;height:auto;display:block}
+#review44 #dims44{position:absolute;top:8px;left:9px;padding:4px 10px;border-radius:20px;background:#111822bb;color:#ecf3fb;font-size:11px;pointer-events:none}
+#review44 #notice44{font-size:12px;line-height:20px;text-align:center;color:#c5d2df}
+body #review44 label{flex:none;display:grid;grid-template-columns:64px 1fr 43px;align-items:center;gap:7px;font-size:13px;height:37px;color:#e3e9f1}
+body #review44 input{margin:0;width:100%;height:36px;min-width:0;padding:0;accent-color:#c6fb58;touch-action:none}
+#review44 output{font-variant-numeric:tabular-nums;text-align:right;color:#c6fb58}
+#review44 #help44{font-size:12px;line-height:1.5;text-align:center;color:#9eadbf}
+@media(prefers-reduced-motion:reduce){body #review44[open]{animation:none}}
+body #review44 #zoom44{position:absolute;top:5px;right:6px;min-width:44px;border-radius:22px;min-height:35px;background:#070b13bd;color:#fff;border:1px solid #ffffff26}
+@media(max-width:410px){body.brushMode43 #floater32 #count43{display:none}}
+body #review44 #pins44 button{padding:3px 2px;font-size:12px}

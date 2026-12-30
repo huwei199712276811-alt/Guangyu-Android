@@ -1,0 +1,9 @@
+Verified using v3 scheme (APK Signature Scheme v3): true
+Signer #1 certificate SHA-256 digest: 93b9ded8b8bbce190e6b27d3cf86bd6d2dbbbea035c41eaf4943bbd68b364ac2
+package: name='studio.lut.testlab323' versionCode='32800' versionName='3.2.8' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+sdkVersion:'28'
+targetSdkVersion:'35'
+application-label:'光屿调色·328'
+application-icon-160:'res/drawable/mark.xml'
+All 26 asset checks passed. Bytes: 112008264
+SHA256 98ea9aa4e724b3cfceb764c9d5b85740138fb3b68eaee41a76aa2d267e36e4c5

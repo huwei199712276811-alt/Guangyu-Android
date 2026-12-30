@@ -1,0 +1,8 @@
+warning [.WebGL-0x2024003c3200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x2024003c3200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[324, 324, '原片位置 280, 180\u3000·\u3000840 × 540 → 840 × 540']
+[1, True, '已建 2 层 · 收起网页后点移动缩放']
+[1, True, '已建 1 层 · 收起网页后点移动缩放']
+原片 1400 × 755　→　1024 × 552
+[1, True, '已建 1 层 · 收起网页后点移动缩放']
+PASS cancel preserves initial ROI, failed commit retry, 1:1 then free drag, JPEG real dimensions, 2 consecutive new ROI placements and no page restart

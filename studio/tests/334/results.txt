@@ -1,0 +1,15 @@
+api 0
+crop 0
+eraser 0
+extra 0
+eye 0
+full 0
+layout 0
+math 0
+raw 0
+reader 0
+rgb 0
+rules 0
+spectra 0
+upload 0
+webnode 0

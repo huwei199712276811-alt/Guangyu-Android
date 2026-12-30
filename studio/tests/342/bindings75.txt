@@ -1,0 +1,21 @@
+warning [.WebGL-0x3bf40038e400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+Original button targets ['addGrade28', 'backup', 'compare32', 'copyLayer28', 'deleteLayer28', 'direct38', 'exportLayer28', 'fullView23', 'goLooks35', 'homeCube', 'homePhoto', 'layers40', 'maskDelete29', 'maskEye29', 'quickExport', 'renameLayer28', 'save', 'scope40', 'sizeBtn34', 'switch58', 'zoomFit25']
+0 ['移动与缩放', '自由变换', '自由裁切', '四角透视', '拉正', '适应屏幕', '全屏', '原图对比', '原工具栏', '预览加速开关', '水平翻转', '垂直翻转', '位置与宽高', '旋转 15°', '画面通道', '触边范围']
+1 ['光线', '颜色', '曲线', 'HSL', '分级', '节点', '自动调色', '新调色层', '曝光', '对比度', '高光', '阴影', '色温', '重置本项']
+2 ['精选', '我的滤镜', '滤镜管理', 'CUBE 滤镜', '导入 CUBE', '胶片冲印', '光谱暗房', '导出本层 CUBE', '开关本层']
+3 ['图层预览', '排序与分组', '混合与透明度', '新调色层', '变换', '命名', '复制', '合并', '删除']
+4 ['画笔', '橡皮擦', '笔刷参数', '羽化', '反相', '黑白预览', '开关', '复制', '粘贴', '独立位移', '联动平移', '剪贴至下层', '删除', '矩形', '椭圆', '套索', '多边形', '魔棒', '人物与物体', '选区反相', '扩大', '缩小', '选区羽化', '加选', '减选', '交集', '异或', '替换']
+5 ['自动部位', '点选物体', '人像精修', '生成蒙版', '画笔纠错', '橡皮纠错']
+6 ['网页节点', '以图搜图', '搜素材', '模式选项', '暂存与建层']
+7 ['本地图片', '网页节点', '以图搜图', '搜素材', '暂存与建层', '收藏库']
+8 ['项目照片', '保存', '备份', '恢复备份', '项目管理', '导入照片 / RAW', '输出尺寸', '原尺寸', '导出']
+HANDLERS 102
+warning [.WebGL-0x3bf40038e400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+edit 0 basic
+edit 1 color
+warning [.WebGL-0x3bf40038e400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+edit 2 curve
+edit 3 hsl
+edit 4 wheel
+edit 5 node
+PASS target, handler registration, 6 tabs and toolbar fallback

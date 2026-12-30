@@ -1,0 +1,26 @@
+#!/bin/bash
+set -eu
+export APK=build/LUT-Studio-3.4.6.apk
+BT=${BUILD_TOOLS:-$ANDROID_HOME/build-tools/35.0.0}
+"$BT/apksigner" verify --verbose --print-certs "$APK"
+"$BT/zipalign" -c -P 16 4 "$APK"
+echo 'APK zipalign -c -P 16 4 passed'
+"$BT/aapt" dump badging "$APK"|grep -E '^(package:|sdkVersion:|targetSdkVersion:|native-code:|launchable-activity:)'
+python3 - <<'PY'
+import os,zipfile,pathlib,hashlib
+p=pathlib.Path(os.environ['APK'])
+with zipfile.ZipFile(p) as z:
+ assert not z.testzip()
+ assert not any(s.endswith(('.p12','.jks','.keystore')) for s in z.namelist())
+ assert len(set(z.namelist()))==len(z.namelist())
+ for n in ['assets/ai/scene.onnx','assets/ai/depth.onnx']:assert z.getinfo(n).compress_type==0
+ for n in ['assets/index.html','assets/lab/libraw.wasm','assets/collect73.js','assets/transfer73.js','assets/lens74.js','assets/photopea73.html']:assert z.read(n)==pathlib.Path(n).read_bytes()
+ for n in ['lib/arm64-v8a/libonnxruntime.so','lib/arm64-v8a/libonnxruntime4j_jni.so']:print(n,z.getinfo(n).file_size)
+ dex=z.read('classes.dex')
+ assert b'org/mozilla/geckoview' not in dex
+ for c in ['studio/lut/printlab/SearchTask','studio/lut/printlab/LensTrace','studio/lut/printlab/LensProbe','studio/lut/printlab/WebNode','studio/lut/printlab/CropProvider','studio/lut/printlab/LensBoard','studio/lut/printlab/LensFlow','studio/lut/printlab/NodeSession','studio/lut/printlab/SiteAccount','studio/lut/printlab/NodePolicy','android/webkit/WebView','studio/lut/printlab/LightCamera','studio/lut/printlab/LightPreview','studio/lut/printlab/MainActivity']:
+  assert ('L'+c+';').encode() in dex,c
+ print('PASS packaged assets, DEX descriptors, CRC, Java services and native libraries')
+ print('APK bytes',p.stat().st_size)
+PY
+sha256sum "$APK"

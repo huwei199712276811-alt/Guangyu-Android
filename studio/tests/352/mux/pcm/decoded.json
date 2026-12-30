@@ -1,0 +1,48 @@
+[
+  {
+    "file": "silent.mp4",
+    "sha256": "8d600e5163934f1f393fb165863136aae3c149b434e34463c5f83bff4d972be9",
+    "streams": [
+      {
+        "codec": "h264",
+        "packets": 20,
+        "duration": 3.647767,
+        "max_gap": 0.25764444444444445,
+        "dimensions": [
+          320,
+          240
+        ]
+      }
+    ],
+    "decodedRgbSha": "3d80bd37710a1fd383d7d50afd3e3beecbb15ecd52ffb1b938ffe091a4ae159d"
+  },
+  {
+    "file": "sound.mp4",
+    "sha256": "b89cd64053b0564e8e5bbb9d550ed40dd7a8ed8c76121644e71df11a0542fea1",
+    "streams": [
+      {
+        "codec": "aac",
+        "packets": 278,
+        "duration": 5.930667,
+        "max_gap": 0.021333333333333333,
+        "dimensions": [
+          null,
+          null
+        ],
+        "pcm_s": 5.930666666666666,
+        "packet_gap_warning": false
+      },
+      {
+        "codec": "hevc",
+        "packets": 20,
+        "duration": 5.9312,
+        "max_gap": 1.5330666666666666,
+        "dimensions": [
+          320,
+          240
+        ]
+      }
+    ],
+    "decodedRgbSha": "31bb5fc69055d19e369ebc65c53a031e76506b4918359e550618d31cd524ebc5"
+  }
+]

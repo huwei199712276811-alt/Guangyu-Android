@@ -1,0 +1,42 @@
+warning: [options] bootstrap class path not set in conjunction with -source 8
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+java/Downloads354.java:11: error: cannot find symbol
+ final WebNode n;
+       ^
+  symbol:   class WebNode
+  location: class Downloads354
+java/Downloads354.java:14: error: cannot find symbol
+ Downloads354(WebNode web){n=web;}
+              ^
+  symbol:   class WebNode
+  location: class Downloads354
+java/Downloads354.java:22: error: cannot find symbol
+   transfer=new Transfer354(u,ua,new File(n.a.getCacheDir(),"gy-"+UUID.randomUUID()+".part"),WebNode.MAX);
+                                                                                             ^
+  symbol:   variable WebNode
+  location: class Downloads354.Job
+java/Downloads354.java:80: error: cannot find symbol
+    Transfer354 t=j.transfer;b.setText(BrowseRules.name(t.url)+" · "+j.state+"\n"+(t.bytes/1024)+" KiB"+(t.total>0?" / "+t.total/1024+" KiB":"")+(j.active?" · 取消":"已完成".equals(j.state)?"":" · 重试"));
+                                       ^
+  symbol: variable BrowseRules
+java/Transfer354.java:25: error: cannot find symbol
+   if(BrowseRules.parse(u)==null||NodePolicy.cdn(url)&&!NodePolicy.cdn(u))throw new IOException("不支持的下载来源");
+      ^
+  symbol:   variable BrowseRules
+  location: class Transfer354
+java/Transfer354.java:25: error: cannot find symbol
+   if(BrowseRules.parse(u)==null||NodePolicy.cdn(url)&&!NodePolicy.cdn(u))throw new IOException("不支持的下载来源");
+                                  ^
+  symbol:   variable NodePolicy
+  location: class Transfer354
+java/Transfer354.java:25: error: cannot find symbol
+   if(BrowseRules.parse(u)==null||NodePolicy.cdn(url)&&!NodePolicy.cdn(u))throw new IOException("不支持的下载来源");
+                                                        ^
+  symbol:   variable NodePolicy
+  location: class Transfer354
+Note: java/Transfer354.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+7 errors
+4 warnings

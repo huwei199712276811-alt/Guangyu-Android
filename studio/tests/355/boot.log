@@ -1,0 +1,7 @@
+
+547
+12-30 08:26:55.277   547   547 I Watchdog: Pausing HandlerChecker: main thread for reason: dexopt. Pause count: 1
+12-30 08:26:55.283   547   547 I Watchdog: Resuming HandlerChecker: main thread for reason: dexopt. Pause count: 0
+12-30 08:27:21.759   547   585 I Watchdog: WAITED_UNTIL_PRE_WATCHDOG
+12-30 08:27:24.394   547   547 I Watchdog: Watchdog timeout updated to 600000 millis
+12-30 08:27:24.397   547   591 I Watchdog: Interesting Java process com.android.phone started. Pid 951

@@ -1,0 +1,21 @@
+#stage #caption349:not([hidden]){position:absolute!important;display:block!important;bottom:2px;left:50%;transform:translateX(-50%);max-width:94%;min-height:32px;white-space:pre;overflow:hidden;text-overflow:ellipsis;z-index:26;font-size:10px;line-height:14px;padding:2px 11px;border-radius:11px;background:#111820dd;color:#eeffce;border:1px solid #dfedff29;backdrop-filter:blur(12px);font-variant-numeric:tabular-nums}
+#stage #caption349[hidden]{display:none!important}
+.mount349{width:100%;font-size:12px;text-align:left;color:#dde6ee;line-height:1.45;padding-bottom:10px}
+.mount349 details{border-top:1px solid #ffffff1a;padding:4px 0}
+.mount349 p{margin:6px 0;color:#c1d2d4;font-size:12px}
+.mount349 summary{cursor:pointer;line-height:36px;font-size:14px}
+.mount349 .rail349{display:flex;overflow-x:auto;gap:5px;padding-bottom:6px}
+.mount349 button{flex:none;white-space:nowrap;min-height:35px;padding:5px 10px;font-size:12px}
+.mount349 button.on37{background:#c1f95825!important;color:#ceff85!important;border-color:#ceff85aa!important}
+.mount349 .field349{display:grid;grid-template-columns:76px minmax(60px,1fr) 65px;align-items:center;gap:5px;min-height:40px}
+.mount349 input{min-width:0;width:100%;accent-color:#bdfa53}
+.mount349 input[type=color]{height:32px;padding:1px}
+.mount349 .field349 button{font-size:12px;min-width:0}
+#deck344 #tray344 .mount349 .rail349>button{flex:0 0 auto;min-height:38px;padding:6px 12px}
+#deck344 #tray344 .mount349 .field349{display:grid;grid-template-columns:75px minmax(60px,1fr) 62px}
+#deck344 #tray344 .mount349 input[type=range]{position:static;opacity:1;height:32px;width:100%}
+#deck344 #tray344 .mount349 button.on37{background:#14504b!important;color:#c0ffe6!important}
+.frameDialog349{width:min(94vw,510px);background:#131b25;color:white;border-radius:20px;padding:14px;border:1px solid #ffffff30}
+.frameDialog349 canvas{width:100%;height:min(32vh,260px);object-fit:contain}
+.frameDialog349>div:first-of-type{max-height:36vh;overflow:auto}
+.frameDialog349 .rail349{display:flex;justify-content:space-around;gap:6px}

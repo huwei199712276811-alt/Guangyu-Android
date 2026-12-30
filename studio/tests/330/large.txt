@@ -1,0 +1,2 @@
+{'count': 8, 'high': 29659500, 'top': {'skip': 3, 'mix': 1, 'compiled': 0, 'hits': 4, 'uploads': 0, 'downloads': 0, 'active': 4, 'bytes': 26364000}, 'changed': {'skip': 0, 'mix': 4, 'compiled': 1, 'hits': 3, 'uploads': 1, 'downloads': 1, 'active': 4, 'bytes': 29659500}, 'final': {'skip': 3, 'mix': 1, 'compiled': 1, 'hits': 3, 'uploads': 1, 'downloads': 1, 'active': 4, 'bytes': 29659500}}
+PASS 65^3 replacement with same name, eviction, burst edits and full equivalence

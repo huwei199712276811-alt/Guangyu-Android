@@ -1,0 +1,220 @@
+--- beta4/AndroidManifest.xml
++++ beta5/AndroidManifest.xml
+@@ -1,4 +1,4 @@
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="studio.lut.guangyu.beta" android:versionCode="34804" android:versionName="3.4.8-beta.4">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="studio.lut.guangyu.beta" android:versionCode="34805" android:versionName="3.4.8-beta.5">
+  <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.CAMERA"/>
+--- beta4/build.sh
++++ beta5/build.sh
+@@ -33,4 +33,4 @@
+ trap 'rm -f "$TEMP_APK" "$TEMP_APK.idsig"' EXIT
+ "$BT/apksigner" sign --ks "$D/guangyu.p12" --ks-key-alias guangyu-beta --ks-pass "file:$D/guangyu.pass" --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false --out "$TEMP_APK" "$B/aligned.apk"
+ UNSIGNED=0 BUILD_TOOLS="$BT" APK="$TEMP_APK" bash verify348.sh
+-mv "$TEMP_APK" "$B/Guangyu-3.4.8-beta.4.apk"
++mv "$TEMP_APK" "$B/Guangyu-3.4.8-beta.5.apk"
+--- beta4/camera344.js
++++ beta5/camera344.js
+@@ -81,7 +81,7 @@
+  loupe350=false;hideWheel350();
+  if(!live()||waiting||pause347||!lanes.length)return;cancel350();lanes.forEach(clear351);bounds=null;desired347=null;settled347=false;applied347=revision347=-1;ack347=false;remember();ready=false;areas=[];clearTimeout(deadline);which=Math.min(which,lanes.length-1);
+  shared=dual()&&lanes[0].id===lanes[1].id;
+- session=null;lastMeter=null;seq++;hist.getContext("2d").clearRect(0,0,hist.width,hist.height);for(const l of lanes){l.seq351=0;l.controlAt351=0;delete l.settings.fx;delete l.settings.fy;delete l.thumb;delete l.pending;l.stale=false;l.turn=0;l.meta=null;delete l.tick;delete l.fps;l.good347=0;delete l.lastLensFrame348;delete l.verified347;l.m=null;l.colorState=S.empty(key(l));delete l.applied346;delete l.pending346;l.serial=(l.serial||0)+1}
++ session=null;lastMeter=null;seq++;hist.getContext("2d").clearRect(0,0,hist.width,hist.height);for(const l of lanes){l.seq351=0;l.controlAt351=0;delete l.settings.fx;delete l.settings.fy;delete l.settings.uvTurn;delete l.settings.focusSeq351;delete l.thumb;delete l.pending;l.stale=false;l.turn=0;l.meta=null;delete l.tick;delete l.fps;l.good347=0;delete l.lastLensFrame348;delete l.verified347;l.m=null;l.colorState=S.empty(key(l));delete l.applied346;delete l.pending346;l.serial=(l.serial||0)+1}
+  render();msg('验证静态流组合…');N().configure(JSON.stringify(lanes.map(l=>({id:l.id,pid:l.pid,size:l.size,raw:l.raw,depth:l.depth,settings:requestSettings351(l,l.settings)}))));
+  deadline=setTimeout(()=>{if(!ready&&live()){if(fallback350('连接超时'))return;lastFailure='连接超时，请换尺寸或恢复相机';render();msg(lastFailure)}},12000)
+ }
+@@ -117,7 +117,7 @@
+  if(v.eye351===false||'zoom' in v)clearEye351(l);
+  if(v.wb!=null&&l.samples351){clearTimeout(l.samples351.timer);l.samples351=null}
+  if('zoom' in v){
+- delete l.settings.fx;delete l.settings.fy;l.pending=v.zoom;l.requestedAt=performance.now();
++ delete l.settings.fx;delete l.settings.fy;delete l.settings.uvTurn;delete l.settings.focusSeq351;l.pending=v.zoom;l.requestedAt=performance.now();
+  seq++;$('fire344').disabled=true;updateLenses()
+  }Object.assign(l.settings,v);l.seq351=++seq351;l.controlAt351=performance.now();
+  const sent=requestSettings351(l,{...l.settings,...(l.settings.eye351?l.eyePoint351:null),seq351:l.seq351});
+@@ -289,10 +289,10 @@
+   if(d.session===session&&d.rev===revision347){applied347=d.rev;showReady347()}return
+  }
+  if(type==='back'){back348();return}
+- if(type==='display'&&matrix&&ready){cancel350();lanes.forEach(clear351);
++ if(type==='display'&&matrix&&ready){if(d.session!=null&&d.session!==session)return;cancel350();lanes.forEach(clear351);
+   if(counting347){left=0;counting347=waiting=false;countId347++;render();msg('方向变化，请重新确认构图')}
+   matrix.rotation=d.rotation;
+-  for(const l of lanes){const c=cap(l);l.turn=(c.orientation+(c.facing===0?1:-1)*d.rotation+360)%360;delete l.settings.fx;delete l.settings.fy}
++  for(const l of lanes){const c=cap(l);l.turn=(c.orientation+(c.facing===0?1:-1)*d.rotation+360)%360;delete l.settings.fx;delete l.settings.fy;delete l.settings.uvTurn;delete l.settings.focusSeq351}
+   place();return
+  }
+  if(['error','pause','failed','denied'].includes(type)){
+@@ -334,7 +334,7 @@
+   if(Number.isFinite(d.meta.frameNumber)&&d.meta.frameNumber<=l.meta?.frameNumber)return;
+   const prevID=physical351(l);l.meta=d.meta;
+   syncGray351(l);
+-  if((prevID!==physical351(l))&&l===cur()&&tab==='专业'&&!waiting&&!drag&&!tray.querySelector(':active'))render();
++  if(prevID!==physical351(l)&&l===cur()&&tab==='专业')refreshCard352(l);
+   feedback350(l);if(d.focusSeq351==null||d.focusSeq351===l.settings.focusSeq351)focusReport350(l,d.meta);
+   grayReport351(l,d.meta);track351(l,d);verifyLens347(l,l.meta);
+   if(l.pending!=null&&(Math.abs(l.pending-d.meta.effectiveZoom)<.016||performance.now()-l.requestedAt>1700)){
+@@ -408,7 +408,7 @@
+   const setMode=pro=>{if(!!s.pro===pro)return;control(l,{pro,lock:false,iso:clamp(s.iso||l.meta?.iso||100,...d.iso),ns:clamp(s.ns||l.meta?.ns||10000000,...d.time),flash:'off'});render()};
+   act(segment,'自动曝光',()=>setMode(false),!s.pro);act(segment,'手动曝光',()=>setMode(true),s.pro)
+  }
+- if(d.aeLock&&!s.pro)act(r,'锁 AE',()=>{control(l,{lock:!s.lock});render()},s.lock).classList.add('lock348');
++ if(d.aeLock&&!s.pro){const b=act(r,'锁 AE',()=>{control(l,{lock:!s.lock});b.classList.toggle('on344',!!s.lock);b.setAttribute('aria-pressed',String(!!s.lock))},s.lock);b.classList.add('lock348')}
+  if(!s.mf&&d.af.includes(1))act(r,'锁 AF',()=>{delete s.fx;delete s.fy;control(l,{hold:!s.hold,releaseAF:!!s.hold,trigger:!s.hold,mf:false});render()},s.hold).classList.add('lock348');
+  if(d.focus&&d.af.includes(0))act(r,'手动对焦',()=>{control(l,{mf:!s.mf,hold:false});render()},s.mf);
+  hardware350(l,d,s);
+@@ -456,7 +456,7 @@
+ function diagnose(){
+  let preview351=null;
+  try{preview351=JSON.parse(N()?.previewTiming351?.()||'null')}catch{}
+- return JSON.stringify({preview351,latencyMs:times350,intent:desired347||plan347(),applied347,build:'3.4.8-beta.4 / 34804 · frame345 · SDR346',matrix,ready,session,lastFailure,selected:recipe(),results:lanes.map(l=>l.meta),meter:lastMeter&&{...lastMeter,bins:undefined}},null,2)
++ return JSON.stringify({preview351,latencyMs:times350,intent:desired347||plan347(),applied347,build:'3.4.8-beta.5 / 34805 · frame345 · SDR346',matrix,ready,session,lastFailure,selected:recipe(),results:lanes.map(l=>l.meta),meter:lastMeter&&{...lastMeter,bins:undefined}},null,2)
+ }
+ function lenses(){
+  const l=cur(),d=cap(l);let r=row(tray);el('b',r,null,'单摄');
+@@ -662,16 +662,15 @@
+   return g
+  })
+ }
++let previousLayout352=null;
+ function place(){
+  if(!live()||!ready||pause347||waiting||!lanes.length)return;stage.querySelectorAll('.eyeMark351').forEach(b=>b.remove());dirty347();$('depth347')?.remove();const {left,top,width,height}=stage.getBoundingClientRect(),r=aspect();
+  let w=Math.min(width,height*r),h=w/r,x=left+(width-w)/2,y=top+(height-h)/2;
+  const framed=showMount349(width,height,left,top);if(framed)[x,y,w,h]=framed;
+  if(w<1||h<1){revision347=-1;bounds=null;areas=[];showReady347();msg('画幅小于一个预览像素，请调整比例');N().layout('[]');return}
+  bounds=[x,y,w,h];splitGuide348(x-left,y-top,w,h);Object.assign(frame.style,{left:x-left+'px',top:y-top+'px',width:w+'px',height:h+'px'});
+- areas=geo(w,h,x,y,true);revision347=++seq;
+- snap347={revision:seq,frame:bounds,areas,orientation:lanes.map(l=>l.turn),...snapshot347(),screen:[innerWidth,innerHeight]};
+- if(ack347&&$('fire344'))$('fire344').disabled=true;lastMeter=null;hist.style.visibility='hidden';if($('stat347'))$('stat347').textContent='等待当前构图采样';
+- hist.getContext('2d').clearRect(0,0,hist.width,hist.height);
++ areas=geo(w,h,x,y,true);
++ const snapshot={frame:bounds,areas,orientation:lanes.map(l=>l.turn),...snapshot347(),screen:[innerWidth,innerHeight]};
+  frame.classList.remove('grid344');
+  guides.forEach((v,i)=>{
+   v.hidden=!areas[i]||!grid&&!ui350().center;if(v.hidden)return;
+@@ -679,9 +678,17 @@
+  });
+  let [gx,gy,gw,gh]=areas[which].dst;
+  Object.assign(level.style,{left:gx-left+gw*.4+'px',top:gy-top+gh*.5+'px',width:gw*.2+'px'});
+- $('loupe350')?.remove();N().layout(JSON.stringify(order().map(i=>{const l=lanes[i],{dst:[a,b,c,d],uv}=areas[i];
+-  return [i,a/innerWidth,b/innerHeight,c/innerWidth,d/innerHeight,...uv,l.turn/90,+l.mirrorPreview,...(pip(i)?[layout.radius,layout.border,layout.alpha]:[0,0,1]),assist,grain(l),aid&&ui350().hist&&i===which&&c>0&&d>0?(bypass?1:histogramMode348):0,seq,+bypass,...uniforms347(l),...mirrorBox350(i,[a,b,c,d],uv)]
+- })));
++ $('loupe350')?.remove();const boxes=order().map(i=>{const l=lanes[i],{dst:[a,b,c,d],uv}=areas[i];
++  return [i,a/innerWidth,b/innerHeight,c/innerWidth,d/innerHeight,...uv,l.turn/90,+l.mirrorPreview,...(pip(i)?[layout.radius,layout.border,layout.alpha]:[0,0,1]),assist,grain(l),aid&&ui350().hist&&i===which&&c>0&&d>0?(bypass?1:histogramMode348):0,0,+bypass,...uniforms347(l),...mirrorBox350(i,[a,b,c,d],uv)]
++ });
++ const signature=JSON.stringify([session,boxes,snapshot]);
++ if(previousLayout352!==signature||revision347<0||seq!==revision347){
++ revision347=++seq;snap347={...snapshot,revision:seq};
++ if(ack347&&$('fire344'))$('fire344').disabled=true;lastMeter=null;hist.style.visibility='hidden';if($('stat347'))$('stat347').textContent='等待当前构图采样';
++ hist.getContext('2d').clearRect(0,0,hist.width,hist.height);
++ for(const box of boxes)box[17]=seq;
++ N().layout(JSON.stringify(boxes));previousLayout352=signature
++ }else showReady347();
+  if(!verifySetup350())return;
+  if(tab==='画幅')msg('有效构图约 '+outputSize().join(' × ')+' px · 原片完整保留')
+ }
+--- beta4/camera348.css
++++ beta5/camera348.css
+@@ -256,3 +256,10 @@
+ #deck344 #eyeInfo351{white-space:normal;line-height:1.45}
+ #deck344 :is(button,summary,input):focus-visible{outline:2px solid #a7fff2;outline-offset:-2px}
+ @media (prefers-reduced-motion:reduce){#deck344 *,#deck344 *:before,#deck344 *:after{animation:none!important;transition:none!important}}
++@media(max-width:480px) and (orientation:portrait){
++ html body #deck344.camera348.camera348 #categories347#categories347{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;overflow:auto;padding-inline:2px}
++ html body #deck344.camera348 #categories347#categories347 .lane348{grid-column:1/-1}
++ html body #deck344.camera348 #categories347#categories347>button{padding-inline:1px;min-width:0;white-space:normal;line-height:1.15}
++ html body #deck344.camera348 #categories347#categories347:has(>button:nth-of-type(6)){display:flex;flex-wrap:nowrap;justify-content:flex-start}
++ html body #deck344.camera348 #categories347#categories347:has(>button:nth-of-type(6))>button{flex:1 0 56px}
++}
+--- beta4/camera348.js
++++ beta5/camera348.js
+@@ -83,6 +83,12 @@
+  }
+  return '输出与原片'
+ }
++const folded352=new Set();
++function fold352(g,closed){
++ const key=tab+'|'+g.ariaLabel;g.classList.toggle('collapsed350',closed);
++ g.querySelector('h3').setAttribute('aria-expanded',String(!closed));
++ if(closed)folded352.add(key);else folded352.delete(key)
++}
+ function section348(){
+  if(tab==='专业'||tab==='画幅'||tab==='风格')compositionIcons348();
+  const existing=[...tray.children].filter(t=>t.childNodes.length);if(!existing.length)return;for(const r of existing){if(r.querySelector('button>i'))r.classList.add('ratios348');}
+@@ -97,10 +103,10 @@
+   if(!groups.has(k)){
+    const group=el('section',tray);group.className='group348';group.setAttribute('aria-label',k);
+    el('h3',group,null,k);groups.set(k,group);
+-   const b=el('button',index,null,k);b.onclick=()=>{group.classList.remove('collapsed350');group.querySelector('h3').setAttribute('aria-expanded','true');jump348(group)};
++   const b=el('button',index,null,k);b.onclick=()=>{fold352(group,false);jump348(group)};
+    const head=group.querySelector('h3');head.tabIndex=0;head.role='button';head.setAttribute('aria-expanded','true');
+-   head.onclick=()=>head.setAttribute('aria-expanded',String(!group.classList.toggle('collapsed350')));
+-   head.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')head.click()}
++   head.onclick=()=>fold352(group,!group.classList.contains('collapsed350'));fold352(group,folded352.has(tab+'|'+k));
++   head.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();head.click()}}
+   }
+   groups.get(k).append(r)
+  }
+@@ -121,7 +127,7 @@
+ function panel348(name,selector){
+  toolsOpen348=false;tab=name;render();tray.scrollTop=0;
+  const target=tray.querySelector(selector);
+- if(target)jump348(target.closest('.row344')||target);
++ if(target){const g=target.closest('.group348');if(g)fold352(g,false);jump348(target.closest('.row344')||target)};
+ }
+ function top348(){
+  bar.classList.add('top348');const items=[...bar.children];
+--- beta4/camera351.js
++++ beta5/camera351.js
+@@ -45,7 +45,7 @@
+  }
+  const r=stage.getBoundingClientRect(),box=$(name)||el('div',stage,name);
+  box.className='eyeMark351';box.ariaHidden='true';box.style.left=p.X-r.left+'px';box.style.top=p.Y-r.top+'px';
+- box.dataset.ok=String([2,4].includes(d.meta.af));
++ box.dataset.ok=String(!!l.eyePoint351&&Math.hypot((p.u-l.eyePoint351.fx)*w/U,(p.v-l.eyePoint351.fy)*h/V)<=Math.max(4,Math.min(w,h)*.026)&&[2,4].includes(d.meta.af));
+  if(status)status.textContent='硬件眼位 · '+(box.dataset.ok==='true'?'AF 已合焦':'等待 AF');
+  clearTimeout(l.eyeTimer351);
+  l.eyeTimer351=setTimeout(()=>{if(!lanes.includes(l))return;clearEye351(l);if(status)status.textContent='眼位超时';if(live()&&l.settings.eye351&&ready&&!waiting&&!pause347)control(l,{})},1100);
+@@ -98,9 +98,14 @@
+  const ref={k:a.k,gain,id,at:Date.now(),n:8};
+  save(grayKey351(l,id),ref);render();msg('已记录单点参考 · 手动白平衡中可选用')
+ }
++function refreshCard352(l){
++ const prev=$('gray352');if(!prev||l!==cur())return;
++ prev.removeAttribute('id');card351(l,cap(l),l.settings);
++ const next=$('gray352');if(next)prev.replaceWith(next);else prev.remove()
++}
+ function card351(l,d,s){
+  if(!d.wbManual||!d.wb?.includes(0)||!d.wb.includes(1))return;
+- const id=physical351(l),r=row(tray);r.dataset.section='镜头白平衡';
++ const id=physical351(l),r=row(tray,'gray352');r.dataset.section='镜头白平衡';
+  el('small',r,null,'灰卡单点参考 · 固定已知色温光源，整幅放置中性灰卡。仅手动 WB 按需使用。');
+  if(!id)el('small',r,null,'等待实际镜头 ID');
+  if((s.wb??1)===1){
+--- beta4/java/LightCamera.java
++++ beta5/java/LightCamera.java
+@@ -64,8 +64,8 @@
+  public void onSensorChanged(SensorEvent e){
+   if(!visible||e.timestamp-lastLevel<120000000)return;lastLevel=e.timestamp;
+   int display=rotation();if(lastDisplay!=display){lastDisplay=display;long e0=epoch;bg.post(()->{if(e0!=epoch||rig==null||!rig.active())return;
+-    for(Lane l:rig.lanes){l.display=display;l.turn=FrameGeometry.relative(l.sensor,display,l.front);l.settings.remove("fx");l.settings.remove("fy");}
+-    event(e0,"display",obj("rotation",display));});}
++    for(Lane l:rig.lanes){l.display=display;l.turn=FrameGeometry.relative(l.sensor,display,l.front);if(l.clearRegion352()&&!rig.shared&&l.session!=null)try{l.update();}catch(Exception err){rig.fail("方向变化，无法清除原对焦区域，请重连");return;}}
++    event(e0,"display",obj("rotation",display,"session",e0));});}
+   double a=Math.toDegrees(Math.atan2(e.values[0],e.values[1]));
+   if(Math.hypot(e.values[0],e.values[1])>4){
+    if(Math.abs(Math.IEEEremainder(a,90))<38)pose=((int)Math.round(a/90)*90+360)%360;
+@@ -276,6 +276,11 @@
+   Group capture;TotalCaptureResult total;CaptureResult result;
+   Lane(Rig r,int i){this.r=r;index=i;}
+   void output(Surface surface){OutputConfiguration o=new OutputConfiguration(surface);if(!pid.isEmpty())o.setPhysicalCameraId(pid);outputs.add(o);}
++  boolean clearRegion352(){
++   boolean has=settings.has("fx")||settings.has("fy");
++   for(String k:new String[]{"fx","fy","uvTurn","focusSeq351"})settings.remove(k);
++   return has;
++  }
+   void setup(JSONObject j,SurfaceTexture texture)throws Exception{
+    cid=j.getString("id");pid=j.optString("pid","");c=cameras.get(cid);settings=j.getJSONObject("settings");
+    if(c==null||!pid.isEmpty()&&!c.getPhysicalCameraIds().contains(pid))throw new Exception("镜头未开放");

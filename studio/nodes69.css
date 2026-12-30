@@ -1,0 +1,52 @@
+#panel40 .bar40 #layerWeb69{font-size:12px;min-height:32px;background:#c0fa571a;border-radius:12px;color:#cafa68;padding:0 7px;white-space:nowrap}
+body #launch69,body #wide69{width:100%;margin:5px 0;min-height:37px;background:linear-gradient(100deg,#bbff5420,#37cfd416);color:#cbfb81;border:1px solid #b9d6c329;border-radius:13px;font-size:14px}
+body #node69{padding:14px 15px;background:linear-gradient(140deg,#242937f7,#0e171efb);backdrop-filter:blur(25px) saturate(135%);border:1px solid #ffffff26;box-shadow:0 18px 60px #0008;border-radius:23px}
+#node69 .title69,#node69 nav,#node69 footer,#sites69,#node69 .row69{display:flex;align-items:center;gap:6px}
+#node69 .title69{justify-content:space-between;margin-bottom:10px}
+#node69 .title69 small{display:block;font-size:11px;color:#b9e879;letter-spacing:1px}
+#node69 .title69 strong{font-size:19px}
+#node69 #exit69{width:37px;height:37px;font-size:20px;border-radius:50%}
+#node69 #dim69{font-size:12px;color:#c8d2dd;text-align:center}
+#node69 .row69{margin:9px 0 12px;font-size:12px;white-space:nowrap}
+#node69 .row69 select{min-width:0;flex:1;height:34px;background:#080d1488}
+#node69 nav{background:#0004;border-radius:12px;padding:3px}
+#node69 :where(nav,#sites69,footer) button{flex:1;min-width:0;white-space:nowrap;padding:0 4px;min-height:36px;font-size:13px;border-radius:11px;color:#d6dbe6;background:transparent;border:1px solid transparent}
+#node69 nav button[aria-pressed=true]{color:#e7ebf0;background:#ffffff19}
+#node69 #sites69{margin-top:9px}
+#node69 #sites69 button{border-color:#ffffff22;min-height:42px}
+#node69 #sites69 button[aria-pressed=true]{border-color:#c3fa5766;background:#c3fc5714;color:#c3fc57}
+#node69 footer{position:sticky;bottom:-14px;padding:9px 0;background:#111b22}
+#node69 #go69{flex:2;background:#c3fa56;color:#121811;font-size:15px;font-weight:700;min-height:44px}
+#node69 #local69{background:#ffffff0f;min-height:44px}
+body dialog#node69>.title69{position:static;inset:auto;width:auto;height:auto;min-height:41px;margin:0 0 10px;padding:0;background:none;backdrop-filter:none}
+body dialog#node69 #photo66{max-width:calc(min(90vw,480px) - 35px)}
+body dialog#node69>footer #go69{flex:2;background:#c3fa56;color:#121811;font-size:15px;font-weight:700;min-height:44px;border-radius:14px}
+body dialog#node69>footer #local69{background:#ffffff12;min-height:44px}
+body dialog#node69 nav button[aria-pressed=true]{background:#ffffff1c;color:white}
+body:not(.editing) #dock32 [id^=mode70_]{display:none!important}
+body.editing[data-tab23=edit] #dock32 button[id^=mode70_]{flex-basis:76px;font-size:13px}
+body #node69 #query70{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid #ffffff24;background:#070d16b3;height:44px;color:#f6fbff;font-size:15px;padding:0 12px;outline:none}
+body #node69 #query70:focus{border-color:#c3fa56}
+body #node69 #sites69{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0}
+body #node69 #sites69 button{background:#ffffff08;min-height:37px}
+body #node69 #sites69 button[aria-pressed=true]{border-color:#c3fa5766;background:#c3fc5714;color:#c3fc57}
+body #node69 #sites69 button:nth-child(3):last-child{grid-column:1/-1}
+body #node69 #host69{margin-top:10px}
+body #node69 #photo66{max-height:clamp(108px,24dvh,310px)}
+body #node69 nav button{font-size:12px;padding:0;min-height:38px}
+body #node69 nav button:last-child{flex:.68}
+body #node69 #dim69{white-space:normal}
+body #node69 #status69{font-size:12px;min-height:34px;margin:8px 0 0}
+body #node69 footer{z-index:5;bottom:-14px;background:#101920}
+body #node69 footer #go69{font-size:14px}
+body #node69 #local69{font-size:13px}
+body #node69 .row69:has(#limit69[hidden]) select{max-width:100%}
+@media(max-height:795px){
+ body #node69:has(#query70:not([hidden])) #photo66{max-height:clamp(104px,19dvh,170px)}
+ body #node69:has(#query70:not([hidden])) .title69 small{display:none}
+ body #node69:has(#query70:not([hidden])) .title69{margin-bottom:4px}
+ body #node69:has(#query70:not([hidden])) .row69{margin:5px 0}
+}
+body #node69.reframe73 :is(nav,#sites69,#pickBar71,#query70){display:none!important}
+body #node69.reframe73 #photo66{max-height:40dvh}
+body #node69.reframe73 #go69{font-weight:700}

@@ -1,0 +1,6 @@
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+PASS packaged assets, DEX descriptors, CRC, Java services and native libraries
+APK bytes 97153117
+b1b4dcfe86eb6a8dbd5895b32f39cae6b4b8bdd78f6ce71728e7a4aa56f6a574  build/Guangyu-3.4.8-beta.4.apk
+SWITCH STATE EDITOR

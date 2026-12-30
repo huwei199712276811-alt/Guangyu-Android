@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/e0af73e3fd98/next/tests/357/check-capture.py", line 11, in <module>
+    j,a=read(d,'meta')
+        ^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0af73e3fd98/next/tests/357/check-capture.py", line 6, in read
+    x,=base.glob('*/'+name+'.json')
+    ^^
+ValueError: not enough values to unpack (expected 1, got 0)

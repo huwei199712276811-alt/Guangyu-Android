@@ -1,0 +1,10 @@
+[{'skinFrames': 0, 'gpuFrames': 0, 'partialFrames': 0, 'pixels': 0, 'fullFrames': 1, 'error': 'WebGL2 不可用'}, 'CPU 空间效果', True, 360, 418]
+bounds [[10, 350], [57, 275.703125], [57, 275.703125], [227.984375, 292]]
+36 moves with settle 1.164
+[{'skinFrames': 0, 'gpuFrames': 0, 'partialFrames': 36, 'pixels': 92664, 'fullFrames': 1, 'error': 'WebGL2 不可用'}, 'CPU 空间效果', True, 360, 418]
+full redraws during moves 0
+drag/committed diff 0 0.0 0
+ink 3808
+cache {'worker': {'skip': 0, 'mix': 2, 'compiled': 2, 'hits': 0, 'uploads': 2, 'downloads': 2, 'active': 2, 'bytes': 2587464}, 'retries': 0, 'fallback': 0, 'dirtySkipped': 36, 'dirtyFrames': 36, 'gpuSkipped': 0, 'gpuBuilds': 0, 'cpuSkipped': 1, 'cpuBuilds': 1}
+stats {'skinFrames': 0, 'gpuFrames': 0, 'partialFrames': 36, 'pixels': 92664, 'fullFrames': 2, 'error': 'WebGL2 不可用'}
+PASS

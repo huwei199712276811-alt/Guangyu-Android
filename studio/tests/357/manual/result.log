@@ -1,0 +1,5 @@
+Camera2 JPEG (640, 480) sensor/JPEG ns 1262476218378 delay ms 5671 sha256 23c8f5e97a9793d38a2cfe99dd565ca929360aaea257cff5fb91f17a832ab9fb
+source0.jpg (120, 160)
+still0.jpg (120, 160)
+verifyMovie354 exit 2
+PASS linkage and structure only 36 maxGapMs 1076.9111111111113 peakSkewMs 0 ['frame interval above 1.5 nominal periods', '已保存视频 · 存在长帧间隔，详情见录像记录']
