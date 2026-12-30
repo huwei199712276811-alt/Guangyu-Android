@@ -1,0 +1,3 @@
+filter variants including none 9
+BW grades 126
+6 padded texture tiles identical to full frame. PASS

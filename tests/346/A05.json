@@ -1,0 +1,21 @@
+{
+  "scope": "SIM only / JS host",
+  "probes": 159201,
+  "seam": 6.666518483293542e-9,
+  "reasons": [
+    "warm_dominant",
+    "monochrome",
+    "colored_light",
+    "manual_or_unknown_AWB",
+    "manual_or_unknown_AWB",
+    "low_light",
+    "non_sdr_preview",
+    "mixed_neutrals"
+  ],
+  "monotonicGrays": 1025,
+  "changed": 39027,
+  "newClip": 0,
+  "peak": 4,
+  "comparison": "33^3 active SDR vs identity, 8-bit channel entries",
+  "exactLegacyStyleGrids": 50
+}

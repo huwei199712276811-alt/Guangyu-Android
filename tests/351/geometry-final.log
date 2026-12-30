@@ -1,0 +1,3 @@
+swap expected 1:2.39, actual 1:2.39
+border commands expected [], actual []
+PASS T01/T05 PiP border no AF leak, center lane B, T17 pending custom swap

@@ -1,0 +1,12 @@
+tests/356/manual clock sensor-realtime input intervals >1.5x 37 rate skips 0 skew skips 0
+snapshot callback, save, elapsed ms 13657 23400 27531
+A.mp4 video 38 packets, median/max ms 1043.544 2104.567
+measured fps 0.891 target 15 same long intervals as input True
+render.mp4 video 38 packets, median/max ms 1043.544 2104.567
+measured fps 0.891 target 15 same long intervals as input True
+tests/357/manual clock first-frame-arrival input intervals >1.5x 35 rate skips 0 skew skips 0
+snapshot callback, save, elapsed ms 2436 4584 5671
+A.mp4 video 36 packets, median/max ms 258.622 1076.911
+measured fps 3.119 target 15 same long intervals as input True
+render.mp4 video 36 packets, median/max ms 258.622 1076.911
+measured fps 3.119 target 15 same long intervals as input True

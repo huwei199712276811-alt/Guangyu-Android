@@ -1,0 +1,102 @@
+html.g345 body{--ink:#e8edf1;--soft:#b4c1cc;--key:#bfff62;--accent:var(--key)!important;--cyan76:var(--key)!important;--panel:#19232df7;--surface:rgb(29 39 49 / var(--trans,.8));--line:#ffffff31;--press:#e8f8ff38;--fill:#bfff6224;--track:#8495a8;--blur:blur(13px) saturate(.7);--ease:cubic-bezier(.2,.75,.25,1);--ice:var(--key);background:#101419!important}
+html.g345 body .milk345{--ink:#14232e;--soft:#3b5062;--key:#345908;--panel:#e8eff4fa;--surface:rgb(245 249 252 / var(--trans,.84));--accent:var(--key)!important;--cyan76:var(--key)!important;--line:#10213333;--press:#ffffff97;--fill:#b7f95785;--track:#677888}
+html.g345.cam344,html.g345.cam344 body[data-tab23],html.g345.cam344 body #deck344{background:transparent!important}
+html.g345 body[data-tab23=home]{isolation:isolate}
+html.g345 body[data-tab23=home] main .right{background:transparent!important}
+html.g345 body.editing[data-tab23=edit] main .left .stagecard>#stage{background:#101419!important}
+#sky345{position:fixed;inset:0;pointer-events:none!important;z-index:-1;contain:strict;overflow:hidden;transition:background-color 14s linear}
+#stage #sky345{position:absolute;visibility:hidden;z-index:3}
+@supports(clip-path:polygon(evenodd,0 0,50% 0,0 100%)){html.g345:not(.busy345) #stage #sky345.mat345{visibility:visible}}
+#sky345:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 72% 65% at var(--sunX) 0,var(--glow),transparent),linear-gradient(160deg,#10141922,#10141990)}
+#sky345 i{position:absolute;display:block;top:-10%;border-radius:100%;background:#ebf5ff;animation:fall345 var(--period) linear infinite;animation-delay:var(--phase)}
+#sky345 .cloud{background:radial-gradient(ellipse,#e4f2ff,transparent 70%);width:80%;height:35%;animation-name:cloud345;animation-direction:alternate}
+#sky345 .wind{animation-name:wind345}
+@keyframes fall345{to{transform:translate3d(var(--wind),115vh,0)}}
+@keyframes cloud345{to{transform:translate3d(33vw,5vh,0)}}
+@keyframes wind345{to{transform:translate3d(var(--wind),2vh,0)}}
+html:is(.busy345,.solid345,.still345) #sky345 i,#sky345.paused i{animation-play-state:paused;visibility:hidden}
+html.cam344 #sky345,#sky345[hidden]{display:none!important}
+html.g345 body button{transition:background-color 120ms var(--ease),color 120ms,border-color 120ms,scale 80ms var(--ease);-webkit-tap-highlight-color:transparent}
+html.g345 body svg.v32{stroke:currentColor;stroke-width:1.85!important;pointer-events:none;flex-shrink:0}
+html.g345 body[data-tab23] :is(.card:not(.stagecard),dialog[open],#deck344 #list344>div,#deck344 #tray344,#looks35,#home #hero32,#note61,#shortcuts32 button,#formats33 button,#shot344,#env345,#home #batch34,#sheet32,#job32){
+ color:var(--ink)!important;background:linear-gradient(150deg,#fff1,transparent 38%),var(--panel)!important;border-radius:18px!important;border-color:var(--line)!important;box-shadow:inset 0 1px #ffffff22,0 8px 20px #0002!important;backdrop-filter:none!important}
+html.g345 body[data-tab23] :is(#deck344 .row344,#deck344 #note344,#deck344 #list344,#editTabs,.toolbar23,#dock32,#floater32),html.g345 body.editing[data-tab23=edit] main .right{
+ background:var(--panel)!important;color:var(--ink)!important;border-color:var(--line)!important;backdrop-filter:none!important}
+html.g345 body[data-tab23] #deck344 #tray344 .row344{background:transparent!important}
+html.g345 body[data-tab23] :is(#tray40 #panel40,#rail75,#layers40,#top62 button,#hint345,#stage38 button,#turn32){
+ background:linear-gradient(150deg,#ffffff0e,transparent 60%),var(--surface)!important;backdrop-filter:var(--blur)!important;color:var(--ink)!important;border-radius:17px!important;
+ box-shadow:inset 0 1px #ffffff24,inset 0 0 0 1px var(--line),0 4px 15px #0002!important;border-color:transparent!important}
+html.g345 body[data-tab23] header,html.g345 body.editing[data-tab23=edit][data-drawer61=closed] #floater32{
+ color:var(--ink)!important;background:linear-gradient(var(--surface) 70%,transparent)!important;backdrop-filter:none!important}
+html.g345 body.editing[data-tab23=edit][data-drawer61=closed] #floater32{background:linear-gradient(0deg,var(--surface) 70%,transparent)!important}
+html.g345 body[data-tab23=home] header.milk345{background:var(--surface)!important}
+html.g345 body[data-tab23] :is(header,#floater32,#panel40,#top62,#dock32,.toolbar23,#editTabs,#hero32 .line32,.row344,#turn32) button:not(#fire344){
+ color:var(--ink)!important;text-shadow:none!important;border-radius:12px!important}
+html.g345 body[data-tab23] :is(header,#floater32,#panel40,#top62,#dock32,#hero32 .line32,#turn32,.row344) button:not(#fire344) :is(span,small,svg){color:inherit!important;filter:none!important}
+html.g345 body[data-tab23] :is(#panel40,#hero32 .line32,#tray344,#list344,#settings345) :is(label,small,span,strong,output){color:inherit!important}
+html.g345 body[data-tab23] :is(#deck344 .row344,#list344,#rail75,#settings345,.head36,#groups39,#items38,#sites69,#node69 nav,.bar71,#ops75,#sheet32,#panel40) :is(button,select):not(#fire344){border-radius:12px!important;color:var(--ink)!important;background-color:var(--cell,#a4c8ed10)!important;border-color:var(--line)!important}
+html.g345 body[data-tab23] :is(#dock32,.toolbar23,#editTabs,#panel40 .row40,#floater32,header #compactHead34,#hero32 .line32) button:not(.primary){background:transparent!important;box-shadow:none!important}
+html.g345 body[data-tab23] :is(#dock32,.toolbar23,#editTabs,#node69 #sites69,#node69 nav,#person36 #items38,#person36 #groups39,#person36 #tabs38,#deck344 .row344,.material71 .bar71,#strip71,#rail75) button:is(.on32,.here75,.selected,.active,.picked38,.on344,.active71,[aria-selected=true],[aria-pressed=true]),html.g345 body[data-tab23] #tray40 #list40 .active40{
+ background:var(--fill)!important;color:var(--key)!important;box-shadow:inset 0 0 0 1px #98cf5688,inset 0 1px #fff2!important;border-radius:12px!important}
+html.g345 body[data-tab23] #dock32 button.cat75{min-height:48px;transition:background-color 180ms,color 120ms,scale 80ms}
+html.g345 body.editing[data-tab23=edit] #dock32 button.cat75[aria-expanded=true],html.g345 body[data-tab23] :is(button.primary,#home #import32 #homePhoto,header .headerActions #quickExport,#node69 footer #go69,.material71 button.yes71,#settings345 #done345,button.yes71){color:#13240e!important;background:#bfff62!important;border-radius:13px!important;text-shadow:none!important}
+html.g345 body[data-tab23] #deck344 .row344 button svg{margin-right:5px}
+html.g345 body[data-tab23] #deck344 #fire344{border-radius:50%!important}
+html.g345 body[data-tab23] #person36 #items38 button{display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;padding:5px 0 6px;min-width:0;min-height:54px!important;font-size:12px;line-height:1.18}
+html.g345 body[data-tab23] :is(#rail75,#settings345) button{min-height:48px}
+html.g345 body[data-tab23] button:disabled{opacity:.48!important}
+html.g345 body[data-tab23] .error345:not(:empty):before{content:'⚠  ';color:#ffa989}
+html.g345 body[data-tab23] :is(#dock32,#node69,#panel40,#person36,#deck344,#rail75,.toolbar23,#editTabs,#home,header,dialog,#floater32) button.touch345:enabled{background-image:radial-gradient(circle 55px at var(--x345) var(--y345),var(--press),transparent)!important;scale:.98}
+#env345{font-size:12px;height:40px;padding:0 11px;display:inline-flex;gap:5px;align-items:center;border-radius:14px}
+#settings345{width:min(92vw,410px);max-height:89dvh;overflow:auto;padding:18px;margin:auto}
+#settings345 label,#settings345 .between{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;font-size:14px}
+#settings345 label+label{border-top:1px solid var(--line)}
+#settings345 select{width:55%;height:38px;font-size:14px;min-width:0;padding:0 8px}
+#settings345 small,#weather345{display:block;font-size:12px;line-height:1.6;margin:6px 0 12px}
+#settings345 input[type=checkbox]{width:22px;height:22px;accent-color:#91c646}
+#settings345 #done345{width:100%;font-size:16px}
+#settings345 strong{font-size:19px}
+#settings345 .between button{width:48px;font-size:23px}
+html.g345 body[data-tab23] input[type=range].track345{appearance:none!important;-webkit-appearance:none!important;margin-block:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;border:0!important;height:44px!important}
+html.g345 body[data-tab23] :is(#tray344,#scroll38,#node69,.param,.material71) input[type=range].track345{height:48px!important}
+html.g345 body[data-tab23] input[type=range].track345::-webkit-slider-runnable-track{height:4px!important;border:0!important;box-shadow:none!important;border-radius:4px;background:linear-gradient(90deg,var(--track) var(--lo),var(--key) var(--lo) var(--hi),var(--track) var(--hi))!important}
+html.g345 body[data-tab23] input[type=range].track345::-webkit-slider-thumb{-webkit-appearance:none!important;box-sizing:border-box!important;margin-top:-6px!important;width:16px!important;height:16px!important;border:1px solid #ffffff85!important;background:var(--ink)!important;border-radius:50%!important;box-shadow:0 1px 4px #0005!important;transition:scale 80ms}
+html.g345 body[data-tab23] input[type=range].track345:active::-webkit-slider-thumb{scale:1.31;background:var(--key)!important}
+html.g345 body[data-tab23] #float34{display:none!important}
+html.g345 body[data-tab23] #hint345{position:fixed;inset:auto;z-index:2147483646;margin:0;pointer-events:none;padding:5px 10px;min-width:44px;font:600 14px/20px system-ui;text-align:center;border-radius:12px!important;opacity:0;transition:opacity 120ms;white-space:nowrap}
+html.g345 #hint345.show345{opacity:1!important;transition-duration:80ms!important}
+@keyframes glassIn345{from{opacity:.35;translate:0 5px}}
+html.g345 body[data-tab23] :is(#rail75:not([hidden]),.right,#tray344:not([hidden]),#looks35:not([hidden])){animation:glassIn345 180ms var(--ease)!important}
+html.g345 body[data-tab23] :is(#panel40:not([hidden]),dialog[open]){animation:glassIn345 220ms var(--ease)!important}
+html.g345 body[data-tab23] #sheet32[open]{animation:glassIn345 140ms var(--ease)!important}
+html.g345.solid345 body *,html.g345.busy345 body *{backdrop-filter:none!important}
+html.g345.solid345 body[data-tab23] :is(dialog,#tray40 #panel40,#rail75,#hint345,#top62 button,#layers40,#turn32,#stage38 button,header){background:var(--panel)!important}
+html.g345.still345 body[data-tab23] :is(button,dialog[open],input,#rail75,.right,#panel40,#hint345,#sky345,#looks35,#tray344,#sheet32){transition:none!important;animation:none!important}
+html:not(.g345) #items38 svg,html:not(.g345) #deck344 .row344 button svg{display:none}
+html.g345 body[data-tab23=home] #home #import32 #batch34.milk345{background:var(--surface)!important;color:var(--ink)!important}
+html.g345 body[data-tab23=home] #home #title61 span{color:#e1e8ef}
+html.g345 body.editing[data-tab23=edit] main .right .card{border-radius:0!important;box-shadow:none!important}
+@media(orientation:landscape) and (max-height:600px){html.g345 body.editing[data-tab23=edit][data-drawer61=open] main>.right{inset:auto!important;align-self:auto!important;translate:none!important;transform:none!important;margin:0!important}}
+#deck344 #hist344,#deck344 .plot345{width:188px;height:86px;border-radius:11px;background:#0c1119db;outline:1px solid #ffffff32;max-width:96%}
+#deck344 .plot345{display:block;margin:8px auto}
+#deck344 #frame344{outline:none}
+#frame344 .grid345{position:absolute;outline:1px solid #ffffff4a;background:linear-gradient(to right,transparent calc(100% - 1px),#ffffff50 1px),linear-gradient(to bottom,transparent calc(100% - 1px),#ffffff50 1px);background-size:33.33333% 33.33333%}
+#deck344 :is(output,#info344,#tray344){font-variant-numeric:tabular-nums}
+#deck344 #info344{max-width:calc(100% - 16px);font-size:10px;border:1px solid #ffffff25}
+#deck344 #tray344 .row344 :is(select,input,button){min-height:44px}
+#deck344 .strip345{position:relative;scroll-snap-type:x proximity;overscroll-behavior:contain}
+#deck344 .strip345 button{flex-direction:column;gap:3px;scroll-snap-align:center;padding:4px;font-size:11px;width:78px}
+#deck344 .strip345 button span{font-size:11px;overflow:hidden;text-overflow:ellipsis;max-width:68px}
+#deck344 .strip345 button canvas,#deck344 #list344 .strip345 button img{width:64px;height:48px;object-fit:cover;border-radius:8px}
+#deck344 #list344 #hero345>img{width:100%;height:29vh;object-fit:contain;border-radius:12px}
+#deck344 #hero345 b{display:block;padding:6px}
+#deck344 #list344 img{border-radius:12px}
+html:not(.still345) #hero345>img{animation:appear345 180ms ease-out}
+@keyframes appear345{from{opacity:.33}to{opacity:1}}
+@media (max-height:490px){#deck344 #hist344{height:65px;width:142px}#deck344 #info344{font-size:9px}#deck344 #foot344{flex-wrap:wrap}#deck344 #tray344{bottom:110px}}
+html.g345 #deck344 #info344.bright345{background:#edf3f6eb;color:#12202c;border-color:#1929354a}
+html.g345 #deck344 #hist344.bright345{background:#0c1119f2;outline-color:#e7f4fab0}
+html.g345 #deck344 .row344.zoom345 button{min-width:46px}
+html.g345 #deck344 .row344 [aria-pressed=true]{box-shadow:inset 0 -2px var(--key)}
+html.g345 #deck344 #info344{pointer-events:none}
+@media (min-height:680px) and (orientation:portrait){html.g345 #deck344>.row344 :is(button,select){min-height:44px}}

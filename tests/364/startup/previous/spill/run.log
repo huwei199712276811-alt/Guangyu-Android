@@ -1,0 +1,4 @@
+cmd: Can't find service: package
+Performing Streamed Install
+adb: failed to install build/spill362/control.apk: cmd: Can't find service: package
+

@@ -1,0 +1,9 @@
+id 54dca9f1-bda1-4fc2-b765-410a5e2d0161 issue 未收到新帧，停止录制 · 纹理通知 3 次，首帧输入 373 ms，提交 4535 ms，步骤 8 pausedToDrain None timing [{'lane': 0, 'minKnownStreamNs': 33331760, 'manualExposureNs': 33333333, 'requestedFrameNs': 66666667, 'lastReportedFrameNs': 0}]
+A.mp4 video 4 samples start/end 0.000000 11.600622 hash of decoded data 1c86b0b6ba889ef1278b19307d673b563bc3da27d2adddea9f6c0b60de3518bd
+decoded PCM frames 547840 any signal True
+render.mp4 audio 535 samples start/end 0.173500 11.586833 hash of decoded data 6410fa6c3ff1fbe4927fae1e882a0dc7ea3dfda67352cabfd3d7ed47543ebf23
+render.mp4 video 4 samples start/end 0.000000 11.600622 hash of decoded data 7196bf57468dd804c5ffd43445532355890ee54940457db71d3172a4ce809f41
+frames 4 target 15 fps 0.2601 pair skew ms 0.000000 worst interval ms 5117.567000
+audio start delta ms 173.500000 end delta ms -13.789000 max packet interval ms 21.334000 PCM holes 0 peak 750 spill None
+independent JPEG []
+{"paired": true, "audio": false, "cadence": false, "jpeg": false}

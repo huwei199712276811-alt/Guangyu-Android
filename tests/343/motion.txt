@@ -1,0 +1,8 @@
+warning [.WebGL-0xb44003c2600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0xb44003c2600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0xb44003c2600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0xb44003c2600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+start [0.28, 4, 720]
+moving [(141, 141, 141), (141, 141, 141), (120, 120, 120), (120, 120, 120)] 0.1
+after [(141, 141, 141), (141, 141, 141), (120, 120, 120), (120, 120, 120)] release to HQ flag, ms 442
+PASS 28% to 10%, R channel including newly uncovered edges

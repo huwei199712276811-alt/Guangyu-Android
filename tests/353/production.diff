@@ -1,0 +1,1668 @@
+--- beta4/AndroidManifest.xml
++++ beta5/AndroidManifest.xml
+@@ -1,7 +1,9 @@
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="studio.lut.guangyu.beta" android:versionCode="34804" android:versionName="3.4.8-beta.4">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="studio.lut.guangyu.beta" android:versionCode="34805" android:versionName="3.4.8-beta.5">
+  <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.CAMERA"/>
++ <uses-permission android:name="android.permission.RECORD_AUDIO"/>
++ <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+  <uses-feature android:name="android.hardware.camera" android:required="false"/>
+  <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+  <application android:extractNativeLibs="true" android:label="光屿调色·测试" android:icon="@drawable/mark" android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.NoActionBar" android:hardwareAccelerated="true">
+--- beta4/assemble.py
++++ beta5/assemble.py
+@@ -257,7 +257,7 @@
+ for index,n in enumerate(policy346['nodes']):
+  assert n['id']==index and (n['h_angle_deg'],n['L_norm'],n['C_norm'])==(index//15*30,index//3%5/4,index%3/2)
+  assert not n['enabled'] or (n['source_pairs_count']>0 and n['measured_reference'] and n['fitted_or_initialized']=='fitted')
+-camera=read("camera344.js").replace("__CAMERA349__",read("camera349.js")+"\n"+read("camera350.js")+"\n"+read("camera351.js")).replace("__UI348__",read("camera348.js")).replace("__MODULE347__",read("jpeg347.js")+"\n"+read("session347.js")+"\n"+read("compose347.js")+"\n"+read("tools347.js")).replace("__SENSOR346__",read("sensor346.js")).replace("__CONFIG346__",json.dumps(policy346,separators=(',',':'))).replace("__PROFILES344__",read("looks344.json")).replace("__ENGINE344__",read("color344.js"))
++camera=read("camera344.js").replace("__CAMERA349__",read("camera349.js")+"\n"+read("camera350.js")+"\n"+read("camera351.js")+"\n"+read("camera352.js")).replace("__UI348__",read("camera348.js")).replace("__MODULE347__",read("jpeg347.js")+"\n"+read("session347.js")+"\n"+read("compose347.js")+"\n"+read("tools347.js")).replace("__SENSOR346__",read("sensor346.js")).replace("__CONFIG346__",json.dumps(policy346,separators=(',',':'))).replace("__PROFILES344__",read("looks344.json")).replace("__ENGINE344__",read("color344.js"))
+ patch('</head>','<style>'+read('edge349.css')+'</style></head>')
+ patch('function stageRect25(){','window.resize349=()=>{geometry63=null;view25.fitMode=true;reflowViewport25()};function stageRect25(){')
+ patch('view25.fit=Math.min(r.width/sourceWidth25,r.height/sourceHeight25);','view25.fit=window.mountApi349?.fit(r)??Math.min(r.width/sourceWidth25,r.height/sourceHeight25);')
+--- beta4/build.sh
++++ beta5/build.sh
+@@ -33,4 +33,4 @@
+ trap 'rm -f "$TEMP_APK" "$TEMP_APK.idsig"' EXIT
+ "$BT/apksigner" sign --ks "$D/guangyu.p12" --ks-key-alias guangyu-beta --ks-pass "file:$D/guangyu.pass" --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false --out "$TEMP_APK" "$B/aligned.apk"
+ UNSIGNED=0 BUILD_TOOLS="$BT" APK="$TEMP_APK" bash verify348.sh
+-mv "$TEMP_APK" "$B/Guangyu-3.4.8-beta.4.apk"
++mv "$TEMP_APK" "$B/Guangyu-3.4.8-beta.5.apk"
+--- beta4/camera344.js
++++ beta5/camera344.js
+@@ -38,11 +38,11 @@
+ }
+ function remember(){if(!live()||!lanes.length||desired347||rollback350)return;persistNow347();save('layout',layout);for(const l of lanes){const settings=sessionSettings350(l.settings);save(key(l),{a:l.a,settings,fit:l.fit,x:l.x,y:l.y,offsetSensor351:!!l.offsetSensor351,offset350:!!l.offset350,mirrorPreview:l.mirrorPreview,mirrorOutput:l.mirror,raw:dual()?read(key(l),{}).raw:l.raw});save(key(l)+(dual()?'pair':'single'),l.size)}}
+ setInterval(()=>{
+- if(!live()||!ready||(waiting&&!counting347))return;
++ if(!live()||!ready||recording352||(waiting&&!counting347))return;
+  for(const l of lanes){
+   if(!l.stale&&expired348(l)){clear351(l);
+    if(counting347){countId347++;left=0;counting347=waiting=false;render()}
+-   l.stale=true;updateLenses();$('fire344').disabled=true;msg('未收到新帧 · 请检查镜头或在镜头面板重连')
++   l.stale=true;updateLenses();if(recording352){movieAction352('stop');return}$('fire344').disabled=true;msg('未收到新帧 · 请检查镜头或在镜头面板重连')
+   }
+  }
+ },1000);
+@@ -73,6 +73,7 @@
+ const oldBack=window.back31;
+ window.back31=function(){if(!page)return oldBack?.();back348();return true};
+ function open(){
++ movieMode352=!!read('movie352',false);
+  if(!N())return toast('相机需要安卓安装包');if(busy)return toast('请等待当前任务结束');
+  show('live');pause347=false;layout=read('layout',baseLayout());msg('正在检查传感器与权限…');act(bar,'记录',album);act(bar,'重新连接',open);N().start()
+ }
+@@ -81,8 +82,8 @@
+  loupe350=false;hideWheel350();
+  if(!live()||waiting||pause347||!lanes.length)return;cancel350();lanes.forEach(clear351);bounds=null;desired347=null;settled347=false;applied347=revision347=-1;ack347=false;remember();ready=false;areas=[];clearTimeout(deadline);which=Math.min(which,lanes.length-1);
+  shared=dual()&&lanes[0].id===lanes[1].id;
+- session=null;lastMeter=null;seq++;hist.getContext("2d").clearRect(0,0,hist.width,hist.height);for(const l of lanes){l.seq351=0;l.controlAt351=0;delete l.settings.fx;delete l.settings.fy;delete l.thumb;delete l.pending;l.stale=false;l.turn=0;l.meta=null;delete l.tick;delete l.fps;l.good347=0;delete l.lastLensFrame348;delete l.verified347;l.m=null;l.colorState=S.empty(key(l));delete l.applied346;delete l.pending346;l.serial=(l.serial||0)+1}
+- render();msg('验证静态流组合…');N().configure(JSON.stringify(lanes.map(l=>({id:l.id,pid:l.pid,size:l.size,raw:l.raw,depth:l.depth,settings:requestSettings351(l,l.settings)}))));
++ session=null;lastMeter=null;seq++;hist.getContext("2d").clearRect(0,0,hist.width,hist.height);for(const l of lanes){l.seq351=0;l.controlAt351=0;delete l.settings.fx;delete l.settings.fy;delete l.settings.uvTurn;delete l.settings.focusSeq351;delete l.thumb;delete l.pending;l.stale=false;l.turn=0;l.meta=null;delete l.tick;delete l.fps;l.good347=0;delete l.lastLensFrame348;delete l.verified347;l.m=null;l.colorState=S.empty(key(l));delete l.applied346;delete l.pending346;l.serial=(l.serial||0)+1}
++ render();msg('验证静态流组合…');N().configure(JSON.stringify(lanes.map(l=>({id:l.id,pid:l.pid,size:l.size,raw:l.raw,depth:l.depth,stream352:!dual()&&video352()?l.stream352:undefined,settings:requestSettings351(l,l.settings)}))));
+  deadline=setTimeout(()=>{if(!ready&&live()){if(fallback350('连接超时'))return;lastFailure='连接超时，请换尺寸或恢复相机';render();msg(lastFailure)}},12000)
+ }
+ function choose(pair){
+@@ -100,6 +101,7 @@
+ function recipe(){return {version:344,session,geometryRevision:revision347,geometry:snap347,space:'sRGB / linear RGB / OKLab / sRGB',layout,lanes:lanes.map(record)}}
+ let counting347=false,countId347=0;
+ function fire(){
++ if(video352()){movieAction352(recording352?'stop':'start');return}
+  if(dial350){hideWheel350();return}lanes.forEach(flush350);if(!verifySetup350()||!hitReady()||waiting||document.hidden||pause347)return;$('result347')?.remove();remember();const t=run;waiting=true;left=burst;render();
+  const id=++countId347;function count(s){if(id!==countId347||t!==run||!waiting)return;counting347=!!s;if(s){msg('倒计时 '+s);setTimeout(()=>count(s-1),1000)}else send()}
+  count(timer)
+@@ -117,7 +119,7 @@
+  if(v.eye351===false||'zoom' in v)clearEye351(l);
+  if(v.wb!=null&&l.samples351){clearTimeout(l.samples351.timer);l.samples351=null}
+  if('zoom' in v){
+- delete l.settings.fx;delete l.settings.fy;l.pending=v.zoom;l.requestedAt=performance.now();
++ delete l.settings.fx;delete l.settings.fy;delete l.settings.uvTurn;delete l.settings.focusSeq351;l.pending=v.zoom;l.requestedAt=performance.now();
+  seq++;$('fire344').disabled=true;updateLenses()
+  }Object.assign(l.settings,v);l.seq351=++seq351;l.controlAt351=performance.now();
+  const sent=requestSettings351(l,{...l.settings,...(l.settings.eye351?l.eyePoint351:null),seq351:l.seq351});
+@@ -282,20 +284,25 @@
+  if(type==='album'){if(page==='album')drawAlbum(d);return}
+  if(type==='warn'&&!deck.hidden&&!pause347)return msg(d.text)
+  if(!live())return;
+- if(type==='pause'){clearTimeout(resumeTimer348);stop347();return}
++ if(type==='pause'){recording352='';clearTimeout(resumeTimer348);stop347();return}
+  if(type==='resume'){resumeCamera348();return}
+  if(pause347)return;
++ if(type==='videoMatrix352'){receiveMatrix352(d);return}
++ if(type==='record352'){recordEvent352(d);return}
++ if(type==='clips352'){showClips352(d);return}
++ if(type==='trial352'){trialReport352(d);return}
+  if(type==='applied'){
+   if(d.session===session&&d.rev===revision347){applied347=d.rev;showReady347()}return
+  }
+  if(type==='back'){back348();return}
+- if(type==='display'&&matrix&&ready){cancel350();lanes.forEach(clear351);
++ if(type==='display'&&matrix&&ready){if(d.session!=null&&d.session!==session)return;cancel350();lanes.forEach(clear351);
+   if(counting347){left=0;counting347=waiting=false;countId347++;render();msg('方向变化，请重新确认构图')}
+   matrix.rotation=d.rotation;
+-  for(const l of lanes){const c=cap(l);l.turn=(c.orientation+(c.facing===0?1:-1)*d.rotation+360)%360;delete l.settings.fx;delete l.settings.fy}
++  for(const l of lanes){const c=cap(l);l.turn=(c.orientation+(c.facing===0?1:-1)*d.rotation+360)%360;delete l.settings.fx;delete l.settings.fy;delete l.settings.uvTurn;delete l.settings.focusSeq351}
+   place();return
+  }
+  if(['error','pause','failed','denied'].includes(type)){
++  if(recording352&&type==='error')recording352='';
+   cancel350();token350=null;lanes.forEach(clear351);if(type==='error'&&fallback350(d.text))return;clearTimeout(deadline);counting347=false;countId347++;waiting=false;left=0;if(type!=='failed')ready=false;
+   lastFailure=d.text;if(lanes.length){tab='镜头';render()}else if(type==='denied'||type==='error'){bar.replaceChildren();act(bar,'‹ 返回',()=>show(''));act(bar,'重试授权',open);act(bar,'拍摄记录',album)}
+   msg(d.text);return
+@@ -334,7 +341,7 @@
+   if(Number.isFinite(d.meta.frameNumber)&&d.meta.frameNumber<=l.meta?.frameNumber)return;
+   const prevID=physical351(l);l.meta=d.meta;
+   syncGray351(l);
+-  if((prevID!==physical351(l))&&l===cur()&&tab==='专业'&&!waiting&&!drag&&!tray.querySelector(':active'))render();
++  if(prevID!==physical351(l)&&l===cur()&&tab==='专业')refreshCard352(l);
+   feedback350(l);if(d.focusSeq351==null||d.focusSeq351===l.settings.focusSeq351)focusReport350(l,d.meta);
+   grayReport351(l,d.meta);track351(l,d);verifyLens347(l,l.meta);
+   if(l.pending!=null&&(Math.abs(l.pending-d.meta.effectiveZoom)<.016||performance.now()-l.requestedAt>1700)){
+@@ -343,7 +350,7 @@
+   if(old?.cropWidth!==d.meta.geometry?.cropWidth||old?.cropHeight!==d.meta.geometry?.cropHeight)place();
+   updateLenses();readout();showReady347()
+  }
+- if(type==='meter'){if(d.rev!=null&&d.rev!==revision347)return;l.frameStamp347=d.frameNs;l.sampleRevision347=revision347;if(l===cur()&&!document.documentElement.classList.contains('solid345')){
++ if(type==='meter'){if(recording352)return;if(d.rev!=null&&d.rev!==revision347)return;l.frameStamp347=d.frameNs;l.sampleRevision347=revision347;if(l===cur()&&!document.documentElement.classList.contains('solid345')){
+    const a=atob(d.data);let Y=0,count=0;
+    for(let k=0;k<a.length;k+=124){Y+=a.charCodeAt(k)*.2126+a.charCodeAt(k+1)*.7152+a.charCodeAt(k+2)*.0722;count++}
+    const lum=Y/(count*255);l.uiLight=l.uiLight==null?lum:l.uiLight*.6+lum*.4;
+@@ -351,7 +358,7 @@
+   }l.lastArrival=performance.now();l.stale=false;statistic(l,d.data,d);l.fps=d.ms;updateLenses();showReady347()}
+ }
+ function showReady347(){
+- const f=$('fire344');if(f)f.disabled=waiting||!hitReady();
++ const f=$('fire344');if(recording352)return;if(f)f.disabled=waiting||!hitReady();
+  if(rollback350&&hitReady()){rollback350=null;clearTimeout(backTimer350);remember();pulse350()}
+  if(!settled347&&hitReady()&&!waiting){stamp350('sessionReady',performance.now()-switching350);settled347=true;msg((lanes.length>1?lanes.length+' 路':'单摄')+'取景就绪 · '+ratioLabel347())}
+ }
+@@ -408,7 +415,7 @@
+   const setMode=pro=>{if(!!s.pro===pro)return;control(l,{pro,lock:false,iso:clamp(s.iso||l.meta?.iso||100,...d.iso),ns:clamp(s.ns||l.meta?.ns||10000000,...d.time),flash:'off'});render()};
+   act(segment,'自动曝光',()=>setMode(false),!s.pro);act(segment,'手动曝光',()=>setMode(true),s.pro)
+  }
+- if(d.aeLock&&!s.pro)act(r,'锁 AE',()=>{control(l,{lock:!s.lock});render()},s.lock).classList.add('lock348');
++ if(d.aeLock&&!s.pro){const b=act(r,'锁 AE',()=>{control(l,{lock:!s.lock});b.classList.toggle('on344',!!s.lock);b.setAttribute('aria-pressed',String(!!s.lock))},s.lock);b.classList.add('lock348')}
+  if(!s.mf&&d.af.includes(1))act(r,'锁 AF',()=>{delete s.fx;delete s.fy;control(l,{hold:!s.hold,releaseAF:!!s.hold,trigger:!s.hold,mf:false});render()},s.hold).classList.add('lock348');
+  if(d.focus&&d.af.includes(0))act(r,'手动对焦',()=>{control(l,{mf:!s.mf,hold:false});render()},s.mf);
+  hardware350(l,d,s);
+@@ -456,7 +463,7 @@
+ function diagnose(){
+  let preview351=null;
+  try{preview351=JSON.parse(N()?.previewTiming351?.()||'null')}catch{}
+- return JSON.stringify({preview351,latencyMs:times350,intent:desired347||plan347(),applied347,build:'3.4.8-beta.4 / 34804 · frame345 · SDR346',matrix,ready,session,lastFailure,selected:recipe(),results:lanes.map(l=>l.meta),meter:lastMeter&&{...lastMeter,bins:undefined}},null,2)
++ return JSON.stringify({preview351,latencyMs:times350,intent:desired347||plan347(),applied347,build:'3.4.8-beta.5 / 34805 · frame345 · SDR346',matrix,ready,session,lastFailure,selected:recipe(),results:lanes.map(l=>l.meta),meter:lastMeter&&{...lastMeter,bins:undefined}},null,2)
+ }
+ function lenses(){
+  const l=cur(),d=cap(l);let r=row(tray);el('b',r,null,'单摄');
+@@ -594,15 +601,17 @@
+  }else el('b',bar,null,gallery()?'拍摄记录　/　重新构图':'光屿 50　/　原片试色');
+  if(dual())for(let i=0;i<lanes.length;i++)act(nav,'ABCD'[i],()=>{which=i;render()},which===i);
+  nav.id='categories347';const tabs=live()?['镜头','专业','画幅','风格','片边']:gallery()?['输出','画幅','风格','片边']:['风格'];
++ if(live()&&N()?.movie352)tabs.unshift('录像');
+  function toggle(t){expanded350=false;if(tab==='画幅')msg(live()?'点按有效画面设置对焦':'独立原片保持不变');tab=tab===t?'':t;render();tray.scrollTop=0}
+  for(const t of tabs){
+   const b=act(nav,t==='镜头'?'镜头 · 多摄':t,()=>toggle(t),tab===t);
+   if(t==='片边'){b.ariaLabel=t;b.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="2" width="18" height="20" rx="2"/><path d="M6 5h12v11H6zM10 19h4"/></svg>')}
+  }
+- if(tab==='专业'){if(ready)hardware();else el('small',tray,null,'等待镜头就绪后调整曝光与对焦');instrument()}if(tab==='镜头'){lenses();instrument()}if(tab==='风格')creative();if(tab==='片边')tray349();if(tab==='画幅')layoutTools();if(tab==='输出')outputTools();
++ if(tab==='录像'&&N()?.movie352)moviePanel352(l);
++ if(tab==='专业'){if(ready)hardware();else el('small',tray,null,'等待镜头就绪后调整曝光与对焦');instrument()}if(tab==='镜头'){lenses();instrument();matrixPanel352(l)}if(tab==='风格')creative();if(tab==='片边')tray349();if(tab==='画幅')layoutTools();if(tab==='输出')outputTools();
+  tray.hidden=!tab;
+  if(live()){
+-  recent348(act(foot,'拍摄记录',album));const b=act(foot,'',fire,false,'fire344');shutterButton350(b);b.ariaLabel='拍照';b.disabled=!hitReady()||waiting;
++  recent348(act(foot,'拍摄记录',album));const b=act(foot,'',fire,false,'fire344');shutterButton350(b);if(video352()){b.classList.add('video352');b.ariaLabel='开始录像'}else b.ariaLabel='拍照';b.disabled=!hitReady()||waiting;
+   act(foot,tab?'收起参数':'布局',()=>toggle(tab||'画幅'));
+   frame.hidden=!ready;frame.classList.toggle('grid344',grid);hist.hidden=!aid||!ready||!ui350().hist;level.hidden=!aid||!ready||!ui350().level;info.hidden=!ready||read('quiet',false);
+   readout()
+@@ -610,7 +619,7 @@
+   if(gallery()){act(foot,'继续拍摄',open);act(foot,dual()&&layout.mode==='separate'?'分别加入素材':'放入主画布',()=>return347(),true)}
+   else{act(foot,'查看原片',()=>{l.bypass=!l.bypass;render()},l.bypass);act(foot,'新建调色图层',()=>commit(),true)}
+  }
+- decorate348();tray.scrollTop=scroll;if(live())place();else scheduleStill();
++ decorate348();movieLock352();tray.scrollTop=scroll;if(live())place();else scheduleStill();
+  const jump=tray.querySelector('.sectionIndex348');if(jump)jump.scrollLeft=indexLeft||0;
+  nav.scrollLeft=laneLeft;const quick=bar.querySelector('.primary348');if(quick)quick.scrollLeft=quickLeft;
+  if(waiting)deck.querySelectorAll('button,select,input').forEach(b=>b.disabled=true)
+@@ -662,16 +671,15 @@
+   return g
+  })
+ }
++let previousLayout352=null;
+ function place(){
+  if(!live()||!ready||pause347||waiting||!lanes.length)return;stage.querySelectorAll('.eyeMark351').forEach(b=>b.remove());dirty347();$('depth347')?.remove();const {left,top,width,height}=stage.getBoundingClientRect(),r=aspect();
+  let w=Math.min(width,height*r),h=w/r,x=left+(width-w)/2,y=top+(height-h)/2;
+  const framed=showMount349(width,height,left,top);if(framed)[x,y,w,h]=framed;
+  if(w<1||h<1){revision347=-1;bounds=null;areas=[];showReady347();msg('画幅小于一个预览像素，请调整比例');N().layout('[]');return}
+  bounds=[x,y,w,h];splitGuide348(x-left,y-top,w,h);Object.assign(frame.style,{left:x-left+'px',top:y-top+'px',width:w+'px',height:h+'px'});
+- areas=geo(w,h,x,y,true);revision347=++seq;
+- snap347={revision:seq,frame:bounds,areas,orientation:lanes.map(l=>l.turn),...snapshot347(),screen:[innerWidth,innerHeight]};
+- if(ack347&&$('fire344'))$('fire344').disabled=true;lastMeter=null;hist.style.visibility='hidden';if($('stat347'))$('stat347').textContent='等待当前构图采样';
+- hist.getContext('2d').clearRect(0,0,hist.width,hist.height);
++ areas=geo(w,h,x,y,true);
++ const snapshot={frame:bounds,areas,orientation:lanes.map(l=>l.turn),...snapshot347(),screen:[innerWidth,innerHeight]};
+  frame.classList.remove('grid344');
+  guides.forEach((v,i)=>{
+   v.hidden=!areas[i]||!grid&&!ui350().center;if(v.hidden)return;
+@@ -679,9 +687,17 @@
+  });
+  let [gx,gy,gw,gh]=areas[which].dst;
+  Object.assign(level.style,{left:gx-left+gw*.4+'px',top:gy-top+gh*.5+'px',width:gw*.2+'px'});
+- $('loupe350')?.remove();N().layout(JSON.stringify(order().map(i=>{const l=lanes[i],{dst:[a,b,c,d],uv}=areas[i];
+-  return [i,a/innerWidth,b/innerHeight,c/innerWidth,d/innerHeight,...uv,l.turn/90,+l.mirrorPreview,...(pip(i)?[layout.radius,layout.border,layout.alpha]:[0,0,1]),assist,grain(l),aid&&ui350().hist&&i===which&&c>0&&d>0?(bypass?1:histogramMode348):0,seq,+bypass,...uniforms347(l),...mirrorBox350(i,[a,b,c,d],uv)]
+- })));
++ $('loupe350')?.remove();const boxes=order().map(i=>{const l=lanes[i],{dst:[a,b,c,d],uv}=areas[i];
++  return [i,a/innerWidth,b/innerHeight,c/innerWidth,d/innerHeight,...uv,l.turn/90,+l.mirrorPreview,...(pip(i)?[layout.radius,layout.border,layout.alpha]:[0,0,1]),assist,grain(l),aid&&ui350().hist&&i===which&&c>0&&d>0?(bypass?1:histogramMode348):0,0,+bypass,...uniforms347(l),...mirrorBox350(i,[a,b,c,d],uv)]
++ });
++ const signature=JSON.stringify([session,boxes,snapshot]);
++ if(previousLayout352!==signature||revision347<0||seq!==revision347){
++ revision347=++seq;snap347={...snapshot,revision:seq};
++ if(!recording352&&ack347&&$('fire344'))$('fire344').disabled=true;lastMeter=null;hist.style.visibility='hidden';if($('stat347'))$('stat347').textContent='等待当前构图采样';
++ hist.getContext('2d').clearRect(0,0,hist.width,hist.height);
++ for(const box of boxes)box[17]=seq;
++ N().layout(JSON.stringify(boxes));previousLayout352=signature
++ }else showReady347();
+  if(!verifySetup350())return;
+  if(tab==='画幅')msg('有效构图约 '+outputSize().join(' × ')+' px · 原片完整保留')
+ }
+--- beta4/camera348.css
++++ beta5/camera348.css
+@@ -256,3 +256,21 @@
+ #deck344 #eyeInfo351{white-space:normal;line-height:1.45}
+ #deck344 :is(button,summary,input):focus-visible{outline:2px solid #a7fff2;outline-offset:-2px}
+ @media (prefers-reduced-motion:reduce){#deck344 *,#deck344 *:before,#deck344 *:after{animation:none!important;transition:none!important}}
++@media(max-width:480px) and (orientation:portrait){
++ html body #deck344.camera348.camera348 #categories347#categories347{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;overflow:auto;padding-inline:2px}
++ html body #deck344.camera348 #categories347#categories347 .lane348{grid-column:1/-1}
++ html body #deck344.camera348 #categories347#categories347>button{padding-inline:1px;min-width:0;white-space:normal;line-height:1.15}
++ html body #deck344.camera348 #categories347#categories347:has(>button:nth-of-type(6)){display:flex;flex-wrap:nowrap;justify-content:flex-start}
++ html body #deck344.camera348 #categories347#categories347:has(>button:nth-of-type(6))>button{flex:1 0 56px}
++}
++html body #deck344.camera348.camera348.camera348 #fire344.video352{background:#fd454d!important}
++#deck344 #recordTime352{font-variant-numeric:tabular-nums;color:#ff797d;white-space:nowrap}
++#deck344 #categories347:has(#recordTime352){display:flex!important;align-items:center;justify-content:space-evenly;min-height:48px}
++#deck344 #movieList352{flex:1 0 100%;overflow-wrap:anywhere}
++#deck344 #stream352 summary,#deck344 #movieList352 summary{padding:12px 6px;min-height:44px}
++html body #deck344.camera348.camera348.camera348 #fire344.video352.stop352{background:#11161c!important;display:grid;place-content:center}
++html body #deck344.camera348.camera348.camera348 #fire344.video352.stop352:after{content:"";width:24px;height:24px;border-radius:5px;background:#fd454d}
++#deck344 #categories347:has(#recordTime352){gap:6px;flex-wrap:wrap;line-height:1.2}
++#deck344 #movieRoute352{order:3;flex:1 0 100%;text-align:center;white-space:normal;font-size:12px}
++#deck344 #movieRoute352:empty{display:none}
++#deck344 #movieList352 small{overflow-wrap:anywhere;white-space:normal}
+--- beta4/camera348.js
++++ beta5/camera348.js
+@@ -83,6 +83,12 @@
+  }
+  return '输出与原片'
+ }
++const folded352=new Set();
++function fold352(g,closed){
++ const key=tab+'|'+g.ariaLabel;g.classList.toggle('collapsed350',closed);
++ g.querySelector('h3').setAttribute('aria-expanded',String(!closed));
++ if(closed)folded352.add(key);else folded352.delete(key)
++}
+ function section348(){
+  if(tab==='专业'||tab==='画幅'||tab==='风格')compositionIcons348();
+  const existing=[...tray.children].filter(t=>t.childNodes.length);if(!existing.length)return;for(const r of existing){if(r.querySelector('button>i'))r.classList.add('ratios348');}
+@@ -97,10 +103,10 @@
+   if(!groups.has(k)){
+    const group=el('section',tray);group.className='group348';group.setAttribute('aria-label',k);
+    el('h3',group,null,k);groups.set(k,group);
+-   const b=el('button',index,null,k);b.onclick=()=>{group.classList.remove('collapsed350');group.querySelector('h3').setAttribute('aria-expanded','true');jump348(group)};
++   const b=el('button',index,null,k);b.onclick=()=>{fold352(group,false);jump348(group)};
+    const head=group.querySelector('h3');head.tabIndex=0;head.role='button';head.setAttribute('aria-expanded','true');
+-   head.onclick=()=>head.setAttribute('aria-expanded',String(!group.classList.toggle('collapsed350')));
+-   head.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')head.click()}
++   head.onclick=()=>fold352(group,!group.classList.contains('collapsed350'));fold352(group,folded352.has(tab+'|'+k));
++   head.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();head.click()}}
+   }
+   groups.get(k).append(r)
+  }
+@@ -112,6 +118,7 @@
+  tray.scrollTop+=node.getBoundingClientRect().top-tray.getBoundingClientRect().top-(head?.offsetHeight||0)-6;
+ }
+ function back348(){
++ if(recording352){movieAction352("stop");return}
+  if(dial350){hideWheel350();return}
+  if(picker348){picker348.dismiss();return}
+  if($('depth347')){$('depth347').remove();return}
+@@ -121,7 +128,7 @@
+ function panel348(name,selector){
+  toolsOpen348=false;tab=name;render();tray.scrollTop=0;
+  const target=tray.querySelector(selector);
+- if(target)jump348(target.closest('.row344')||target);
++ if(target){const g=target.closest('.group348');if(g)fold352(g,false);jump348(target.closest('.row344')||target)};
+ }
+ function top348(){
+  bar.classList.add('top348');const items=[...bar.children];
+--- beta4/camera351.js
++++ beta5/camera351.js
+@@ -45,7 +45,7 @@
+  }
+  const r=stage.getBoundingClientRect(),box=$(name)||el('div',stage,name);
+  box.className='eyeMark351';box.ariaHidden='true';box.style.left=p.X-r.left+'px';box.style.top=p.Y-r.top+'px';
+- box.dataset.ok=String([2,4].includes(d.meta.af));
++ box.dataset.ok=String(!!l.eyePoint351&&Math.hypot((p.u-l.eyePoint351.fx)*w/U,(p.v-l.eyePoint351.fy)*h/V)<=Math.max(4,Math.min(w,h)*.026)&&[2,4].includes(d.meta.af));
+  if(status)status.textContent='硬件眼位 · '+(box.dataset.ok==='true'?'AF 已合焦':'等待 AF');
+  clearTimeout(l.eyeTimer351);
+  l.eyeTimer351=setTimeout(()=>{if(!lanes.includes(l))return;clearEye351(l);if(status)status.textContent='眼位超时';if(live()&&l.settings.eye351&&ready&&!waiting&&!pause347)control(l,{})},1100);
+@@ -98,9 +98,14 @@
+  const ref={k:a.k,gain,id,at:Date.now(),n:8};
+  save(grayKey351(l,id),ref);render();msg('已记录单点参考 · 手动白平衡中可选用')
+ }
++function refreshCard352(l){
++ const prev=$('gray352');if(!prev||l!==cur())return;
++ prev.removeAttribute('id');card351(l,cap(l),l.settings);
++ const next=$('gray352');if(next)prev.replaceWith(next);else prev.remove()
++}
+ function card351(l,d,s){
+  if(!d.wbManual||!d.wb?.includes(0)||!d.wb.includes(1))return;
+- const id=physical351(l),r=row(tray);r.dataset.section='镜头白平衡';
++ const id=physical351(l),r=row(tray,'gray352');r.dataset.section='镜头白平衡';
+  el('small',r,null,'灰卡单点参考 · 固定已知色温光源，整幅放置中性灰卡。仅手动 WB 按需使用。');
+  if(!id)el('small',r,null,'等待实际镜头 ID');
+  if((s.wb??1)===1){
+@@ -125,4 +130,4 @@
+   act(r,'清除参考',()=>{if(!confirm('清除此镜头的单点参考？'))return;save(grayKey351(l,id),null);delete s.gray351;delete s.grayId351;control(l,{});render()})
+  }
+ }
+-function clear351(l){clearEye351(l);clearTimeout(l.samples351?.timer);l.samples351=null}
++function clear351(l){clearStream352(l);clearEye351(l);clearTimeout(l.samples351?.timer);l.samples351=null}
+--- beta4/camera352.js
++++ beta5/camera352.js
+@@ -0,0 +1,183 @@
++let matrixTicket352=0;
++function clearStream352(l){
++ clearTimeout(l.probe352?.timer);clearTimeout(l.trial352?.timer);
++ l.lastMatrix352=l.probe352=l.trial352=l.verified352=l.report352=null
++}
++function matrixPanel352(l){
++ if(!N()?.videoMatrix352)return;
++ const r=row(tray);r.dataset.section='视频流能力';
++ const b=act(r,'读取当前镜头规格',()=>{
++  if(!ready||l!==cur()||pause347||l.trial352)return;
++  const serial=++matrixTicket352;
++  b.disabled=true;status.textContent='正在读取公开规格…';
++  const timer=setTimeout(()=>{if(l.probe352?.serial===serial){l.probe352=null;b.disabled=false;status.textContent='读取超时，可重试'}},10000);
++  l.probe352={serial,timer,b,status,out};N().videoMatrix352(which,serial)
++ });
++ const status=el('small',r,'streamStatus352','候选规格须经实测。');status.setAttribute('aria-live','polite');
++ const out=el('div',r,'stream352');out.style.cssText='flex:1 0 100%;min-width:0;overflow-wrap:anywhere';
++ if(l.lastMatrix352?.session===session)fillMatrix352(status,out,l.lastMatrix352)
++}
++function receiveMatrix352(d){
++ const l=lanes[d.lane],p=l?.probe352;
++ if(!p||!ready||session!==d.session||d.serial!==p.serial||d.id!==l.id||d.pid!==l.pid)return;
++ clearTimeout(p.timer);l.probe352=null;p.b.disabled=false;
++ if(d.matrix)l.lastMatrix352=d;
++ if(p.out.isConnected&&l===cur())fillMatrix352(p.status,p.out,d)
++}
++function fillMatrix352(status,out,d){
++ const l=lanes[d.lane],m=d.matrix,t=d.timing||[];
++ out.replaceChildren();
++ if(!m){status.textContent='此镜头未报告规格';return}
++ status.textContent='当前取景 '+m.active+(t.length?' · '+t[4].toFixed(2)+' fps · P95 '+t[2].toFixed(1)+' ms':' · 等待帧数据');
++ function line(p,text){const b=el('small',p,null,text);b.style.cssText='display:block;white-space:normal;overflow-wrap:anywhere'}
++ function details(title){const b=el('details',out);el('summary',b,null,title);return b}
++ if(tab==='录像'&&video352()&&!dual()){
++  const box=details('切换取景流尺寸');
++  line(box,'保留静态原片尺寸。切换后重新开流和检测。');
++  for(const v of m.standard)if(v.matches.length)act(box,v.size,()=>{
++   if(ready&&session===d.session&&!recording352&&cur()===l&&!l.trial352&&v.size!==m.active){l.stream352=v.size;configure()}
++  },v.size===m.active);
++  act(box,'恢复自动尺寸',()=>{delete l.stream352;configure()})
++ }
++ const active=m.standard.find(s=>s.size===m.active);
++ const test=details('当前路 · 3 秒连续编码检测');
++ line(test,'仅前台编码当前取景流，不录音、不保存。实际帧率以输出为准。');
++ el('small',test,'trialStatus352',l.report352||'尚未检测');
++ const unique=new Set();
++ for(const [ri,ci,a,b] of active?.matches||[]){
++  if(!(l.turn%180?b:a))continue;
++  const enc=m.codecs[ci],rate=m.rates[ri][1],label=enc.name+' · '+rate+' fps';
++  if(unique.has(label))continue;unique.add(label);
++  const button=act(test,label,()=>{
++   if(!ready||pause347||l!==cur()||session!==d.session)return;
++   if(l.trial352){N().testStream352(which,l.trial352.serial,enc.name,rate);return}
++   if(!confirm('前台试编码 3 秒，不保存、不录音。继续？'))return;
++   const serial=++matrixTicket352;
++   l.verified352=null;l.report352=$('trialStatus352').textContent='检测中 · 再点取消';
++   l.trial352={serial,enc,rate,turn:l.turn,timer:setTimeout(()=>trialReport352({session:d.session,serial,lane:d.lane,error:'检测超时'}),18000)};
++   N().testStream352(which,serial,enc.name,rate)
++  });button.style.cssText='max-width:100%;white-space:normal;overflow-wrap:anywhere'
++ }
++ if(!unique.size)line(test,'暂无匹配当前方向的规格');
++ for(const w of m.warnings||[])line(out,w);
++ for(const e of m.codecs)line(out,e.mime+' · '+e.name+' · '+(e.hardware==null?'加速未知':e.hardware?'硬件':'软件')+' · '+e.minBps+'–'+e.maxBps+' bit/s · 声明上限 '+e.instances+' 实例');
++ for(const r of m.standard){
++  const q=details(r.size+' · '+r.matches.length+' 个候选');
++  line(q,r.minFrameNs?'最小帧间隔 '+(r.minFrameNs/1e6).toFixed(3)+' ms':'帧间隔未知');
++  q.ontoggle=()=>{
++   if(!q.open||q.dataset.loaded)return;q.dataset.loaded='1';
++   for(const [ri,ci,a,b] of r.matches)line(q,m.rates[ri].join('–')+' fps · '+m.codecs[ci].name+' · '+(a&&b?'横竖均可':a?'原尺寸':'仅宽高互换'))
++  }
++ }
++ if(m.highSpeed.length){
++  const q=details('高速专用会话 · 未实录');
++  for(const r of m.highSpeed)line(q,r.size+' · '+r.rates.map(x=>x.join('–')).join(' / '))
++ }
++}
++function trialReport352(d){
++ const l=lanes[d.lane],p=l?.trial352;if(!p||d.session!==session||d.serial!==p.serial)return;
++ clearTimeout(p.timer);l.trial352=null;
++ const ok=!d.error&&d.keys>0&&d.durationUs>=2000000&&d.name===p.enc.name&&d.requested===p.rate&&l.turn===p.turn;
++ if(ok){
++  const [w,h]=dims(l,'preview');
++  l.verified352={session,enc:p.enc,rate:p.rate,size:l.preview,turn:l.turn,bps:Math.max(p.enc.minBps,Math.min(p.enc.maxBps,Math.round(w*h*p.rate/8000)*1000))}
++ }
++ l.report352=ok?d.name+' · '+d.count+' 帧 · '+d.fps.toFixed(2)+' fps · '+d.bytes+' 字节 · '+d.keys+' 个关键帧':'未通过 · '+(d.error||'参数变化');
++ if(l===cur()&&$('trialStatus352'))$('trialStatus352').textContent=l.report352;
++ if(ok&&tab==="录像")render();msg(l.report352)
++}
++let recording352='',movieMode352=false,albumSession352=null;
++function video352(){return live()&&!!N()?.movie352&&(movieMode352||!!recording352)}
++function movieOptions352(){
++ const l=cur(),p=l?.verified352;
++ return p&&p.session===session&&l.turn===p.turn&&l.preview===p.size?p:null
++}
++function spec352(){
++ if(dual())throw Error('此处仅支持单镜头');
++ if(!hitReady()||!snap347||!bounds||!areas[0])throw Error('请等待取景就绪');
++ const p=movieOptions352();
++ if(!p)throw Error('请在录像面板读取规格并通过当前镜头的编码检测');
++ if(p.enc.instances<2)throw Error('该编码器未声明两路输出能力');
++ const l=cur(),[W,H]=dims(l,'preview'),[x,y,width,height]=bounds,{dst:[a,b,c,d],uv}=areas[0];
++ const scale=Math.min(W/width,H/height,W*uv[2]/c,H*uv[3]/d);
++ const w=2*Math.floor((width*scale+.00001)/2),h=2*Math.floor((height*scale+.00001)/2);
++ if(!Number.isFinite(scale)||w<2||h<2)throw Error('有效画幅不足，请重新调整构图');
++ const outputBox=[0,(a-x)/width,(b-y)/height,c/width,d/height,...uv,l.turn/90,+l.mirror,0,0,1,0,grain(l),0,revision347,0,0,0,0,0];
++ const sourceBox=[0,0,0,1,1,0,0,1,1,l.turn/90,0,0,0,1,0,0,0,revision347,1,0,0,0,0];
++ return {...recipe(),sourceBox,outputBox,codec:p.enc.name,bps:p.bps,fps:p.rate,w,h,sound:!!read('movieSound352',false)&&N().audioReady352(false)}
++}
++function movieAction352(action){
++ try{
++  if(!recording352&&action!=='start')return;
++  const data=action==='start'?spec352():{session};
++  if(action==='start'){
++   if(recording352||pause347||waiting||document.hidden)return;
++   recording352='starting';cancel350();movieLock352();msg('初始化录制…')
++  }
++  N().movie352(action,JSON.stringify(data))
++ }catch(e){if(action==='start'){recording352='';tab='录像';render()}msg(e.message)}
++}
++function moviePanel352(l){
++ const r=row(tray);r.dataset.section='录像设置';
++ act(r,video352()?'切回拍照':'切换到录像',()=>{
++  movieMode352=!video352();save('movie352',movieMode352);tab=movieMode352?'录像':'';
++  if(!movieMode352&&l.stream352){delete l.stream352;configure()}else render()
++ },video352());
++ const sound=!!read('movieSound352',false)&&N().audioReady352(false);
++ act(r,sound?'声音开启':'静音',()=>{
++  if(!sound&&!N().audioReady352(true)){save('movieSound352',false);return}
++  save('movieSound352',!sound);render()
++ },sound);
++ act(r,'录像记录',()=>{albumSession352=session;N().movieList352()});
++ el('div',r,'movieList352');
++ el('small',r,null,'单摄 · 同时保存完整取景流与当前构图的调色版。音频仅写入调色版。不含网格、片边和辅助标记。旋转或切后台结束录制。');
++ if(dual()){el('small',r,null,'请先在镜头面板选择单镜头');return}
++ if(!ready)return;
++ const p=movieOptions352();
++ if(p){
++  const box=row(tray);box.dataset.section='录制规格';
++  el('small',box,null,p.enc.name+' · '+p.size+' · 目标 '+p.rate+' fps');
++  const min=Math.ceil(p.enc.minBps/1000),max=Math.floor(p.enc.maxBps/1000);
++  if(min<max)slider('每路码率 kbps',Math.round(p.bps/1000),min,max,1,x=>{p.bps=Math.round(x)*1000})
++ }else el('small',r,null,'读取规格并展开 3 秒检测，选择实际通过的规格后按红键。');
++ matrixPanel352(l)
++}
++function showClips352(items){
++ const box=$('movieList352');if(!box||albumSession352!==session||!Array.isArray(items))return;
++ box.replaceChildren();if(!items.length)el('small',box,null,'尚无录像');
++ for(const item of items){
++  const block=el('details',box);el('summary',block,null,new Date(item.at).toLocaleString()+' · '+item.id.slice(0,8));
++  if(item.issue)el('small',block,null,item.issue);
++  for(const t of item.tracks){
++   const line=row(block);
++   el('small',line,null,(t.file==='A.mp4'?'取景源流':t.file==='render.mp4'?'调色成片':t.file)+' · '+(t.bytes/1048576).toFixed(2)+' MB');
++   const stats=item.measurements?.find(x=>x.file===t.file);
++   if(stats&&Number.isFinite(stats.fps))el('small',line,null,stats.frames+' 帧 · '+stats.fps.toFixed(2)+' fps · 最长间隔 '+(stats.maxFrameIntervalUs==null?'未知':(stats.maxFrameIntervalUs/1000).toFixed(1)+' ms')+' · 音频包 '+stats.audioPackets);
++   if(t.file.endsWith('.mp4'))act(line,'播放',()=>N().play352(item.id,t.file));
++   act(line,'导出',()=>N().export(item.id,t.file))
++  }
++ }
++}
++function recordEvent352(d){
++ if(d.session!==session||!recording352)return;
++ const prior=recording352;recording352=d.state==='idle'?'':d.state;
++ if(!recording352){for(const l of lanes){l.lastArrival=performance.now();l.stale=false}render()}else if(prior!==recording352)movieLock352();
++ const t=$('recordTime352');
++ if(t)t.textContent='● '+(d.timeMs/1000).toFixed(1)+' s · '+d.freeMb+' MB 可用';
++ const route=$('movieRoute352');
++ if(route&&d.width>0)route.textContent=(d.optics?'物理 '+d.optics:'系统 '+cur().id+' · 物理未知')+' · '+d.width+'×'+d.height+' · 目标 '+d.targetFps+' fps'+(d.longIntervals?' · 长间隔 '+d.longIntervals:'');
++ msg(d.text||'')
++}
++function movieLock352(){
++ for(const n of [stage,tray,bar,nav,$('zoomRail348')])if(n)n.inert=!!recording352;
++ if(!recording352)return;
++ hist.hidden=true;foot.replaceChildren();
++ const shot=act(foot,'抓拍 JPEG',()=>movieAction352('jpeg'));
++ const stop=act(foot,'',()=>movieAction352('stop'),false,'fire344');
++ stop.classList.add('video352','stop352');stop.disabled=recording352==='saving';stop.ariaLabel='停止并保存';
++ const mark=act(foot,'截帧',()=>movieAction352('frame'));
++ shot.disabled=mark.disabled=recording352!=='recording';
++ nav.replaceChildren();el('b',nav,'recordTime352',recording352==='saving'?'正在封装…':'准备录制…');
++ el('small',nav,'movieRoute352');
++ const p=movieOptions352();if(p)el('span',nav,null,p.size+' · '+(read('movieSound352',false)&&N().audioReady352(false)?'有声':'静音'))
++}
+--- beta4/check348unit.js
++++ beta5/check348unit.js
+@@ -28,7 +28,7 @@
+ assert(src.includes("s.dispatchEvent(new Event('change',{bubbles:true}))"));
+ assert(original.includes('if(!waiting)f(s.value)'));
+ assert(original.includes('f(+s.value)'));
+-assert(original.includes('decorate348();tray.scrollTop=scroll;if(live())place();else scheduleStill();'));
++assert(original.includes('decorate348();movieLock352();tray.scrollTop=scroll;if(live())place();else scheduleStill();'));
+ assert(original.includes('const b=act(foot,\'\',fire,false,\'fire344\')'));
+ const html=fs.readFileSync('assets/index.html','utf8');
+ assert(html.includes(src));assert(html.includes(fs.readFileSync('camera348.css','utf8')));
+--- beta4/check348unit.js
++++ beta5/check348unit.js
+@@ -28,7 +28,7 @@
+ assert(src.includes("s.dispatchEvent(new Event('change',{bubbles:true}))"));
+ assert(original.includes('if(!waiting)f(s.value)'));
+ assert(original.includes('f(+s.value)'));
+-assert(original.includes('decorate348();tray.scrollTop=scroll;if(live())place();else scheduleStill();'));
++assert(original.includes('decorate348();movieLock352();tray.scrollTop=scroll;if(live())place();else scheduleStill();'));
+ assert(original.includes('const b=act(foot,\'\',fire,false,\'fire344\')'));
+ const html=fs.readFileSync('assets/index.html','utf8');
+ assert(html.includes(src));assert(html.includes(fs.readFileSync('camera348.css','utf8')));
+--- beta4/java/EncoderTrial352.java
++++ beta5/java/EncoderTrial352.java
+@@ -0,0 +1,68 @@
++package studio.lut.printlab;
++import android.media.*;
++import java.nio.*;
++import org.json.*;
++import java.util.concurrent.atomic.AtomicBoolean;
++
++/** Exercise the exact current texture in the foreground, without storing frames or audio. */
++final class EncoderTrial352 implements SurfaceEncoder352.Output {
++ final LightCamera owner; final LightPreview view;
++ final long session,serial;final String name;final int rate,index,turn,width,height;
++ final AtomicBoolean done=new AtomicBoolean();
++ volatile SurfaceEncoder352 encoder; volatile String problem;
++ long start,first,last,bytes;int keys,count;
++ EncoderTrial352(LightCamera cam,LightCamera.Lane l,long key,String codec,int fps){
++  owner=cam;view=cam.view;session=l.r.id;index=l.index;turn=l.turn;serial=key;name=codec;rate=fps;
++  width=turn%180==0?l.pv.getWidth():l.pv.getHeight();height=turn%180==0?l.pv.getHeight():l.pv.getWidth();
++ }
++ void begin(){
++  try{
++   VideoMatrix352.Encoder e=null;
++   for(VideoMatrix352.Encoder option:VideoMatrix352.list())if(option.info.getName().equals(name)){e=option;break;}
++   if(e==null)throw new IllegalStateException("无匹配的编码器");
++   int bps=e.video.getBitrateRange().clamp((int)Math.min(100000000L,(long)width*height*rate/8));
++   if(done.get())return;
++   encoder=new SurfaceEncoder352(e,width,height,rate,bps,this);
++   if(done.get()||view.released)encoder.finish("取景结束");
++  }catch(Exception ex){end(ex.toString());}
++ }
++ void feed(JSONArray list){
++  SurfaceEncoder352 e=encoder;
++  if(e==null||done.get()||view.released||!owner.foreground||!view.valid[index]||!view.graded[index])return;
++  try{
++   for(int i=0;i<list.length();i++){
++    JSONArray box=list.getJSONArray(i);if(box.optInt(0)!=index)continue;
++    long t=view.lastStamp[index];if(t<=0)return;
++    if(box.optInt(9)*90!=turn||t<start){stop("方向或取景时钟改变");return;}
++    if(start==0)start=t;
++    if(t-start>=3000000000L){stop(null);return;}
++    e.frame(t,()->view.draw(box,3));return;
++   }
++  }catch(Exception ex){stop(ex.toString());}
++ }
++ void stop(String reason){
++  if(!done.compareAndSet(false,true))return;
++  SurfaceEncoder352 e=encoder;
++  if(e==null){end(reason==null?"检测已取消":reason);return;}
++  view.queueEvent(()->{e.releaseWindow();e.finish(reason);});
++  owner.bg.postDelayed(()->e.finish(reason),1500);
++ }
++ public void format(MediaFormat f){if(f.getInteger("width")!=width||f.getInteger("height")!=height)problem="编码尺寸不匹配";}
++ public void sample(ByteBuffer b,MediaCodec.BufferInfo m){
++  if(count==0)first=m.presentationTimeUs;else if(m.presentationTimeUs<=last)problem="时间戳未递增";
++  last=m.presentationTimeUs;bytes+=b.remaining();count++;
++  if((m.flags&MediaCodec.BUFFER_FLAG_KEY_FRAME)!=0)keys++;
++ }
++ public void end(String reason){
++  done.set(true);
++  if(reason==null)reason=problem;
++  if(reason==null&&(count<2||keys<1||last-first<2000000L))reason="未获得两秒有效编码或关键帧";
++  JSONObject data=LightCamera.obj("session",session,"serial",serial,"lane",index,"name",name,"requested",rate,"bytes",bytes,"keys",keys,"count",count,"durationUs",last-first,"fps",last>first?(count-1)*1000000.0/(last-first):0,"error",reason);
++  owner.bg.post(()->{
++   if(view.trial352!=this)return;
++   view.trial352=null;
++   if(encoder!=null&&!view.released)view.queueEvent(encoder::releaseWindow);
++   owner.event(session,"trial352",data);
++  });
++ }
++}
+--- beta4/java/LightCamera.java
++++ beta5/java/LightCamera.java
+@@ -64,8 +64,9 @@
+  public void onSensorChanged(SensorEvent e){
+   if(!visible||e.timestamp-lastLevel<120000000)return;lastLevel=e.timestamp;
+   int display=rotation();if(lastDisplay!=display){lastDisplay=display;long e0=epoch;bg.post(()->{if(e0!=epoch||rig==null||!rig.active())return;
+-    for(Lane l:rig.lanes){l.display=display;l.turn=FrameGeometry.relative(l.sensor,display,l.front);l.settings.remove("fx");l.settings.remove("fy");}
+-    event(e0,"display",obj("rotation",display));});}
++    LightPreview gl=view;if(gl!=null&&gl.movie352!=null)gl.movie352.stop("方向变化，停止录制");
++    for(Lane l:rig.lanes){l.display=display;l.turn=FrameGeometry.relative(l.sensor,display,l.front);if(l.clearRegion352()&&!rig.shared&&l.session!=null)try{l.update();}catch(Exception err){rig.fail("方向变化，无法清除原对焦区域，请重连");return;}}
++    event(e0,"display",obj("rotation",display,"session",e0));});}
+   double a=Math.toDegrees(Math.atan2(e.values[0],e.values[1]));
+   if(Math.hypot(e.values[0],e.values[1])>4){
+    if(Math.abs(Math.IEEEremainder(a,90))<38)pose=((int)Math.round(a/90)*90+360)%360;
+@@ -130,7 +131,7 @@
+  }
+  void detach(){
+   LightPreview gl=view;view=null;
+-  if(gl!=null){gl.released=true;root.removeView(gl);}
++  if(gl!=null){MovieSession352 movie=gl.movie352;if(movie!=null)movie.stop("取景已关闭，保存有效片段");gl.released=true;EncoderTrial352 t=gl.trial352;if(t!=null)t.stop("取景结束");root.removeView(gl);}
+   bg.post(()->{if(rig!=null){rig.release();rig=null;}if(gl!=null)gl.free();});
+  }
+  boolean suspended,pendingGrant;volatile boolean foreground=true;
+@@ -145,9 +146,9 @@
+   if(pause)note(-1,"pause","已释放相机，请恢复取景");
+  }
+  @JavascriptInterface public void close(){host.runOnUiThread(()->stop(false));}
+- void destroy(){dead=true;storage.execute(()->{synchronized(LightCamera.this){discard347();}});stop(false);bg.post(()->{thread.quitSafely();storage.shutdown();});}
++ void destroy(){dead=true;matrixWorker352.shutdownNow();storage.execute(()->{synchronized(LightCamera.this){discard347();}});stop(false);bg.post(()->{thread.quitSafely();storage.shutdown();});}
+  @JavascriptInterface public void configure(String json){host.runOnUiThread(()->{
+-  if(!visible||dead||!foreground)return;long id=++epoch;detach();
++  if(!visible||dead||!foreground)return;if(view!=null&&view.movie352!=null){note(epoch,"warn","请先停止录像");return;}long id=++epoch;detach();
+   LightPreview gl=new LightPreview(host,new LightPreview.Events(){
+    public void ready(SurfaceTexture[] streams){bg.post(()->{
+     if(id!=epoch)return;
+@@ -185,9 +186,111 @@
+  }
+  @JavascriptInterface public void tick350(){page.post(()->{if(visible&&!dead)page.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);});}
+  @JavascriptInterface public int holdTimeout350(){return ViewConfiguration.getLongPressTimeout();}
++ @JavascriptInterface public boolean audioReady352(boolean ask){
++  if(host.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==0)return true;
++  if(ask&&visible&&foreground)host.runOnUiThread(()->{
++   if(visible&&foreground&&!dead)host.requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO},352);
++  });
++  return false;
++ }
++ @JavascriptInterface public void movie352(String action,String json){
++  long ticket=epoch;
++  bg.post(()->{
++   if(dead||ticket!=epoch||!foreground)return;
++   LightPreview gl=view;MovieSession352 m=gl==null?null:gl.movie352;
++   try{
++    JSONObject spec=new JSONObject(json);if(ticket!=spec.getLong("session"))return;
++    if(m!=null){
++     if("stop".equals(action))m.stop(null);
++     if("frame".equals(action))m.mark();
++     if("jpeg".equals(action)&&m.ready&&!m.stopping){
++      if(rig==null||rig.group!=null||m.lane.raw!=null||m.lane.depth!=null)throw new IOException("当前组合请使用截帧，JPEG 抓拍需关闭 RAW 和深度");
++      rig.shot(new JSONObject(m.spec.toString()).put("videoSnapshot352",m.uuid));
++     }
++     return;
++    }
++    if(!"start".equals(action)||gl==null||rig==null||!rig.active()||rig.lanes.size()!=1||rig.ready!=1||rig.group!=null||gl.trial352!=null)throw new IOException("请确认单镜头就绪并等待检测结束");
++    MovieSession352 job=new MovieSession352(this,rig.lanes.get(0),spec);gl.movie352=job;
++    try{job.lane.update();matrixWorker352.execute(job::begin);}catch(Exception e){gl.movie352=null;throw e;}
++   }catch(Exception e){
++    if(m!=null)note(ticket,"warn",e.toString());
++    else event(ticket,"record352",obj("session",ticket,"state","idle","text",e.toString()));
++   }
++  });
++ }
++ @JavascriptInterface public void movieList352(){
++  long ticket=epoch;if(!visible||storage.isShutdown())return;
++  storage.execute(()->{
++   JSONArray result=new JSONArray();
++   File[] dirs=vault.listFiles(f->f.isDirectory()&&(new File(f,"A.mp4").isFile()||new File(f,"render.mp4").isFile()));
++   if(dirs!=null){
++    Arrays.sort(dirs,(a,b)->Long.compare(b.lastModified(),a.lastModified()));
++    for(File dir:dirs){
++     String[] names=dir.list();if(names==null)continue;Arrays.sort(names);
++     JSONArray tracks=new JSONArray();
++     for(String name:names){
++      File file=locate(dir.getName(),name);
++      if(file!=null&&file.isFile()&&file.length()>0)tracks.put(obj("file",name,"bytes",file.length()));
++     }
++     JSONObject entry=obj("id",dir.getName(),"at",dir.lastModified(),"tracks",tracks);
++     File state=locate(dir.getName(),"movie.json");
++     if(state!=null&&state.length()>0&&state.length()<=8388608)try{
++      JSONObject info=new JSONObject(new String(new android.util.AtomicFile(state).readFully(),"UTF-8"));
++      entry.put("issue",info.optString("issue","")).put("measurements",info.getJSONArray("tracks"));
++     }catch(Exception ignored){}
++     result.put(entry);
++    }
++   }
++   event(ticket,"clips352",result);
++  });
++ }
++ @JavascriptInterface public void play352(String key,String name){
++  File f=locate(key,name);if(f==null||!f.isFile()||!name.endsWith(".mp4"))return;
++  host.runOnUiThread(()->{
++   if(!foreground||dead||!visible||view!=null&&view.movie352!=null)return;
++   android.app.Dialog box=new android.app.Dialog(host,android.R.style.Theme_Material_NoActionBar_Fullscreen);
++   android.widget.VideoView video=new android.widget.VideoView(host);
++   android.widget.MediaController controls=new android.widget.MediaController(host);
++   video.setMediaController(controls);controls.setAnchorView(video);box.setContentView(video);
++   video.setOnErrorListener((p,a,b)->{note(epoch,"warn","回放失败 "+a+" / "+b);box.dismiss();return true;});
++   box.setOnDismissListener(d->{controls.hide();video.stopPlayback();});
++   box.show();video.setVideoPath(f.getAbsolutePath());video.start();
++  });
++ }
++ final ExecutorService matrixWorker352=Executors.newSingleThreadExecutor();
++ @JavascriptInterface public void videoMatrix352(int i,long serial){
++  long ticket=epoch;bg.post(()->{
++   if(ticket!=epoch||!foreground||rig==null||!rig.active()||i<0||i>=rig.lanes.size()||matrixWorker352.isShutdown())return;
++   Lane l=rig.lanes.get(i);LightPreview gl=view;if(gl==null)return;
++   CameraCharacteristics c=l.c;Size pv=l.pv;
++   JSONObject response=obj("session",ticket,"lane",i,"id",l.cid,"pid",l.pid,"serial",serial);
++   matrixWorker352.execute(()->{
++    try{response.put("matrix",VideoMatrix352.read(c,pv)).put("timing",arr(gl.textureTimes[i].summary()));}
++    catch(Exception e){note(ticket,"warn","未能取得视频流规格 · "+e);}
++    event(ticket,"videoMatrix352",response);
++   });
++  });
++ }
++ @JavascriptInterface public void testStream352(int i,long serial,String name,int rate){
++  long ticket=epoch;bg.post(()->{
++   LightPreview gl=view;
++   if(ticket!=epoch||gl==null||!foreground||rig==null||!rig.active()||i<0||i>=rig.lanes.size())return;
++   EncoderTrial352 prev=gl.trial352;
++   if(prev!=null&&prev.serial==serial){prev.stop("已取消");return;}
++   Lane l=rig.lanes.get(i);
++   boolean ok=false;Range<Integer>[] rates=l.c.get(CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES);
++   if(rates!=null)for(Range<Integer> r:rates)if(r.getUpper()==rate)ok=true;
++   if(!ok||gl.movie352!=null||prev!=null||rig.group!=null||matrixWorker352.isShutdown()){
++    event(ticket,"trial352",obj("session",ticket,"lane",i,"serial",serial,"error","请确认规格，等待原任务结束"));return;
++   }
++   EncoderTrial352 test=new EncoderTrial352(this,l,serial,name,rate);
++   gl.trial352=test;matrixWorker352.execute(test::begin);
++   bg.postDelayed(()->{if(gl.trial352==test)test.stop("取景超时");},11000);
++  });
++ }
+  @JavascriptInterface public void shoot(String recipe){
+   long ticket=epoch;bg.post(()->{if(ticket!=epoch||rig==null||rig.stopped){note(ticket,"failed","请先恢复取景");return;}
+-   try{rig.shot(new JSONObject(recipe));}catch(Exception e){note(ticket,"failed",e.toString());}});
++   try{if(view!=null&&view.movie352!=null)throw new IOException("请使用录像抓拍");rig.shot(new JSONObject(recipe).put("videoSnapshot352",(Object)null));}catch(Exception e){note(ticket,"failed",e.toString());}});
+  }
+  static Size select(Size[] all,String wanted){
+   if(all!=null)for(Size s:all)if(s.toString().equals(wanted))return s;return null;
+@@ -203,7 +306,7 @@
+   boolean stopped,shared;int ready,opened;Group group;
+   Rig(long ticket){id=ticket;}
+   boolean active(){return !stopped&&id==epoch;}
+-  void fail(String text){if(!active())return;release();note(id,"error",text);}
++  void fail(String text){if(!active())return;LightPreview gl=view;if(gl!=null&&gl.movie352!=null)gl.movie352.stop(text);release();note(id,"error",text);}
+   void release(){
+    if(stopped)return;stopped=true;if(group!=null)group.finish();
+    for(Lane l:lanes)l.release();
+@@ -257,7 +360,15 @@
+    Group g=group=new Group(this,recipe);
+    for(Lane l:lanes){l.clear();l.capture=g;}
+    for(Lane l:lanes)if(!shared||l.index==0)try{l.take(g);}catch(Exception e){g.error(l.index,e.toString());if(shared)for(Lane other:lanes)if(other!=l)g.error(other.index,e.toString());}
+-   bg.postDelayed(()->{if(group==g){g.finish();fail("本组未完整收到，已保存成功的一路，请重新开启取景");}},16000);
++   if(recipe.has("videoSnapshot352")){
++    // A late JPEG must not stop the ongoing stream or invalidate its two encoders.
++    bg.postDelayed(()->{
++     if(group!=g||g.done)return;
++     Lane lane=lanes.get(0);
++     g.error(0,g.info.has("captureCallbackMs0")?"JPEG 图像或写入超时":"JPEG 请求超时");
++     if(lane.capture==g)lane.clear();
++    },30000);
++   }else bg.postDelayed(()->{if(group==g){g.finish();fail("本组未完整收到，已保存成功的一路，请重新开启取景");}},16000);
+   }
+  }
+  final class Lane {
+@@ -276,6 +387,11 @@
+   Group capture;TotalCaptureResult total;CaptureResult result;
+   Lane(Rig r,int i){this.r=r;index=i;}
+   void output(Surface surface){OutputConfiguration o=new OutputConfiguration(surface);if(!pid.isEmpty())o.setPhysicalCameraId(pid);outputs.add(o);}
++  boolean clearRegion352(){
++   boolean has=settings.has("fx")||settings.has("fy");
++   for(String k:new String[]{"fx","fy","uvTurn","focusSeq351"})settings.remove(k);
++   return has;
++  }
+   void setup(JSONObject j,SurfaceTexture texture)throws Exception{
+    cid=j.getString("id");pid=j.optString("pid","");c=cameras.get(cid);settings=j.getJSONObject("settings");
+    if(c==null||!pid.isEmpty()&&!c.getPhysicalCameraIds().contains(pid))throw new Exception("镜头未开放");
+@@ -290,6 +406,7 @@
+    if(still==null)still=select(m.getHighResolutionOutputSizes(ImageFormat.JPEG),j.getString("size"));
+    if(still==null)throw new Exception("未提供此静态尺寸");
+    pv=stream(m.getOutputSizes(SurfaceTexture.class),still);
++   if(j.has("stream352")){pv=select(m.getOutputSizes(SurfaceTexture.class),j.getString("stream352"));if(pv==null)throw new IOException("未开放此取景尺寸");}
+    texture.setDefaultBufferSize(pv.getWidth(),pv.getHeight());preview=new Surface(texture);output(preview);
+    jpg=reader(still,ImageFormat.JPEG);
+    if(j.optBoolean("depth")){
+@@ -474,7 +591,13 @@
+     if(t.get(CaptureResult.COLOR_CORRECTION_TRANSFORM)!=null)lastMatrix=t.get(CaptureResult.COLOR_CORRECTION_TRANSFORM);
+     for(Lane l:r.lanes)if(l==Lane.this||r.shared){
+      CaptureResult value=l.actual(t);
+-     event(r.id,"status",obj("lane",l.index,"session",r.id,"meta",l.metadata(value,value!=t),
++     JSONObject meta=l.metadata(value,value!=t);
++     MovieSession352 job=view==null?null:view.movie352;
++     if(job!=null&&job.lane==l&&!job.stopping){
++      job.opticalSample(meta);
++      if(!l.tracking351())continue;
++     }
++     event(r.id,"status",obj("lane",l.index,"session",r.id,"meta",meta,
+       "turn351",l.turn,"focusSeq351",l.settings.optLong("focusSeq351",0),
+       "seq351",l.settings.optLong("seq351",0),"eyes351",l.eyes351(value)));
+     }
+@@ -486,7 +609,9 @@
+    return device.createCaptureRequest(type,ids);
+   }
+   void update()throws Exception{
+-   CaptureRequest.Builder b=request(CameraDevice.TEMPLATE_PREVIEW);target(b,false);options(b);
++   MovieSession352 movie=view==null?null:view.movie352;
++   CaptureRequest.Builder b=request(movie==null?CameraDevice.TEMPLATE_PREVIEW:CameraDevice.TEMPLATE_RECORD);target(b,false);options(b);
++   if(movie!=null&&!settings.optBoolean("pro"))set(b,CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE,movie.target);
+    if(settings.optBoolean("releaseAF")&&!r.shared){
+     set(b,CaptureRequest.CONTROL_AF_TRIGGER,2);session.capture(b.build(),null,bg);set(b,CaptureRequest.CONTROL_AF_TRIGGER,0);settings.remove("releaseAF");
+    }
+@@ -498,9 +623,17 @@
+   }
+   void take(Group g)throws Exception{
+    if(!r.active()||!visible||!foreground)throw new IOException("已离开取景，停止提交");
+-   CaptureRequest.Builder b=request(CameraDevice.TEMPLATE_STILL_CAPTURE);target(b,true);options(b);
++   boolean movie=g.info.getJSONObject("recipe").has("videoSnapshot352");
++   CaptureRequest.Builder b=request(movie?CameraDevice.TEMPLATE_VIDEO_SNAPSHOT:CameraDevice.TEMPLATE_STILL_CAPTURE);target(b,true);if(movie)target(b,false);options(b);
++   if(movie&&view!=null&&view.movie352!=null&&!settings.optBoolean("pro"))set(b,CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE,view.movie352.target);
+    set(b,CaptureRequest.JPEG_ORIENTATION,g.orientation[index]);set(b,CaptureRequest.JPEG_QUALITY,(byte)100);
+    session.capture(b.build(),new CameraCaptureSession.CaptureCallback(){
++    public void onCaptureBufferLost(CameraCaptureSession s,CaptureRequest rq,Surface surface,long frame){
++     if(movie&&surface==jpg.getSurface()&&g==r.group)g.error(index,"JPEG 缓冲丢失");
++    }
++    public void onCaptureSequenceAborted(CameraCaptureSession s,int sequence){
++     if(movie&&g==r.group)g.error(index,"JPEG 请求已取消");
++    }
+     public void onCaptureCompleted(CameraCaptureSession s,CaptureRequest rq,TotalCaptureResult t){
+      if(!r.active()||g.done||g!=r.group)return;
+      try{g.info.put("captureCallbackMs"+index,SystemClock.elapsedRealtime()-g.started);}catch(JSONException ignored){}
+@@ -611,7 +744,7 @@
+     try{
+      android.util.AtomicFile f=new android.util.AtomicFile(new File(folder,"meta.json"));FileOutputStream o=f.startWrite();
+      try{o.write(json.getBytes("UTF-8"));f.finishWrite(o);}catch(Exception e){f.failWrite(o);throw e;}
+-     if(notifySaved)event(r.id,"saved",new JSONObject(json));
++     if(notifySaved){JSONObject result=new JSONObject(json);if(result.getJSONObject("recipe").has("videoSnapshot352"))note(r.id,"warn",result.optBoolean("complete")?"JPEG 已保存至拍摄记录":result.optString("error0","未取得 JPEG")+"，请改用视频截帧");else event(r.id,"saved",result);}
+     }catch(Exception e){note(r.id,notifySaved?"failed":"warn","配方未写入，请检查存储空间 · 已写入的原片保留");}
+    });
+   }
+@@ -674,7 +807,7 @@
+   }catch(Exception e){discard347();return false;}
+  }
+  File locate(String key,String file){
+-  if(key==null||file==null||!key.matches("[0-9a-f-]{36}")||!file.matches("merged[.]jpg|[ABCD]\\.(jpg|dng|depth16)|meta\\.json"))return null;
++  if(key==null||file==null||!key.matches("[0-9a-f-]{36}")||!file.matches("A[.]mp4|render[.]mp4|movie[.]json|(?:source|still)[0-9]{1,2}[.]jpg|merged[.]jpg|[ABCD]\\.(jpg|dng|depth16)|meta\\.json"))return null;
+   return new File(new File(vault,key),file);
+  }
+  WebResourceResponse read(String url){
+@@ -755,7 +888,7 @@
+   exporting=file;
+   try{
+    host.startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+-    .setType(name.endsWith("jpg")?"image/jpeg":name.endsWith("dng")?"image/x-adobe-dng":name.endsWith("depth16")?"application/octet-stream":"application/json")
++    .setType(name.endsWith("mp4")?"video/mp4":name.endsWith("jpg")?"image/jpeg":name.endsWith("dng")?"image/x-adobe-dng":name.endsWith("depth16")?"application/octet-stream":"application/json")
+     .putExtra(Intent.EXTRA_TITLE,"GY-"+id.substring(0,8)+"-"+name),344);
+   }catch(Exception e){exporting=null;note(-1,"warn","无法启动文件保存");}
+  });}
+--- beta4/java/LightPreview.java
++++ beta5/java/LightPreview.java
+@@ -81,17 +81,18 @@
+  public void onSurfaceChanged(GL10 gl,int width,int height){w=width;h=height;}
+  float num(JSONArray a,int i){return (float)a.optDouble(i,0);}
+  void draw(JSONArray a,int pass){
+-  boolean meter=pass!=0;
++  boolean meter=pass!=0&&pass!=4;
+   int i=a.optInt(0,-1);if(i<0||i>3||!valid[i])return;
+   glActiveTexture(GL_TEXTURE0);glBindTexture(OES,ids[i]);glActiveTexture(GL_TEXTURE1);glBindTexture(GL_TEXTURE_2D,ids[i+4]);
+   FrameGeometry.build(matrix[i],a.optInt(9)*90,uv[i]);glUniformMatrix4fv(loc("tex"),1,false,uv[i],0);
+   float bw=w*num(a,3),bh=h*num(a,4);
++  MovieSession352 rec=movie352;if(pass==4&&rec!=null){bw=rec.w*num(a,3);bh=rec.h*num(a,4);}
+   glUniform4f(loc("box"),meter?0:num(a,1),meter?0:num(a,2),meter?1:num(a,3),meter?1:num(a,4));
+   glUniform4f(loc("crop"),num(a,5),num(a,6),num(a,7),num(a,8));
+   glUniform1f(loc("mirror"),num(a,10));
+-  glUniform1f(loc("style"),(pass==0||pass==3)&&graded[i]&&a.optInt(18)==0?1:0);glUniform2f(loc("size"),Math.max(1,bw),Math.max(1,bh));
++  glUniform1f(loc("style"),(pass==0||pass==3||pass==4)&&graded[i]&&a.optInt(18)==0?1:0);glUniform2f(loc("size"),Math.max(1,bw),Math.max(1,bh));
+   glUniform4f(loc("shape"),meter?0:num(a,11)*Math.min(bw,bh),meter?0:num(a,12)*Math.min(bw,bh),meter?1:num(a,13),0);
+-  glUniform1f(loc("assist"),meter?0:num(a,14));glUniform1f(loc("grain"),(pass==0||pass==3)&&a.optInt(18)==0?num(a,15):0);
++  glUniform1f(loc("assist"),pass!=0?0:num(a,14));glUniform1f(loc("grain"),(pass==0||pass==3||pass==4)&&a.optInt(18)==0?num(a,15):0);
+   if(pass==0)glUniform4f(loc("diag"),num(a,19),num(a,20),num(a,21),num(a,22));else glUniform4f(loc("diag"),0,0,0,0);
+   glDrawArrays(GL_TRIANGLE_STRIP,0,4);
+  }
+@@ -131,13 +132,16 @@
+    if(fence==0){pbo=0;occupied.set(false);}
+   }else{sample.clear();glReadPixels(0,0,sw,sh,GL_RGBA,GL_UNSIGNED_BYTE,sample);dispatch();}
+  }
++ volatile MovieSession352 movie352;
++ volatile EncoderTrial352 trial352;
++ final PreviewTiming351[] textureTimes={new PreviewTiming351(),new PreviewTiming351(),new PreviewTiming351(),new PreviewTiming351()};
+  final PreviewTiming351 previewTiming=new PreviewTiming351();
+  public void onDrawFrame(GL10 gl){
+   if(released||program==0)return;
+   try{
+    boolean arrived=false;JSONArray list=layout;long now=android.os.SystemClock.elapsedRealtime();
+    for(int i=0;i<4;i++){boolean changed;synchronized(fresh){changed=fresh[i];fresh[i]=false;}
+-    if(changed){arrived=true;glActiveTexture(GL_TEXTURE0);buffers[i].updateTexImage();buffers[i].getTransformMatrix(matrix[i]);lastStamp[i]=buffers[i].getTimestamp();valid[i]=true;}}
++    if(changed){arrived=true;glActiveTexture(GL_TEXTURE0);buffers[i].updateTexImage();buffers[i].getTransformMatrix(matrix[i]);lastStamp[i]=buffers[i].getTimestamp();textureTimes[i].fresh(lastStamp[i]);valid[i]=true;}}
+    glBindFramebuffer(GL_FRAMEBUFFER,0);glViewport(0,0,w,h);glClearColor(.025f,.028f,.033f,1);glClear(GL_COLOR_BUFFER_BIT);
+    for(int j=0;j<list.length();j++)draw(list.getJSONArray(j),0);
+    // A second draw for the loupe only. Metering below always uses the original box.
+@@ -155,6 +159,14 @@
+     for(int j=0;j<list.length();j++)good&=valid[list.getJSONArray(j).getInt(0)];
+     if(good&&arrived)previewTiming.fresh(System.nanoTime());
+     if(good&&rev!=appliedRevision){appliedRevision=rev;events.applied(rev);}
++   }
++   EncoderTrial352 test=trial352;if(test!=null&&arrived)test.feed(list);
++   MovieSession352 movie=movie352;
++   if(movie!=null&&movie.ready&&!movie.stopping){
++    if(arrived)movie.feed();
++    // Freeze the recorded colour recipe. No histogram, independent white-balance
++    // analysis or CPU readback is needed for the locked recording controls.
++    return;
+    }
+    poll();
+    for(int j=0;j<list.length();j++){
+--- beta4/java/MainActivity.java
++++ beta5/java/MainActivity.java
+@@ -248,7 +248,7 @@
+   if(w!=null)w.evaluateJavascript("window.theme345?.()",null);
+  }
+  @Override protected void onResume(){super.onResume();if(released351)return;if(camera!=null)camera.foreground();if(cutout!=null)cutout.nodeResume();}
+- public void onRequestPermissionsResult(int code,String[] p,int[] result){super.onRequestPermissionsResult(code,p,result);if(!released351&&code==344)camera.grant(result.length>0&&result[0]==0);}
++ public void onRequestPermissionsResult(int code,String[] p,int[] result){super.onRequestPermissionsResult(code,p,result);if(!released351&&code==352)camera.note(-1,"warn",result.length>0&&result[0]==0?"麦克风已授权，请手动开启声音":"仍可静音录像");if(!released351&&code==344)camera.grant(result.length>0&&result[0]==0);}
+  @Override protected void onPause(){if(released351){super.onPause();return;}if(cutout!=null)cutout.nodePause();if(w!=null)w.evaluateJavascript("if(window.saveSession62)window.saveSession62()",null);camera.stop(true);super.onPause();}
+  @Override public void onBackPressed(){if(released351){finish();return;}
+   // Only the page knows whether Back dismisses a picker or exits the camera.
+--- beta4/java/MovieFile352.java
++++ beta5/java/MovieFile352.java
+@@ -0,0 +1,248 @@
++package studio.lut.printlab;
++import android.media.*;
++import java.io.*;
++import java.util.*;
++import java.nio.*;
++import org.json.*;
++
++/** A single video and optional AAC stream. The output name is published only after muxer.stop. */
++final class MovieFile352 implements SurfaceEncoder352.Output {
++ interface Listener { void closed(MovieFile352 track,String failure); }
++ private final Listener listener;
++ private final File temp;
++ final File file;
++ final boolean sound;
++ private final MediaMuxer mux;
++ private int video=-1,audio=-1;
++ private boolean started,ended;
++ private long zero=-1,queuedBytes;
++ private int frames,keys,packets;
++ private volatile long micEpoch;
++ private volatile long lastSourceUs=-1;
++ private volatile int frameRate;
++ private final java.util.concurrent.CountDownLatch recording=new java.util.concurrent.CountDownLatch(1);
++ private long vLast=-1,aLast=-1,aFirst=-1;
++ private volatile boolean stop;
++ private volatile String problem;
++ private AudioRecord recorder;
++ private MediaCodec aac;
++ private Thread reader;
++ private String format;
++ private final ArrayList<Packet> early=new ArrayList<>();
++ private static final class Packet {
++  final byte[] data;final boolean image;final int flags;final long pts;
++  Packet(boolean v,ByteBuffer b,long stamp,int f){
++   image=v;flags=f;pts=stamp;data=new byte[b.remaining()];b.get(data);
++  }
++ }
++ MovieFile352(File path,boolean enable,Listener cb)throws IOException{
++  file=path;temp=new File(file+".pending");sound=enable;listener=cb;
++  if(temp.exists()||file.exists())throw new IOException("拒绝覆盖已存在的视频");
++  mux=new MediaMuxer(temp.getPath(),MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4);
++  if(enable)try{
++   int min=AudioRecord.getMinBufferSize(48000,AudioFormat.CHANNEL_IN_MONO,AudioFormat.ENCODING_PCM_16BIT);
++   if(min<=0)throw new IOException("未提供 48 kHz 录音");
++   recorder=new AudioRecord(MediaRecorder.AudioSource.CAMCORDER,48000,AudioFormat.CHANNEL_IN_MONO,AudioFormat.ENCODING_PCM_16BIT,Math.max(min*4,65536));
++   if(recorder.getState()!=AudioRecord.STATE_INITIALIZED)throw new IOException("录音初始化失败");
++   MediaFormat f=MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_AAC,48000,1);
++   f.setInteger(MediaFormat.KEY_BIT_RATE,128000);
++   f.setInteger(MediaFormat.KEY_AAC_PROFILE,MediaCodecInfo.CodecProfileLevel.AACObjectLC);
++   aac=MediaCodec.createEncoderByType(f.getString(MediaFormat.KEY_MIME));aac.configure(f,null,null,MediaCodec.CONFIGURE_FLAG_ENCODE);aac.start();
++  }catch(Exception e){releaseMic();mux.release();temp.delete();throw new IOException("无法启用麦克风或 AAC",e);}
++ }
++ private void releaseMic(){
++  if(recorder!=null)try{recorder.release();}catch(Exception ignored){}
++  if(aac!=null){try{aac.stop();}catch(Exception ignored){}try{aac.release();}catch(Exception ignored){}}
++ }
++ void warmAudio()throws IOException,InterruptedException{
++  if(!sound)return;
++  beginAudio(0L);
++  if(!recording.await(4,java.util.concurrent.TimeUnit.SECONDS)||problem!=null||stop)throw new IOException(problem==null?"麦克风未就绪":problem);
++ }
++ void videoTime(long stampUs,int fps){lastSourceUs=stampUs;frameRate=fps;}
++ synchronized void beginAudio(long epoch){
++  if(!sound||stop)return;
++  micEpoch=epoch;if(reader!=null)return;
++  reader=new Thread(this::pump,"GY-AAC");reader.start();
++ }
++ synchronized void stopAudio(){
++  stop=true;
++  if(recorder!=null)try{recorder.stop();}catch(RuntimeException ignored){}
++ }
++ private final java.util.concurrent.ArrayBlockingQueue<byte[]> pcm=new java.util.concurrent.ArrayBlockingQueue<>(256);
++ private volatile boolean inputDone;
++ private volatile long audioStartUs;
++ private int gaps;
++ private long peakIntervalUs,intervalWarnings;
++ private boolean hwAnchor;
++ private final ArrayDeque<Packet> futureAudio=new ArrayDeque<>();
++ // Microphone and codec can run ahead of a delayed image. Commit only AAC packets
++ // covered by a video frame that has actually arrived from the encoder.
++ private void commitAudio() throws IOException{
++  long boundary=vLast+1000000L/Math.max(1,frameRate);
++  while(vLast>=0&&!futureAudio.isEmpty()&&futureAudio.peekFirst().pts<boundary){
++   Packet p=futureAudio.removeFirst();
++   if(aFirst<0)aFirst=p.pts;else if(p.pts-aLast>43000)gaps++;
++   aLast=p.pts;
++   put(false,ByteBuffer.wrap(p.data),p.pts,p.flags);
++  }
++ }
++ private void capture(){
++  try{
++   android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_AUDIO);
++   synchronized(this){
++    if(stop)return;recorder.startRecording();
++    if(recorder.getRecordingState()!=AudioRecord.RECORDSTATE_RECORDING)throw new IOException("麦克风未启动");
++   }
++   long start=System.nanoTime(),samples=0;
++   AudioTimestamp hw=new AudioTimestamp();
++   boolean anchored=false,aligned=false;
++   // Bounded, transient capture buffer during explicit recording warm-up only.
++   ArrayDeque<byte[]> recent=new ArrayDeque<>();
++   long recentSamples=0;
++   while(!stop){
++    byte[] chunk=new byte[4096];
++    int count=recorder.read(chunk,0,chunk.length,AudioRecord.READ_BLOCKING);
++    if(count<=0){if(stop)break;throw new IOException("输入错误 "+count);}
++    if(!anchored){
++     if(recorder.getTimestamp(hw,AudioTimestamp.TIMEBASE_MONOTONIC)==AudioRecord.SUCCESS&&hw.framePosition>0){
++      long candidate=hw.nanoTime-hw.framePosition*1000000000L/48000;
++      if(Math.abs(start-candidate)<500000000L){start=candidate;hwAnchor=true;}
++     }
++     anchored=true;recording.countDown();
++    }
++    if((count&1)!=0)throw new IOException("PCM 样本不完整");
++    samples+=count/2;
++    recent.addLast(count==chunk.length?chunk:Arrays.copyOf(chunk,count));
++    recentSamples+=count/2;
++    while(recentSamples>96000||recent.size()>128)recentSamples-=recent.removeFirst().length/2;
++    long origin=micEpoch;
++    if(origin==0)continue;
++    while(!recent.isEmpty()){
++     long ts=start+(samples-recentSamples)*1000000000L/48000;
++     byte[] data=recent.removeFirst();recentSamples-=data.length/2;
++     int skip=0;
++     if(!aligned){
++      if(ts<origin)skip=(int)Math.min(data.length/2,((origin-ts)*48000L+999999999L)/1000000000L);
++      if(skip*2>=data.length)continue;
++      audioStartUs=Math.max(0,(ts+skip*1000000000L/48000-origin)/1000);aligned=true;
++     }
++     if(!pcm.offer(skip==0?data:Arrays.copyOfRange(data,skip*2,data.length)))throw new IOException("音频队列超限，已停止");
++    }
++   }
++  }catch(Exception ex){problem="录音中断 · "+ex;}
++  finally{inputDone=true;recording.countDown();}
++ }
++ private void pump(){
++  Thread source=new Thread(this::capture,"GY-PCM");
++  source.start();
++  try{
++   long samples=0,limit=0;
++   MediaCodec.BufferInfo info=new MediaCodec.BufferInfo();
++   boolean eos=false;
++   byte[] chunk=null;int offset=0;
++   while(true){
++    if(stop&&limit==0)limit=System.nanoTime()+24000000000L;
++    if(limit!=0&&System.nanoTime()>limit)throw new IOException("音轨结束超时");
++    if(!eos){
++     if(chunk==null){chunk=pcm.poll(5,java.util.concurrent.TimeUnit.MILLISECONDS);offset=0;}
++     if(chunk!=null||inputDone&&pcm.isEmpty()){
++      int n=aac.dequeueInputBuffer(5000);
++      if(n>=0){
++       ByteBuffer b=aac.getInputBuffer(n);b.clear();
++       long pts=audioStartUs+samples*1000000L/48000;
++       int size=chunk==null?0:Math.min(chunk.length-offset,b.capacity())&~1;
++       if(stop&&lastSourceUs>=0){
++        long remain=lastSourceUs+1000000L/Math.max(1,frameRate)-pts;
++        size=(int)Math.min(size,Math.max(0,remain*48000/1000000)*2);
++       }
++       if(size==0)eos=true;
++       else{
++        b.put(chunk,offset,size);offset+=size;
++        if(offset==chunk.length)chunk=null;
++       }
++       aac.queueInputBuffer(n,0,size,pts,eos?MediaCodec.BUFFER_FLAG_END_OF_STREAM:0);
++       samples+=size/2;
++      }
++     }
++    }
++    // Drain all available output before reading again, including both AAC units per 4096-byte input.
++    while(true){
++     int n=aac.dequeueOutputBuffer(info,eos?5000:0);
++     if(n==MediaCodec.INFO_OUTPUT_FORMAT_CHANGED){add(false,aac.getOutputFormat());continue;}
++     if(n<0)break;
++     try{
++      if(info.size>0&&info.presentationTimeUs>=0&&(info.flags&MediaCodec.BUFFER_FLAG_CODEC_CONFIG)==0){
++       ByteBuffer buf=aac.getOutputBuffer(n);buf.position(info.offset);buf.limit(info.offset+info.size);
++       if(!stop||lastSourceUs<0||info.presentationTimeUs<=lastSourceUs+1000000L/Math.max(1,frameRate))enqueue(false,buf,info.presentationTimeUs,info.flags);
++      }
++      if((info.flags&MediaCodec.BUFFER_FLAG_END_OF_STREAM)!=0)return;
++     }finally{aac.releaseOutputBuffer(n,false);}
++    }
++   }
++  }catch(Exception e){problem="录音中断 · "+e;}finally{stopAudio();try{source.join(1000);}catch(InterruptedException ex){Thread.currentThread().interrupt();}recording.countDown();}
++ }
++ public void format(MediaFormat f)throws Exception{format=f.toString();add(true,f);}
++ private synchronized void add(boolean image,MediaFormat f)throws IOException{
++  if(started||ended)throw new IOException("编码格式中途变化");
++  if(image)video=mux.addTrack(f);else audio=mux.addTrack(f);
++  if(video<0||sound&&audio<0)return;
++  mux.start();started=true;
++  for(Packet p:early)put(p.image,ByteBuffer.wrap(p.data),p.pts,p.flags);
++  early.clear();commitAudio();
++ }
++ public void sample(ByteBuffer data,MediaCodec.BufferInfo m)throws Exception{
++  if(problem!=null)throw new IOException(problem);
++  if(zero<0){if((m.flags&MediaCodec.BUFFER_FLAG_KEY_FRAME)==0)return;zero=m.presentationTimeUs;}
++  enqueue(true,data,m.presentationTimeUs-zero,m.flags);
++ }
++ private synchronized void enqueue(boolean image,ByteBuffer b,long pts,int flags)throws IOException{
++  if(ended||pts<0||pts<=(image?vLast:aLast))throw new IOException("流已关闭或时间戳未递增");
++  if(!image){
++   if(futureAudio.size()>=640||!futureAudio.isEmpty()&&pts<=futureAudio.peekLast().pts)throw new IOException("音频等待视频超限或时间戳异常");
++   futureAudio.addLast(new Packet(false,b,pts,flags));if(started)commitAudio();return;
++  }
++  if(vLast>=0){
++   long delta=pts-vLast;peakIntervalUs=Math.max(peakIntervalUs,delta);
++   if(frameRate>0&&delta>1500000L/frameRate)intervalWarnings++;
++  }
++  vLast=pts;
++  if(!started){
++   queuedBytes+=b.remaining();if(queuedBytes>16*1024*1024||early.size()>=256)throw new IOException("未收到完整的轨道格式");
++   early.add(new Packet(image,b,pts,flags));return;
++  }
++  put(image,b,pts,flags);commitAudio();
++ }
++ private void put(boolean image,ByteBuffer b,long pts,int flags)throws IOException{
++  if((frames+packets)%64==0&&temp.getParentFile().getUsableSpace()<33554432L)throw new IOException("可用空间不足");
++  MediaCodec.BufferInfo m=new MediaCodec.BufferInfo();m.set(b.position(),b.remaining(),pts,flags);
++  mux.writeSampleData(image?video:audio,b,m);
++  if(image){frames++;if((flags&MediaCodec.BUFFER_FLAG_KEY_FRAME)!=0)keys++;}else packets++;
++ }
++ public void end(String error){
++  stopAudio();
++  if(reader!=null)try{reader.join(26000);if(reader.isAlive())error="音频编码超时";}catch(InterruptedException e){Thread.currentThread().interrupt();error="封装中断";}
++  boolean closed=false;
++  synchronized(this){
++   if(ended)return;ended=true;
++   if(started)try{
++    if(frames>0&&frameRate>0){
++     // Explicit terminal duration avoids stretching the last frame after irregular camera delivery.
++     MediaCodec.BufferInfo end=new MediaCodec.BufferInfo();
++     end.set(0,0,vLast+1000000L/frameRate,MediaCodec.BUFFER_FLAG_END_OF_STREAM);
++     mux.writeSampleData(video,ByteBuffer.allocateDirect(1),end);
++    }
++    mux.stop();closed=true;}catch(RuntimeException ex){error="视频容器写入失败";}
++   try{mux.release();}catch(RuntimeException ignored){}
++  }
++  releaseMic();if(error==null)error=problem;
++  if(!closed||frames<2||keys==0||sound&&packets==0){if(error==null)error="媒体数据不足";temp.delete();}
++  else if(!temp.renameTo(file))error="视频提交失败";
++  else if(error==null&&sound&&(gaps>0||aFirst>150000||Math.abs(vLast-aLast)>200000))error="已保留片段，音视频首尾偏差超限，请核对同步";
++  listener.closed(this,error);
++ }
++ JSONObject report()throws JSONException{
++  return new JSONObject().put("file",file.getName()).put("frames",frames).put("bytes",file.length()).put("keyframes",keys).put("audioPackets",packets).put("audioGaps",gaps)
++   .put("hardwareAudioAnchor",hwAnchor).put("maxFrameIntervalUs",peakIntervalUs).put("intervalsOver1p5",intervalWarnings).put("targetFps",frameRate).put("format",format).put("firstTimeUs",Long.toString(zero)).put("lastUs",vLast).put("audioFirstUs",aFirst).put("audioLastUs",aLast).put("fps",vLast<=0?0:(frames-1)*1e6/vLast);
++ }
++}
+--- beta4/java/MovieSession352.java
++++ beta5/java/MovieSession352.java
+@@ -0,0 +1,207 @@
++package studio.lut.printlab;
++import android.media.MediaMetadataRetriever;
++import android.graphics.Bitmap;
++import android.os.*;
++import android.util.*;
++import java.io.*;
++import java.util.*;
++import org.json.*;
++
++/** A movie transaction is scoped to a single camera epoch and frozen composition. */
++final class MovieSession352 {
++ final LightCamera owner;
++ final LightPreview view;
++ final LightCamera.Lane lane;
++ final JSONObject spec;
++ final String uuid=UUID.randomUUID().toString();
++ final File dir;
++ final int width,height,w,h,fps,bps,turn;
++ final long epoch;
++ final JSONArray source,output,marks=new JSONArray();
++ final MovieFile352[] files=new MovieFile352[2];
++ final SurfaceEncoder352[] codes=new SurfaceEncoder352[2];
++ final Range<Integer> target;
++ volatile boolean ready,stopping;
++ private volatile long first,last;
++ private long notice,priorInput,arrivalDelayNs;
++ private int framesSent,skippedByRate;
++ private volatile long longIntervals;
++ private volatile String currentOptics;
++ private final JSONArray lensLog=new JSONArray();
++ private String clock="first-frame-arrival";
++ void opticalSample(JSONObject value){
++  String key=value.optString("physical","未知")+" · "+value.optString("focal","—")+" mm";
++  if(key.equals(currentOptics))return;
++  currentOptics=key;
++  synchronized(lensLog){
++   if(lensLog.length()<512)lensLog.put(LightCamera.obj("sensorNs",value.optString("sensorNs"),"camera",lane.cid,"physical",value.opt("physical"),"focal",value.opt("focal")));
++  }
++ }
++ private volatile String issue;
++ private int pending;
++ private boolean finished,initialized;
++ MovieSession352(LightCamera host,LightCamera.Lane l,JSONObject request)throws Exception{
++  owner=host;lane=l;view=host.view;spec=request;epoch=l.r.id;turn=l.turn;
++  dir=new File(host.vault,uuid);
++  if(request.getLong("session")!=epoch||request.getLong("geometryRevision")!=view.appliedRevision||request.getJSONArray("lanes").length()!=1||!view.graded[0])throw new IOException("等待当前取景、构图与色表就绪");
++  if(request.optBoolean("sound")&&!owner.audioReady352(false))throw new IOException("录音未授权，请先切换至静音");
++  Size s=l.pv;width=turn%180==0?s.getWidth():s.getHeight();height=turn%180==0?s.getHeight():s.getWidth();
++  w=spec.getInt("w");h=spec.getInt("h");fps=request.getInt("fps");bps=request.getInt("bps");
++  source=spec.getJSONArray("sourceBox");output=spec.getJSONArray("outputBox");
++  if(w<2||h<2||w>width||h>height||output.getInt(9)*90!=turn||output.getDouble(3)*w>width*output.getDouble(7)+.01||output.getDouble(4)*h>height*output.getDouble(8)+.01)throw new IOException("输出超出有效取景像素");
++  if(fps<=0||bps<=0||host.vault.getUsableSpace()<67108864L+2L*bps)throw new IOException("码率无效或可用空间不足");
++  Range<Integer> selected=null;
++  Range<Integer>[] available=l.c.get(android.hardware.camera2.CameraCharacteristics.CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES);
++  if(available!=null)for(Range<Integer> range:available)if(range.getUpper()==fps&&(selected==null||range.getLower()>selected.getLower()))selected=range;
++  if(selected==null)throw new IOException("未公开该帧率");
++  target=selected;
++ }
++ void notifyState(String state,String text){
++  owner.event(epoch,"record352",LightCamera.obj("session",epoch,"id",uuid,"state",state,"text",text,"timeMs",Math.max(0,(last-first)/1000000),"optics",currentOptics,"width",w,"height",h,"longIntervals",longIntervals,"targetFps",fps,"freeMb",dir.getUsableSpace()>>20));
++ }
++ void save(String name,JSONObject obj)throws Exception{
++  android.util.AtomicFile file=new android.util.AtomicFile(new File(dir,name));FileOutputStream stream=file.startWrite();
++  try{stream.write(obj.toString().getBytes("UTF-8"));file.finishWrite(stream);}catch(Exception x){file.failWrite(stream);throw x;}
++ }
++ void begin(){
++  try{
++   if(!dir.mkdir())throw new IOException("未能创建目录");
++   VideoMatrix352.Encoder chosen=null;
++   for(VideoMatrix352.Encoder e:VideoMatrix352.list())if(e.info.getName().equals(spec.getString("codec"))){chosen=e;break;}
++   if(chosen==null||chosen.instances<2)throw new IOException("设备未声明源流和成片双编码能力");
++   for(int i=0;i<2;i++){
++    if(!owner.foreground||view.released||stopping)throw new IOException("取景结束");
++    MovieFile352 f=new MovieFile352(new File(dir,i==0?"A.mp4":"render.mp4"),i==1&&spec.optBoolean("sound"),this::closed);
++    files[i]=f;synchronized(this){pending++;}
++    try{codes[i]=new SurfaceEncoder352(chosen,i==0?width:w,i==0?height:h,fps,bps,f);}
++    catch(Exception ex){f.end("初始化失败 · "+ex.getMessage());throw ex;}
++   }
++   save("request.json",spec);files[1].warmAudio();
++   synchronized(this){
++    if(stopping||view.released||!owner.foreground)throw new IOException("相机会话已结束");
++    ready=initialized=true;
++   }
++   owner.bg.postDelayed(()->watch(0),8000);
++  }catch(Exception ex){
++   synchronized(this){initialized=true;stopping=true;issue="未能录制 · "+ex.getMessage();}
++   drain();
++  }
++ }
++ void watch(long prior){
++  if(stopping)return;
++  long stamp=last;
++  if(stamp==prior){stop("未收到新帧，停止录制");return;}
++  owner.bg.postDelayed(()->watch(stamp),6000);
++ }
++ void feed(){
++  if(!ready||stopping||view.released||!owner.foreground||!view.valid[0])return;
++  long t=view.lastStamp[0];
++  if(t<=0||priorInput==t)return;
++  try{
++   if(t<priorInput||lane.turn!=turn)throw new IOException("方向或时间戳改变");
++   priorInput=t;
++   if(first==0){
++    long origin=System.nanoTime();
++    Integer domain=lane.c.get(android.hardware.camera2.CameraCharacteristics.SENSOR_INFO_TIMESTAMP_SOURCE);
++    if(domain!=null&&domain==android.hardware.camera2.CameraCharacteristics.SENSOR_INFO_TIMESTAMP_SOURCE_REALTIME){
++     long lag=SystemClock.elapsedRealtimeNanos()-t;
++     if(lag>=0&&lag<=2000000000L){arrivalDelayNs=lag;origin-=lag;clock="sensor-realtime";}
++    }
++    first=t;files[1].beginAudio(origin);
++   }
++   boolean sent=codes[0].frame(t,()->view.draw(source,2));
++   if(sent!=codes[1].frame(t,()->view.draw(output,4)))throw new IOException("取景与调色帧提交不同步");
++   if(!sent){skippedByRate++;return;}
++   if(last>0&&t-last>1500000000L/fps)longIntervals++;
++   last=t;framesSent++;for(MovieFile352 f:files)f.videoTime((t-first)/1000L,fps);
++   if(notice==0||t-notice>=400000000L){
++    notice=t;
++    owner.bg.post(()->{
++     if(stopping)return;
++     if(Build.VERSION.SDK_INT>=29&&view.power.getCurrentThermalStatus()>=PowerManager.THERMAL_STATUS_SEVERE){stop("设备温度过高，已停止");return;}
++     if(dir.getUsableSpace()<67108864L){stop("可用空间不足，已停止");return;}
++     double[] observed=view.textureTimes[0].summary();
++     notifyState("recording",w+"×"+h+" · "+(observed.length==5?String.format(Locale.US,"取景 %.1f fps",observed[4]):"等待帧统计"));
++    });
++   }
++  }catch(Exception ex){stop("录制中断 · "+ex.getMessage());}
++ }
++ void mark(){
++  if(stopping||!ready||last<=first)return;
++  synchronized(marks){
++   if(marks.length()>=100){owner.note(epoch,"warn","每段至多标记 100 帧");return;}
++   marks.put((last-first)/1000L);
++  }
++  notifyState("recording","已标记帧，录制结束后提取");
++ }
++ void stop(String error){
++  synchronized(this){
++   if(stopping)return;
++   stopping=true;if(error!=null)issue=error;
++   if(!initialized){if(files[1]!=null)files[1].stopAudio();return;}
++  }
++  if(files[1]!=null)files[1].stopAudio();
++  notifyState("saving","正在封装视频");drain();
++ }
++ private void drain(){
++  for(SurfaceEncoder352 e:codes)if(e!=null){
++   if(!view.released)view.queueEvent(()->{e.releaseWindow();e.finish(null);});
++   else e.finish(null);
++   new Handler(Looper.getMainLooper()).postDelayed(()->e.finish(null),1800);
++  }
++  synchronized(this){if(pending==0)finish();}
++ }
++ private void closed(MovieFile352 file,String error){
++  boolean abort;
++  synchronized(this){
++   if(error!=null&&issue==null)issue=error;
++   pending--;abort=!stopping;
++   if(stopping&&pending==0&&initialized)finish();
++  }
++  if(abort)stop(error==null?"编码器提前关闭":error);
++ }
++ void extract(File src,String prefix){
++  MediaMetadataRetriever r=new MediaMetadataRetriever();
++  try{
++   r.setDataSource(src.getPath());
++   for(int i=0;i<marks.length();i++){
++    Bitmap b=r.getFrameAtTime(marks.getLong(i),MediaMetadataRetriever.OPTION_CLOSEST);
++    if(b==null)throw new IOException("缺少可提取帧");
++    File path=new File(dir,prefix+i+".jpg"),tmp=new File(path+".pending");
++    try(FileOutputStream f=new FileOutputStream(tmp)){
++     if(!b.compress(Bitmap.CompressFormat.JPEG,100,f))throw new IOException("截帧失败");
++    }finally{b.recycle();}
++    if(!tmp.renameTo(path))throw new IOException("截帧写入失败");
++   }
++  }catch(Exception x){issue="截帧未完成 · "+x;}
++  finally{try{r.release();}catch(Exception ignored){}}
++ }
++ private void finish(){
++  if(finished)return;finished=true;
++  new Thread(()->{
++   JSONArray tracks=new JSONArray();
++   try{
++    for(int i=0;i<files.length;i++){
++     MovieFile352 f=files[i];
++     if(f==null||!f.file.isFile())continue;
++     tracks.put(f.report());
++     if(marks.length()>0)extract(f.file,i==0?"source":"still");
++    }
++    JSONArray optics;
++    synchronized(lensLog){optics=new JSONArray(lensLog.toString());}
++    if(tracks.length()==2){
++     JSONObject a=tracks.getJSONObject(0),b=tracks.getJSONObject(1);
++     if(issue==null&&(a.getInt("frames")!=framesSent||b.getInt("frames")!=framesSent||Math.abs(a.getLong("lastUs")-b.getLong("lastUs"))>1000000L/fps))issue="已保留视频 · 两路帧数或时长不匹配，请核对";
++     if(issue==null&&(a.optLong("intervalsOver1p5")>0||b.optLong("intervalsOver1p5")>0))issue="已保存视频 · 存在长帧间隔，详情见录像记录";
++    }
++    if(tracks.length()>0)save("movie.json",LightCamera.obj("id",uuid,"clock",clock,"arrivalDelayNs",arrivalDelayNs,"skippedByRate",skippedByRate,"submittedPairs",framesSent,"inputLongIntervals",longIntervals,"opticalChanges",optics,"firstNs",Long.toString(first),"lastNs",Long.toString(last),"request",spec,"marksUs",marks,"tracks",tracks,"issue",issue));
++    else{new File(dir,"request.json").delete();dir.delete();}
++   }catch(Exception e){issue="记录保存失败 · "+e;}
++   if(view.movie352==this)view.movie352=null;
++   owner.bg.post(()->{
++    if(!view.released&&lane.r.active()&&lane.session!=null)try{lane.update();}catch(Exception e){owner.note(epoch,"warn","请重连镜头");}
++    notifyState("idle",issue!=null?issue:tracks.length()==2?"已保存两路文件 · 录像记录中可导出":"未保存完整片段");
++   });
++  },"GY-save-movie").start();
++ }
++}
+--- beta4/java/SurfaceEncoder352.java
++++ beta5/java/SurfaceEncoder352.java
+@@ -0,0 +1,93 @@
++package studio.lut.printlab;
++import android.media.*;
++import android.opengl.*;
++import android.view.Surface;
++import java.nio.ByteBuffer;
++import java.io.IOException;
++import static android.opengl.EGL14.*;
++
++/** GL thread owns the EGL window. Encoded bytes are consumed on a separate thread. */
++final class SurfaceEncoder352 {
++ interface Output {
++  void format(MediaFormat f)throws Exception;
++  void sample(ByteBuffer b,MediaCodec.BufferInfo meta)throws Exception;
++  void end(String error);
++ }
++ final int width,height,fps;
++ private final MediaCodec codec;
++ private final Surface input;
++ private final Output out;
++ private EGLDisplay display;
++ private EGLSurface window;
++ private volatile boolean stop;
++ private volatile String error;
++ private long first,last,submitted;
++ SurfaceEncoder352(VideoMatrix352.Encoder e,int w,int h,int rate,int bps,Output o)throws IOException{
++  if(!e.accepts(w,h,rate)||!e.video.getBitrateRange().contains(bps))throw new IOException("编码器不接受当前尺寸、帧率或码率");
++  width=w;height=h;fps=rate;out=o;
++  MediaFormat fmt=MediaFormat.createVideoFormat(e.mime,w,h);
++  fmt.setInteger(MediaFormat.KEY_COLOR_FORMAT,MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface);
++  fmt.setInteger(MediaFormat.KEY_FRAME_RATE,rate);fmt.setInteger(MediaFormat.KEY_BIT_RATE,bps);
++  fmt.setInteger(MediaFormat.KEY_I_FRAME_INTERVAL,1);
++  fmt.setInteger(MediaFormat.KEY_COLOR_STANDARD,MediaFormat.COLOR_STANDARD_BT709);
++  fmt.setInteger(MediaFormat.KEY_COLOR_RANGE,MediaFormat.COLOR_RANGE_LIMITED);
++  fmt.setInteger(MediaFormat.KEY_COLOR_TRANSFER,MediaFormat.COLOR_TRANSFER_SDR_VIDEO);
++  if(android.os.Build.VERSION.SDK_INT>=29)fmt.setInteger(MediaFormat.KEY_MAX_B_FRAMES,0);
++  codec=MediaCodec.createByCodecName(e.info.getName());Surface s=null;
++  try{codec.configure(fmt,null,null,MediaCodec.CONFIGURE_FLAG_ENCODE);input=s=codec.createInputSurface();codec.start();}
++  catch(RuntimeException fail){if(s!=null)s.release();codec.release();throw fail;}
++  new Thread(this::drain,"GY-drain").start();
++ }
++ private void drain(){
++  long deadline=0,limit=0;
++  try{
++   MediaCodec.BufferInfo m=new MediaCodec.BufferInfo();
++   while(true){
++    if(stop&&limit==0){
++     codec.signalEndOfInputStream();
++     long now=System.nanoTime();deadline=now+5000000000L;limit=now+30000000000L;
++    }
++    if(limit>0&&System.nanoTime()>Math.min(deadline,limit))throw new IOException("编码结束超时");
++    int k=codec.dequeueOutputBuffer(m,20000);
++    if(k==MediaCodec.INFO_OUTPUT_FORMAT_CHANGED)out.format(codec.getOutputFormat());
++    if(k<0)continue;
++    if(limit>0)deadline=System.nanoTime()+5000000000L;
++    try{
++     if(m.size>0&&(m.flags&MediaCodec.BUFFER_FLAG_CODEC_CONFIG)==0){
++      ByteBuffer data=codec.getOutputBuffer(k);if(data==null)throw new IOException("视频帧为空");
++      data.position(m.offset);data.limit(m.offset+m.size);out.sample(data,m);
++     }
++     if((m.flags&MediaCodec.BUFFER_FLAG_END_OF_STREAM)!=0)break;
++    }finally{codec.releaseOutputBuffer(k,false);}
++   }
++  }catch(Exception e){error="编码异常 · "+e;}
++  finally{
++   stop=true;try{codec.stop();}catch(RuntimeException ignored){}
++   try{codec.release();}catch(RuntimeException ignored){}
++   input.release();out.end(error);
++  }
++ }
++ boolean frame(long stamp,Runnable draw){
++  if(stop)throw new IllegalStateException(error==null?"编码器已停止":error);
++  if(stamp<=last)return false;
++  if(first==0)first=stamp;
++  if(stamp-first+500000L<submitted*1000000000L/fps)return false;
++  EGLDisplay d=eglGetCurrentDisplay();EGLContext c=eglGetCurrentContext();
++  EGLSurface prior=eglGetCurrentSurface(EGL_DRAW),read=eglGetCurrentSurface(EGL_READ);
++  if(window==null){
++   int[] id=new int[1],num=new int[1];EGLConfig[] cfg=new EGLConfig[1];
++   if(!eglQueryContext(d,c,EGL_CONFIG_ID,id,0)||!eglChooseConfig(d,new int[]{EGL_CONFIG_ID,id[0],EGL_NONE},0,cfg,0,1,num,0)||num[0]<1)throw new IllegalStateException("GL 配置不可用");
++   window=eglCreateWindowSurface(d,cfg[0],input,new int[]{EGL_NONE},0);display=d;
++  }
++  if(window==null||window.equals(EGL_NO_SURFACE)||!eglMakeCurrent(d,window,window,c))throw new IllegalStateException("不能绑定编码窗口");
++  try{
++   GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER,0);GLES20.glViewport(0,0,width,height);
++   GLES20.glClearColor(0,0,0,1);GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT);
++   draw.run();
++   if(!EGLExt.eglPresentationTimeANDROID(d,window,stamp)||!eglSwapBuffers(d,window))throw new IllegalStateException("提交视频帧失败");
++   last=stamp;submitted++;return true;
++  }finally{if(!eglMakeCurrent(d,prior,read,c))throw new IllegalStateException("取景窗口恢复失败");}
++ }
++ void finish(String why){if(why!=null)error=why;stop=true;}
++ void releaseWindow(){if(window!=null&&!window.equals(EGL_NO_SURFACE))eglDestroySurface(display,window);window=null;}
++}
+--- beta4/java/VideoMatrix352.java
++++ beta5/java/VideoMatrix352.java
+@@ -0,0 +1,72 @@
++package studio.lut.printlab;
++import android.media.*;
++import android.hardware.camera2.*;
++import android.hardware.camera2.params.*;
++import android.graphics.SurfaceTexture;
++import android.os.Build;
++import android.util.*;
++import java.util.*;
++import org.json.*;
++
++/** The capability table is a set of candidates, never a claim of simultaneous support. */
++final class VideoMatrix352 {
++ static final class Encoder {
++  final MediaCodecInfo info;
++  final String mime;
++  final MediaCodecInfo.VideoCapabilities video;
++  final int instances;
++  Encoder(MediaCodecInfo i,String type,MediaCodecInfo.CodecCapabilities c){
++   info=i;mime=type;video=c.getVideoCapabilities();instances=c.getMaxSupportedInstances();
++  }
++  boolean accepts(int w,int h,int fps){
++   try{return fps>0&&video.areSizeAndRateSupported(w,h,fps);}catch(IllegalArgumentException bad){return false;}
++  }
++ }
++ static List<Encoder> list(){
++  ArrayList<Encoder> a=new ArrayList<>();
++  for(MediaCodecInfo i:new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos()){
++   if(!i.isEncoder()||Build.VERSION.SDK_INT>=29&&i.isAlias())continue;
++   for(String type:i.getSupportedTypes())if(type.equals("video/avc")||type.equals("video/hevc")){
++    try{
++     MediaCodecInfo.CodecCapabilities c=i.getCapabilitiesForType(type);
++     for(int f:c.colorFormats)if(f==MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface){a.add(new Encoder(i,type,c));break;}
++    }catch(RuntimeException ignored){}
++   }
++  }
++  return a;
++ }
++ static JSONArray rates(Range<Integer>[] ranges)throws JSONException{
++  JSONArray a=new JSONArray();
++  if(ranges!=null)for(Range<Integer> r:ranges)a.put(new JSONArray().put(r.getLower()).put(r.getUpper()));
++  return a;
++ }
++ static JSONObject read(CameraCharacteristics c,Size current)throws JSONException{
++  StreamConfigurationMap map=c.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP);
++  Range<Integer>[] ranges=c.get(CameraCharacteristics.CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES);
++  JSONArray codecs=new JSONArray(),standard=new JSONArray(),fast=new JSONArray(),warnings=new JSONArray();
++  List<Encoder> es=list();
++  for(Encoder e:es)codecs.put(new JSONObject().put("name",e.info.getName()).put("mime",e.mime).put("instances",e.instances)
++    .put("minBps",e.video.getBitrateRange().getLower()).put("maxBps",e.video.getBitrateRange().getUpper())
++    .put("hardware",Build.VERSION.SDK_INT>=29?e.info.isHardwareAccelerated():JSONObject.NULL));
++  Size[] sizes=map.getOutputSizes(SurfaceTexture.class);
++  if(sizes!=null)for(Size s:sizes){
++   long ns=0;
++   try{ns=map.getOutputMinFrameDuration(SurfaceTexture.class,s);}catch(RuntimeException ex){warnings.put(s+" 未报告最小帧间隔");}
++   JSONArray matches=new JSONArray();
++   if(ranges!=null)for(int i=0;i<ranges.length;i++){
++    int fps=ranges[i].getUpper();
++    if(ns>0&&fps*ns>1001000000L)continue;
++    for(int j=0;j<es.size();j++){
++     Encoder e=es.get(j);
++     boolean a=e.accepts(s.getWidth(),s.getHeight(),fps),b=e.accepts(s.getHeight(),s.getWidth(),fps);
++     if(a||b)matches.put(new JSONArray().put(i).put(j).put(a).put(b));
++    }
++   }
++   standard.put(new JSONObject().put("size",s.toString()).put("minFrameNs",ns).put("matches",matches));
++  }
++  try{Size[] fastSizes=map.getHighSpeedVideoSizes();
++   if(fastSizes!=null)for(Size s:fastSizes)fast.put(new JSONObject().put("size",s.toString()).put("rates",rates(map.getHighSpeedVideoFpsRangesFor(s))));
++  }catch(RuntimeException x){warnings.put("高速会话未报告");}
++  return new JSONObject().put("active",current.toString()).put("codecs",codecs).put("rates",rates(ranges)).put("standard",standard).put("highSpeed",fast).put("warnings",warnings);
++ }
++}
+--- beta4/pin351.sh
++++ beta5/pin351.sh
+@@ -1,5 +1,5 @@
+ set -eu
+-export APK=build/Guangyu-3.4.8-beta.4.apk
++export APK=build/Guangyu-3.4.8-beta.5.apk
+ D="${GUANGYU_KEY_DIR:-../.guangyu-signing}"
+ t=$(mktemp build/recheck-XXXXXX.apk)
+ trap 'rm -f "$t"' EXIT
+@@ -9,7 +9,7 @@
+ python verify348beta.py ../inputs/*apk "$APK" >tests/348/isolation.log
+ python - <<'PY'
+ import zipfile,subprocess,os,re
+-paths=['build/Guangyu-3.4.8-beta.3.apk',os.environ['APK']]
++paths=['build/Guangyu-3.4.8-beta.4.apk',os.environ['APK']]
+ def query(p):
+  def cmd(c,*a):return subprocess.check_output([os.environ['BUILD_TOOLS']+'/'+c,*a,p],text=True)
+  badge=cmd('aapt','dump','badging').splitlines()[0]
+@@ -19,7 +19,7 @@
+ a,b=map(query,paths)
+ assert a[:2]==b[:2] and b[2]>a[2]
+ with zipfile.ZipFile(paths[0]) as z,zipfile.ZipFile(paths[1]) as n:
+- assert set(n.namelist())-set(z.namelist())=={'lib/x86_64/libonnxruntime.so','lib/x86_64/libonnxruntime4j_jni.so'} and set(z.namelist())<=set(n.namelist())
++ assert set(n.namelist())==set(z.namelist())
+  import zipfile
+  with zipfile.ZipFile('native/onnxruntime-android-1.22.0.aar') as aar:
+   for k in ['lib/x86_64/libonnxruntime.so','lib/x86_64/libonnxruntime4j_jni.so']:
+--- beta4/verify348beta.py
++++ beta5/verify348beta.py
+@@ -16,7 +16,7 @@
+  print(package,sorted(providers),sorted(perms))
+  return package,providers,perms
+ a,b,c=props(old);d,e,f=props(apk)
+-assert a=='studio.lut.testlab323' and d=='studio.lut.guangyu.beta' and b.isdisjoint(e) and c==f
++assert a=='studio.lut.testlab323' and d=='studio.lut.guangyu.beta' and b.isdisjoint(e) and f==c|{'android.permission.RECORD_AUDIO'}
+ cert='e8115dbb3e5b101028dd09683cdee13d8817dcf1767d5ca92a11937dce6f02cf'
+ for api in [28,29,30,31,32,33,34,35,36]:
+  v=run('apksigner','verify','--verbose','--print-certs','--min-sdk-version',api,'--max-sdk-version',api,apk)
+--- beta4/verify348host.py
++++ beta5/verify348host.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ import hashlib,json,sys,platform,zipfile
+ d=Path('tests/348')
+-p=Path('build/Guangyu-3.4.8-beta.4.apk')
++p=Path('build/Guangyu-3.4.8-beta.5.apk')
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+ def read(name):return (d/name).read_text()
+ def result(s):return next(x for x in read(s).splitlines() if x.startswith('RESULT '))
+@@ -26,6 +26,6 @@
+  assert token in read(fn+'.log'),fn
+ sources=[Path(n) for n in 'assets/index.html assemble.py AndroidManifest.xml build.sh browser/prepare.py studio35.js verify348.sh verify348beta.py camera344.js camera350.js camera351.js java/CameraMath351.java java/PreviewTiming351.java camera349.js camera348.css camera348.js glass345.js compose347.js session347.js tools347.js nodes69.js light47.js java/LightPreview.java java/LightCamera.java java/MainActivity.java'.split()]
+ aux=[d/n for n in 'before/export347.log baseline.log package.log isolation.log reuse.log adb.log signature-gate.log original-cert.txt status build.log input-audit.log tracking.csv reference/stages.txt'.split()]
+-record=dict(version='3.4.8-beta.4',package='studio.lut.guangyu.beta',date='2026-12-29',host=platform.platform(),candidate=sha(p),tests=len(items),sensor='NOT_RUN',xiaomi14Ultra='NOT_RUN',release='SIGNED_TEST_ONLY',upgrade='BETA3_TO_4_NOT_RUN',installation='SEE_AVD_LOGS',signing='NEW_BETA_V3_VERIFIED',stage1='NOT_ACCEPTED',laterStages='NOT_STARTED',hashes={str(f):sha(f) for f in sources+logs+aux})
++record=dict(version='3.4.8-beta.5',package='studio.lut.guangyu.beta',date='2026-12-29',host=platform.platform(),candidate=sha(p),tests=len(items),sensor='NOT_RUN',xiaomi14Ultra='NOT_RUN',release='SIGNED_TEST_ONLY',upgrade='BETA4_TO_5_NOT_RUN',installation='SEE_AVD_LOGS',signing='NEW_BETA_V3_VERIFIED',stage1='NOT_ACCEPTED',laterStages='NOT_STARTED',hashes={str(f):sha(f) for f in sources+logs+aux})
+ (d/'host-evidence.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n')
+ print('PASS',len(items),'host test groups only. Independent beta signed. Physical tests outstanding.',result('check75export.log'))
+--- beta4/verify351.py
++++ beta5/verify351.py
+@@ -2,7 +2,7 @@
+ from hashlib import sha256
+ import csv,re,json,zipfile,os,ast
+ base=Path("tests/348");d=Path('tests/350'); ref=base/'reference'
+-apk=Path('build/Guangyu-3.4.8-beta.4.apk')
++apk=Path('build/Guangyu-3.4.8-beta.5.apk')
+ sha=lambda f:sha256(Path(f).read_bytes()).hexdigest()
+ master=Path('tests/351/master.txt')
+ assert sha(master)=='837898302579fa7020e6354ee6f6d42ba53f8a7a999567c752d87579434dc04a'
+@@ -37,7 +37,7 @@
+ 6:('camera344.js hardware · camera350.js tune350, hardware350 · java/LightCamera.java options','profinal switch-final 348/check348details','手动 ISO、快门与抗频闪请求，未测实际曝光'),
+ 7:('camera344.js hardware, creative, schedule · java/LightCamera.java options','348/check348details 348/check348pixels.js 351/pro-final 351/math','色温和色偏绑定、RGB8 回归，已接入单点灰卡流程，未在真机实测校准'),
+ 8:('camera350.js assists350 · java/LightPreview.java draw · tools347.js diagnosticTools347','profinal 348/check348gl 348/test345.sh','开关状态、主机 EGL 警示颜色和计数，无手机传感器'),
+-9:('camera344.js fire, send · compose347.js saved347','p0final 348/check348recovery','只做静态快门，动态门禁未通过'),
++9:('camera344.js fire, send · compose347.js saved347','p0final 348/check348recovery','静态快门回归，动态采集分项见 tests/352'),
+ 10:('session347.js plan347, restore347, stop347 · camera344.js remember, choose','state switch-final 348/check348recovery','前后切镜记忆、暂停、重启事件和会话过期'),
+ 11:('camera350.js pins350, post350, stamp350 · camera344.js fillCards','profinal after','主机双帧回调间隔，仅作记录，无法评估真机触感与交互延迟'),
+ 12:('compose347.js compose347, return347 · java/LightCamera.java Group.persist','348/large 348/largeMeter editor 348/check75export','大图合成与回读，存储耗尽、原厂同场景待实测'),
+@@ -63,7 +63,7 @@
+   code='T' if 'T%02d：'%n in v or n==17 and 1672<=j<=1676 else 'C'
+   add('%s%02d-L%d'%(code,n,j),v,[n])
+ for j in range(1479,1581):
+- if lines[j-1].strip():add('G4-L'+str(j),lines[j-1],[],'DEFERRED_STAGE1')
++ if lines[j-1].strip():add('G4-L'+str(j),lines[j-1],[],'G4_PARTIAL_SEE_TESTS352')
+ def readcsv(f):
+  with f.open(encoding='utf-8-sig') as fp:return list(csv.reader(fp))[1:]
+ for j,x in enumerate(readcsv(base/'tracking.csv')):add(x[0],' | '.join(x[:7]),req[j])
+@@ -76,4 +76,4 @@
+  csv.writer(f).writerows([['ID','要求或输入与预期','关联','相关源码','主机覆盖及限制','测试记录','本地范围','小米14 Ultra'],*rows])
+ files=[apk,master,d/'trace.csv',d/'master.tsv',base/'host-evidence.json',*d.glob('*.log'),*Path('tests/frames').glob('check*.signed.log'),*d.glob('*.png'),*Path('.').glob('check350*.py'),*Path('java').glob('Light*.java'),Path('camera350.js'),Path('camera351.js'),Path('verify351.py'),Path('tests/pending/web-workbench.txt')]
+ (d/'frozen.sha256').write_text(''.join(sha(p)+'  '+str(p)+'\n' for p in files))
+-print('Verified archive and host logs, trace rows:',len(rows),'device NOT_RUN; stage 1 OPEN; G4 & browser not started')
++print('Verified archive and host logs, trace rows:',len(rows),'device NOT_RUN; stage 1 OPEN; G4 software partial, browser upgrade not started')

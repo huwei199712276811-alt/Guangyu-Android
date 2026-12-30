@@ -1,0 +1,3 @@
+Baseline files changed: 23 ['AndroidManifest.xml', 'README.md', 'assets/index.html', 'assets/lens74.js', 'build.sh', 'check-lens-migration.js', 'check74.py', 'check75project.py', 'check76live.py', 'check76pins.py', 'crop66.js', 'feature72.js', 'java/CropProvider.java', 'java/CutoutBridge.java', 'java/LensBoard.java', 'java/LensFlow.java', 'java/MainActivity.java', 'java/NodePolicy.java', 'java/NodeSession.java', 'java/WebNode.java', 'materials71.js', 'nodes69.js', 'tests/Policy74.java']
+Identical clean build payload: 44 entries
+Packaged assets match: 35 Unchanged: 33

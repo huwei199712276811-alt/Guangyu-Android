@@ -1,0 +1,55 @@
+
+--------- beginning of main
+E/crash_dump64( 1811): failed to get the guest state header for thread 1614: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1617: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1618: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1619: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1620: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1621: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1622: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1623: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1624: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1625: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1629: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1630: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1632: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1634: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1641: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1643: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1645: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1646: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1653: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1673: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1674: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1710: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1724: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1725: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1727: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1728: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1730: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1731: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1737: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1738: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1749: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1756: Bad address
+E/crash_dump64( 1811): failed to get the guest state header for thread 1757: Bad address
+E/system_server( 1258): libdebuggerd_client: failed to read status response from tombstoned: timeout reached?
+--------- beginning of system
+W/ActivityManager( 1258): Dumping Java threads failed, initiating native stack dump.
+I/crash_dump64( 1811): obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+I/tombstoned(  207): received crash request for pid 1258
+E/tombstoned(  207): failed to get crash output for type kDebuggerdNativeBacktrace
+E/libc    ( 1811): failed to read response to DumpRequest packet: No message of desired type
+I/crash_dump64( 1811): performing dump of process 1258 (target tid = 1258)
+--------- beginning of kernel
+W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+D/StatsPullAtomService( 1258): ENABLE_MOBILE_DATA_STATS_AGGREGATED_PULLER = true
+I/system_server( 1258): libdebuggerd_client: started dumping process 1258
+I/tombstoned(  207): registered intercept for pid 1258 and type kDebuggerdNativeBacktrace
+I/libc    ( 1258): Requested dump for pid 1258 (system_server)
+W/Looper  ( 1258): Slow dispatch took 59638ms android.bg h=android.os.Handler c=com.android.server.stats.pull.StatsPullA
+D/CountryDetector( 1258): Using custom country detector class: com.android.server.location.ComprehensiveCountryDetector
+E/CountryDetector( 1258): Could not instantiate the custom country detector class
+D/CountryDetector( 1258): Using default country detector
+I/logd    (    0): logdr: UID=2000 GID=2000 PID=1822 n tail=50 logMask=99 pid=0 start=0ns deadline=0ns
+ 00:40:36 up 12 min,  0 users,  load average: 10.76, 6.56, 3.11

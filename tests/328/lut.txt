@@ -1,0 +1,2 @@
+[[1, 1.8066112940305047e-05, 1], [2, 3.613222588061009e-05, 1], [3, 9.033056470152523e-06, 1], [4, 1.3549584705228784e-05, 1]]
+WebGL2 vs CPU normal LUTs with masks, 1-4 layers, mixed interpolation modes PASS

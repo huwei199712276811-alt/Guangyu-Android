@@ -1,0 +1,574 @@
+{
+  "assets": {
+    "01_研发指令/光屿调色-液态玻璃UI全量实施方案.txt": {
+      "bytes": 19281,
+      "sha256": "5a3abf321e700ff4c207ee8e37609f438380f7dd0b4f5f6a528646838157ac63"
+    },
+    "02_交互设计/光屿调色-全量UI交互图标设计目录.html": {
+      "bytes": 2126510,
+      "sha256": "eb0e5576c4f2bd98dbf1276461412e17816ff4bf25835306410441b01bb64f6e"
+    },
+    "03_参考效果图/光屿调色-统一UI整体概念效果图.png": {
+      "bytes": 2194247,
+      "sha256": "d82e84f7d2ac3dbcf6a268581c8685b13702491ff0c2994bb01e5d707e52f665"
+    },
+    "03_参考效果图/光屿调色-人像精修28项液态玻璃图标.png": {
+      "bytes": 1304942,
+      "sha256": "bf92894685e799b5a877fa9fd077f885dc1405fc7444eb5a6f2c965e35c5908e"
+    },
+    "04_图标与映射/光屿调色-UI控件映射.csv": {
+      "bytes": 82912,
+      "sha256": "f6333919484b16a1a5bd5fc52dfe0b365c7275051cc762e7c947d6c4bb75b159"
+    },
+    "04_图标与映射/人像精修28项图标图板.svg": {
+      "bytes": 18650,
+      "sha256": "6aff4ac6227885cc05ac1b27736140b486c2ef6d5836b3420f74106bce12b06e"
+    },
+    "04_图标与映射/svg/add.svg": {
+      "bytes": 195,
+      "sha256": "bb616235d63f6fb3f36a5fe68097a2eb5f7a8764cdb15804aef453fa63db6ad4"
+    },
+    "04_图标与映射/svg/aperture.svg": {
+      "bytes": 251,
+      "sha256": "658b84b9af5eba6584c805f3e94cad90fe0ba4f9f8672a30b315ec9b60e5c59b"
+    },
+    "04_图标与映射/svg/arrow.svg": {
+      "bytes": 200,
+      "sha256": "b5a62a7ad6d2d8895fff89516c577b883670ed3795d935bd8d24d4af036ae725"
+    },
+    "04_图标与映射/svg/black.svg": {
+      "bytes": 230,
+      "sha256": "b9abd5bf208662f74f8f5208b8f452d4d3f67d06ac2b5a5d67b381980a593115"
+    },
+    "04_图标与映射/svg/brush.svg": {
+      "bytes": 234,
+      "sha256": "e5f5e65dcad439eced0e2ee76333061897104f7b065b53ffa8d9e542177b38da"
+    },
+    "04_图标与映射/svg/camera.svg": {
+      "bytes": 237,
+      "sha256": "1aa04e7df36650eba05c4f379a929ab19eeaa19e0752fac1dfba6eda1819186d"
+    },
+    "04_图标与映射/svg/chart.svg": {
+      "bytes": 210,
+      "sha256": "3fe77b30948c137b2b3830cedc3c57aad29aee0367842bf521291df6a271b0cc"
+    },
+    "04_图标与映射/svg/check.svg": {
+      "bytes": 193,
+      "sha256": "d60ec48c109489b8b1559c86ee36023a53cff39bc315e0ec28468bf93102de57"
+    },
+    "04_图标与映射/svg/chevron.svg": {
+      "bytes": 191,
+      "sha256": "60a14070d4243deca82147fc584d863f62afdb01b56e9105cf069bc042423124"
+    },
+    "04_图标与映射/svg/circle.svg": {
+      "bytes": 215,
+      "sha256": "532f30fb5e48356f9e8e88353c2bbf3dbdc246e044deafb69d1c706d4ccc14c0"
+    },
+    "04_图标与映射/svg/close.svg": {
+      "bytes": 199,
+      "sha256": "52948580bcb38bb6152c4a5d7462423e0310bd0e85f743bd1990590bf653cb0c"
+    },
+    "04_图标与映射/svg/clothes.svg": {
+      "bytes": 221,
+      "sha256": "665daf91daa7372c7ad613883e279b6d6d9c7192238fef7c2b80a3eca013d6e6"
+    },
+    "04_图标与映射/svg/color.svg": {
+      "bytes": 288,
+      "sha256": "57278d058f83cdd259c942cd3d2a8f1f20b199db25be048dbe824d3ef058a7b7"
+    },
+    "04_图标与映射/svg/copy.svg": {
+      "bytes": 206,
+      "sha256": "c2196d2daf1f3e9402b3b40cbf645ec7dc6ee1e8aed8ee06ae1962d27ae4f7d4"
+    },
+    "04_图标与映射/svg/crop.svg": {
+      "bytes": 199,
+      "sha256": "ec2c80006b9ffebc07cb88b634f294dce19f317ed4f1734fb0e881a218103383"
+    },
+    "04_图标与映射/svg/cube.svg": {
+      "bytes": 225,
+      "sha256": "cd61e231ac836ced1270e1afce6bcd4a98bb8650a8fddc10a6beae9178c9365b"
+    },
+    "04_图标与映射/svg/curve.svg": {
+      "bytes": 210,
+      "sha256": "08b2630d0b89497ba7162e698f7d8645df3106a4dd3e0455f12615735711c146"
+    },
+    "04_图标与映射/svg/depth.svg": {
+      "bytes": 210,
+      "sha256": "54b3e3b791d6a771cd0ff39ed81ae8e4c5eb64a95cdb5702d287025dea4e4013"
+    },
+    "04_图标与映射/svg/down.svg": {
+      "bytes": 191,
+      "sha256": "a6b77fd3c908c145f17803cd39daec4a167ae625a140c8aa6ab8f18719d3c695"
+    },
+    "04_图标与映射/svg/down61.svg": {
+      "bytes": 191,
+      "sha256": "a6b77fd3c908c145f17803cd39daec4a167ae625a140c8aa6ab8f18719d3c695"
+    },
+    "04_图标与映射/svg/download.svg": {
+      "bytes": 213,
+      "sha256": "51121104f57a23633e906f9a57e9b53060c5ce7ef3c74641900a463152085d75"
+    },
+    "04_图标与映射/svg/dual.svg": {
+      "bytes": 220,
+      "sha256": "62818ad1360f126e90a6d9400268fb2da6f9d8d18dbd6f9f1d658465ddf4b272"
+    },
+    "04_图标与映射/svg/ellipse.svg": {
+      "bytes": 214,
+      "sha256": "35443327da8c97fba01f64bee4be47a1948ebdf40668f5d5d2557954858fb637"
+    },
+    "04_图标与映射/svg/eraser.svg": {
+      "bytes": 219,
+      "sha256": "6c56ddc5dffeeda55aafaf4cc6a57bd51bd8db346389b33e10462ae3a740486d"
+    },
+    "04_图标与映射/svg/expand.svg": {
+      "bytes": 216,
+      "sha256": "ed682d836a5f1fdd4ce3f8ff3288c89917fca93857669e1ab9b3cf9641cf4a1d"
+    },
+    "04_图标与映射/svg/export.svg": {
+      "bytes": 229,
+      "sha256": "5246131c65dc2eaad2d0cf127e314912ba194cd79e90bcae47b7d1e4d7363e8a"
+    },
+    "04_图标与映射/svg/eye.svg": {
+      "bytes": 241,
+      "sha256": "7f30c86001142ae007efff833449d6782419e636ba16d36d46e925aeeb3de343"
+    },
+    "04_图标与映射/svg/eyeoff.svg": {
+      "bytes": 238,
+      "sha256": "c0d66fc85ad0f4a00d503e61d69614deaa18467449380dbcfef19e0e9ad59586"
+    },
+    "04_图标与映射/svg/face_下巴.svg": {
+      "bytes": 282,
+      "sha256": "6aed39e0a920c5ce68e18f304d43fbc84048b25e80848cae910c04823d750fab"
+    },
+    "04_图标与映射/svg/face_下巴宽.svg": {
+      "bytes": 281,
+      "sha256": "ac3a2006c463fc381f56652a3db4acc1d287cf27142f7c231aa4ed8d1c8a0e2d"
+    },
+    "04_图标与映射/svg/face_下颌.svg": {
+      "bytes": 310,
+      "sha256": "1f0512ebe456ecd0c4fd9e8b807c5b1d996c5975e8f03dde9c0f8f0e1ebb8729"
+    },
+    "04_图标与映射/svg/face_冷暖.svg": {
+      "bytes": 280,
+      "sha256": "31a5e96ead2c26dd4cb7f7578dda3f1072371d9329b73d44a861cbf8d0ccef8a"
+    },
+    "04_图标与映射/svg/face_匀肤.svg": {
+      "bytes": 314,
+      "sha256": "81d5284d4946d175d8c30a510fcbaab38258fe62166fac1fcf650626ce4651d9"
+    },
+    "04_图标与映射/svg/face_去红.svg": {
+      "bytes": 285,
+      "sha256": "d43d28a3ceecd0e1bf2d459f57f93aea03b58eb2bdf26c29875f21505ff5ad7d"
+    },
+    "04_图标与映射/svg/face_去黄.svg": {
+      "bytes": 294,
+      "sha256": "cdc736a843a469f6382000c8a6fa9d2a4182499e10e6cdf7793c15d7e4455e4b"
+    },
+    "04_图标与映射/svg/face_唇厚.svg": {
+      "bytes": 230,
+      "sha256": "8ab9a8184042460b282a1b6e4978ce5877e98afbf0aec56128a00fa76ad8aca7"
+    },
+    "04_图标与映射/svg/face_嘴宽.svg": {
+      "bytes": 237,
+      "sha256": "7964257cd117917b74f6457fb83c372354e18de2b75bd7a866ae4b6d63066049"
+    },
+    "04_图标与映射/svg/face_嘴角.svg": {
+      "bytes": 236,
+      "sha256": "c7f5dc1c7b41150f9081d04c5ac9d7de74e41fcdc537872a6e4435548812f0d8"
+    },
+    "04_图标与映射/svg/face_太阳穴.svg": {
+      "bytes": 305,
+      "sha256": "287b6a7def692bc1d424f54ac63ba902d74d525224f97feed752733df8b4cb4e"
+    },
+    "04_图标与映射/svg/face_提亮.svg": {
+      "bytes": 309,
+      "sha256": "f66045d354e05a3df74867b5b58b11830932abb56c655d05cb486f8f3ceae1e5"
+    },
+    "04_图标与映射/svg/face_瘦脸.svg": {
+      "bytes": 289,
+      "sha256": "b5072006f530a0189918a5595591a6609e8591d0ef182832266b2a52a01b04c0"
+    },
+    "04_图标与映射/svg/face_眉高.svg": {
+      "bytes": 223,
+      "sha256": "839b2325cd47c4816847087bb39d85970e31ac20dcf91ee770c580b92fd8313d"
+    },
+    "04_图标与映射/svg/face_眼尾.svg": {
+      "bytes": 206,
+      "sha256": "b8612cca146a3387ff1a47f8fbd6bb8a062c9497649d49193d6c0bf86aaf9d02"
+    },
+    "04_图标与映射/svg/face_眼睛.svg": {
+      "bytes": 239,
+      "sha256": "ca71f6718a4b31e64c7de58c101f96c1093b4ac250147e73513b7298b15ae4f8"
+    },
+    "04_图标与映射/svg/face_眼距.svg": {
+      "bytes": 254,
+      "sha256": "5a009428dab42b3da01fb67d4ac6214ee4f26e07d98e42e364640bd934a09b8e"
+    },
+    "04_图标与映射/svg/face_眼高.svg": {
+      "bytes": 223,
+      "sha256": "982cb598af50a5decd4312b70ad3ed74dba739f78d81f1e387de1c6a167732b3"
+    },
+    "04_图标与映射/svg/face_红润.svg": {
+      "bytes": 315,
+      "sha256": "bd6a655a04d828c48d60dad0e9fa9783d264dabc8375170634c6488bbf7e2abb"
+    },
+    "04_图标与映射/svg/face_脸宽.svg": {
+      "bytes": 290,
+      "sha256": "d7a5de9d8a1243bbb8e83c04b2c52a9ff93173b46078dcd9a52611f3fada0f2e"
+    },
+    "04_图标与映射/svg/face_脸长.svg": {
+      "bytes": 284,
+      "sha256": "46025db294cabb7c4faa79f3f0a6191199fe6e175d99f7f8c6fc03738024ee31"
+    },
+    "04_图标与映射/svg/face_质感.svg": {
+      "bytes": 278,
+      "sha256": "32b7a4cc0e55dfd075569136daf83eeedefa84904ddbc646281e8a2d6da62801"
+    },
+    "04_图标与映射/svg/face_通透.svg": {
+      "bytes": 305,
+      "sha256": "c42eef5b7e7f00fe530377d75953db2591e1092e178679ed876c77ccf2dbaab2"
+    },
+    "04_图标与映射/svg/face_阴影.svg": {
+      "bytes": 283,
+      "sha256": "b05ec969d7e4e23a403e345b06ae42cb2a7b72b003065626c52f5c64e1c8a298"
+    },
+    "04_图标与映射/svg/face_颧骨.svg": {
+      "bytes": 317,
+      "sha256": "11b401d5779ec4f2b80810b05a6546bc599514afcafcfbb26cbed69368139c71"
+    },
+    "04_图标与映射/svg/face_饱和.svg": {
+      "bytes": 230,
+      "sha256": "da7461e81d87221f4024c6fc67bd070fdd5547b51a41346513ddb6379467596a"
+    },
+    "04_图标与映射/svg/face_鼻翼.svg": {
+      "bytes": 230,
+      "sha256": "aa85711f11bf076578fdb5db5329dfd1cca3d408a51005ab4b0891af7ab411a6"
+    },
+    "04_图标与映射/svg/face_鼻长.svg": {
+      "bytes": 213,
+      "sha256": "37b39845a0791b77c783da9722bc1e48025be2b620477a8ae1b4bfbe2a96ee74"
+    },
+    "04_图标与映射/svg/feather.svg": {
+      "bytes": 246,
+      "sha256": "9bf8cefdacff69df68e529403027ddda5ff3e7aa42cc51c4aec010ec7d3b69ea"
+    },
+    "04_图标与映射/svg/fill61.svg": {
+      "bytes": 228,
+      "sha256": "74456c6c3ca0c8e5c070de131f516153d47fab58e14042d5fc29be0dcdd51724"
+    },
+    "04_图标与映射/svg/film.svg": {
+      "bytes": 278,
+      "sha256": "4ff5a4ee5cf0c329805e2b810daddd7ecbdd8d112ca56382ddb2b5e6cf39c8c6"
+    },
+    "04_图标与映射/svg/flash.svg": {
+      "bytes": 206,
+      "sha256": "0b17abeba66992b30a3e3b6799dc67fe602e6c10511aae6ecd708c0e6708fa02"
+    },
+    "04_图标与映射/svg/flipH.svg": {
+      "bytes": 215,
+      "sha256": "2c1278dc1a765aebd6ac6f88196cad446f3015d2b3b5f82b2da605ffb837c638"
+    },
+    "04_图标与映射/svg/flipV.svg": {
+      "bytes": 214,
+      "sha256": "ee0474f019bc5a6cf5bc459835b1be706b676460a7486c4a877e09ece99f84bc"
+    },
+    "04_图标与映射/svg/focus.svg": {
+      "bytes": 247,
+      "sha256": "da92712a347e14b3b9e996d27fda778bbfeabf23574f3d283a7a7b9a44834193"
+    },
+    "04_图标与映射/svg/fold.svg": {
+      "bytes": 212,
+      "sha256": "1e10b2ded03282ff1dd7aa030b963b6485342763efca93c1d1e1a5f028ea07da"
+    },
+    "04_图标与映射/svg/folder.svg": {
+      "bytes": 229,
+      "sha256": "9be6585b6fa062d350c4ce5ec76769053006d878a3bea8de6e5e2892844143b0"
+    },
+    "04_图标与映射/svg/globe70.svg": {
+      "bytes": 264,
+      "sha256": "878d73d87dc65d45fea005cae5d60a5546e39c4d60a4c996d0f23950fb7ecfcb"
+    },
+    "04_图标与映射/svg/grain.svg": {
+      "bytes": 245,
+      "sha256": "07c621670f60ed0c3ae9b46c5d4099ec77b5d1a6860bca626a3754564d2e9114"
+    },
+    "04_图标与映射/svg/grid.svg": {
+      "bytes": 222,
+      "sha256": "78f013347ba23713b244b57e81f5644a927550f81aac009f46e27f20b9cc02e0"
+    },
+    "04_图标与映射/svg/group.svg": {
+      "bytes": 213,
+      "sha256": "4a4d643ae257e4de1c1033d30c7956e235f14308bdca5d89f55163079658e367"
+    },
+    "04_图标与映射/svg/hair.svg": {
+      "bytes": 222,
+      "sha256": "a98fcd015eedabbec24b3cff01b152711e9224c72104598d625c9d0cfb3629c6"
+    },
+    "04_图标与映射/svg/half.svg": {
+      "bytes": 238,
+      "sha256": "1d4accab41bd5ca9b91a92137d59546bab435e612937f2e530fc71f08add648d"
+    },
+    "04_图标与映射/svg/halo.svg": {
+      "bytes": 247,
+      "sha256": "22eda52846a0aee708b4b1d66a889615f23aae6406fb6363eb29f5448a729d02"
+    },
+    "04_图标与映射/svg/hist.svg": {
+      "bytes": 221,
+      "sha256": "3785a3bd684921dd6673e1693a15b8cbec2504faf7e312f75addb75c86c4192a"
+    },
+    "04_图标与映射/svg/history.svg": {
+      "bytes": 218,
+      "sha256": "7ccd88c34712c2c411be8f90901ebb8f21d95d237554e9a181e51da756b4694e"
+    },
+    "04_图标与映射/svg/home.svg": {
+      "bytes": 212,
+      "sha256": "f44fd7e757e1860f7ed8f8d1d37bcd671cc96921c07844b41f7553ddbe4c152e"
+    },
+    "04_图标与映射/svg/lasso.svg": {
+      "bytes": 231,
+      "sha256": "1a3bc16872f545ddff6f4143c830fb1a1541193b7b0a98aeee3c05835cec1f0b"
+    },
+    "04_图标与映射/svg/left.svg": {
+      "bytes": 193,
+      "sha256": "ba49077ab888fc517479356697c476561dd423b08f72273896598bd05a1de8fb"
+    },
+    "04_图标与映射/svg/lens70.svg": {
+      "bytes": 284,
+      "sha256": "524643b8e0a1981c00780a7259af684c421767dd8d49593035b3bb78683b0a7c"
+    },
+    "04_图标与映射/svg/level.svg": {
+      "bytes": 224,
+      "sha256": "0bce89c1994117c085ddaa3f6489023aab3cd4d83d9535204fd872661012be9b"
+    },
+    "04_图标与映射/svg/library70.svg": {
+      "bytes": 232,
+      "sha256": "38a0dda2351f8689d69bbe865439d4a20a29fefde4f16f8a0b5d21ea36aa0628"
+    },
+    "04_图标与映射/svg/light.svg": {
+      "bytes": 240,
+      "sha256": "5ef42f5c2099e826e8c9511e060b36aedcf6074bbff7ce5da88c6babf3501811"
+    },
+    "04_图标与映射/svg/link.svg": {
+      "bytes": 231,
+      "sha256": "acd26a49612c936bedc1aad3de62f4714460abeb5c8406fe5fcc5d784277832c"
+    },
+    "04_图标与映射/svg/lock.svg": {
+      "bytes": 225,
+      "sha256": "58d781225257b0d3de2c5d8d9aa155c7d1cee1c4d1f5f088c7ed42948a93c8a3"
+    },
+    "04_图标与映射/svg/lockFocus.svg": {
+      "bytes": 249,
+      "sha256": "dd81d191f33d87ab108c796c2c6d25f2cdcb10e06576acca9d45c092569dc2c4"
+    },
+    "04_图标与映射/svg/lr.svg": {
+      "bytes": 200,
+      "sha256": "94e28a85cc85df902050bc8e93f2bcb19e6e7c0e8875882221923c10d60a71ff"
+    },
+    "04_图标与映射/svg/mask.svg": {
+      "bytes": 267,
+      "sha256": "697a885cb9f48b4a664e451e8ca17d88945edbd0bb776a77c1e30889a1324141"
+    },
+    "04_图标与映射/svg/menu.svg": {
+      "bytes": 202,
+      "sha256": "189361e4aca42bafad8bbb35330e0fd4dd206cf35664c5c851a04b1bd703ce5c"
+    },
+    "04_图标与映射/svg/merge.svg": {
+      "bytes": 220,
+      "sha256": "e66adea45f5f039cfc27699005ed47289f490448dd2b769866ab9d0c31bfac19"
+    },
+    "04_图标与映射/svg/mic.svg": {
+      "bytes": 242,
+      "sha256": "cbf6be0fff51f7d136235124af1aca8e59b5e6e99163e5cff0751ac0b0149712"
+    },
+    "04_图标与映射/svg/minus.svg": {
+      "bytes": 187,
+      "sha256": "e5f001c4ba6694a737f3fd679bb0dd2ab976c108777452e55a2de087d83213b5"
+    },
+    "04_图标与映射/svg/moon.svg": {
+      "bytes": 217,
+      "sha256": "c983c2aaa950a6ffe1be42c645351c6f793b0276da3c9828cb0613ca18b2f435"
+    },
+    "04_图标与映射/svg/more.svg": {
+      "bytes": 205,
+      "sha256": "d4700380c425a0ae0496cac0b97f6f108e836aafb1dfbd4f918261436f0d0963"
+    },
+    "04_图标与映射/svg/move.svg": {
+      "bytes": 246,
+      "sha256": "77d83b85e7da63360539dcff6d4fc6ef00018e571cabe3f263ff8133f2c614c7"
+    },
+    "04_图标与映射/svg/note.svg": {
+      "bytes": 251,
+      "sha256": "f5690629edc191adaba3bd11b2dc645cb7cc42f68bd4a64e207573e55f7cddca"
+    },
+    "04_图标与映射/svg/opacity.svg": {
+      "bytes": 235,
+      "sha256": "4b48d55891c326f5c6be1a27a060a57d15bf40bb4b78b32f4430855e2a458e65"
+    },
+    "04_图标与映射/svg/paste.svg": {
+      "bytes": 216,
+      "sha256": "05597bfc2642bb98b82217aeaea373cb46006af679c3222fadafc40bd5cfffd6"
+    },
+    "04_图标与映射/svg/pause.svg": {
+      "bytes": 194,
+      "sha256": "f1b6eac6fea28b66d4a60a3daa5844339a384cd2b3598501e1376200f274a3fd"
+    },
+    "04_图标与映射/svg/person.svg": {
+      "bytes": 232,
+      "sha256": "e34aa5b10ec776e5826fbef2e6c83ab18636d8bf6b63e307ff02186afc7bc4e5"
+    },
+    "04_图标与映射/svg/person61.svg": {
+      "bytes": 235,
+      "sha256": "ef1570d9996438d04ece82e754e419744633eb97acc9ff4b3b8c6f28b39c9ea6"
+    },
+    "04_图标与映射/svg/perspective.svg": {
+      "bytes": 216,
+      "sha256": "dca2ad9978c6be60861558cdd67b66b95220940046fe2b09887fd0ecf8f9434e"
+    },
+    "04_图标与映射/svg/photo.svg": {
+      "bytes": 281,
+      "sha256": "87e95a5744f4fb7422e693bf470d4c282a6eb3bb999069b8ce30e0a2ac5fa1b8"
+    },
+    "04_图标与映射/svg/pick.svg": {
+      "bytes": 239,
+      "sha256": "aefcb9afe5d4f66cdc6efcd4abb0b49f02f5044207baf2c3248653e92b44d1af"
+    },
+    "04_图标与映射/svg/pip.svg": {
+      "bytes": 205,
+      "sha256": "85dd085403eed4b5bb6aae8c1c51c6067e74224c76d720809733fdc933fc8c94"
+    },
+    "04_图标与映射/svg/play.svg": {
+      "bytes": 194,
+      "sha256": "fad2422db7cffff00ce69f225dbc24591ab053c8c26b748b3fe15c7c2bea361d"
+    },
+    "04_图标与映射/svg/poly.svg": {
+      "bytes": 202,
+      "sha256": "3f29dde9aa5631dea98ccdf38802c7808f327262d4f6eb160b5da3b051fc4add"
+    },
+    "04_图标与映射/svg/ratio.svg": {
+      "bytes": 211,
+      "sha256": "2d1ce40268838cd803e9ef2cd121f273ad857b9dc49bc875ba71dfa757d4b77b"
+    },
+    "04_图标与映射/svg/rect.svg": {
+      "bytes": 192,
+      "sha256": "8ca8bef3dab226d5cb79fba6b09fcc4a35ce410ceb3cd88d0a12dc651e55516a"
+    },
+    "04_图标与映射/svg/redo.svg": {
+      "bytes": 212,
+      "sha256": "48c50df844a0a25d285f155e425f791700c6c42850b705134830663974207d36"
+    },
+    "04_图标与映射/svg/reset.svg": {
+      "bytes": 206,
+      "sha256": "ba5e1b161469f2b1c8c52ac6ca98371c053200a9aca11a8952c3fc647d8e9c2b"
+    },
+    "04_图标与映射/svg/restore.svg": {
+      "bytes": 205,
+      "sha256": "96e4d1c7f1f6fb8f6836c77755ff1608d6ca65f1d73d55f8dbedb64aa8f64af1"
+    },
+    "04_图标与映射/svg/rgb61.svg": {
+      "bytes": 289,
+      "sha256": "831f4b7ebe98e3ddb430743ce4b1346a6d0db26e360d200f0db3f595f1447d78"
+    },
+    "04_图标与映射/svg/rotate.svg": {
+      "bytes": 205,
+      "sha256": "7e6d3ef0847010661e3610ce2c53fe6445653ef1a20a9fe4eaf6f0f7fb0fcc9c"
+    },
+    "04_图标与映射/svg/save.svg": {
+      "bytes": 219,
+      "sha256": "2e3d33dc65b2879fc489a160cecec3f66506c1fd61b0c9c1a7f73b9363d1ed8c"
+    },
+    "04_图标与映射/svg/search.svg": {
+      "bytes": 225,
+      "sha256": "0fab6b6541af4a070143f44fa1a95b71be96f294a3acc01da9c0b028bdcb4d02"
+    },
+    "04_图标与映射/svg/sliders.svg": {
+      "bytes": 273,
+      "sha256": "a01584723c97b1315b6f472e810d19ba7f2417eee09a208f918f8c37046e793e"
+    },
+    "04_图标与映射/svg/split.svg": {
+      "bytes": 211,
+      "sha256": "7ac1897065de9ed78bb30a88c7055f3f24567ab1dab1b7f602c09f67456bdbcd"
+    },
+    "04_图标与映射/svg/stack.svg": {
+      "bytes": 229,
+      "sha256": "56e4bbb255d7369dfea4f011ee623ea3f6df915ff2d6d8ac8da246557c57837c"
+    },
+    "04_图标与映射/svg/star.svg": {
+      "bytes": 221,
+      "sha256": "fe3650269ecc3d55c362bf831ac0bc1049777fb8a9e55fd50d19c401e02b50f0"
+    },
+    "04_图标与映射/svg/sun.svg": {
+      "bytes": 301,
+      "sha256": "ad46ed93c71d6dafdcdf087c8da25cbbaf4fdcd111fb1daa00e499a7dbe9799d"
+    },
+    "04_图标与映射/svg/swap.svg": {
+      "bytes": 203,
+      "sha256": "e99ab67f4b61d7c78d4b479fb0d0fa14ffc7a1160cc82e93731d86236c6ce2e3"
+    },
+    "04_图标与映射/svg/tb.svg": {
+      "bytes": 200,
+      "sha256": "fb6556db7ea5bc532381c73b78e4b2c3751fbf13fd41eb819b1caf270097404f"
+    },
+    "04_图标与映射/svg/text.svg": {
+      "bytes": 205,
+      "sha256": "b01023cd2e9bd667b4f25319b21c332c6b93c1621e0b85473015f8a4a0142bbf"
+    },
+    "04_图标与映射/svg/texture.svg": {
+      "bytes": 221,
+      "sha256": "6b0dcd27e67e0617b853b710ce4b235be45b6dbaad11ae460143ce3851ee72ed"
+    },
+    "04_图标与映射/svg/thermo.svg": {
+      "bytes": 224,
+      "sha256": "5d1e7e9fa12fffde9ca1f8580054cce5c095bf7215aa0f99724cb2855c544918"
+    },
+    "04_图标与映射/svg/timer.svg": {
+      "bytes": 240,
+      "sha256": "c7d16b3c6d4a50bb935e086540184616a3e34ddd84519f600e4cf22f6ae7aa04"
+    },
+    "04_图标与映射/svg/trash.svg": {
+      "bytes": 228,
+      "sha256": "5949dd10ae42af3bbe4b571f7ef82ba3217b9db2b8e88a8b1c18c36fd92ac2d1"
+    },
+    "04_图标与映射/svg/undo.svg": {
+      "bytes": 210,
+      "sha256": "d60bd3474b180da6b5009bdba11c0ca3b7da426b7000e15651380af7f5fbd271"
+    },
+    "04_图标与映射/svg/unlock.svg": {
+      "bytes": 223,
+      "sha256": "40a85cbddc3c14c077cb0c68c292e98928dfe24bc45cc7bbdf27df7c1d28e66e"
+    },
+    "04_图标与映射/svg/up.svg": {
+      "bytes": 192,
+      "sha256": "fd752f4269c88ed1b7fac31c30c07bc78c22b583e86848836faa30e461986764"
+    },
+    "04_图标与映射/svg/up61.svg": {
+      "bytes": 192,
+      "sha256": "fd752f4269c88ed1b7fac31c30c07bc78c22b583e86848836faa30e461986764"
+    },
+    "04_图标与映射/svg/upload.svg": {
+      "bytes": 211,
+      "sha256": "d36fb0ba39a897934cd31d57bbb6682b1057054c9f9152573f45bde2e00b459a"
+    },
+    "04_图标与映射/svg/wand.svg": {
+      "bytes": 241,
+      "sha256": "9a7bf10012ba37d5ff3e626005ed8ab987a260d6ed243d1c5c72729645d43157"
+    },
+    "04_图标与映射/svg/warn.svg": {
+      "bytes": 207,
+      "sha256": "085ef5fbfd2f6d8ab78af85dd8e79f8c2ddd17270b32d7162fe2ad7860ab0193"
+    },
+    "04_图标与映射/svg/webtab.svg": {
+      "bytes": 199,
+      "sha256": "ccfebe1b44b80035ff4ccd63810f2298943560cd4a99e03315760bbbac5e629e"
+    },
+    "04_图标与映射/svg/white.svg": {
+      "bytes": 221,
+      "sha256": "43b62d0171739e7162904976ffe20cf267c7b8e2921427ef392d4eb00dff53e7"
+    },
+    "04_图标与映射/svg/zoom.svg": {
+      "bytes": 238,
+      "sha256": "0b098b07847aa6fb397d4e4c50f5d9d768528421262e84423392ecae7a904524"
+    }
+  },
+  "baseline": "LUT-Studio-3.4.4-Android-Source.zip",
+  "design_only": true
+}

@@ -1,0 +1,7 @@
+warning [.WebGL-0xac00396400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[324, 324, '原片位置 280, 180\u3000·\u3000840 × 540 → 840 × 540']
+[1, True, '已建 2 层 · 收起网页后点移动缩放']
+20 900 900 [250, 0, 900, 900]
+21 1400 900 [0, 0, 1400, 900]
+22 1400 741 [0, 0, 1400, 741]
+PASS browser fixture, mock bridge only. 3 JPEGs, debounce, no mid-drag send, cancel, per-layer provenance and reject foreign key

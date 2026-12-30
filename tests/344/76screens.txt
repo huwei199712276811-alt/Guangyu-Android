@@ -1,0 +1,11 @@
+warning [.WebGL-0xd84003be400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[['#compactHead34', 7, 2.5, 244, 44, 'rgba(0, 0, 0, 0)'], ['#dock32', 0, 682, 360, 58, 'rgba(14, 21, 32, 0.96)'], ['#stage', 0, 0, 360, 682, 'rgb(16, 22, 31)'], ['#picture', 0, 0, 360, 682, 'rgba(0, 0, 0, 0)'], ['#floater32', 0, 631, 360, 51, 'rgba(0, 0, 0, 0)'], ['#full32', 47, 634.5, 42, 44, 'rgba(0, 0, 0, 0)'], ['#zoom32', 5, 634.5, 42, 44, 'rgba(0, 0, 0, 0)'], ['#quickExport', 255, 3.5, 58, 42, 'rgb(156, 221, 234)'], ['#holdBefore', 184.0625, 2.5, 44.265625, 44, 'rgba(0, 0, 0, 0)'], ['#headUndo', 95.53125, 2.5, 44.265625, 44, 'rgba(0, 0, 0, 0)']]
+warning [.WebGL-0xd84003be400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+8 曝光 EV基准 0
+9 对比度基准 0
+10 高光基准 0
+11 阴影基准 0
+12 冷暖偏移基准 0
+warning [.WebGL-0xd84003be400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0xd84003be400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+PASS packaged web editor captures. No Android host or Pinterest account.

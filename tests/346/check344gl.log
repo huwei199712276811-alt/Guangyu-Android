@@ -1,0 +1,4 @@
+b'llvmpipe (LLVM 19.1.7, 256 bits)' b'OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1'
+V 135 1 b''
+F 1122 1 b''
+PASS actual GLSL OES shaders compiled and linked on host EGL only

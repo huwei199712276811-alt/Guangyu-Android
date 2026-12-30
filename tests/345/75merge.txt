@@ -1,0 +1,7 @@
+warning [.WebGL-0x2e2c003be400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x2e2c003be400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x2e2c003be400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x2e2c003be400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+layers 12
+MERGED [5760, 3840, 'f37cfefb782acdd2ee9a2d06c8ee7968cad1820b5ac7c8681318c9a6d837a3c8']
+UNDO OK

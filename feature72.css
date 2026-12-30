@@ -1,0 +1,11 @@
+body.peekLive72 #panel40,body.peekLive72 #layerPanel28{opacity:0!important}
+.peek72,.layerEye28{-webkit-touch-callout:none;user-select:none;touch-action:pan-y}
+body #tools71 button {padding:4px 2px;font-size:12px;flex:auto}
+#rows72{max-height:46dvh;overflow:auto}
+#rows72 label{min-height:43px;border-bottom:1px solid #fff1;overflow-wrap:anywhere}
+#desc72,#measure72{color:#c3cfde;line-height:1.65;font-variant-numeric:tabular-nums}
+#sheet72 #plot72{width:100%;height:auto;background:#0b1019;border-radius:14px}
+#sheet72 button.yes71{background:#befc55;color:#132300;font-weight:650;min-height:44px}
+#sheet72 #preview72 {display:block;background:#080b0d;max-height:30dvh;width:100%;object-fit:contain;border-radius:12px;touch-action:none}
+#amount72 {flex:1;min-width:0}
+#sheet72 #measure72 {font-size:13px}

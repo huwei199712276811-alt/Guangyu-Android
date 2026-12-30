@@ -1,0 +1,2 @@
+{"occlusion_guard":[255,0,0,0],"feature_weights":[0,1,1],"complement":[255,230,127,0]}
+PASS synthetic tests

@@ -1,0 +1,69 @@
+{
+  "id": "synthetic-5-encoders",
+  "streams": {
+    "A.mp4": {
+      "sha256": "2fcd9b3ea342d021abc1b80c697b2eefd6f72070fb84c7a5beb3985fc22aa39d",
+      "codec": "h264",
+      "frames": 12,
+      "audio": 0,
+      "size": [
+        160,
+        120
+      ]
+    },
+    "B.mp4": {
+      "sha256": "bd34b136485cd4da62edc2217bd9651f8d3ad15df4cb6d907f82faefab3ee0f7",
+      "codec": "h264",
+      "frames": 12,
+      "audio": 0,
+      "size": [
+        160,
+        120
+      ]
+    },
+    "C.mp4": {
+      "sha256": "e7665c6f30361dfa7e03415f77965f1feca1b044161e4a54dfe69b3c9705d88d",
+      "codec": "h264",
+      "frames": 12,
+      "audio": 0,
+      "size": [
+        160,
+        120
+      ]
+    },
+    "D.mp4": {
+      "sha256": "7d406b02efe22ca820c7c151c0840569ff726cb3a4fd9fb17a6d551325007db8",
+      "codec": "h264",
+      "frames": 12,
+      "audio": 0,
+      "size": [
+        160,
+        120
+      ]
+    },
+    "render.mp4": {
+      "sha256": "e48b0bbc948af6a41e091a6df4c4654d3f3b2b53a0f2cc0f568c4cc8c4a75983",
+      "codec": "h264",
+      "frames": 12,
+      "audio": 0,
+      "size": [
+        160,
+        120
+      ]
+    }
+  },
+  "pairedFrames": 12,
+  "peakSkewMs": 0,
+  "maxGapMs": 40.000000000000036,
+  "intervalsOver1p5": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "marks": 0,
+  "errors": [],
+  "warnings": [],
+  "performanceAccepted": false
+}

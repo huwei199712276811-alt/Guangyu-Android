@@ -1,0 +1,1 @@
+PASS packaged reader script, mock native port, rejects opaque, mismatched, hidden, offscreen, correct alpha and position after 10 chunks

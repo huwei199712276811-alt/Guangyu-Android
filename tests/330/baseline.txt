@@ -1,0 +1,13 @@
+dimension 33 rounds 19
+opacity [109.4, 113.1, 89.3, 81.2, 97.9] 97.9 None
+grade [87.3, 128.1, 113.6, 103.3, 88] 103.3 None
+undo [178.4] 178.4 None
+redo [149.3] 149.3 None
+mid [107.3] 107.3 None
+blend [116.4] 116.4 None
+reorder [104.3] 104.3 None
+hide [91.7] 91.7 None
+show [134.9] 134.9 None
+copy [196] 196 None
+delete [201.1] 201.1 None
+PASS full recomputation matched, sibling parameters preserved

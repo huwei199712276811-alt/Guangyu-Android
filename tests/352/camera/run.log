@@ -1,0 +1,17 @@
+Performing Streamed Install
+Success
+Success
+Starting: Intent { cmp=example.camera352/studio.lut.printlab.Probe }
+--------- beginning of main
+12-29 14:09:10.935  3354  3354 I RealCam352: matrix {"api":35,"model":"Android SDK built for x86_64","camera":[{"id":"0","parent":"0","optics":[{"eqEstimate":35.69495626028117,"horizontalDeg":51.732714908523015,"verticalDeg":39.96621503801579}],"noiseM
+12-29 14:09:13.525  3354  3354 I RealCam352: ready {"lanes":[{"id":"0","pid":"","turn":90,"preview":"320x240","size":"640x480","raw":false}],"session":2,"ack347":true,"shared":false,"rotation":0}
+12-29 14:09:16.291  3354  3354 I RealCam352: applied {"session":2,"rev":3}
+12-29 14:09:46.154  3354  3354 I RealCam352: record352 {"session":2,"id":"54924397-4f99-404b-81d8-dfb8990cd02f","state":"recording","text":"240×320 · 取景 0.1 fps","timeMs":0,"freeMb":5400}
+12-29 14:09:53.111  3354  3354 I RealCam352: record352 {"session":2,"id":"54924397-4f99-404b-81d8-dfb8990cd02f","state":"saving","text":"正在封装视频","timeMs":0,"freeMb":5400}
+12-29 14:09:54.607  3354  3354 I RealCam352: record352 {"session":2,"id":"54924397-4f99-404b-81d8-dfb8990cd02f","state":"idle","text":"未收到新帧，停止录制","timeMs":0,"freeMb":0}
+12-29 14:09:54.674  3354  3354 I RealCam352: DONE {"session":2,"id":"54924397-4f99-404b-81d8-dfb8990cd02f","state":"idle","text":"未收到新帧，停止录制","timeMs":0,"freeMb":0}
+12-29 14:10:02.090  3354  3354 I RealCam352: pause {"text":"已释放相机，请恢复取景"}
+files:
+capture344
+
+files/capture344:

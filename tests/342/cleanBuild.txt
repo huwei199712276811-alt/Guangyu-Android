@@ -1,0 +1,1 @@
+PASS clean source rebuild, matching uncompressed contents including classes.dex, assets, AndroidManifest and native libraries 44
