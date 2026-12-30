@@ -168,6 +168,10 @@ function showClips352(items){
    if(stats&&Number.isFinite(stats.fps))el('small',line,null,stats.frames+' 帧 · '+stats.fps.toFixed(2)+' fps · 最长间隔 '+(stats.maxFrameIntervalUs==null?'未知':(stats.maxFrameIntervalUs/1000).toFixed(1)+' ms')+' · 音频包 '+stats.audioPackets);
    if(stats?.audioPackets>0&&Number.isFinite(stats.audioEndDeltaUs)){
     el('small',line,null,'音轨末端偏差 '+(stats.audioEndDeltaUs/1000).toFixed(1)+' ms · '+(stats.hardwareAudioAnchor?'硬件时钟':'估算时钟')+' · 采集缺口 '+(stats.audioCaptureGaps||0)+' 处 · 采集期间静音补位 '+((stats.audioMissingFrames||0)/48).toFixed(1)+' ms'+(stats.nonzeroInput?'':' · 未检测到非零音频'))
+    if(stats.inputRate>0&&Number.isSafeInteger(stats.inputMaxZeroFrames)&&Number.isSafeInteger(stats.inputZeroFrames)&&Number.isInteger(stats.inputPeak16)){
+     const seconds=n=>(n/stats.inputRate).toFixed(3);
+     el('small',line,null,'麦克风输入 · 峰值 '+stats.inputPeak16+'/32768 · 最长连续零采样 '+seconds(stats.inputMaxZeroFrames)+' 秒 · 累计 '+seconds(stats.inputZeroFrames)+' 秒（不含补位）');
+    }
    }
    if(t.file.endsWith('.mp4'))act(line,'播放',()=>N().play352(item.id,t.file));
    act(line,'导出',()=>N().export(item.id,t.file))
@@ -182,7 +186,11 @@ function recordEvent352(d){
  const t=$('recordTime352');
  if(t)t.textContent='● '+(d.timeMs/1000).toFixed(1)+' s · '+d.freeMb+' MB 可用';
  const route=$('movieRoute352');
- if(route&&d.width>0)route.textContent=(d.optics?'物理 '+d.optics:'系统 '+cur().id+' · 物理未知')+' · '+d.width+'×'+d.height+' · 目标 '+d.targetFps+' fps'+(d.periodNotice||'')+(d.longIntervals?' · 长间隔 '+d.longIntervals:'');
+ if(route&&d.width>0){
+  const rates=Array.isArray(d.submittedRates)?d.submittedRates.filter(x=>x&&Number.isInteger(x.lane)&&x.lane>=0&&x.lane<4&&x.width>0&&x.height>0):[];
+  const summary=rates.map(x=>'ABCD'[x.lane]+' '+x.width+'×'+x.height+' '+(Number.isFinite(x.fps)&&x.fps>0?x.fps.toFixed(2)+' fps':'等待帧')).join(' · ');
+  route.textContent=(d.optics?'物理 '+d.optics:'系统 '+cur().id+' · 物理未知')+' · '+d.width+'×'+d.height+' · 目标 '+d.targetFps+' fps'+(d.periodNotice||'')+(d.longIntervals?' · 长间隔 '+d.longIntervals:'')+(summary?' · 已提交 '+summary:'');
+ }
  msg(d.text||'')
 }
 function movieLock352(){
@@ -195,7 +203,7 @@ function movieLock352(){
  const mark=act(foot,'截帧',()=>movieAction352('frame'));
  shot.disabled=mark.disabled=recording352!=='recording';if(lanes.some(l=>l.raw||l.depth))shot.disabled=true;
  nav.replaceChildren();el('b',nav,'recordTime352',recording352==='saving'?'正在封装…':'准备录制…');
- el('small',nav,'movieRoute352');
+ el('small',nav,'movieRoute352').title='各路已提交帧率按最近最多 240 个传感器间隔统计，文件实际帧率见录像记录';
  const p=movieOptions352();if(p)el('span',nav,null,p.size+' · '+(read('movieSound352',false)&&N().audioReady352(false)?'有声':'静音'))
 }
 

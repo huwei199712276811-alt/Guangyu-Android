@@ -23,6 +23,11 @@ final class PreviewTiming351 {
   }
   last=now;
  }
+ // Mean cadence over the last 240 strictly increasing sensor intervals.
+ synchronized double rate(){
+  long sum=0;for(int i=0;i<n;i++)sum+=intervals[i];
+  return sum<=0?0:n*1e9/sum;
+ }
  synchronized double[] summary(){
   if(n==0)return new double[0];
   long[] a=Arrays.copyOf(intervals,n);Arrays.sort(a);

@@ -17,7 +17,8 @@ final class MovieFile352 implements SurfaceEncoder352.Output {
  private boolean started,ended;
  private long zero=-1,queuedBytes;
  private int frames,keys,packets;
- private volatile long micEpoch;
+ private volatile long micEpoch,oldestMicNs;
+ boolean coversStart(long epoch){return !sound||AudioClock354.covers(oldestMicNs,epoch);}
  private volatile long lastSourceUs=-1;
  private volatile int frameRate;
  private final java.util.concurrent.CountDownLatch recording=new java.util.concurrent.CountDownLatch(1);
@@ -38,6 +39,7 @@ final class MovieFile352 implements SurfaceEncoder352.Output {
  }
  MovieFile352(File path,boolean enable,Listener cb)throws IOException{
   file=path;temp=new File(file+".pending");sound=enable;listener=cb;
+  pcm=new PcmSpool362(path.getParentFile(),MEMORY_BLOCKS,SPILL_BLOCKS);
   if(temp.exists()||file.exists())throw new IOException("拒绝覆盖已存在的视频");
   mux=new MediaMuxer(temp.getPath(),MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4);
   if(enable)try{
@@ -70,9 +72,11 @@ final class MovieFile352 implements SurfaceEncoder352.Output {
   stop=true;
   if(recorder!=null)try{recorder.stop();}catch(RuntimeException ignored){}
  }
- // Up to 32 s of full PCM blocks. At most 3 MiB of sample data per active mic.
- private static final int PCM_LIMIT=(32*48000+2047)/2048;
- private final java.util.concurrent.ArrayBlockingQueue<byte[]> pcm=new java.util.concurrent.ArrayBlockingQueue<>(PCM_LIMIT);
+ // 750 full blocks stay in RAM. Slow codecs may spill up to 8192 more.
+ private static final int MEMORY_BLOCKS=(32*48000+2047)/2048;
+ private static final int SPILL_BLOCKS=8192,PCM_LIMIT=MEMORY_BLOCKS+SPILL_BLOCKS;
+ private final PcmSpool362 pcm;
+ boolean backlogged(){return sound&&pcm.size()>=48;}
  private int pcmPeak,largestWrite;
  String audioProblem(){return problem;}
  private volatile boolean inputDone;
@@ -80,6 +84,7 @@ final class MovieFile352 implements SurfaceEncoder352.Output {
  private int gaps;
  private long peakIntervalUs,intervalWarnings;
  private boolean hwAnchor,signal;
+ private final PcmSignal367 inputSignal=new PcmSignal367();
  private final AudioClock354 clock=new AudioClock354();
  private int captureGaps;
  private long gapFrames,sourceFrames;
@@ -94,7 +99,7 @@ final class MovieFile352 implements SurfaceEncoder352.Output {
  private void hole(long size)throws IOException{
   if(size<=0)return;
   if(size>384000)throw new IOException("录音中断超过 8 秒");
-  captureGaps++;
+  inputSignal.breakRun();captureGaps++;
   while(size>0){int n=(int)Math.min(2048,size);offer(new byte[n*2]);size-=n;gapFrames+=n;}
  }
  private final ArrayDeque<Packet> futureAudio=new ArrayDeque<>();
@@ -123,9 +128,11 @@ final class MovieFile352 implements SurfaceEncoder352.Output {
     if(n<=0||(n&1)!=0){if(stop)break;throw new IOException("录音读取异常 "+n);}
     boolean ok=recorder.getTimestamp(hw,AudioTimestamp.TIMEBASE_MONOTONIC)==AudioRecord.SUCCESS;
     clock.push(System.nanoTime(),n/2,ok?hw.framePosition:-1,hw.nanoTime,capacity);
-    hwAnchor=clock.anchors>0;recording.countDown();
+    hwAnchor=clock.anchors>0;
     recent.addLast(new Block(clock.position-n/2,n==bytes.length?bytes:Arrays.copyOf(bytes,n)));
     while(recent.size()>1&&(clock.position-recent.peekFirst().sample>96000||recent.size()>128))recent.removeFirst();
+    oldestMicNs=clock.base+AudioClock354.nanos(recent.getFirst().sample);
+    recording.countDown();
     long origin=micEpoch;if(origin==0)continue;
     long zeroFrame=AudioClock354.frames(origin-clock.base);
     while(!recent.isEmpty()){
@@ -135,8 +142,9 @@ final class MovieFile352 implements SurfaceEncoder352.Output {
      if(next<0){audioStartUs=AudioClock354.nanos(begin)/1000;next=begin;}
      hole(begin-next);
      byte[] data=skip==0?v.data:Arrays.copyOfRange(v.data,skip*2,v.data.length);
-     if(!signal)for(byte x:data)if(x!=0){signal=true;break;}
-     offer(data);sourceFrames+=data.length/2;next=begin+data.length/2;
+     offer(data);
+     // Measure accepted, trimmed microphone samples only, excluding padding and synthetic gaps.
+     inputSignal.push(data);signal=inputSignal.peak>0;sourceFrames+=data.length/2;next=begin+data.length/2;
     }
    }
   }catch(Exception ex){problem="录音中断 · "+ex;}
@@ -155,10 +163,10 @@ final class MovieFile352 implements SurfaceEncoder352.Output {
    long sourceEnd=Long.MAX_VALUE;
    byte[] chunk=null;int offset=0;
    while(true){
-    if(stop&&limit==0){long now=System.nanoTime();limit=now+120000000000L;inactive=now+15000000000L;}
+    if(stop&&limit==0){long now=System.nanoTime();limit=now+Math.min(600L,120L+pcm.size()/3L)*1000000000L;inactive=now+15000000000L;}
     if(limit!=0&&System.nanoTime()>Math.min(limit,inactive))throw new IOException("音轨结束超时");
     if(!eos){
-     if(chunk==null){chunk=pcm.poll(5,java.util.concurrent.TimeUnit.MILLISECONDS);offset=0;}
+     if(chunk==null){chunk=pcm.poll(5);offset=0;}
      if(chunk!=null||inputDone&&pcm.isEmpty()){
       int n=aac.dequeueInputBuffer(5000);
       if(n>=0){
@@ -259,7 +267,7 @@ final class MovieFile352 implements SurfaceEncoder352.Output {
  }
  public void end(String error){
   stopAudio();
-  if(reader!=null)try{reader.join(122000);if(reader.isAlive())error="音频编码超时";}catch(InterruptedException e){Thread.currentThread().interrupt();error="封装中断";}
+  if(reader!=null)try{reader.join(602000);if(reader.isAlive())error="音频编码超时";}catch(InterruptedException e){Thread.currentThread().interrupt();error="封装中断";}
   boolean closed=false;
   synchronized(this){
    if(ended)return;ended=true;
@@ -273,6 +281,7 @@ final class MovieFile352 implements SurfaceEncoder352.Output {
     mux.stop();closed=true;}catch(RuntimeException ex){error="视频容器写入失败";}
    try{mux.release();}catch(RuntimeException ignored){}
   }
+  try{pcm.close();}catch(IOException ex){if(error==null)error="释放录音缓存失败";}
   releaseMic();if(error==null)error=problem;
   if(!closed||frames<2||keys==0||sound&&packets==0){if(error==null)error="媒体数据不足";temp.delete();}
   else if(!temp.renameTo(file))error="视频提交失败";
@@ -286,7 +295,97 @@ final class MovieFile352 implements SurfaceEncoder352.Output {
  JSONObject report()throws JSONException{
   return new JSONObject().put("file",file.getName()).put("frames",frames).put("bytes",file.length()).put("keyframes",keys).put("audioPackets",packets).put("audioGaps",gaps).put("aacPrimingFrames",timing==null?null:timing.frames)
    .put("hardwareAudioAnchor",hwAnchor).put("audioClockReads",clock.anchors).put("audioTimestampFallbacks",clock.invalid)
-   .put("pcmPeakBlocks",pcmPeak).put("pcmLimitBlocks",PCM_LIMIT).put("largestAudioWriteFrames",largestWrite).put("audioCaptureGaps",captureGaps).put("audioMissingFrames",gapFrames).put("sourcePcmFrames",sourceFrames)
+   .put("pcmPeakBlocks",pcmPeak).put("pcmLimitBlocks",PCM_LIMIT).put("pcmRamBlocks",MEMORY_BLOCKS).put("pcmSpilledBlocks",pcm.spillCount()).put("largestAudioWriteFrames",largestWrite).put("audioCaptureGaps",captureGaps).put("audioMissingFrames",gapFrames).put("sourcePcmFrames",sourceFrames)
+   .put("inputZeroFrames",inputSignal.zeros).put("inputMaxZeroFrames",inputSignal.longest)
+   .put("inputPeak16",inputSignal.peak).put("inputRate",48000)
    .put("nonzeroInput",signal).put("audioEndDeltaUs",sound&&packets>0?endDelta():null).put("clockMaxLagUs",AudioClock354.nanos(clock.peak)/1000).put("maxFrameIntervalUs",peakIntervalUs).put("intervalsOver1p5",intervalWarnings).put("targetFps",frameRate).put("format",format).put("firstTimeUs",Long.toString(zero)).put("lastUs",vLast).put("audioFirstUs",aFirst).put("audioLastUs",aLast).put("fps",vLast<=0?0:(frames-1)*1e6/vLast);
+ }
+}
+
+/** Single producer, single consumer. PCM stays in memory until overflow.
+ * The unlinked spill file lives only for the lifetime of this recorder. */
+final class PcmSpool362 implements Closeable {
+ private final File parent;
+ private final ArrayDeque<byte[]> ram=new ArrayDeque<>();
+ private final int memoryLimit,diskLimit;
+ private RandomAccessFile disk;
+ private static final int STRIDE=4098;
+ private int head,tail,count;
+ private boolean closed;
+ private long spilled;
+ PcmSpool362(File dir,int memory,int slots){
+  if(memory<1||slots<1)throw new IllegalArgumentException();
+  parent=dir;memoryLimit=memory;diskLimit=slots;
+ }
+ private void open()throws IOException{
+  if(disk!=null)return;
+  File f=File.createTempFile("audio-", ".part",parent);
+  try{
+   disk=new RandomAccessFile(f,"rw");
+   if(!f.delete())throw new IOException("无法创建私有音频缓冲");
+  }catch(IOException ex){
+   if(disk!=null)disk.close();
+   disk=null;f.delete();throw ex;
+  }
+ }
+ synchronized int size(){return ram.size()+count;}
+ synchronized boolean isEmpty(){return ram.isEmpty()&&count==0;}
+ synchronized long spillCount(){return spilled;}
+ synchronized boolean offer(byte[] b)throws IOException{
+  if(closed)throw new IOException("录音缓冲已关闭");
+  if(b.length==0||b.length>4096||(b.length&1)!=0)throw new IllegalArgumentException("PCM16");
+  if(count==0&&ram.size()<memoryLimit)ram.addLast(b);
+  else{
+   if(count==diskLimit)return false;
+   if((spilled&63)==0&&parent.getUsableSpace()<67108864L)throw new IOException("音频临时空间不足");
+   open();disk.seek((long)tail*STRIDE);disk.writeShort(b.length);disk.write(b);
+   tail=(tail+1)%diskLimit;count++;spilled++;
+  }
+  notifyAll();return true;
+ }
+ synchronized byte[] poll()throws IOException{
+  if(!ram.isEmpty()){
+   if(count>0){
+    byte[] next=readDisk();
+    byte[] out=ram.removeFirst();ram.addLast(next);return out;
+   }
+   return ram.removeFirst();
+  }
+  return readDisk();
+ }
+ private byte[] readDisk()throws IOException{
+  if(count==0)return null;
+  disk.seek((long)head*STRIDE);
+  int len=disk.readUnsignedShort();
+  if(len<2||len>4096||(len&1)!=0)throw new IOException("PCM16 块长度错误");
+  byte[] b=new byte[len];disk.readFully(b);
+  head=(head+1)%diskLimit;count--;return b;
+ }
+ synchronized byte[] poll(int waitMs)throws IOException,InterruptedException{
+  if(!closed&&isEmpty())wait(waitMs);
+  return poll();
+ }
+ public synchronized void close()throws IOException{
+  closed=true;ram.clear();count=0;notifyAll();
+  if(disk!=null){disk.close();disk=null;}
+ }
+}
+
+// Mono PCM16 little-endian. No retained samples and no allocation on the capture thread.
+final class PcmSignal367 {
+ long zeros,longest;
+ int peak;
+ private long run;
+ void breakRun(){run=0;}
+ void push(byte[] b){
+  if((b.length&1)!=0)throw new IllegalArgumentException("PCM16");
+  long z=zeros,r=run,m=longest;
+  int p=peak;
+  for(int i=0;i<b.length;i+=2){
+   int sample=(b[i]&255)|(b[i+1]<<8);
+   if(sample==0){z++;r++;if(r>m)m=r;}
+   else{r=0;int a=Math.abs(sample);if(a>p)p=a;}
+  }
+  zeros=z;run=r;longest=m;peak=p;
  }
 }

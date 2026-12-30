@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="example.short366">
+ <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35"/>
+ <uses-permission android:name="android.permission.CAMERA"/>
+ <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+ <application android:debuggable="true" android:label="Camera integration">
+  <activity android:name="studio.lut.printlab.Probe" android:exported="true"/>
+ </application>
+</manifest>

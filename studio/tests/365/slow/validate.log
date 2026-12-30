@@ -1,0 +1,9 @@
+id fb721f6b-4e10-4e6b-9e1d-64fc3c0061a5 issue 已保存视频 · 存在长帧间隔，详情见录像记录 pausedToDrain True timing [{'lane': 0, 'minKnownStreamNs': 33331760, 'manualExposureNs': 250000000, 'requestedFrameNs': 250000000, 'lastReportedFrameNs': 250000000}]
+A.mp4 video 54 samples start/end 0.000000 69.364578 hash of decoded data e9beaeadf3594765d728b654906e640db735835ac4e21cd5f3b9b978cb185d23
+decoded PCM frames 3329024 any signal True
+render.mp4 audio 3251 samples start/end 0.000000 69.354667 hash of decoded data 69c0183a6ddc2ef9053c7dc32fe8811d4c847bc370068da75904ca1242e154ba
+render.mp4 video 54 samples start/end 0.000000 69.364578 hash of decoded data 2e1eb93c1e37621a2dbba9903ceb9a79ffca0d91ae722c40b85c92325fda0bbd
+frames 54 target 15 fps 0.7648 pair skew ms 0.000000 worst interval ms 3716.411000
+audio start delta ms 0.000000 end delta ms -9.911000 max packet interval ms 21.334000 PCM holes 0 peak 1534 spill 823
+independent JPEG []
+{"paired": true, "audio": true, "cadence": false, "jpeg": false}

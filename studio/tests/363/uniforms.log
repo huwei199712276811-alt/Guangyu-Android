@@ -1,0 +1,1 @@
+PASS static uniform resolution ['assist', 'box', 'crop', 'diag', 'grade', 'grain', 'image', 'mirror', 'shape', 'size', 'style', 'tex'] matching all draw and setup references. Shader strings and draw body unchanged.

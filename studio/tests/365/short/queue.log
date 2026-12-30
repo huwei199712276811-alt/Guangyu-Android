@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/e0af73e3fd98/current/tests/358/CheckQueue.py", line 3, in <module>
+    p=Path(sys.argv[1]);x,=p.glob('*/movie.json')
+                        ^^
+ValueError: not enough values to unpack (expected 1, got 0)

@@ -8,6 +8,21 @@ final class MotionRing354 {
   Unit(long t,byte[] d,int f){pts=t;data=d;flags=f;}
   boolean key(){return (flags&1)!=0;}
  }
+ // A single shutter may outlive the rolling buffer during JPEG/RAW writes.
+ // Keep encoded units by reference only. A different JPEG stamp forces a new lookup.
+ static final class Pin {
+  private long stamp;
+  private List<Unit> pinned;
+  List<Unit> get(MotionRing354 ring,long exposureNs){
+   if(exposureNs<=0)throw new IllegalArgumentException("缺少曝光时间");
+   if(pinned==null||stamp!=exposureNs){
+    pinned=null;stamp=exposureNs;
+    List<Unit> frames=ring.window(exposureNs/1000);
+    if(frames!=null)pinned=Collections.unmodifiableList(frames);
+   }
+   return pinned;
+  }
+ }
  final int budget;
  final ArrayDeque<Unit> units=new ArrayDeque<>();
  int bytes; long last=-1;

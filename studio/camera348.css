@@ -271,6 +271,6 @@ html body #deck344.camera348.camera348.camera348 #fire344.video352{background:#f
 html body #deck344.camera348.camera348.camera348 #fire344.video352.stop352{background:#11161c!important;display:grid;place-content:center}
 html body #deck344.camera348.camera348.camera348 #fire344.video352.stop352:after{content:"";width:24px;height:24px;border-radius:5px;background:#fd454d}
 #deck344 #categories347:has(#recordTime352){gap:6px;flex-wrap:wrap;line-height:1.2}
-#deck344 #movieRoute352{order:3;flex:1 0 100%;text-align:center;white-space:normal;font-size:12px}
+#deck344 #movieRoute352{max-height:4.8em;overflow:auto;overflow-wrap:anywhere;order:3;flex:1 0 100%;text-align:center;white-space:normal;font-size:12px}
 #deck344 #movieRoute352:empty{display:none}
 #deck344 #movieList352 small{overflow-wrap:anywhere;white-space:normal}

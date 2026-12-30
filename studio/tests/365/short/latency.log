@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/e0af73e3fd98/current/tests/357/latency.py", line 5, in <module>
+    j,=root.glob('*/movie.json')
+    ^^
+ValueError: not enough values to unpack (expected 1, got 0)

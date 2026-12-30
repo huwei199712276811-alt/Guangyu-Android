@@ -1,0 +1,7 @@
+--------- beginning of main
+12-30 21:48:07.298  5672  5672 I WebViewFactory: Loading com.android.webview version 124.0.6367.219 (code 636771907)
+12-30 21:48:26.714  5738  5738 E chromium: [1230/214826.713952:ERROR:ptrace_client.cc(364)] Broker Open: access denied
+12-30 21:48:27.691  5738  5738 E chromium: [1230/214827.691069:ERROR:socket.cc(182)] incorrect payload size 0
+12-30 21:48:31.772  5672  5672 E chromium: [ERROR:aw_browser_terminator.cc(154)] Renderer process (5695) crash detected (code 5).
+12-30 21:48:31.787  5672  5672 E Control351: Lost renderer didCrash=true
+12-30 21:48:32.000  5672  5707 E chromium: [ERROR:directory_reader_posix.cc(43)] opendir /data/user/0/example.wvcontrol/cache/WebView/Crashpad/attachments/1e56fab4-de9f-47db-bb5b-db9bf638138f: No such file or directory (2)

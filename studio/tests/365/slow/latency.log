@@ -1,0 +1,9 @@
+tests/365/slow/manual clock first-frame-arrival input intervals >1.5x 53 rate skips 0 skew skips 0
+snapshot callback, save, elapsed ms 49596 53418 51772
+A.mp4 video 54 packets, median/max ms 1033.011 3716.411
+measured fps 0.765 target 15 same long intervals as input True
+render.mp4 audio 3251 packets, median/max ms 21.333 21.334
+render.mp4 video 54 packets, median/max ms 1033.011 3716.411
+measured fps 0.765 target 15 same long intervals as input True
+tail ms -9.911
+{'aacPrimingFrames': 2048, 'audioCaptureGaps': 0, 'audioMissingFrames': 0, 'audioGaps': 0, 'audioTimestampFallbacks': 28, 'nonzeroInput': True, 'clockMaxLagUs': 479416}

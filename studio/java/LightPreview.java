@@ -47,13 +47,20 @@ final class LightPreview extends GLSurfaceView implements GLSurfaceView.Renderer
   power=c.getSystemService(android.os.PowerManager.class);usePbo=c.getSystemService(android.app.ActivityManager.class).getDeviceConfigurationInfo().reqGlEsVersion>=0x30000;setEGLContextClientVersion(usePbo?3:2);setRenderer(this);setRenderMode(RENDERMODE_WHEN_DIRTY);
  }
  int shader(int k,String s){int id=glCreateShader(k);glShaderSource(id,s);glCompileShader(id);int[] ok=new int[1];glGetShaderiv(id,GL_COMPILE_STATUS,ok,0);if(ok[0]==0)throw new IllegalStateException(glGetShaderInfoLog(id));return id;}
- int loc(String k){return glGetUniformLocation(program,k);}
+ // This renderer owns one linked program. No uniform queries during drawing.
+ private final java.util.HashMap<String,Integer> uniforms=new java.util.HashMap<>();
+ private void resolveUniforms(){
+  uniforms.clear();
+  for(String k:new String[]{"image","grade","tex","box","crop","mirror","style","size","shape","assist","grain","diag"})
+   uniforms.put(k,glGetUniformLocation(program,k));
+ }
+ int loc(String k){return uniforms.get(k);}
  public void onSurfaceCreated(GL10 gl,EGLConfig cfg){
   try{
    if(program!=0){events.error("GPU 上下文已重建，请重连");return;}
    program=glCreateProgram();glAttachShader(program,shader(GL_VERTEX_SHADER,V));glAttachShader(program,shader(GL_FRAGMENT_SHADER,F));glLinkProgram(program);
    int[] a=new int[1];glGetProgramiv(program,GL_LINK_STATUS,a,0);if(a[0]==0)throw new IllegalStateException();
-   glUseProgram(program);int pos=glGetAttribLocation(program,"p");glEnableVertexAttribArray(pos);glVertexAttribPointer(pos,2,GL_FLOAT,false,0,vertices);
+   glUseProgram(program);resolveUniforms();int pos=glGetAttribLocation(program,"p");glEnableVertexAttribArray(pos);glVertexAttribPointer(pos,2,GL_FLOAT,false,0,vertices);
    glUniform1i(loc("image"),0);glUniform1i(loc("grade"),1);glGenTextures(ids.length,ids,0);
    for(int i=0;i<9;i++){
     int t=i<4?OES:GL_TEXTURE_2D;glBindTexture(t,ids[i]);
@@ -165,6 +172,8 @@ final class LightPreview extends GLSurfaceView implements GLSurfaceView.Renderer
    Live354 live=live354;if(arrived&&live!=null)live.feed();
    EncoderTrial352 test=trial352;if(test!=null&&arrived)test.feed(list);
    MovieSession352 movie=movie352;
+   // Resume metering after the final encoder callbacks detach the movie.
+   if(movie!=null&&movie.stopping)return;
    if(movie!=null&&movie.ready&&!movie.stopping){
     if(arrived)movie.feed();
     // Freeze the recorded colour recipe. No histogram, independent white-balance

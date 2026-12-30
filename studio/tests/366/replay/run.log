@@ -1,0 +1,5 @@
+Failure [DELETE_FAILED_INTERNAL_ERROR]
+Performing Streamed Install
+Success
+Starting: Intent { cmp=example.replay366/studio.lut.printlab.Probe }
+12-30 21:51:09.883  6115  6140 I GY366   : PASS 21 checks / Android AtomicFile / synthetic callbacks with AV365 JPEG

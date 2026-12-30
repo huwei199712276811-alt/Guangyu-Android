@@ -420,13 +420,7 @@ final class LightCamera implements SensorEventListener {
    for(Lane l:lanes)if(!shared||l.index==0)try{l.take(g);}catch(Exception e){g.error(l.index,e.toString());if(shared)for(Lane other:lanes)if(other!=l)g.error(other.index,e.toString());}
    if(recipe.has("videoSnapshot352")){
     // A late JPEG must not stop the ongoing stream or invalidate its two encoders.
-    bg.postDelayed(()->{
-     if(group!=g||g.done)return;
-     for(Lane lane:lanes){
-      if(g.photo[lane.index]==null&&!g.failed[lane.index])g.error(lane.index,g.info.has("captureCallbackMs"+lane.index)?"JPEG 图像或写入超时":"JPEG 请求超时");
-      if(lane.capture==g)lane.clear();
-     }
-    },30000);
+    bg.postDelayed(()->g.snapshotDeadline(false),30000);
    }else bg.postDelayed(()->{if(group==g){g.finish();fail("本组未完整收到，已保存成功的一路，请重新开启取景");}},16000);
   }
  }
@@ -736,7 +730,10 @@ final class LightCamera implements SensorEventListener {
     public void onCaptureCompleted(CameraCaptureSession s,CaptureRequest rq,TotalCaptureResult t){
      if(!r.active()||g.done||g!=r.group)return;
      try{for(Lane part:r.lanes)if(r.shared||part==Lane.this)g.info.put("captureCallbackMs"+part.index,SystemClock.elapsedRealtime()-g.started);}catch(JSONException ignored){}
-     for(Lane l:r.lanes)if(r.shared||l==Lane.this){l.total=t;l.result=l.actual(t);l.match();}
+     for(Lane l:r.lanes)if(r.shared||l==Lane.this){l.total=t;l.result=l.actual(t);
+      Long sensor=l.result.get(CaptureResult.SENSOR_TIMESTAMP);
+      if(sensor!=null&&sensor>0)g.exposureNs[l.index]=sensor;
+      l.match();}
     }
     public void onCaptureFailed(CameraCaptureSession s,CaptureRequest q,CaptureFailure fail){
      for(Lane l:r.lanes)if(l==Lane.this||r.shared)g.error(l.index,"静态请求失败 "+fail.getReason());
@@ -766,6 +763,7 @@ final class LightCamera implements SensorEventListener {
   void match(){
    Group g=capture;if(g==null||g.done||result==null)return;
    Image jpeg=found(photos),dng=found(negatives),z=found(depths);if(jpeg==null&&dng==null&&z==null)return;
+   if(jpeg!=null)g.writes[index].begin();
    final CaptureResult t=result;final JSONObject m=metadata(result,result!=total);
    final int shot=g.orientation[index];
    JSONObject savedLane=g.info.optJSONObject("recipe").optJSONArray("lanes").optJSONObject(index);
@@ -783,7 +781,8 @@ final class LightCamera implements SensorEventListener {
      try{m.put("exifOrientation",new android.media.ExifInterface(dest.getPath()).getAttributeInt(android.media.ExifInterface.TAG_ORIENTATION,0));}catch(Exception ignored){}
      m.put("decoderColorSpace",info.outColorSpace==null?"unknown":info.outColorSpace.getName());
      m.put("shotTurn",shot).put("width",info.outWidth).put("height",info.outHeight).put("jpeg",dest.getName()).put("bytes",dest.length()).put("assetId",UUID.randomUUID().toString()).put("jpegNs",String.valueOf(time));
-     bg.post(()->g.saved(index,m,time));
+     if(g.snapshot)bg.postAtFrontOfQueue(()->g.saved(index,m,time));
+     else bg.post(()->g.saved(index,m,time));
     }catch(Exception e){bg.post(()->g.error(index,e.toString()));}finally{jpeg.close();}
     if(dng!=null)try(DngCreator writer=new DngCreator(c,t)){
      File dest=g.file(index,"dng"),part=new File(dest+".tmp");
@@ -818,10 +817,28 @@ final class LightCamera implements SensorEventListener {
   final String uuid=UUID.randomUUID().toString();
   final Rig r;final File folder=new File(vault,uuid);
   final long started=SystemClock.elapsedRealtime();
-  final JSONObject info;final JSONObject[] photo=new JSONObject[4];final long[] clock=new long[4];
+  final JSONObject info;final JSONObject[] photo=new JSONObject[4];final long[] clock=new long[4],exposureNs=new long[4];
   final boolean[] failed=new boolean[4];boolean done;
   final int[] orientation=new int[4];
+  final boolean snapshot;
+  final SnapshotWrite366[] writes=new SnapshotWrite366[4];
+  void snapshotDeadline(boolean finalCheck){
+   if(r.group!=this||done)return;
+   boolean waiting=false;
+   for(Lane lane:r.lanes){
+    int i=lane.index;
+    if(photo[i]==null&&!failed[i]){
+     if(writes[i].defer(finalCheck)){waiting=true;continue;}
+     writes[i].expire();
+     error(i,info.has("captureCallbackMs"+i)?"JPEG 图像或写入超时":"JPEG 请求超时");
+    }
+    if(lane.capture==this)lane.clear();
+   }
+   if(waiting&&!done)bg.postDelayed(()->snapshotDeadline(true),SnapshotWrite366.GRACE_MS);
+  }
   Group(Rig rig,JSONObject recipe)throws Exception{
+   snapshot=recipe.has("videoSnapshot352");
+   for(int i=0;i<writes.length;i++)writes[i]=new SnapshotWrite366();
    r=rig;if(!folder.mkdir())throw new IOException("无法建立原片目录");
    int device=pose<0?rotation():pose;
    if(recipe.getJSONObject("layout").optDouble("aspect",0)>0)device=rotation();
@@ -850,7 +867,27 @@ final class LightCamera implements SensorEventListener {
   void error(int i,String message){if(done)return;failed[i]=true;extra("error"+i,message);}
   void extra(String key,Object value){try{info.put(key,value);}catch(Exception ignored){}persist();check();}
   void saved(int i,JSONObject m,long stamp){
+   boolean recovered=false;
+   if(snapshot){
+    if(photo[i]!=null)return;
+    if(done||failed[i]){
+     // The result belongs to this group, even if a different shot now owns the rig.
+     if(!writes[i].recover(exposureNs[i],stamp,m.optLong("sensorNs",-1),
+           m.optLong("bytes",0),file(i,"jpg").length(),m.optInt("width"),m.optInt("height")))return;
+     failed[i]=false;recovered=true;
+     try{info.put("previousError"+i,info.remove("error"+i)).put("lateJpeg"+i,true);}catch(JSONException ignored){}
+    }
+   }
    photo[i]=m;clock[i]=stamp;
+   if(recovered&&done){
+    try{
+     info.put(String.valueOf("ABCD".charAt(i)),m).put("saveMs"+i,SystemClock.elapsedRealtime()-started);
+     for(Lane lane:r.lanes)if(failed[lane.index]||photo[lane.index]==null){persist();return;}
+     info.put("complete",true).put("elapsedMs",SystemClock.elapsedRealtime()-started);
+     persist(true);
+    }catch(JSONException ignored){}
+    return;
+   }
    try{info.put("saveMs"+i,SystemClock.elapsedRealtime()-started);}catch(Exception ignored){}
    extra(String.valueOf("ABCD".charAt(i)),m);
   }
@@ -1005,5 +1042,20 @@ final class LightCamera implements SensorEventListener {
     byte[] buf=new byte[65536];int k;while((k=in.read(buf))!=-1)out.write(buf,0,k);out.flush();note(-1,"warn","已复制原始文件");
    }catch(Exception e){note(-1,"warn","导出失败，原件保留");}
   });
+ }
+}
+
+// Access only on the camera handler. A deadline cannot promote an unreceived JPEG.
+final class SnapshotWrite366 {
+ static final long GRACE_MS=10000L;
+ private boolean matched,expired,accepted;
+ void begin(){if(!expired)matched=true;}
+ boolean defer(boolean finalCheck){return matched&&!expired&&!finalCheck;}
+ void expire(){expired=true;}
+ boolean recover(long exposure,long jpeg,long sensor,long bytes,long written,int width,int height){
+  if(!matched||!expired||accepted||exposure<=0||jpeg!=exposure||sensor!=jpeg||
+     bytes<=0||bytes!=written||width<=0||height<=0)return false;
+  accepted=true;
+  return true;
  }
 }

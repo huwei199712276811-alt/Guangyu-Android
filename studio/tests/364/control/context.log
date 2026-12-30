@@ -1,0 +1,467 @@
+12-30 21:32:51.377  2878  2878 E Overrides: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-30 21:32:51.835  2878  2878 E Overrides: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-30 21:32:52.184  2953  2953 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-30 21:32:52.185  2953  2953 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-30 21:32:54.091  1652  1689 W ActivityManager: Slow operation: 362ms so far, now at startProcess: asking zygote to start proc
+12-30 21:32:54.272  1530  1530 D Zygote  : Forked child process 2990
+12-30 21:32:54.416  1652  1689 W ActivityManager: Slow operation: 550ms so far, now at startProcess: returned from zygote!
+12-30 21:32:56.457  2878  2902 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{org.chromium.webview_shell/org.chromium.webview_shell.WebViewBrowserActivity}
+12-30 21:32:57.008  1530  1530 I Zygote  : Process 2765 exited due to signal 9 (Killed)
+12-30 21:32:57.659  1652  1689 W ActivityManager: Slow operation: 89ms so far, now at startProcess: asking zygote to start proc
+12-30 21:32:57.776  1530  1530 D Zygote  : Forked child process 3008
+12-30 21:32:57.783  1652  1689 W ActivityManager: Slow operation: 213ms so far, now at startProcess: returned from zygote!
+12-30 21:33:02.182  2878  2902 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{org.chromium.webview_shell/org.chromium.webview_shell.WebViewBrowserActivity}
+12-30 21:33:04.444  1652  1689 W ActivityManager: Slow operation: 118ms so far, now at startProcess: asking zygote to start proc
+12-30 21:33:04.534  1530  1530 D Zygote  : Forked child process 3035
+12-30 21:33:04.552  1652  1689 W ActivityManager: Slow operation: 225ms so far, now at startProcess: returned from zygote!
+12-30 21:33:05.575  3008  3008 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+12-30 21:33:05.575  3008  3008 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-30 21:33:05.575  3008  3008 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-30 21:33:06.017  1530  1530 D Zygote  : Forked child process 3049
+12-30 21:33:06.051  1652  1689 W ActivityManager: Slow operation: 173ms so far, now at startProcess: returned from zygote!
+12-30 21:33:08.756  3035  3035 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-30 21:33:08.791  3035  3035 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-30 21:33:10.588  1652  1689 W ActivityManager: Slow operation: 234ms so far, now at startProcess: asking zygote to start proc
+12-30 21:33:10.695  1530  1530 D Zygote  : Forked child process 3071
+12-30 21:33:10.773  1652  1689 W ActivityManager: Slow operation: 397ms so far, now at startProcess: returned from zygote!
+12-30 21:33:10.999  1652  1689 W ActivityManager: Slow operation: 220ms so far, now at startProcess: asking zygote to start proc
+12-30 21:33:11.087  1530  1530 D Zygote  : Forked child process 3072
+12-30 21:33:11.127  1652  1689 W ActivityManager: Slow operation: 348ms so far, now at startProcess: returned from zygote!
+12-30 21:33:17.585  1652  1689 W ActivityManager: Slow operation: 216ms so far, now at startProcess: asking zygote to start proc
+12-30 21:33:17.705  1530  1530 D Zygote  : Forked child process 3114
+12-30 21:33:18.195  1652  1689 W ActivityManager: Slow operation: 350ms so far, now at startProcess: returned from zygote!
+12-30 21:33:25.647  3114  3114 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-30 21:33:25.647  3114  3114 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-30 21:33:26.333  1530  1530 I Zygote  : Process 3049 exited due to signal 9 (Killed)
+12-30 21:33:26.869  2990  3140 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 3140 (bt_stack_manage), pid 2990 (droid.bluetooth)
+12-30 21:33:29.191  1652  1689 W ActivityManager: Slow operation: 175ms so far, now at startProcess: asking zygote to start proc
+12-30 21:33:29.315  1530  1530 D Zygote  : Forked child process 3173
+12-30 21:33:29.331  1652  1689 W ActivityManager: Slow operation: 315ms so far, now at startProcess: returned from zygote!
+12-30 21:33:31.123  1530  1530 I Zygote  : Process 3071 exited due to signal 9 (Killed)
+12-30 21:33:35.954  3206  3206 E crash_dump64: failed to get the guest state header for thread 2990: Bad address
+12-30 21:33:36.079  3206  3206 E crash_dump64: failed to get the guest state header for thread 2993: Bad address
+12-30 21:33:36.129  3206  3206 E crash_dump64: failed to get the guest state header for thread 2994: Bad address
+12-30 21:33:36.357  3206  3206 E crash_dump64: failed to get the guest state header for thread 2995: Bad address
+12-30 21:33:36.426  3206  3206 E crash_dump64: failed to get the guest state header for thread 2996: Bad address
+12-30 21:33:36.460  3206  3206 E crash_dump64: failed to get the guest state header for thread 2997: Bad address
+12-30 21:33:36.507  3206  3206 E crash_dump64: failed to get the guest state header for thread 2998: Bad address
+12-30 21:33:36.547  3206  3206 E crash_dump64: failed to get the guest state header for thread 2999: Bad address
+12-30 21:33:36.559  3206  3206 E crash_dump64: failed to get the guest state header for thread 3000: Bad address
+12-30 21:33:36.595  3206  3206 E crash_dump64: failed to get the guest state header for thread 3001: Bad address
+12-30 21:33:36.619  3206  3206 E crash_dump64: failed to get the guest state header for thread 3007: Bad address
+12-30 21:33:37.283  3206  3206 E crash_dump64: failed to get the guest state header for thread 3028: Bad address
+12-30 21:33:37.313  3206  3206 E crash_dump64: failed to get the guest state header for thread 3036: Bad address
+12-30 21:33:37.377  3206  3206 E crash_dump64: failed to get the guest state header for thread 3111: Bad address
+12-30 21:33:37.495  3206  3206 E crash_dump64: failed to get the guest state header for thread 3137: Bad address
+12-30 21:33:37.690  3206  3206 E crash_dump64: failed to get the guest state header for thread 3140: Bad address
+12-30 21:33:37.785  3206  3206 E crash_dump64: failed to get the guest state header for thread 3142: Bad address
+12-30 21:33:37.872  3206  3206 E crash_dump64: failed to get the guest state header for thread 3147: Bad address
+12-30 21:33:37.939  3206  3206 E crash_dump64: failed to get the guest state header for thread 3148: Bad address
+12-30 21:33:38.079  3206  3206 E crash_dump64: failed to get the guest state header for thread 3150: Bad address
+12-30 21:33:38.149  3206  3206 E crash_dump64: failed to get the guest state header for thread 3151: Bad address
+12-30 21:33:38.188  3206  3206 E crash_dump64: failed to get the guest state header for thread 3152: Bad address
+12-30 21:33:38.261  3206  3206 E crash_dump64: failed to get the guest state header for thread 3153: Bad address
+12-30 21:33:43.143  3206  3206 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdTombstoneProto
+12-30 21:33:43.480  3206  3206 I crash_dump64: performing dump of process 2990 (target tid = 3140)
+12-30 21:33:43.738  1652  1690 I ActivityManager: Process PhantomProcessRecord {84c7a4c 3171:2990:crash_dump64/1002} died
+12-30 21:33:49.017  1652  1689 W ActivityManager: Slow operation: 312ms so far, now at startProcess: asking zygote to start proc
+12-30 21:33:49.160  1530  1530 D Zygote  : Forked child process 3238
+12-30 21:33:49.231  1652  1689 W ActivityManager: Slow operation: 526ms so far, now at startProcess: returned from zygote!
+12-30 21:33:53.373  3238  3238 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+12-30 21:33:56.530  1530  1530 I Zygote  : Process 3008 exited due to signal 9 (Killed)
+12-30 21:33:57.423  1530  1530 D Zygote  : Forked child process 3257
+12-30 21:33:57.906  1652  1689 W ActivityManager: Slow operation: 452ms so far, now at startProcess: returned from zygote!
+12-30 21:33:58.535  1652  1689 W ActivityManager: Slow operation: 139ms so far, now at startProcess: asking zygote to start proc
+12-30 21:33:58.867  1530  1530 D Zygote  : Forked child process 3265
+12-30 21:33:58.975  1652  1689 W ActivityManager: Slow operation: 579ms so far, now at startProcess: returned from zygote!
+12-30 21:34:02.461  3257  3257 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+12-30 21:34:02.461  3257  3257 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-30 21:34:02.461  3257  3257 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-30 21:34:05.539  1652  1690 I ActivityManager: Process PhantomProcessRecord {a7cb21d 3206:2990:crash_dump64/1002} died
+12-30 21:34:08.708  1652  1689 W ActivityManager: Slow operation: 158ms so far, now at startProcess: asking zygote to start proc
+12-30 21:34:09.057  1530  1530 D Zygote  : Forked child process 3291
+12-30 21:34:09.082  1652  1689 W ActivityManager: Slow operation: 518ms so far, now at startProcess: returned from zygote!
+12-30 21:34:09.503  1652  1689 W ActivityManager: Slow operation: 420ms so far, now at startProcess: asking zygote to start proc
+12-30 21:34:09.658  1530  1530 D Zygote  : Forked child process 3300
+12-30 21:34:09.683  1652  1689 W ActivityManager: Slow operation: 600ms so far, now at startProcess: returned from zygote!
+12-30 21:34:15.021  1530  1530 I Zygote  : Process 2990 exited due to signal 6 (Aborted)
+12-30 21:34:15.864  1652  1689 W ActivityManager: Slow operation: 254ms so far, now at startProcess: asking zygote to start proc
+12-30 21:34:16.082  1530  1530 D Zygote  : Forked child process 3320
+12-30 21:34:16.179  1652  1689 W ActivityManager: Slow operation: 568ms so far, now at startProcess: returned from zygote!
+12-30 21:34:17.050  1652  1689 W ActivityManager: Slow operation: 234ms so far, now at startProcess: asking zygote to start proc
+12-30 21:34:17.180  1530  1530 D Zygote  : Forked child process 3332
+12-30 21:34:17.222  1652  1689 W ActivityManager: Slow operation: 406ms so far, now at startProcess: returned from zygote!
+12-30 21:34:17.786  1652  1689 W ActivityManager: Slow operation: 498ms so far, now at startProcess: asking zygote to start proc
+12-30 21:34:18.148  1530  1530 D Zygote  : Forked child process 3342
+12-30 21:34:18.157  1652  1689 W ActivityManager: Slow operation: 869ms so far, now at startProcess: returned from zygote!
+12-30 21:34:22.608  1530  1530 I Zygote  : Process 3265 exited due to signal 9 (Killed)
+12-30 21:34:32.992  1652  1689 W ActivityManager: Slow operation: 263ms so far, now at startProcess: asking zygote to start proc
+12-30 21:34:33.452  1530  1530 D Zygote  : Forked child process 3422
+12-30 21:34:33.463  1652  1689 W ActivityManager: Slow operation: 735ms so far, now at startProcess: returned from zygote!
+12-30 21:34:47.880  1530  1530 I Zygote  : Process 3300 exited due to signal 9 (Killed)
+12-30 21:34:49.109  3422  3422 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-30 21:34:49.175  3422  3422 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-30 21:34:49.179  3422  3422 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+12-30 21:35:01.791  1652  1690 I ActivityManager: Process PhantomProcessRecord {2905bec 3472:3257:crash_dump64/1001} died
+12-30 21:35:03.125  1652  1689 W ActivityManager: Slow operation: 270ms so far, now at startProcess: asking zygote to start proc
+12-30 21:35:03.473  1530  1530 D Zygote  : Forked child process 3484
+12-30 21:35:03.787  1652  1689 W ActivityManager: Slow operation: 932ms so far, now at startProcess: returned from zygote!
+12-30 21:35:07.151  3484  3484 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-30 21:35:07.152  3484  3484 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-30 21:35:07.932  1652  1689 W ActivityManager: Slow operation: 63ms so far, now at startProcess: asking zygote to start proc
+12-30 21:35:08.083  1530  1530 D Zygote  : Forked child process 3513
+12-30 21:35:08.153  1530  1530 I Zygote  : Process 3257 exited due to signal 9 (Killed)
+12-30 21:35:08.160  1652  1689 W ActivityManager: Slow operation: 291ms so far, now at startProcess: returned from zygote!
+12-30 21:35:11.807  3513  3513 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+12-30 21:35:11.839  3513  3513 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-30 21:35:11.839  3513  3513 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-30 21:35:12.416  1652  1689 W ActivityManager: Slow operation: 88ms so far, now at startProcess: asking zygote to start proc
+12-30 21:35:12.532  1530  1530 D Zygote  : Forked child process 3536
+12-30 21:35:12.579  1652  1689 W ActivityManager: Slow operation: 291ms so far, now at startProcess: returned from zygote!
+12-30 21:35:12.838  1530  1530 I Zygote  : Process 3072 exited due to signal 9 (Killed)
+12-30 21:35:14.388  3536  3536 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-30 21:35:14.412  3536  3536 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-30 21:35:16.084  1652  1652 E Binder  : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:864)
+12-30 21:35:16.950  1530  1530 D Zygote  : Forked child process 3573
+12-30 21:35:17.000  1652  1689 W ActivityManager: Slow operation: 252ms so far, now at startProcess: returned from zygote!
+12-30 21:35:17.301  1530  1530 D Zygote  : Forked child process 3581
+12-30 21:35:17.333  1652  1689 W ActivityManager: Slow operation: 122ms so far, now at startProcess: returned from zygote!
+12-30 21:35:21.301  1652  1689 W ActivityManager: Slow operation: 100ms so far, now at startProcess: asking zygote to start proc
+12-30 21:35:21.399  1530  1530 D Zygote  : Forked child process 3609
+12-30 21:35:21.460  1652  1689 W ActivityManager: Slow operation: 262ms so far, now at startProcess: returned from zygote!
+12-30 21:35:22.111  1903  1903 D OverviewProxyService: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-30 21:35:23.883  2878  2878 E Overrides: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-30 21:35:24.003  2878  2878 E Overrides: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-30 21:35:28.319  1530  1530 D Zygote  : Forked child process 3644
+12-30 21:35:28.324  1652  1689 W ActivityManager: Slow operation: 112ms so far, now at startProcess: returned from zygote!
+12-30 21:35:29.782  1530  1530 D Zygote  : Forked child process 3662
+12-30 21:35:29.800  1652  1689 W ActivityManager: Slow operation: 145ms so far, now at startProcess: returned from zygote!
+12-30 21:35:36.800  3320  3320 W BtGatt.ScanManager: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-30 21:35:36.884  3320  3320 W BtGatt.ScanManager: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-30 21:35:36.904  1652  1689 W ActivityManager: Slow operation: 57ms so far, now at startProcess: asking zygote to start proc
+12-30 21:35:36.973  1530  1530 D Zygote  : Forked child process 3687
+12-30 21:35:36.987  1652  1689 W ActivityManager: Slow operation: 139ms so far, now at startProcess: returned from zygote!
+12-30 21:35:38.570  1530  1530 I Zygote  : Process 3320 exited cleanly (0)
+12-30 21:35:39.929  1530  1530 D Zygote  : Forked child process 3707
+12-30 21:35:39.943  1652  1689 W ActivityManager: Slow operation: 94ms so far, now at startProcess: returned from zygote!
+12-30 21:35:41.101  1530  1530 I Zygote  : Process 3513 exited due to signal 9 (Killed)
+12-30 21:35:41.907  1530  1530 D Zygote  : Forked child process 3721
+12-30 21:35:41.920  1652  1689 W ActivityManager: Slow operation: 190ms so far, now at startProcess: returned from zygote!
+12-30 21:35:43.219  3721  3721 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+12-30 21:35:43.227  3721  3721 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-30 21:35:43.231  3721  3721 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-30 21:35:44.545  1652  1689 W ActivityManager: Slow operation: 51ms so far, now at startProcess: asking zygote to start proc
+12-30 21:35:44.619  1530  1530 D Zygote  : Forked child process 3738
+12-30 21:35:44.643  1652  1689 W ActivityManager: Slow operation: 150ms so far, now at startProcess: returned from zygote!
+12-30 21:35:47.036  1530  1530 D Zygote  : Forked child process 3754
+12-30 21:35:47.055  1652  1689 W ActivityManager: Slow operation: 109ms so far, now at startProcess: returned from zygote!
+12-30 21:35:47.994  3754  3754 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-30 21:35:48.015  3754  3754 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.hidl.manager-V1.0-java.jar
+12-30 21:35:48.016  3754  3754 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.hidl.base-V1.0-java.jar
+12-30 21:35:48.016  3754  3754 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+12-30 21:35:53.829  1530  1530 D Zygote  : Forked child process 3801
+12-30 21:35:53.875  1652  1689 W ActivityManager: Slow operation: 343ms so far, now at startProcess: returned from zygote!
+12-30 21:35:55.048  1652  1652 E Binder  : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:864)
+12-30 21:36:06.646  3707  3707 W BtGatt.ScanManager: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-30 21:36:06.673  3707  3707 W BtGatt.ScanManager: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-30 21:36:07.840  1530  1530 I Zygote  : Process 3707 exited cleanly (0)
+12-30 21:36:13.295  1530  1530 D Zygote  : Forked child process 3871
+12-30 21:36:13.315  1652  1689 W ActivityManager: Slow operation: 141ms so far, now at startProcess: returned from zygote!
+12-30 21:36:15.221  1530  1530 D Zygote  : Forked child process 3888
+12-30 21:36:15.271  1652  1689 W ActivityManager: Slow operation: 149ms so far, now at startProcess: returned from zygote!
+12-30 21:36:15.412  1530  1530 I Zygote  : Process 3721 exited due to signal 9 (Killed)
+12-30 21:36:16.180  3888  3888 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+12-30 21:36:16.188  3888  3888 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-30 21:36:16.188  3888  3888 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-30 21:36:20.848  1652  1652 E Binder  : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:864)
+12-30 21:36:31.268  3871  3871 W BtGatt.ScanManager: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-30 21:36:31.284  3871  3871 W BtGatt.ScanManager: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-30 21:36:34.512  1530  1530 I Zygote  : Process 3871 exited cleanly (0)
+12-30 21:36:35.327  1530  1530 D Zygote  : Forked child process 3997
+12-30 21:36:35.348  1652  1689 W ActivityManager: Slow operation: 110ms so far, now at startProcess: returned from zygote!
+12-30 21:36:43.416  1652  1652 E Binder  : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:864)
+12-30 21:37:13.905  4141  4141 E crash_dump64: failed to get the guest state header for thread 3997: Bad address
+12-30 21:37:13.952  4141  4141 E crash_dump64: failed to get the guest state header for thread 3998: Bad address
+12-30 21:37:13.971  4141  4141 E crash_dump64: failed to get the guest state header for thread 3999: Bad address
+12-30 21:37:13.991  4141  4141 E crash_dump64: failed to get the guest state header for thread 4000: Bad address
+12-30 21:37:14.015  4141  4141 E crash_dump64: failed to get the guest state header for thread 4001: Bad address
+12-30 21:37:14.027  4141  4141 E crash_dump64: failed to get the guest state header for thread 4002: Bad address
+12-30 21:37:14.056  4141  4141 E crash_dump64: failed to get the guest state header for thread 4003: Bad address
+12-30 21:37:14.069  4141  4141 E crash_dump64: failed to get the guest state header for thread 4004: Bad address
+12-30 21:37:14.103  4141  4141 E crash_dump64: failed to get the guest state header for thread 4006: Bad address
+12-30 21:37:14.118  4141  4141 E crash_dump64: failed to get the guest state header for thread 4008: Bad address
+12-30 21:37:14.132  4141  4141 E crash_dump64: failed to get the guest state header for thread 4009: Bad address
+12-30 21:37:14.157  4141  4141 E crash_dump64: failed to get the guest state header for thread 4011: Bad address
+12-30 21:37:14.167  4141  4141 E crash_dump64: failed to get the guest state header for thread 4013: Bad address
+12-30 21:37:14.183  4141  4141 E crash_dump64: failed to get the guest state header for thread 4014: Bad address
+12-30 21:37:14.194  4141  4141 E crash_dump64: failed to get the guest state header for thread 4016: Bad address
+12-30 21:37:14.304  4141  4141 E crash_dump64: failed to get the guest state header for thread 4021: Bad address
+12-30 21:37:14.358  4141  4141 E crash_dump64: failed to get the guest state header for thread 4022: Bad address
+12-30 21:37:14.372  4141  4141 E crash_dump64: failed to get the guest state header for thread 4023: Bad address
+12-30 21:37:14.387  4141  4141 E crash_dump64: failed to get the guest state header for thread 4024: Bad address
+12-30 21:37:14.398  4141  4141 E crash_dump64: failed to get the guest state header for thread 4025: Bad address
+12-30 21:37:14.415  4141  4141 E crash_dump64: failed to get the guest state header for thread 4026: Bad address
+12-30 21:37:14.428  4141  4141 E crash_dump64: failed to get the guest state header for thread 4027: Bad address
+12-30 21:37:14.447  4141  4141 E crash_dump64: failed to get the guest state header for thread 4028: Bad address
+12-30 21:37:14.453  4141  4141 E crash_dump64: failed to get the guest state header for thread 4029: Bad address
+12-30 21:37:14.467  4141  4141 E crash_dump64: failed to get the guest state header for thread 4034: Bad address
+12-30 21:37:14.483  4141  4141 E crash_dump64: failed to get the guest state header for thread 4035: Bad address
+12-30 21:37:14.493  4141  4141 E crash_dump64: failed to get the guest state header for thread 4036: Bad address
+12-30 21:37:14.511  4141  4141 E crash_dump64: failed to get the guest state header for thread 4041: Bad address
+12-30 21:37:14.528  4141  4141 E crash_dump64: failed to get the guest state header for thread 4042: Bad address
+12-30 21:37:14.541  4141  4141 E crash_dump64: failed to get the guest state header for thread 4043: Bad address
+12-30 21:37:14.563  4141  4141 E crash_dump64: failed to get the guest state header for thread 4046: Bad address
+12-30 21:37:14.584  4141  4141 E crash_dump64: failed to get the guest state header for thread 4050: Bad address
+12-30 21:37:14.615  4141  4141 E crash_dump64: failed to get the guest state header for thread 4051: Bad address
+12-30 21:37:14.626  4141  4141 E crash_dump64: failed to get the guest state header for thread 4052: Bad address
+12-30 21:37:14.651  4141  4141 E crash_dump64: failed to get the guest state header for thread 4053: Bad address
+12-30 21:37:14.663  4141  4141 E crash_dump64: failed to get the guest state header for thread 4055: Bad address
+12-30 21:37:14.673  4141  4141 E crash_dump64: failed to get the guest state header for thread 4056: Bad address
+12-30 21:37:14.687  4141  4141 E crash_dump64: failed to get the guest state header for thread 4057: Bad address
+12-30 21:37:14.700  4141  4141 E crash_dump64: failed to get the guest state header for thread 4064: Bad address
+12-30 21:37:14.723  4141  4141 E crash_dump64: failed to get the guest state header for thread 4068: Bad address
+12-30 21:37:14.738  4141  4141 E crash_dump64: failed to get the guest state header for thread 4069: Bad address
+12-30 21:37:14.751  4141  4141 E crash_dump64: failed to get the guest state header for thread 4070: Bad address
+12-30 21:37:14.777  4141  4141 E crash_dump64: failed to get the guest state header for thread 4071: Bad address
+12-30 21:37:14.800  4141  4141 E crash_dump64: failed to get the guest state header for thread 4083: Bad address
+12-30 21:37:14.815  4141  4141 E crash_dump64: failed to get the guest state header for thread 4085: Bad address
+12-30 21:37:14.841  4141  4141 E crash_dump64: failed to get the guest state header for thread 4087: Bad address
+12-30 21:37:14.866  4141  4141 E crash_dump64: failed to get the guest state header for thread 4088: Bad address
+12-30 21:37:14.888  4141  4141 E crash_dump64: failed to get the guest state header for thread 4093: Bad address
+12-30 21:37:15.804  4141  4141 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-30 21:37:15.871  4141  4141 I crash_dump64: performing dump of process 3997 (target tid = 3997)
+12-30 21:37:17.753  1652  1689 W ActivityManager: Slow operation: 84ms so far, now at startProcess: asking zygote to start proc
+12-30 21:37:17.822  1530  1530 D Zygote  : Forked child process 4154
+12-30 21:37:17.845  1652  1689 W ActivityManager: Slow operation: 175ms so far, now at startProcess: returned from zygote!
+12-30 21:37:19.281  1530  1530 I Zygote  : Process 3997 exited due to signal 9 (Killed)
+12-30 21:37:20.591  1530  1530 D Zygote  : Forked child process 4171
+12-30 21:37:20.623  1652  1689 W ActivityManager: Slow operation: 244ms so far, now at startProcess: returned from zygote!
+12-30 21:37:24.812  4154  4154 E StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-30 21:37:25.273  4154  4154 E StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-30 21:37:26.291  4154  4154 E StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-30 21:37:26.412  4154  4154 E StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-30 21:37:27.570  4154  4154 E StrictMode: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-30 21:37:33.369  1652  1689 W ActivityManager: Slow operation: 433ms so far, now at startProcess: asking zygote to start proc
+12-30 21:37:33.485  1530  1530 D Zygote  : Forked child process 4241
+12-30 21:37:33.507  1652  1689 W ActivityManager: Slow operation: 571ms so far, now at startProcess: returned from zygote!
+12-30 21:37:33.828  2878  2878 E Overrides: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-30 21:37:34.106  2878  2878 E Overrides: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-30 21:37:35.297  4171  4231 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 4231 (bt_stack_manage), pid 4171 (droid.bluetooth)
+12-30 21:37:37.073  4241  4241 I WebViewFactory: Loading com.android.webview version 124.0.6367.219 (code 636771907)
+12-30 21:37:37.118  4241  4241 V ResourcesManager: The following library key has been added: ResourcesKey{ mHash=766c0f3 mResDir=null mSplitDirs=[] mOverlayDirs=[/data/resource-cache/com.android.systemui-neutral-K9dZ.frro,/data/resource-cache/com.android.systemui-accent-waZN.frro,/data/resource-cache/com.android.systemui-dynamic-aNWk.frro] mLibDirs=[/product/app/webview/webview.apk,/system_ext/framework/androidx.window.extensions.jar] mDisplayId=0 mOverrideConfig=v35 mCompatInfo={160dpi always-compat} mLoaders=[]}
+12-30 21:37:37.152  4241  4241 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-30 21:37:37.208  4241  4241 D nativeloader: Configuring product-clns-8 for unbundled product apk /product/app/webview/webview.apk. target_sdk_version=34, uses_libraries=, library_path=/product/app/webview/lib/x86_64:/product/app/webview/webview.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/product/lib64:/system/product/lib64
+12-30 21:37:37.655  4241  4241 D nativeloader: Load /product/app/webview/webview.apk!/lib/x86_64/libwebviewchromium.so using ns product-clns-8 from class loader (caller=/product/app/webview/webview.apk): ok
+12-30 21:37:37.817  4241  4241 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using ns product-clns-8 from class loader (caller=/product/app/webview/webview.apk): ok
+12-30 21:37:38.217  4241  4265 I chromium: [1230/213738.103522:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-30 21:37:38.276  4241  4265 I cr_VariationsUtils: Failed reading seed file "/data/user/0/example.wvcontrol/app_webview/variations_seed_new"
+12-30 21:37:38.285  4241  4265 I chromium: [1230/213738.282642:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-30 21:37:38.297  4241  4265 I cr_VariationsUtils: Failed reading seed file "/data/user/0/example.wvcontrol/app_webview/variations_seed"
+12-30 21:37:38.760  1652  1689 W ActivityManager: Slow operation: 76ms so far, now at startProcess: asking zygote to start proc
+12-30 21:37:38.850  1530  1530 D Zygote  : Forked child process 4267
+12-30 21:37:38.915  1652  1689 W ActivityManager: Slow operation: 231ms so far, now at startProcess: returned from zygote!
+12-30 21:37:38.957  1652  1689 I ActivityManager: Start proc 4267:com.android.webview:webview_service/u0a113 for service {com.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-30 21:37:39.294  4267  4267 I webview_service: Using CollectorTypeCMC GC.
+12-30 21:37:39.305  4267  4267 W webview_service: Unexpected CPU variant for x86: x86_64.
+12-30 21:37:39.305  4267  4267 W webview_service: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-30 21:37:39.317  4267  4267 E webview_service: Not starting debugger since process cannot load the jdwp agent.
+12-30 21:37:39.705  1940  1940 I Zygote  : Entering forkRepeatedly native zygote loop
+12-30 21:37:39.803  1940  1940 D Zygote  : Forked child process 4278
+12-30 21:37:40.117  1652  1689 W ActivityManager: Slow operation: 624ms so far, now at startProcess: returned from zygote!
+12-30 21:37:40.239  1652  1689 I ActivityManager: Start proc 4278:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {example.wvcontrol/org.chromium.content.app.SandboxedProcessService0:0}
+12-30 21:37:40.534  4277  4277 E crash_dump64: failed to get the guest state header for thread 4171: Bad address
+12-30 21:37:40.642  4277  4277 E crash_dump64: failed to get the guest state header for thread 4172: Bad address
+12-30 21:37:40.714  4277  4277 E crash_dump64: failed to get the guest state header for thread 4173: Bad address
+12-30 21:37:40.925  4277  4277 E crash_dump64: failed to get the guest state header for thread 4174: Bad address
+12-30 21:37:41.063  4241  4296 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-30 21:37:41.207  4277  4277 E crash_dump64: failed to get the guest state header for thread 4175: Bad address
+12-30 21:37:41.260  4277  4277 E crash_dump64: failed to get the guest state header for thread 4176: Bad address
+12-30 21:37:41.321  4277  4277 E crash_dump64: failed to get the guest state header for thread 4177: Bad address
+12-30 21:37:41.402  4277  4277 E crash_dump64: failed to get the guest state header for thread 4178: Bad address
+12-30 21:37:41.451  4277  4277 E crash_dump64: failed to get the guest state header for thread 4179: Bad address
+12-30 21:37:41.475  4277  4277 E crash_dump64: failed to get the guest state header for thread 4180: Bad address
+12-30 21:37:41.511  4277  4277 E crash_dump64: failed to get the guest state header for thread 4184: Bad address
+12-30 21:37:41.579  4277  4277 E crash_dump64: failed to get the guest state header for thread 4187: Bad address
+12-30 21:37:41.624  4277  4277 E crash_dump64: failed to get the guest state header for thread 4189: Bad address
+12-30 21:37:41.683  4277  4277 E crash_dump64: failed to get the guest state header for thread 4191: Bad address
+12-30 21:37:41.695  4277  4277 E crash_dump64: failed to get the guest state header for thread 4211: Bad address
+12-30 21:37:41.795  4277  4277 E crash_dump64: failed to get the guest state header for thread 4229: Bad address
+12-30 21:37:41.884  4277  4277 E crash_dump64: failed to get the guest state header for thread 4231: Bad address
+12-30 21:37:41.944  4277  4277 E crash_dump64: failed to get the guest state header for thread 4232: Bad address
+12-30 21:37:41.984  4267  4267 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-30 21:37:41.997  4277  4277 E crash_dump64: failed to get the guest state header for thread 4233: Bad address
+12-30 21:37:42.055  4277  4277 E crash_dump64: failed to get the guest state header for thread 4234: Bad address
+12-30 21:37:42.105  4278  4278 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-30 21:37:42.118  4277  4277 E crash_dump64: failed to get the guest state header for thread 4235: Bad address
+12-30 21:37:42.145  4277  4277 E crash_dump64: failed to get the guest state header for thread 4236: Bad address
+12-30 21:37:42.179  4277  4277 E crash_dump64: failed to get the guest state header for thread 4237: Bad address
+12-30 21:37:42.209  4277  4277 E crash_dump64: failed to get the guest state header for thread 4238: Bad address
+12-30 21:37:42.419  4267  4267 D nativeloader: Configuring product-clns-7 for unbundled product apk /product/app/webview/webview.apk. target_sdk_version=34, uses_libraries=, library_path=/product/app/webview/lib/x86_64:/product/app/webview/webview.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.webview:/product/lib64:/system/product/lib64
+12-30 21:37:42.919  4278  4278 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-30 21:37:43.917  4267  4267 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=1 isBundle=false processName=com.android.webview:webview_service
+12-30 21:37:44.035  4277  4277 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdTombstoneProto
+12-30 21:37:44.146  4277  4277 I crash_dump64: performing dump of process 4171 (target tid = 4231)
+12-30 21:37:48.067  4278  4310 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-30 21:37:49.382  4241  4307 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-30 21:37:52.533  4267  4336 D SharedPreferencesImpl: Time required to fsync /data/user/0/com.android.webview/shared_prefs/variations_prefs.xml: [<1: 0, <2: 0, <4: 0, <8: 0, <16: 0, <32: 0, <64: 0, <128: 0, <256: 1, <512: 0, <1024: 1, <2048: 0, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
+12-30 21:37:59.680  4342  4342 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-30 21:38:00.512  4342  4342 W app_process64: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/product/app/webview/webview.apk*2869796637])
+12-30 21:38:01.619  4342  4342 D AndroidRuntime: Calling main entry org.chromium.components.crash.browser.CrashpadMain
+12-30 21:38:01.680  4342  4342 D nativeloader: InitDefaultPublicLibraries for_preload=0: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libclang_rt.hwasan-aarch64-android.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-30 21:38:01.684  4342  4342 D nativeloader: Configuring clns-1 for other apk . target_sdk_version=0, uses_libraries=ALL, library_path=/product/app/webview/lib/x86_64:/product/app/webview/webview.apk!/lib/x86_64:/system/lib64:/system_ext/lib64:/product/app/webview/lib/x86_64, permitted_path=/data:/mnt/expand
+12-30 21:38:01.850  4342  4342 D nativeloader: Load /product/app/webview/webview.apk!/lib/x86_64/libwebviewchromium.so using isolated ns clns-1 (caller=/product/app/webview/webview.apk): ok
+12-30 21:38:03.056  1652  1756 D ActivityManager: freezing 4267 com.android.webview:webview_service
+12-30 21:38:10.326  4241  4249 W ample.wvcontrol: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/webview/webview.apk' with 2 weak references
+12-30 21:38:12.037  1530  1530 I Zygote  : Process 4171 exited due to signal 6 (Aborted)
+12-30 21:38:13.327  1530  1530 D Zygote  : Forked child process 4385
+12-30 21:38:13.348  1652  1689 W ActivityManager: Slow operation: 119ms so far, now at startProcess: returned from zygote!
+12-30 21:38:26.539  4342  4342 W chromium: [1230/213826.523647:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:38:26.576  4342  4342 W chromium: [1230/213826.576483:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:38:26.597  4342  4342 W chromium: [1230/213826.597225:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:38:26.611  4342  4342 W chromium: [1230/213826.611156:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:38:26.627  4342  4342 W chromium: [1230/213826.625223:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:38:26.647  4342  4342 W chromium: [1230/213826.646991:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:38:26.655  4342  4342 W chromium: [1230/213826.655303:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:38:26.668  4342  4342 W chromium: [1230/213826.668494:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:38:26.684  4342  4342 W chromium: [1230/213826.683751:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:38:26.699  4342  4342 W chromium: [1230/213826.699429:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:38:26.716  4342  4342 W chromium: [1230/213826.714654:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:38:26.732  4342  4342 W chromium: [1230/213826.732359:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:38:26.751  4342  4342 W chromium: [1230/213826.751364:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:38:26.763  4342  4342 W chromium: [1230/213826.763235:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:38:26.781  4342  4342 W chromium: [1230/213826.781265:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:38:26.792  4342  4342 W chromium: [1230/213826.792712:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:38:26.813  4342  4342 W chromium: [1230/213826.813611:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:38:26.829  4342  4342 W chromium: [1230/213826.828984:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:38:27.320  4342  4342 E chromium: [1230/213827.320196:ERROR:ptrace_client.cc(364)] Broker Open: access denied
+12-30 21:38:31.239  4342  4342 E chromium: [1230/213831.220506:ERROR:socket.cc(182)] incorrect payload size 0
+12-30 21:38:31.587  4278  4278 W CrRendererMain: type=1400 audit(0.0:81): avc:  denied  { read } for  name="u:object_r:misctrl_prop:s0" dev="tmpfs" ino=249 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:misctrl_prop:s0 tclass=file permissive=0
+12-30 21:38:31.846  1652  1652 E Binder  : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:864)
+12-30 21:38:33.241  4385  4385 W BtGatt.ScanManager: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-30 21:38:33.250  4385  4385 W BtGatt.ScanManager: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-30 21:38:34.749  1530  1530 I Zygote  : Process 4385 exited cleanly (0)
+12-30 21:38:43.943  4278  4278 W CrRendererMain: type=1400 audit(0.0:82): avc:  denied  { read } for  name="u:object_r:userdebug_or_eng_prop:s0" dev="tmpfs" ino=349 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:userdebug_or_eng_prop:s0 tclass=file permissive=0
+12-30 21:38:43.959  4278  4278 W CrRendererMain: type=1400 audit(0.0:83): avc:  denied  { read } for  name="u:object_r:userdebug_or_eng_prop:s0" dev="tmpfs" ino=349 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:userdebug_or_eng_prop:s0 tclass=file permissive=0
+12-30 21:38:43.981  4278  4310 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-30 21:38:43.986  4278  4310 F DEBUG   : Build fingerprint: 'Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys'
+12-30 21:38:43.986  4278  4310 F DEBUG   : Revision: '0'
+12-30 21:38:43.986  4278  4310 F DEBUG   : ABI: 'x86_64'
+12-30 21:38:43.986  4278  4310 F DEBUG   : Timestamp: 2026-12-30 21:38:31.530282329+0900
+12-30 21:38:43.986  4278  4310 F DEBUG   : Process uptime: 52s
+12-30 21:38:43.990  4278  4310 F DEBUG   : Cmdline: com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-30 21:38:43.990  4278  4310 F DEBUG   : pid: 4278, tid: 4310, name: CrRendererMain  >>> com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 <<<
+12-30 21:38:43.990  4278  4310 F DEBUG   : uid: 99000
+12-30 21:38:43.990  4278  4310 F DEBUG   : signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr --------
+12-30 21:38:44.003  4278  4310 F DEBUG   :     rax 00000000b2987c00  rbx 00000f72001d8000  rcx 0000000000007c76  rdx 000000000007ff88
+12-30 21:38:44.003  4278  4310 F DEBUG   :     r8  0000000000000000  r9  0000000080078071  r10 00000000000074db  r11 0000000000000042
+12-30 21:38:44.003  4278  4310 F DEBUG   :     r12 00007153be6a4b90  r13 00000f7200153028  r14 0000715364c1ee90  r15 0000000000000000
+12-30 21:38:44.003  4278  4310 F DEBUG   :     rdi 0000000000007c76  rsi 0000000000000008
+12-30 21:38:44.003  4278  4310 F DEBUG   :     rbp 00000f7200000000  rsp 00007153be6a4ab0  rip 00007153600601cc
+12-30 21:38:44.004  4278  4310 F DEBUG   : 1 total frames
+12-30 21:38:44.004  4278  4310 F DEBUG   : backtrace:
+12-30 21:38:44.004  4278  4310 F DEBUG   :       #00 pc 00000000017971cc  /product/app/webview/webview.apk!libwebviewchromium.so (offset 0x7428000) (BuildId: 68dabd72c6088238cbfc9a5fbfe211f916771df5)
+12-30 21:38:44.710  1652  1973 I ActivityManager: Process com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 4278) has died: cch CACC
+12-30 21:38:44.716  1652  1973 W ActivityManager: Scheduling restart of crashed service example.wvcontrol/org.chromium.content.app.SandboxedProcessService0:0 in 1000ms for connection
+12-30 21:38:44.769  1940  1940 I Zygote  : Process 4278 exited due to signal 5 (Trap)
+12-30 21:38:45.050  4241  4241 E chromium: [ERROR:aw_browser_terminator.cc(154)] Renderer process (4278) crash detected (code 5).
+12-30 21:38:46.064  4241  4297 E chromium: [ERROR:directory_reader_posix.cc(43)] opendir /data/user/0/example.wvcontrol/cache/WebView/Crashpad/attachments/ef86b538-b61b-4189-ba6c-4c90e3cc092a: No such file or directory (2)
+12-30 21:39:03.241  1530  1530 D Zygote  : Forked child process 4573
+12-30 21:39:03.258  1652  1689 W ActivityManager: Slow operation: 443ms so far, now at startProcess: returned from zygote!
+12-30 21:39:05.753  4573  4573 I WebViewFactory: Loading com.android.webview version 124.0.6367.219 (code 636771907)
+12-30 21:39:05.780  4573  4573 V ResourcesManager: The following library key has been added: ResourcesKey{ mHash=766c0f3 mResDir=null mSplitDirs=[] mOverlayDirs=[/data/resource-cache/com.android.systemui-neutral-K9dZ.frro,/data/resource-cache/com.android.systemui-accent-waZN.frro,/data/resource-cache/com.android.systemui-dynamic-aNWk.frro] mLibDirs=[/product/app/webview/webview.apk,/system_ext/framework/androidx.window.extensions.jar] mDisplayId=0 mOverrideConfig=v35 mCompatInfo={160dpi always-compat} mLoaders=[]}
+12-30 21:39:05.792  4573  4573 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-30 21:39:05.830  4573  4573 D nativeloader: Configuring product-clns-8 for unbundled product apk /product/app/webview/webview.apk. target_sdk_version=34, uses_libraries=, library_path=/product/app/webview/lib/x86_64:/product/app/webview/webview.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/product/lib64:/system/product/lib64
+12-30 21:39:06.066  4573  4573 D nativeloader: Load /product/app/webview/webview.apk!/lib/x86_64/libwebviewchromium.so using ns product-clns-8 from class loader (caller=/product/app/webview/webview.apk): ok
+12-30 21:39:06.093  4573  4573 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using ns product-clns-8 from class loader (caller=/product/app/webview/webview.apk): ok
+12-30 21:39:06.270  4573  4593 E chromium: [1230/213906.268078:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+12-30 21:39:06.336  4573  4593 I cr_VariationsUtils: Failed reading seed file "/data/user/0/studio.lut.guangyu.beta/app_webview/variations_seed_new"
+12-30 21:39:06.337  4573  4593 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-30 21:39:06.337  4573  4593 I cr_VariationsUtils: Failed reading seed file "/data/user/0/studio.lut.guangyu.beta/app_webview/variations_seed"
+12-30 21:39:06.548  1652  2873 D ActivityManager: sync unfroze 4267 com.android.webview:webview_service for 6
+12-30 21:39:06.852  4267  4271 I webview_service: Background concurrent mark compact GC freed 1204KB AllocSpace bytes, 10(392KB) LOS objects, 49% free, 1917KB/3834KB, paused 565us,11.158ms total 259.822ms
+12-30 21:39:07.058  1940  1940 D Zygote  : Forked child process 4608
+12-30 21:39:07.262  4573  4601 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-30 21:39:07.583  1652  2533 I ActivityManager: Start proc 4608:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {studio.lut.guangyu.beta/org.chromium.content.app.SandboxedProcessService0:0}
+12-30 21:39:07.790  4608  4608 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-30 21:39:07.953  4608  4608 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-30 21:39:08.067  1652  1689 W ActivityManager: Slow operation: 1126ms so far, now at startProcess: returned from zygote!
+12-30 21:39:08.192  4573  4602 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/studio.lut.guangyu.beta/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-30 21:39:08.194  4573  4602 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-30 21:39:08.244  4573  4602 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/studio.lut.guangyu.beta/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-30 21:39:08.277  4573  4602 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-30 21:39:12.096  4608  4625 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-30 21:39:14.179  4573  4627 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-30 21:39:21.329  4658  4658 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-30 21:39:21.927  4658  4658 W app_process64: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/product/app/webview/webview.apk*2869796637])
+12-30 21:39:23.147  4658  4658 D AndroidRuntime: Calling main entry org.chromium.components.crash.browser.CrashpadMain
+12-30 21:39:23.199  4658  4658 D nativeloader: InitDefaultPublicLibraries for_preload=0: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libclang_rt.hwasan-aarch64-android.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-30 21:39:23.203  4658  4658 D nativeloader: Configuring clns-1 for other apk . target_sdk_version=0, uses_libraries=ALL, library_path=/product/app/webview/lib/x86_64:/product/app/webview/webview.apk!/lib/x86_64:/system/lib64:/system_ext/lib64:/product/app/webview/lib/x86_64, permitted_path=/data:/mnt/expand
+12-30 21:39:23.326  4658  4658 D nativeloader: Load /product/app/webview/webview.apk!/lib/x86_64/libwebviewchromium.so using isolated ns clns-1 (caller=/product/app/webview/webview.apk): ok
+12-30 21:39:25.099  1652  1756 D ActivityManager: freezing 4267 com.android.webview:webview_service
+12-30 21:39:27.740  4573  4580 W ut.guangyu.beta: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/webview/webview.apk' with 2 weak references
+12-30 21:39:36.213  4658  4658 W chromium: [1230/213936.205497:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:39:36.225  4658  4658 W chromium: [1230/213936.225049:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:39:36.234  4658  4658 W chromium: [1230/213936.233932:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:39:36.244  4658  4658 W chromium: [1230/213936.244367:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:39:36.252  4658  4658 W chromium: [1230/213936.252240:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:39:36.258  4658  4658 W chromium: [1230/213936.258397:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:39:36.264  4658  4658 W chromium: [1230/213936.264628:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:39:36.268  4658  4658 W chromium: [1230/213936.268356:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:39:36.272  4658  4658 W chromium: [1230/213936.272597:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:39:36.277  4658  4658 W chromium: [1230/213936.277861:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:39:36.283  4658  4658 W chromium: [1230/213936.283168:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:39:36.288  4658  4658 W chromium: [1230/213936.288868:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:39:36.292  4658  4658 W chromium: [1230/213936.292080:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:39:36.300  4658  4658 W chromium: [1230/213936.300093:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:39:36.305  4658  4658 W chromium: [1230/213936.305618:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:39:36.312  4658  4658 W chromium: [1230/213936.312692:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:39:36.319  4658  4658 W chromium: [1230/213936.318527:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:39:36.325  4658  4658 W chromium: [1230/213936.324878:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-30 21:39:36.450  4658  4658 E chromium: [1230/213936.450130:ERROR:ptrace_client.cc(364)] Broker Open: access denied
+12-30 21:39:37.746  4658  4658 E chromium: [1230/213937.746240:ERROR:socket.cc(182)] incorrect payload size 0
+12-30 21:39:37.875  4608  4608 W CrRendererMain: type=1400 audit(0.0:114): avc:  denied  { read } for  name="u:object_r:misctrl_prop:s0" dev="tmpfs" ino=249 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:misctrl_prop:s0 tclass=file permissive=0
+12-30 21:39:42.711  4608  4608 W CrRendererMain: type=1400 audit(0.0:115): avc:  denied  { read } for  name="u:object_r:userdebug_or_eng_prop:s0" dev="tmpfs" ino=349 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:userdebug_or_eng_prop:s0 tclass=file permissive=0
+12-30 21:39:42.722  4608  4625 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-30 21:39:42.722  4608  4625 F DEBUG   : Build fingerprint: 'Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys'
+12-30 21:39:42.722  4608  4625 F DEBUG   : Revision: '0'
+12-30 21:39:42.722  4608  4625 F DEBUG   : ABI: 'x86_64'
+12-30 21:39:42.722  4608  4625 F DEBUG   : Timestamp: 2026-12-30 21:39:37.879844672+0900
+12-30 21:39:42.722  4608  4625 F DEBUG   : Process uptime: 32s
+12-30 21:39:42.722  4608  4625 F DEBUG   : Cmdline: com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-30 21:39:42.722  4608  4625 F DEBUG   : pid: 4608, tid: 4625, name: CrRendererMain  >>> com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 <<<
+12-30 21:39:42.722  4608  4625 F DEBUG   : uid: 99001
+12-30 21:39:42.715  4608  4608 W CrRendererMain: type=1400 audit(0.0:116): avc:  denied  { read } for  name="u:object_r:userdebug_or_eng_prop:s0" dev="tmpfs" ino=349 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:userdebug_or_eng_prop:s0 tclass=file permissive=0
+12-30 21:39:42.722  4608  4625 F DEBUG   : signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr --------
+12-30 21:39:42.730  4608  4625 F DEBUG   :     rax 00000000b2987c00  rbx 00000f72001d8000  rcx 0000000000007c76  rdx 000000000007ff88
+12-30 21:39:42.730  4608  4625 F DEBUG   :     r8  0000000000000000  r9  0000000080078071  r10 00000000000074db  r11 0000000000000042
+12-30 21:39:42.730  4608  4625 F DEBUG   :     r12 00007153be6e1b90  r13 00000f7200153028  r14 0000715364c1ee90  r15 0000000000000000
+12-30 21:39:42.730  4608  4625 F DEBUG   :     rdi 0000000000007c76  rsi 0000000000000008
+12-30 21:39:42.730  4608  4625 F DEBUG   :     rbp 00000f7200000000  rsp 00007153be6e1ab0  rip 00007153600601cc
+12-30 21:39:42.730  4608  4625 F DEBUG   : 1 total frames
+12-30 21:39:42.730  4608  4625 F DEBUG   : backtrace:
+12-30 21:39:42.730  4608  4625 F DEBUG   :       #00 pc 00000000017971cc  /product/app/webview/webview.apk!libwebviewchromium.so (offset 0x7428000) (BuildId: 68dabd72c6088238cbfc9a5fbfe211f916771df5)
+12-30 21:39:43.025  1652  2533 I ActivityManager: Process com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 4608) has died: fg  BTOP
+12-30 21:39:43.045  1652  2533 W ActivityManager: Scheduling restart of crashed service studio.lut.guangyu.beta/org.chromium.content.app.SandboxedProcessService0:0 in 1000ms for connection
+12-30 21:39:43.054  1940  1940 I Zygote  : Process 4608 exited due to signal 5 (Trap)
+12-30 21:39:43.210  4573  4573 E chromium: [ERROR:aw_browser_terminator.cc(154)] Renderer process (4608) crash detected (code 5).
+12-30 21:39:43.521  4573  4602 E chromium: [ERROR:directory_reader_posix.cc(43)] opendir /data/user/0/studio.lut.guangyu.beta/cache/WebView/Crashpad/attachments/62678c43-5bdd-4097-9e13-9c2ab8c2ece3: No such file or directory (2)
+12-30 21:40:03.381  1652  1689 W ActivityManager: Slow operation: 70ms so far, now at startProcess: asking zygote to start proc
+12-30 21:40:03.505  1530  1530 D Zygote  : Forked child process 4770
+12-30 21:40:03.578  1652  1689 W ActivityManager: Slow operation: 267ms so far, now at startProcess: returned from zygote!
+12-30 21:41:18.453  1530  1530 I Zygote  : Process 3342 exited due to signal 9 (Killed)
+12-30 21:41:18.459  1530  1530 I Zygote  : Process 3536 exited due to signal 9 (Killed)
+12-30 21:41:18.768  1530  1530 I Zygote  : Process 3581 exited due to signal 9 (Killed)
+12-30 21:41:18.997  1530  1530 I Zygote  : Process 3291 exited due to signal 9 (Killed)
+12-30 21:41:18.999  1530  1530 I Zygote  : Process 3332 exited due to signal 9 (Killed)
+12-30 21:41:19.108  1530  1530 I Zygote  : Process 3422 exited due to signal 9 (Killed)
+12-30 21:41:19.209  1530  1530 I Zygote  : Process 3173 exited due to signal 9 (Killed)
+12-30 21:41:19.304  1530  1530 I Zygote  : Process 2953 exited due to signal 9 (Killed)
+12-30 21:41:19.341  1530  1530 I Zygote  : Process 2748 exited due to signal 9 (Killed)
+12-30 21:41:19.395  1530  1530 I Zygote  : Process 2811 exited due to signal 9 (Killed)
+12-30 21:41:19.470  1530  1530 I Zygote  : Process 3114 exited due to signal 9 (Killed)
+12-30 21:41:19.509  1530  1530 I Zygote  : Process 2854 exited due to signal 9 (Killed)
+12-30 21:41:19.602  1530  1530 I Zygote  : Process 3238 exited due to signal 9 (Killed)
+12-30 21:41:29.689  1530  1530 I Zygote  : Process 4770 exited due to signal 9 (Killed)
+12-30 21:41:30.426  1530  1530 I Zygote  : Process 2600 exited due to signal 9 (Killed)
+12-30 21:41:38.012  1530  1530 D Zygote  : Forked child process 4973
+12-30 21:41:38.449  1652  1689 W ActivityManager: Slow operation: 635ms so far, now at startProcess: returned from zygote!

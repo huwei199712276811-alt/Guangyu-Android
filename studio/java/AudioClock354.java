@@ -7,6 +7,10 @@ final class AudioClock354 {
   if(minimum<=0)throw new IllegalArgumentException("PCM buffer");
   return Math.max(Math.multiplyExact(minimum,4),2*48000*2);
  }
+ // Both observations use System.nanoTime. Allow half a 48 kHz sample of rounding.
+ static boolean covers(long oldest,long epoch){
+  return oldest>0&&epoch>0&&frames(epoch-oldest)>=0;
+ }
  static long nanos(long f){return f/48000*1000000000L+f%48000*1000000000L/48000;}
  static long frames(long t){return t/1000000000L*48000+(t%1000000000L*48000+Long.signum(t)*500000000L)/1000000000L;}
  long base=-1,position,read,anchors,invalid,last=-1,lastTime,missing,pending,peak;

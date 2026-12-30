@@ -11,3 +11,5 @@
 12-30 16:26:13.458  3802  3802 I RealCam352: record352 {"session":2,"id":"ae46bfa8-cc2a-4f04-9fe7-602989c74bc5","state":"recording","text":"120×160 · 取景 0.2 fps","periodNotice":"","timeMs":30486,"width":120,"height":160,"longIntervals":10,"targetFps":15,"
 12-30 16:26:14.118  3802  3802 I RealCam352: record352 {"session":2,"id":"ae46bfa8-cc2a-4f04-9fe7-602989c74bc5","state":"saving","text":"正在封装视频","periodNotice":"","timeMs":30486,"width":120,"height":160,"longIntervals":10,"targetFps":15,"freeMb":5400}
 12-30 16:26:47.824  3802  3802 I RealCam352: warn {"text":"JPEG 请求超时，请改用视频截帧"}
+12-30 16:28:28.933  3802  3802 I RealCam352: record352 {"session":2,"id":"ae46bfa8-cc2a-4f04-9fe7-602989c74bc5","state":"idle","text":"录音中断 · java.io.IOException: 音频队列超限","periodNotice":"","timeMs":30486,"width":120,"height":160,"longIntervals":10,"target
+12-30 16:28:28.999  3802  3802 I RealCam352: DONE {"session":2,"id":"ae46bfa8-cc2a-4f04-9fe7-602989c74bc5","state":"idle","text":"录音中断 · java.io.IOException: 音频队列超限","periodNotice":"","timeMs":30486,"width":120,"height":160,"longIntervals":10,"targetFps":15,"freeMb":5400}

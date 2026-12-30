@@ -15,5 +15,5 @@ frozen [{'dst': [0, 0, 1200, 600], 'uv': [0, 0, 1, 1]}, {'dst': [0, 600, 1200, 6
 return 原片已保存 · 已生成合成件
 PASS A thumbnail routed from the saved group
 PASS JPEG (1200, 1200) [(215, 92, 87), (215, 92, 87), (214, 76, 154), (214, 76, 154)] ICC 456 EXIF None
-warning [.WebGL-0x1bac00160200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
 PASS full size editor source import 1200
+warning [.WebGL-0x218c00164200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels

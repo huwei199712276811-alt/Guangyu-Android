@@ -42,7 +42,7 @@ final class MovieSession352 {
  }
  final long[] prev;
  final String[] optics=new String[4];
- long peakSkewNs,skewSkips;
+ long peakSkewNs,skewSkips,preMicSkips;
  final ArrayList<Range<Integer>> ranges=new ArrayList<>();
  void updateAll()throws Exception{for(LightCamera.Lane part:lane.r.lanes)if(!lane.r.shared||part.index==0)part.update();}
  final java.util.concurrent.atomic.AtomicBoolean reporting=new java.util.concurrent.atomic.AtomicBoolean();
@@ -54,6 +54,14 @@ final class MovieSession352 {
  private int framesSent,skippedByRate;
  private volatile long longIntervals;
  private volatile String currentOptics;
+ private final PreviewTiming351[] submitted={new PreviewTiming351(),new PreviewTiming351(),new PreviewTiming351(),new PreviewTiming351()};
+ private JSONArray submittedRates(){
+  JSONArray lanes=new JSONArray();
+  for(int i=0;i<count;i++){
+   lanes.put(LightCamera.obj("lane",i,"width",widths[i],"height",heights[i],"fps",submitted[i].rate()));
+  }
+  return lanes;
+ }
  private final JSONArray lensLog=new JSONArray();
  private String clock="first-frame-arrival";
  void opticalSample(LightCamera.Lane part,JSONObject value){
@@ -69,6 +77,7 @@ final class MovieSession352 {
  private volatile String issue;
  private int pending;
  private boolean finished,initialized;
+ private volatile boolean pausedToDrain;
  MovieSession352(LightCamera host,LightCamera.Lane l,JSONObject request)throws Exception{
   owner=host;lane=l;view=host.view;spec=request;epoch=l.r.id;turn=l.turn;
   dir=new File(host.vault,uuid);
@@ -102,7 +111,7 @@ final class MovieSession352 {
   target=ranges.get(0);
  }
  void notifyState(String state,String text){
-  owner.event(epoch,"record352",LightCamera.obj("session",epoch,"id",uuid,"state",state,"text",text,"periodNotice",timingNotice(),"timeMs",Math.max(0,(last-first)/1000000),"optics",currentOptics,"width",w,"height",h,"longIntervals",longIntervals,"targetFps",fps,"freeMb",dir.getUsableSpace()>>20));
+  owner.event(epoch,"record352",LightCamera.obj("session",epoch,"id",uuid,"state",state,"text",text,"periodNotice",timingNotice(),"timeMs",Math.max(0,(last-first)/1000000),"optics",currentOptics,"width",w,"height",h,"longIntervals",longIntervals,"targetFps",fps,"submittedRates",submittedRates(),"freeMb",dir.getUsableSpace()>>20));
  }
  void save(String name,JSONObject obj)throws Exception{
   android.util.AtomicFile file=new android.util.AtomicFile(new File(dir,name));FileOutputStream stream=file.startWrite();
@@ -135,7 +144,7 @@ final class MovieSession352 {
  void watch(long prior){
   if(stopping)return;
   long stamp=last;
-  if(stamp==prior){stop("未收到新帧，停止录制");return;}
+  if(stamp==prior){stop(stamp==0&&preMicSkips>0?"首帧与麦克风时间窗口未对齐，停止录制":"未收到新帧，停止录制");return;}
   owner.bg.postDelayed(()->watch(stamp),6000);
  }
  void feed(){
@@ -159,8 +168,11 @@ final class MovieSession352 {
     Integer domain=lane.c.get(android.hardware.camera2.CameraCharacteristics.SENSOR_INFO_TIMESTAMP_SOURCE);
     if(domain!=null&&domain==android.hardware.camera2.CameraCharacteristics.SENSOR_INFO_TIMESTAMP_SOURCE_REALTIME){
      long lag=SystemClock.elapsedRealtimeNanos()-t;
+     // Discard only pre-roll outside the retained microphone window.
+     if(files[count].sound&&lag>2000000000L){preMicSkips++;return;}
      if(lag>=0&&lag<=2000000000L){arrivalDelayNs=lag;origin-=lag;clock="sensor-realtime";}
     }
+    if(!files[count].coversStart(origin)){preMicSkips++;return;}
     first=t;files[count].beginAudio(origin);
    }
    if(t-first+500000L<framesSent*1000000000L/fps){skippedByRate++;return;}
@@ -174,6 +186,8 @@ final class MovieSession352 {
     for(int i=0;i<count;i++)view.draw(composition.optJSONArray(i),4);
    }))throw new IOException("合成画面时间戳未递增");
    if(last>0&&t-last>1500000000L/fps)longIntervals++;
+   // Count the lane only after every source and the composition were submitted.
+   for(int i=0;i<count;i++)submitted[i].fresh(prev[i]);
    last=t;framesSent++;for(MovieFile352 f:files)f.videoTime((t-first)/1000L,fps);
    if(notice==0||t-notice>=400000000L){
     notice=t;
@@ -202,7 +216,18 @@ final class MovieSession352 {
    if(!initialized){if(files[count]!=null)files[count].stopAudio();return;}
   }
   if(files[count]!=null)files[count].stopAudio();
-  notifyState("saving","正在封装视频");drain();
+  boolean backlog=files[count]!=null&&files[count].backlogged();
+  notifyState("saving",backlog?"正在处理积压录音，暂缓取景":"正在封装视频");
+  if(backlog)owner.bg.postAtFrontOfQueue(()->{
+   if(view.movie352!=this||view.released||!lane.r.active()||!owner.foreground)return;
+   for(LightCamera.Lane part:lane.r.lanes)if((!lane.r.shared||part.index==0)&&part.session!=null){
+    try{
+     // Leave submitted JPEG requests intact. updateAll() resumes the same rig after finish().
+     part.session.stopRepeating();pausedToDrain=true;
+    }catch(Exception e){owner.note(epoch,"warn","取景仍在运行，录音收尾可能较慢");}
+   }
+  });
+  drain();
  }
  private void drain(){
   for(SurfaceEncoder352 e:codes)if(e!=null){
@@ -256,7 +281,7 @@ final class MovieSession352 {
      if(issue==null&&(a.getInt("frames")!=framesSent||Math.abs(a.getLong("lastUs")-(last-first)/1000L)>1000000L/fps))issue="已保留视频 · 帧数或时长不匹配，请核对";
      if(issue==null&&a.optLong("intervalsOver1p5")>0)issue="已保存视频 · 存在长帧间隔，详情见录像记录";
     }
-    if(tracks.length()>0)save("movie.json",LightCamera.obj("id",uuid,"clock",clock,"arrivalDelayNs",arrivalDelayNs,"peakSkewNs",peakSkewNs,"skewSkips",skewSkips,"skippedByRate",skippedByRate,"submittedPairs",framesSent,"inputLongIntervals",longIntervals,"frameTiming",timingReport(),"opticalChanges",optics,"firstNs",Long.toString(first),"lastNs",Long.toString(last),"request",spec,"marksUs",marks,"tracks",tracks,"issue",issue));
+    if(tracks.length()>0)save("movie.json",LightCamera.obj("id",uuid,"clock",clock,"arrivalDelayNs",arrivalDelayNs,"peakSkewNs",peakSkewNs,"skewSkips",skewSkips,"preMicSkips",preMicSkips,"skippedByRate",skippedByRate,"submittedPairs",framesSent,"submittedRates",submittedRates(),"pausedToDrain",pausedToDrain,"inputLongIntervals",longIntervals,"frameTiming",timingReport(),"opticalChanges",optics,"firstNs",Long.toString(first),"lastNs",Long.toString(last),"request",spec,"marksUs",marks,"tracks",tracks,"issue",issue));
     else{new File(dir,"request.json").delete();dir.delete();}
    }catch(Exception e){issue="记录保存失败 · "+e;}
    if(view.movie352==this)view.movie352=null;

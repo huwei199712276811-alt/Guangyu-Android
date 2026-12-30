@@ -1,0 +1,28 @@
+from pathlib import Path
+d=Path('tests/366')
+def write(name,t): (d/name).write_text(t)
+orig=Path('tests/365')
+s=(orig/'report.py').read_text()
+s=s.replace('d=t/"365"','d=t/"366"').replace("content(d/'clean-files.log')","content(t/'365/clean-files.log')").replace("content(d/'sites.log')","content(t/'365/sites.log')")
+s=s.replace("check('AV365 构建'", "check('前批次 AV365 构建'").replace("assert 'repeat signing produced identical APK bytes' in content(d/'reuse.log')","assert 'repeat signing produced identical APK bytes' in content(t/'348/reuse.log')")
+s=s.replace("check('历史回归'",'''assert "PASS 15" in content(d/'host.log')
+check('AV366 构建','通过','同版本码测试包，v3 签名，同一输入重复签名一致。SHA-256 '+content(d/'current.sha256').split()[0],'366/build.log, 366/verify.log, 348/reuse.log')
+check('AV366 JPEG 迟到','主机通过','15 项，重放 AV365 慢快门记录，晚于超时 1646 毫秒。','366/host.log, 366/before/meta-on-device.json')
+r=content(d/'replay/events.log')
+check('AV366 保存回调重放','模拟通过' if 'PASS ' in r else '未取得通过记录','使用模拟回调和先前摄像头 JPEG，非实时采集。'+r[-135:],'366/replay/events.log')
+check('AV366 历史回归' ''')
+s=s.replace("'365/short/manual']","'365/short/manual','366/slow/manual','366/short/manual']").replace("for k in ('364','365'):","for k in ('364','365','366'):")
+s=s.replace("desc+='独立 JPEG '","""if val:
+  timing=[line for line in val.splitlines() if 'audio start delta' in line]
+  if timing:desc+='独立解码 '+timing[0]+'。'
+ desc+='独立 JPEG '""")
+s=s.replace("'365/ledger.csv'","'366/ledger.csv'").replace("'365/' in r","'366/' in r").replace("startswith('365 ')","startswith('366 ')")
+s=s.replace("state='合成通过';desc", "state='合成通过';desc")
+s=s.replace("check('多路文件'", """check('片边同步','部分验证','主机回归有记录，真机取景、成片、导出一致性尚未完整核实。','350/frames.log')
+check('多路文件'""")
+write('report.py',s)
+s=(orig/'update-ledger.py').read_text().replace("d=Path('tests/365')","d=Path('tests/366')").replace("cam=links(","cam=links('366/host.log','366/replay/events.log','366/slow/validate.log','366/short/validate.log','366/slow/manual/events.log','366/short/manual/events.log',")
+s=s.replace("LightCamera.Lane.take，MovieSession352", "LightCamera.Lane.take，Group.snapshotDeadline / saved，SnapshotWrite366，MovieSession352")
+write('update-ledger.py',s)
+s=(orig/'measure.py').read_text().replace('tests/365/measure','tests/366/measure').replace('364,365]','364,365,366]')
+write('measure.py',s)

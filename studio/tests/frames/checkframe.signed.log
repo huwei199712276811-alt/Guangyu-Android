@@ -1,5 +1,5 @@
-warning [.WebGL-0x49400154200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-warning [.WebGL-0x49400154200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x33c00158200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x33c00158200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
 film {'layer': 'Kodak Vision 800T · Vision 2383', 'frame': {'style': 'film', 'pad': 4, 'bottom': 3, 'text': ''}, 'zoom': '适应 · 11%'}
 export (1166, 2518) (16, 16, 16, 255)
 paper {'layer': 'Kodak Vision 800T · Vision 2383', 'frame': {'style': 'paper', 'pad': 12, 'bottom': 15, 'text': ''}, 'zoom': '适应 · 10%'}
@@ -8,5 +8,7 @@ HISTORY [False, '1166×2518', {'style': 'film', 'pad': 4, 'bottom': 3, 'text': '
 HISTORY [False, '1340×2822', {'style': 'paper', 'pad': 12, 'bottom': 15, 'text': ''}, '片边 · Kodak Vision 800T · Vision 2383  ›\n原图 1080×2400  /  输出 1340×2822']
 undo redo visibility passed
 navigation and cancel passed
+warning [.WebGL-0x33c03b78600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x33c03b78600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
 restart 片边 · Kodak Vision 800T · Vision 2383  ›
 原图 1080×2400  /  输出 1340×2822

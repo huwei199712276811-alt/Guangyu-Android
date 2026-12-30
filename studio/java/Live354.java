@@ -17,6 +17,12 @@ final class Live354 {
  volatile boolean running,closed;
  volatile boolean warm,writing;long until,peakSkew;int fps;
  LightCamera.Group shot;
+ private MotionRing354.Pin[] pins;
+ private byte[] pinnedSound;
+ private long audioExposure;
+ private void forget(){
+  pins=null;pinnedSound=null;audioExposure=0;
+ }
  final class Track implements SurfaceEncoder352.Output {
   final MotionRing354 ring=new MotionRing354(48*1024*1024/tracks.length);
   final int width,height,index;final String tag;final JSONArray original;
@@ -107,6 +113,8 @@ final class Live354 {
  }
  void shot(LightCamera.Group g){
   if(!warm||!continuous()||shot!=null||writing||!active()||gl.appliedRevision!=revision){owner.note(rig.id,"warn","实况未就绪，本次只保存照片");return;}
+  forget();pins=new MotionRing354.Pin[tracks.length];
+  for(int k=0;k<pins.length;k++)pins[k]=new MotionRing354.Pin();
   shot=g;until=SystemClock.elapsedRealtime()+12000;status("capturing","实况采集中 · 保持构图");
  }
  void check(){
@@ -117,25 +125,43 @@ final class Live354 {
    if(sound!=null&&!owner.audioReady352(false)){stop("录音授权已关闭");return;}
    if(shot!=null){
     if(SystemClock.elapsedRealtime()>until)throw new IOException("实况缓存超时");
-    if(shot.done)freeze(shot);
+    freeze(shot);
    }else if(!writing){
     boolean ok=continuous();
     if(ok!=warm){warm=ok;status(ok?"ready":"buffer",ok?"实况就绪 · "+w+"×"+h+(sound==null?" 静音":" 有声"):"实况缓冲中");}
    }
-  }catch(Exception e){shot=null;warm=false;status("buffer",e.getMessage()+" · 保留已取得照片");}
+  }catch(Exception e){forget();shot=null;warm=false;status("buffer",e.getMessage()+" · 保留已取得照片");}
   if(!closed)gl.postDelayed(()->{if(!closed)owner.movieCommand(this::check);},120);
  }
  void freeze(LightCamera.Group g)throws Exception{
-  ArrayList<List<MotionRing354.Unit>> windows=new ArrayList<>();byte[] audio=null;
-  for(Track t:tracks){
-   if(g.clock[t.index]<=0)throw new IOException("缺少真实曝光时间");
-   List<MotionRing354.Unit> units=t.ring.window(g.clock[t.index]/1000);if(units==null)return;
+  // Camera callbacks and check() are serialized on the owner's background handler.
+  // Pin each lane as soon as post-roll is complete, even if another lane is still waiting.
+  ArrayList<List<MotionRing354.Unit>> windows=new ArrayList<>();
+  for(int k=0;k<tracks.length;k++){
+   Track t=tracks[k];
+   long stamp=g.clock[t.index]>0?g.clock[t.index]:g.exposureNs[t.index];
+   if(g.done&&(g.clock[t.index]<=0||g.photo[t.index]==null))throw new IOException("未取得对应的静态原片");
+   if(stamp<=0)continue;
+   List<MotionRing354.Unit> units;
+   try{units=pins[k].get(t.ring,stamp);}
+   catch(IllegalStateException stale){
+    if(g.clock[t.index]<=0)continue;
+    throw stale;
+   }
+   if(units==null)continue;
    windows.add(units);
-   if(sound!=null&&t==tracks[tracks.length-1]){
-    audio=sound.slice(units.get(0).pts,units.get(units.size()-1).pts+1000000/fps);if(audio==null)return;
+   if(sound!=null&&k==tracks.length-1&&(pinnedSound==null||audioExposure!=stamp)){
+    pinnedSound=null;
+    try{
+     pinnedSound=sound.slice(units.get(0).pts,units.get(units.size()-1).pts+1000000/fps);
+    }catch(IOException stale){
+     if(g.clock[t.index]>0)throw stale;
+    }
+    audioExposure=stamp;
    }
   }
-  byte[] pcm=audio;writing=true;shot=null;warm=false;status("saving","实况写入中");
+  if(!g.done||windows.size()!=tracks.length||sound!=null&&pinnedSound==null||!active())return;
+  byte[] pcm=pinnedSound;forget();writing=true;shot=null;warm=false;status("saving","实况写入中");
   owner.storage.execute(()->{
    try{
     JSONObject meta=obj("id",g.uuid,"revision",revision,"recipe",spec,"sound",sound!=null,"peakSkewNs",peakSkew,"color","requested BT.709 SDR limited");

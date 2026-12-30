@@ -1,3 +1,0 @@
-eye hit [0, {'eye351': True, 'afMode': 4, 'hold': False, 'fx': 0.43, 'fy': 0.52, 'uvTurn': 90, 'seq351': 2}]
-PASS C05 projected eye + AF-C command, jitter, stale and empty face data
-PASS initial eye point cannot claim AF; refreshed gray card retained sibling; fold persisted within session
