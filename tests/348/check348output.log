@@ -1,0 +1,25 @@
+OFFLINE Android bridge contract and editor integration only, not device tests
+镜头 · 多摄
+0 + 1
+专业
+手动曝光
+风格
+B
+画幅
+左右
+3:2
+裁满画框
+mock GL LUT sizes and composition [143748, 143748] [[0, 0.05706380208333333, 0.06486486486486487, 0.44293619791666666, 0.28730996621621624, 0.25, 0, 0.5, 1, 0, 0, 0, 0, 1, 0, 0.01, 0, 13, 0, 0, 0, 5, 0], [1, 0.5, 0.06486486486486487, 0.44293619791666666, 0.28730996621621624, 0.25, 0, 0.5, 1, 0, 1, 0, 0, 1, 0, 0.07, 1, 13, 0, 0, 0, 5, 0]]
+拍摄记录
+查看与编辑
+A 风格成片
+A 风格成片 ((1200, 800), 'f3817cb6e781abc740c137126bc88cd141d111d2fc1e64793bcbd11c8b2fdf59', '2b9d979b74d7bf8334bad7dcc82423f005ac614fa49aa7fe482d730d8a13038b')
+按构图导出
+按构图导出 ((1200, 800), 'bf9454a3bfc0a7b493e7cfc897663dcca9ee8755c8408632985ab7212f4397bd', '00ad35cbcffacc44aa4628d1e5c31d7645bc16637be5b4b3799011ccf0a47224')
+‹ 返回
+查看与编辑
+A 风格成片
+A 风格成片 ((1200, 800), 'f3817cb6e781abc740c137126bc88cd141d111d2fc1e64793bcbd11c8b2fdf59', '2b9d979b74d7bf8334bad7dcc82423f005ac614fa49aa7fe482d730d8a13038b')
+按构图导出
+按构图导出 ((1200, 800), 'bf9454a3bfc0a7b493e7cfc897663dcca9ee8755c8408632985ab7212f4397bd', '00ad35cbcffacc44aa4628d1e5c31d7645bc16637be5b4b3799011ccf0a47224')
+PASS diagnostic metadata does not alter JPEG bytes or decoded RGB for lane A and composite

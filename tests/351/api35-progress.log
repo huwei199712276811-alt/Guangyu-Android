@@ -1,0 +1,11 @@
+root           454     1   10815284   7472 0                   0 S installd
+--------- beginning of system
+12-29 07:52:32.673   576  1674 W ActivityManager: Slow operation: 63ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+12-29 07:52:32.680   576   609 W Looper  : Drained
+12-29 07:52:32.910  1021  1021 V SystemUIBootTiming: StartServices com.android.systemui.statusbar.notification.interruption.VisualInterrupti
+12-29 07:52:32.911  1021  1021 V SystemUIBootTiming: StartServices com.android.systemui.statusbar.notification.logging.NotificationLogger to
+12-29 07:52:33.114  1021  1021 V SystemUIBootTiming: StartServices com.android.systemui.statusbar.notification.logging.NotificationMemoryMon
+12-29 07:52:33.207  1021  1021 V SystemUIBootTiming: StartServices com.android.systemui.statusbar.notification.row.NotificationGutsManager t
+12-29 07:52:34.013   576  1094 I StatusBarManagerService: registerStatusBar bar=com.android.internal.statusbar.IStatusBar$Stub$Proxy@284ee71
+12-29 07:52:34.421   576   724 D ActivityManager: freezing 1935 com.android.quicksearchbox
+      topResumedActivity=ActivityRecord{44e4420 u0 com.android.launcher3/.uioverrides.QuickstepLauncher t7}

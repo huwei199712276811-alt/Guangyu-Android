@@ -1,0 +1,57 @@
+2497
+    topResumedActivity=ActivityRecord{3c60c67 u0 studio.lut.guangyu.beta/studio.lut.printlab.MainActivity t8}
+12-29 07:53:28.705  2377  2386 I artd    : GetBestInfo checking dm (/data/app/~~IO6WTIYWkjPh-rnXL48uOg==/studio.lut.guangyu.beta-dk82n0mXdNO0IrAz-BU6Fw==/base.dm)
+12-29 07:53:28.705  2377  2386 W ziparchive: Unable to open '/data/app/~~IO6WTIYWkjPh-rnXL48uOg==/studio.lut.guangyu.beta-dk82n0mXdNO0IrAz-BU6Fw==/base.dm': No such file or directory
+12-29 07:53:28.705  2377  2386 I artd    : OatFileAssistant test for existing oat file /data/app/~~IO6WTIYWkjPh-rnXL48uOg==/studio.lut.guangyu.beta-dk82n0mXdNO0IrAz-BU6Fw==/base.dm: I/O error
+12-29 07:53:29.025  2377  2386 I artd    : Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=7:8:9:10 -- /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data
+12-29 07:53:29.025  2377  2386 I artd    : Opened FDs: 7:/data/app/~~IO6WTIYWkjPh-rnXL48uOg==/studio.lut.guangyu.beta-dk82n0mXdNO0IrAz-BU6Fw==/base.apk 8:/data/app/~~IO6WTIYWkjPh-rnXL48uOg==/studio.lut.guangyu.beta-dk82n0mXdNO0IrAz-BU6Fw==/oat/x86_64/base.odex.PgGjxL.tm
+12-29 07:53:31.324  2411  2411 W dex2oat64: /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~IO6WTIYWkjPh-rnXL48uOg==/studio.lut.guangyu.beta-dk82n0mXdNO0IrAz-BU6Fw==/base.apk --oat-fd=8 --oat-location=/data/app/~~IO6WTIYWkjPh-rnXL48uOg==/studio
+12-29 07:53:31.331  2411  2411 I dex2oat64: /apex/com.android.art/bin/dex2oat64 --output-vdex-fd=9 --class-loader-context=PCL[] --classpath-dir=/data/app/~~IO6WTIYWkjPh-rnXL48uOg==/studio.lut.guangyu.beta-dk82n0mXdNO0IrAz-BU6Fw== --compiler-filter=verify --compilation-r
+12-29 07:53:36.802   576   645 I ArtService: Dexopt result: [packageName = studio.lut.guangyu.beta] DexContainerFileDexoptResult{dexContainerFile=/data/app/~~IO6WTIYWkjPh-rnXL48uOg==/studio.lut.guangyu.beta-dk82n0mXdNO0IrAz-BU6Fw==/base.apk, primaryAbi=true, abi=x86_64,
+12-29 07:53:36.969   576   645 V BackupManagerService: [UserID:0] restoreAtInstall pkg=studio.lut.guangyu.beta token=1 restoreSet=0
+12-29 07:53:42.502  1375  1426 D SessionCommitReceiver: Removing PromiseIcon for package: studio.lut.guangyu.beta, install reason: 0, alreadyAddedPromiseIcon: false
+12-29 07:53:42.808  2176  2176 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 07:53:44.915   576  2229 V SplashScreenExceptionList: SplashScreen checking exception for package studio.lut.guangyu.beta (target sdk:35) -> false
+12-29 07:53:45.132   576  2229 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=studio.lut.guangyu.beta/studio.lut.printlab.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-29 07:53:45.192  1021  1087 V WindowManagerShell: Transition requested (#5): android.os.BinderProxy@788052e TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=studio.lut.guan
+12-29 07:53:45.561  1375  1375 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=8, baseIntent=Intent { flg=0x10000000 cmp=studio.lut.guangyu.beta/studio.lut.printlab.MainActivity }
+12-29 07:53:45.659  2497  2497 I ut.guangyu.beta: Using CollectorTypeCMC GC.
+12-29 07:53:45.675  2497  2497 W ut.guangyu.beta: Unexpected CPU variant for x86: x86_64.
+12-29 07:53:45.675  2497  2497 W ut.guangyu.beta: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-29 07:53:45.696  2497  2497 E ut.guangyu.beta: Not starting debugger since process cannot load the jdwp agent.
+12-29 07:53:47.099  1021  1119 D nativeloader: Configuring clns-8 for other apk . target_sdk_version=35, uses_libraries=, library_path=/data/app/~~IO6WTIYWkjPh-rnXL48uOg==/studio.lut.guangyu.beta-dk82n0mXdNO0IrAz-BU6Fw==/lib/x86_64:/data/app/~~IO6WTIYWkjPh-rnXL48uOg==/s
+12-29 07:53:47.143   576   621 I ActivityManager: Start proc 2497:studio.lut.guangyu.beta/u0a148 for next-top-activity {studio.lut.guangyu.beta/studio.lut.printlab.MainActivity}
+12-29 07:53:47.219   576  1240 D CoreBackPreview: Window{a2e5b5e u0 Splash Screen studio.lut.guangyu.beta}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ba3e71a, mPriority=0, mIsAnimationCallback=false}
+12-29 07:53:47.791   576   609 V WindowManager: Sent Transition (#5) createdAt=12-29 07:53:44.665 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=studio.lut.guang
+12-29 07:53:47.791   576   609 V WindowManager:         {WCT{RemoteToken{98ee0be Task{1c4da14 #8 type=standard A=10148:studio.lut.guangyu.beta}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x211f827 sb=Rect(0, 0 - 540, 1080) eb=Rect(0, 0 - 540, 1080) d=0 taskParent=-1},
+12-29 07:53:48.550  2497  2497 D nativeloader: Configuring clns-7 for other apk /data/app/~~IO6WTIYWkjPh-rnXL48uOg==/studio.lut.guangyu.beta-dk82n0mXdNO0IrAz-BU6Fw==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~IO6WTIYWkjPh-rnXL48uOg==/stud
+12-29 07:53:49.427   576   993 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10148, mPackageName='studio.lut.guangyu.beta, mAppProcessToken='null'}
+12-29 07:53:50.306  1029  1029 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: studio.lut.guangyu.beta, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-29 07:53:52.539   576   983 D ShortcutService: adding package: studio.lut.guangyu.beta userId0
+12-29 07:53:52.539   576   983 D ShortcutService: handlePackageAdded: studio.lut.guangyu.beta user=0
+12-29 07:53:52.566   576   983 D ShortcutService: rescanPackageIfNeeded 0@studio.lut.guangyu.beta, forceRescan=true , isNewApp=true
+12-29 07:53:52.770  2497  2497 I WebViewFactory: Loading com.android.webview version 124.0.6367.219 (code 636771907)
+12-29 07:53:52.833  2497  2497 V ResourcesManager: The following library key has been added: ResourcesKey{ mHash=43b00988 mResDir=null mSplitDirs=[] mOverlayDirs=[] mLibDirs=[/product/app/webview/webview.apk,/system_ext/framework/androidx.window.extensions.jar] mDisplay
+12-29 07:53:52.978  2497  2497 D nativeloader: Configuring product-clns-8 for unbundled product apk /product/app/webview/webview.apk. target_sdk_version=34, uses_libraries=, library_path=/product/app/webview/lib/x86_64:/product/app/webview/webview.apk!/lib/x86_64:/produ
+12-29 07:53:53.130   576   964 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10148 package studio.lut.guangyu.beta isStopped false
+12-29 07:53:53.355  2497  2497 D nativeloader: Load /product/app/webview/webview.apk!/lib/x86_64/libwebviewchromium.so using ns product-clns-8 from class loader (caller=/product/app/webview/webview.apk): ok
+12-29 07:53:53.397  2497  2497 D nativeloader: Load /system/lib64/libwebviewchromium_plat_support.so using ns product-clns-8 from class loader (caller=/product/app/webview/webview.apk): ok
+12-29 07:53:53.425   576   983 D ShortcutService: Package studio.lut.guangyu.beta has 0 manifest shortcut(s), and 0 share target(s)
+12-29 07:53:53.625  2497  2545 I chromium: [1229/075353.547300:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-29 07:53:53.626  2497  2545 I cr_VariationsUtils: Failed reading seed file "/data/user/0/studio.lut.guangyu.beta/app_webview/variations_seed_new"
+12-29 07:53:53.642  2497  2545 I chromium: [1229/075353.641896:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-29 07:53:53.642  2497  2545 I cr_VariationsUtils: Failed reading seed file "/data/user/0/studio.lut.guangyu.beta/app_webview/variations_seed"
+12-29 07:53:54.113  2497  2542 D SharedPreferencesImpl: Time required to fsync /data/user/0/studio.lut.guangyu.beta/shared_prefs/WebViewChromiumPrefs.xml: [<1: 0, <2: 0, <4: 0, <8: 0, <16: 0, <32: 0, <64: 0, <128: 0, <256: 0, <512: 1, <1024: 0, <2048: 0, <4096: 0, <8192
+12-29 07:53:54.666  2549  2549 I webview_service: Using CollectorTypeCMC GC.
+12-29 07:53:54.682  2549  2549 W webview_service: Unexpected CPU variant for x86: x86_64.
+12-29 07:53:54.682  2549  2549 W webview_service: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-29 07:53:54.707  2549  2549 E webview_service: Not starting debugger since process cannot load the jdwp agent.
+12-29 07:53:54.995   576   621 I ActivityManager: Start proc 2549:com.android.webview:webview_service/u0a113 for service {com.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-29 07:53:56.851   576  1527 I ActivityManager: Start proc 2564:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {studio.lut.guangyu.beta/org.chromium.content.app.SandboxedProcessService0:0}
+12-29 07:53:57.281  2497  2576 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-29 07:53:58.954  2564  2564 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-29 07:54:02.470  2564  2564 W ocessService0:0: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/product/app/webview/webview.apk*2869796637]{PCL[/system_ext/framework/androidx.window.extensions.jar*1060046784]})
+12-29 07:54:03.027  2564  2564 W ActivityThread: getPackageInfo() called with an older ApplicationInfo than the cached version for package studio.lut.guangyu.beta
+12-29 07:54:04.058   576   612 I BLASTSyncEngine: Unfinished container: Task{1c4da14 #8 type=standard A=10148:studio.lut.guangyu.beta}
+12-29 07:54:04.058   576   612 I BLASTSyncEngine:   ActivityRecord{3c60c67 u0 studio.lut.guangyu.beta/studio.lut.printlab.MainActivity t8} is relaunching
+12-29 07:54:04.058   576   612 I BLASTSyncEngine:   Window{a2e5b5e u0 Splash Screen studio.lut.guangyu.beta} HAS_DRAWN

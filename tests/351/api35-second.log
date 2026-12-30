@@ -1,0 +1,24 @@
+12-29 07:57:31.162  3187  3187 E chromium: [ERROR:aw_browser_terminator.cc(154)] Renderer process (3234) crash detected (code 5).
+12-29 07:58:20.148   576   621 I ActivityManager: Start proc 3666:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0i2 for  {studio.lut.guangyu.b
+12-29 07:58:21.598  3666  3666 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.ap
+12-29 07:58:23.006  3666  3684 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,Shared
+12-29 07:59:07.082  3666  3684 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-29 07:59:07.083  3666  3684 F DEBUG   : Build fingerprint: 'Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys'
+12-29 07:59:07.083  3666  3684 F DEBUG   : Revision: '0'
+12-29 07:59:07.083  3666  3684 F DEBUG   : ABI: 'x86_64'
+12-29 07:59:07.083  3666  3684 F DEBUG   : Timestamp: 2026-12-29 07:58:58.870341910+0900
+12-29 07:59:07.083  3666  3684 F DEBUG   : Process uptime: 41s
+12-29 07:59:07.095  3666  3684 F DEBUG   : Cmdline: com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1
+12-29 07:59:07.105  3666  3684 F DEBUG   : pid: 3666, tid: 3684, name: CrRendererMain  >>> com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1 <<<
+12-29 07:59:07.105  3666  3684 F DEBUG   : uid: 99002
+12-29 07:59:07.105  3666  3684 F DEBUG   : signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr --------
+12-29 07:59:07.106  3666  3684 F DEBUG   :     rax 00000000b2987c00  rbx 000027c0001dc000  rcx 0000000000007c76  rdx 000000000007ff88
+12-29 07:59:07.106  3666  3684 F DEBUG   :     r8  0000000000000000  r9  0000000080078071  r10 00000000000074db  r11 0000000000000042
+12-29 07:59:07.106  3666  3684 F DEBUG   :     r12 00007d469094ab90  r13 000027c000156428  r14 00007d4637693e90  r15 0000000000000000
+12-29 07:59:07.106  3666  3684 F DEBUG   :     rdi 0000000000007c76  rsi 0000000000000008
+12-29 07:59:07.106  3666  3684 F DEBUG   :     rbp 000027c000000000  rsp 00007d469094aab0  rip 00007d4632ad51cc
+12-29 07:59:07.106  3666  3684 F DEBUG   : 1 total frames
+12-29 07:59:07.106  3666  3684 F DEBUG   : backtrace:
+12-29 07:59:07.106  3666  3684 F DEBUG   :       #00 pc 00000000017971cc  /product/app/webview/webview.apk!libwebviewchromium.so (offset 0x7428000) (BuildId: 68dabd72c6088238cbfc9a5fbfe211
+12-29 07:59:07.923  2497  2497 E chromium: [ERROR:aw_browser_terminator.cc(154)] Renderer process (3666) crash detected (code 5).
+2497

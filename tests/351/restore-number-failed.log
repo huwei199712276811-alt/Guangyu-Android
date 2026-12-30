@@ -1,0 +1,6 @@
+PASS unavailable full landmarks do not enable tracking
+Traceback (most recent call last):
+  File "/workspace/scratch/0357957bd3f8/studio/check351restore.py", line 6, in <module>
+    exec(s+"""
+  File "<string>", line 61, in <module>
+AssertionError: [[0, {'wb': 0, 'gray351': [5000, 2, 1, 1, 1.5999999999999999], 'grayId351': '4', 'kelvin': 5000, 'bias': 12, 'seq351': 4}]]

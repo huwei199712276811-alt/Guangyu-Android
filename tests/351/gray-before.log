@@ -1,0 +1,7 @@
+eye hit [0, {'eye351': True, 'afMode': 4, 'hold': False, 'fx': 0.43, 'fy': 0.52, 'uvTurn': 90, 'seq351': 2}]
+PASS C05 projected eye + AF-C command, jitter, stale and empty face data
+Traceback (most recent call last):
+  File "/workspace/scratch/0357957bd3f8/studio/check351pro.py", line 3, in <module>
+    exec(s+"""
+  File "<string>", line 66, in <module>
+AssertionError

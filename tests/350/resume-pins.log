@@ -1,0 +1,3 @@
+package: name='studio.lut.guangyu.beta' versionCode='34802' versionName='3.4.8-beta.2' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15' Signer #1 certificate SHA-256 digest: e8115dbb3e5b101028dd09683cdee13d8817dcf1767d5ca92a11937dce6f02cf
+package: name='studio.lut.guangyu.beta' versionCode='34803' versionName='3.4.8-beta.3' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15' Signer #1 certificate SHA-256 digest: e8115dbb3e5b101028dd09683cdee13d8817dcf1767d5ca92a11937dce6f02cf
+changed files ['AndroidManifest.xml', 'classes.dex', 'assets/index.html', 'META-INF/GUANGYU-.SF', 'META-INF/GUANGYU-.RSA', 'META-INF/MANIFEST.MF']

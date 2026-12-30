@@ -1,0 +1,22 @@
+List of devices attached
+emulator-5554          device product:sdk_phone64_x86_64 model:Android_SDK_built_for_x86_64 device:emu64x transport_id:1
+
+Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+Current WebView Update Service state
+  Current WebView package (name, version): (com.android.webview, 124.0.6367.219)
+  Minimum targetSdkVersion: 33
+  Minimum WebView version code: 636771907
+  Number of relros started: 1
+  Number of relros finished: 1
+Performing Streamed Install
+Success
+Starting: Intent { cmp=studio.lut.guangyu.beta/studio.lut.printlab.MainActivity }
+Status: timeout
+LaunchState: UNKNOWN (-1)
+Activity: studio.lut.guangyu.beta/studio.lut.printlab.MainActivity
+WaitTime: 18762
+Complete
+2497
+--------- beginning of crash
+12-29 07:52:13.867  1792  1915 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1915 (bt_stack_manage), pid 1792 (droid.bluetooth)
+42fac97d37b0da6a8446c19b52d3fa5f62a0753cf432d73b8471a9910ad1173d  /data/app/~~IO6WTIYWkjPh-rnXL48uOg==/studio.lut.guangyu.beta-dk82n0mXdNO0IrAz-BU6Fw==/base.apk

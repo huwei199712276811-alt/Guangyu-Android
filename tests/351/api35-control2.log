@@ -1,0 +1,2 @@
+12-29 07:56:25.313   576   621 I ActivityManager: Start proc 3234:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {example.wvcontrol/org.chromium.content.app.San
+12-29 07:56:27.308  3234  3234 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0

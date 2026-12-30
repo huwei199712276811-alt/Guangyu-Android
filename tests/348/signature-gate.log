@@ -1,0 +1,3 @@
+package: name='studio.lut.guangyu.beta' versionCode='34804' versionName='3.4.8-beta.4' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+DOES NOT VERIFY
+ERROR: Missing META-INF/MANIFEST.MF

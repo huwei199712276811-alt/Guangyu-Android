@@ -1,0 +1,20 @@
+OFFLINE Android bridge contract and editor integration only, not device tests
+Host storage round trip and 4-lane UI contract only.
+镜头 · 多摄
+选择镜头
+验证组合 · 4 路
+画幅
+主副交换
+更多画幅
+2.39:1
+画中画
+C
+专业
+全部拍摄工具
+触边范围
+接近 245
+绿 G
+风格
+自动修复
+PASS four synthetic lanes, stale session rejected, reordered PiP, selected C repair and channel, 20 event replays
+PASS missing route retains requested set
