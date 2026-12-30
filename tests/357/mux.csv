@@ -1,0 +1,5 @@
+﻿batch,sha256,tailMs,file,frames,audioPackets,audioGaps,audioCaptureGaps,audioMissingFrames,aacPrimingFrames,audioClockReads,audioTimestampFallbacks,hardwareAudioAnchor,clockMaxLagUs,maxFrameIntervalUs,intervalsOver1p5,nonzeroInput
+356,d13333f8a5c4c46b9e2493a89a97b2cb768cf83b7a2982f4b7acb27b9328e392,,silent.mp4,20,0,0,0,0,,0,0,False,0,498880,19,False
+356,81113244e2e097b687181d2a2c7a670753334ceb6a850313c21d1acfd2c6ff46,-11.333,sound.mp4,20,422,0,7,15200,2048,291,3,True,839687,2805917,19,True
+357,f61244c2068e238e9e3ea6bbe332e1bfb57cea7f802b1b98aa4864aeb64d71ef,,silent.mp4,20,0,0,0,0,,0,0,False,0,269810,19,False
+357,c8b88c61adb83eac644d374243cd005bad705053f25336683fd1d82daf915e88,-15.9,sound.mp4,20,333,0,0,0,2048,239,0,True,298375,2095419,19,True

@@ -1,0 +1,22 @@
+--------- beginning of main
+12-30 11:26:05.794  5697  5697 I WebViewFactory: Loading com.android.webview version 124.0.6367.219 (code 636771907)
+12-30 11:26:18.991  5763  5763 E chromium: [1230/112618.986645:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:26:18.993  5763  5763 E chromium: [1230/112618.993730:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:26:18.995  5763  5763 E chromium: [1230/112618.995206:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:26:18.997  5763  5763 E chromium: [1230/112618.996993:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:26:18.998  5763  5763 E chromium: [1230/112618.998427:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:26:18.999  5763  5763 E chromium: [1230/112618.999608:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:26:19.001  5763  5763 E chromium: [1230/112619.001062:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:26:19.002  5763  5763 E chromium: [1230/112619.002499:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:26:19.005  5763  5763 E chromium: [1230/112619.005146:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:26:19.006  5763  5763 E chromium: [1230/112619.006722:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:26:19.008  5763  5763 E chromium: [1230/112619.007944:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:26:19.009  5763  5763 E chromium: [1230/112619.009658:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:26:19.010  5763  5763 E chromium: [1230/112619.010883:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:26:19.012  5763  5763 E chromium: [1230/112619.012699:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:26:19.097  5763  5763 E chromium: [1230/112619.097239:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:26:25.877  5763  5763 E chromium: [1230/112625.877773:ERROR:ptrace_client.cc(364)] Broker Open: access denied
+12-30 11:26:26.780  5763  5763 E chromium: [1230/112626.780501:ERROR:socket.cc(182)] incorrect payload size 0
+12-30 11:26:29.858  5697  5697 E chromium: [ERROR:aw_browser_terminator.cc(154)] Renderer process (5720) crash detected (code 5).
+12-30 11:26:29.882  5697  5697 E Control351: Lost renderer didCrash=true
+12-30 11:26:30.035  5697  5737 E chromium: [ERROR:directory_reader_posix.cc(43)] opendir /data/user/0/example.wvcontrol/cache/WebView/Crashpad/attachments/f368db4a-1b74-4e7e-8269-2f5d65dd3dbb: No such file or directory (2)

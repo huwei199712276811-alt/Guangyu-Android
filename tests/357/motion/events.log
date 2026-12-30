@@ -1,0 +1,4 @@
+--------- beginning of main
+12-30 11:23:01.350  5119  5151 I GY-AAC  : probe c2.android.aac.encoder frames=2048
+12-30 11:24:52.613  5456  5477 I GY-AAC  : probe c2.android.aac.encoder frames=2048
+12-30 11:24:56.735  5456  5476 I Motion357: DONE window=79 priming=2048 audio=148

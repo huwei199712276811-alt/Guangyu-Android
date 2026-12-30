@@ -1,0 +1,14 @@
++ export APK=build/Guangyu-3.4.8-beta.6.apk
++ APK=build/Guangyu-3.4.8-beta.6.apk
++ d=tests/350
++ bash verify348.sh
++ APK=build/aligned.apk
++ bash verify348.sh
++ bash pin351.sh
++ python verify348baseline.py ../inputs/LUT-Studio-3.4.7-Android-Source.zip ../inputs/LUT-Studio-3.4.7.apk build/Guangyu-3.4.8-beta.6.apk
++ pid=1139
++ sleep 1
++ bash regress348.sh
++ grep -q '^check348 ' tests/348/status
++ kill -0 1139
++ sleep 2

@@ -1,0 +1,10 @@
+studio.lut.testlab323 ['studio.lut.testlab323.crop'] ['android.permission.CAMERA', 'android.permission.INTERNET']
+studio.lut.guangyu.beta ['studio.lut.guangyu.beta.crop'] ['android.permission.CAMERA', 'android.permission.INTERNET', 'android.permission.RECORD_AUDIO']
+PASS APK signature checks for requested SDK ranges 28 to 36 (host verifier only)
+PASS application and provider DEX class definitions
+lib/x86_64/libonnxruntime.so PT_LOAD alignment [16384, 16384, 16384]
+lib/x86_64/libonnxruntime4j_jni.so PT_LOAD alignment [16384, 16384]
+lib/arm64-v8a/libonnxruntime.so PT_LOAD alignment [16384, 16384, 16384]
+lib/arm64-v8a/libonnxruntime4j_jni.so PT_LOAD alignment [16384, 16384]
+PASS permissions, independent package, content authorities and native library checks
+Candidate e57c83a4a24dcc5f9c414ba18037d09c744d7aa77a73ea0f1a3cb0aa7f9cecb4
