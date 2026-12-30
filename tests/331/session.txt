@@ -1,0 +1,13 @@
+warning [.WebGL-0x3e0c003c3e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+start [{'saved': 1797826127317, 'dirty': False, 'loading': False, 'failed': False, 'media': 1}, {'editPane': 'basic', 'tab23': 'edit', 'tool32': 'edit', 'view34': 'b', 'drawer61': 'closed'}, 1024]
+warning [.WebGL-0x3e0c003c3e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+add [1, 53.79999999998836]
+warning [.WebGL-0x3e0c003c3e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x3e0c003c3e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+wand ['wand', 6828, {'editPane': 'basic', 'tab23': 'edit', 'tool32': 'mask', 'view34': 'b', 'drawer61': 'open'}]
+before [{'saved': 1797826130981, 'dirty': True, 'loading': False, 'failed': False, 'media': 1}, True, {'editPane': 'basic', 'tab23': 'edit', 'tool32': 'mask', 'view34': 'b', 'drawer61': 'open'}]
+flushed {'saved': 1797826137322, 'dirty': False, 'loading': False, 'failed': False, 'media': 1}
+state [1024, 640, '6481017d61a921619a6abc81cdaf78f4', ['wand', 'poly', 'lasso'], 1, True, 'mask', True]
+after {'saved': 1797826137322, 'dirty': False, 'loading': False, 'failed': False, 'media': 1} [1024, 640, '6481017d61a921619a6abc81cdaf78f4', ['wand', 'poly', 'lasso'], 1, True, 'mask', True]
+roundtrip 项目已恢复 [1024, 640, '6481017d61a921619a6abc81cdaf78f4', ['wand', 'poly', 'lasso'], 1, True, 'edit', False]
+PASS recovery after reload, layer, photo, wand, vertex, lasso, inversion, brush

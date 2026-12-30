@@ -1,0 +1,9 @@
+{
+  colors: 1796850,
+  min: 3.292318917491599e-10,
+  max: 1,
+  steps: 204850,
+  zeros: 204850,
+  signatures: 50
+}
+geometry 6720 PASS

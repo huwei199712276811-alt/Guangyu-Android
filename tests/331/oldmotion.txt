@@ -1,0 +1,7 @@
+warning [.WebGL-0x121c003be600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x121c003be600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x121c003be600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x121c003be600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+start [0.28, 4, 720]
+moving [(141, 92, 129), (141, 141, 141), (120, 120, 120), (120, 210, 149)] 0.1
+after [(141, 141, 141), (141, 141, 141), (120, 120, 120), (120, 120, 120)] release to HQ flag, ms 218

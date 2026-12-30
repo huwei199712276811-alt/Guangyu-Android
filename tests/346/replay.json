@@ -1,0 +1,1405 @@
+{
+ "scope": "Real PHOTO 96x72 host replay; hypothetical auto WB; reset between images. Not device capture or fitted color accuracy.",
+ "rows": [
+  {
+   "id": 1,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "mixed_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "mixed_neutrals",
+    "measurement": {
+     "mid": 0.17254901960784313,
+     "grayCount": 3,
+     "sigma": 0.05949821495183688,
+     "avg": [
+      0.07825103443420851,
+      -0.024029869690666488,
+      0.00761762994531819
+     ],
+     "clip": 0
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 2,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "mixed_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "mixed_neutrals",
+    "measurement": {
+     "mid": 0.396078431372549,
+     "grayCount": 10,
+     "sigma": 0.060950614444134625,
+     "avg": [
+      -0.04700148574795462,
+      0.024486013723233446,
+      -0.10415347846040643
+     ],
+     "clip": 0
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 3,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "mixed_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "mixed_neutrals",
+    "measurement": {
+     "mid": 0.16470588235294117,
+     "grayCount": 26,
+     "sigma": 0.10687886173590849,
+     "avg": [
+      -0.03731430044123643,
+      0.017301957217226053,
+      -0.061514397894088566
+     ],
+     "clip": 0.001880787037037037
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 4,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "insufficient_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "insufficient_neutrals",
+    "measurement": {
+     "mid": 0.23529411764705882,
+     "grayCount": 38,
+     "sigma": 0.03959409094788417,
+     "avg": [
+      0.0662094983703942,
+      -0.01435517334656054,
+      -0.0527606561784719
+     ],
+     "clip": 0
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 5,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "low_confidence",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "balanced",
+    "measurement": {
+     "mid": 0.43529411764705883,
+     "grayCount": 142,
+     "sigma": 0.03743686248884873,
+     "avg": [
+      -0.1128051730720949,
+      0.04452104496040986,
+      -0.10885140665592428
+     ],
+     "clip": 0.001880787037037037
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 6,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "insufficient_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "insufficient_neutrals",
+    "measurement": {
+     "mid": 0.3058823529411765,
+     "grayCount": 3,
+     "sigma": 0.01572292366864484,
+     "avg": [
+      -0.11752174832594908,
+      0.042433245499237326,
+      -0.07428162724318148
+     ],
+     "clip": 0
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 7,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "mixed_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "mixed_neutrals",
+    "measurement": {
+     "mid": 0.396078431372549,
+     "grayCount": 6,
+     "sigma": 0.09699788201794898,
+     "avg": [
+      0.02341578645026952,
+      -0.006233618383293042,
+      -0.007201001822660295
+     ],
+     "clip": 0
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 8,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "insufficient_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "insufficient_neutrals",
+    "measurement": {
+     "mid": 0.3058823529411765,
+     "grayCount": 0,
+     "sigma": 0,
+     "avg": [
+      0,
+      0,
+      0
+     ],
+     "clip": 0.00014467592592592592
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 9,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "insufficient_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "insufficient_neutrals",
+    "measurement": {
+     "mid": 0.23529411764705882,
+     "grayCount": 1,
+     "sigma": 0,
+     "avg": [
+      -0.0924425986590166,
+      0.039346883275304556,
+      -0.11755670974502586
+     ],
+     "clip": 0
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 10,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "low_light",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "low_light",
+    "measurement": {
+     "mid": 0.12549019607843137,
+     "grayCount": 9,
+     "sigma": 0.06162131202778587,
+     "avg": [
+      -0.06869538041840877,
+      0.02459271747254996,
+      -0.04133066010268717
+     ],
+     "clip": 0
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 11,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "low_confidence",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "balanced",
+    "measurement": {
+     "mid": 0.6274509803921569,
+     "grayCount": 115,
+     "sigma": 0.029074806061494325,
+     "avg": [
+      -0.11760070134985333,
+      0.04595536215724017,
+      -0.10893858598170764
+     ],
+     "clip": 0.035590277777777776
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 12,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "insufficient_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "insufficient_neutrals",
+    "measurement": {
+     "mid": 0.396078431372549,
+     "grayCount": 0,
+     "sigma": 0,
+     "avg": [
+      0,
+      0,
+      0
+     ],
+     "clip": 0
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 13,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "mixed_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "mixed_neutrals",
+    "measurement": {
+     "mid": 0.17254901960784313,
+     "grayCount": 3,
+     "sigma": 0.056348771378216894,
+     "avg": [
+      -0.10737853941118136,
+      0.03597904597554661,
+      -0.040215182865564726
+     ],
+     "clip": 0
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 14,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "low_light",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "low_light",
+    "measurement": {
+     "mid": 0.09803921568627451,
+     "grayCount": 145,
+     "sigma": 0.06142778447777654,
+     "avg": [
+      -0.06386823320881134,
+      0.024771835342058325,
+      -0.057318978621146474
+     ],
+     "clip": 0
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 15,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "mixed_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "mixed_neutrals",
+    "measurement": {
+     "mid": 0.5098039215686274,
+     "grayCount": 7,
+     "sigma": 0.07641772919106106,
+     "avg": [
+      -0.04084900078750369,
+      0.02032987725940735,
+      -0.08110014748621643
+     ],
+     "clip": 0
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 16,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "insufficient_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "insufficient_neutrals",
+    "measurement": {
+     "mid": 0.2196078431372549,
+     "grayCount": 2,
+     "sigma": 0.016273850830967246,
+     "avg": [
+      -0.0009080449467617213,
+      0.015261827263263528,
+      -0.14850704297790257
+     ],
+     "clip": 0.005497685185185185
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 17,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "insufficient_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "insufficient_neutrals",
+    "measurement": {
+     "mid": 0.21176470588235294,
+     "grayCount": 1,
+     "sigma": 0,
+     "avg": [
+      -0.11256344822408115,
+      0.032694281493124144,
+      0.007590567431542405
+     ],
+     "clip": 0
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 18,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "insufficient_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "insufficient_neutrals",
+    "measurement": {
+     "mid": 0.16470588235294117,
+     "grayCount": 30,
+     "sigma": 0.03393313242551593,
+     "avg": [
+      -0.06837555642466517,
+      0.02998639448355205,
+      -0.09570119167247286
+     ],
+     "clip": 0
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 19,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "insufficient_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "insufficient_neutrals",
+    "measurement": {
+     "mid": 0.39215686274509803,
+     "grayCount": 0,
+     "sigma": 0,
+     "avg": [
+      0,
+      0,
+      0
+     ],
+     "clip": 0
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 20,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "insufficient_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "insufficient_neutrals",
+    "measurement": {
+     "mid": 0.17647058823529413,
+     "grayCount": 1,
+     "sigma": 0,
+     "avg": [
+      0.024871394141805947,
+      -0.009904045094499825,
+      0.024871394141805947
+     ],
+     "clip": 0.00014467592592592592
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 21,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "low_light",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "low_light",
+    "measurement": {
+     "mid": 0.08627450980392157,
+     "grayCount": 1,
+     "sigma": 0,
+     "avg": [
+      0.025857131956227075,
+      -0.004267171804588132,
+      -0.03386904403396607
+     ],
+     "clip": 0
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 22,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "insufficient_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "insufficient_neutrals",
+    "measurement": {
+     "mid": 0.2627450980392157,
+     "grayCount": 0,
+     "sigma": 0,
+     "avg": [
+      0,
+      0,
+      0
+     ],
+     "clip": 0.00535300925925926
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 23,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "mixed_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "mixed_neutrals",
+    "measurement": {
+     "mid": 0.2196078431372549,
+     "grayCount": 12,
+     "sigma": 0.10366590789771013,
+     "avg": [
+      0.00431925246238025,
+      0.001980033082964775,
+      -0.032332309341252204
+     ],
+     "clip": 0.0008680555555555555
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 24,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "mixed_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "mixed_neutrals",
+    "measurement": {
+     "mid": 0.24705882352941178,
+     "grayCount": 9,
+     "sigma": 0.07670772472643808,
+     "avg": [
+      -0.07022732677721054,
+      0.02732865768480117,
+      -0.06392141694369549
+     ],
+     "clip": 0.03009259259259259
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 25,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "insufficient_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "insufficient_neutrals",
+    "measurement": {
+     "mid": 0.5568627450980392,
+     "grayCount": 1,
+     "sigma": 0,
+     "avg": [
+      0.028860927067071662,
+      0.006658511232565889,
+      -0.15094183279765094
+     ],
+     "clip": 0.00318287037037037
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 26,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "insufficient_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "insufficient_neutrals",
+    "measurement": {
+     "mid": 0.5686274509803921,
+     "grayCount": 48,
+     "sigma": 0.03176403689800972,
+     "avg": [
+      -0.12553238829850985,
+      0.05090290197012854,
+      -0.13459237862566026
+     ],
+     "clip": 0
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 27,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "insufficient_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "insufficient_neutrals",
+    "measurement": {
+     "mid": 0.1803921568627451,
+     "grayCount": 3,
+     "sigma": 0.035911515112702186,
+     "avg": [
+      -0.05777169921775227,
+      0.02676162643120968,
+      -0.09498132922308844
+     ],
+     "clip": 0.0005787037037037037
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 28,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "insufficient_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "insufficient_neutrals",
+    "measurement": {
+     "mid": 0.43137254901960786,
+     "grayCount": 1,
+     "sigma": 0,
+     "avg": [
+      -0.05857087364002944,
+      0.030669269774380226,
+      -0.13133648208817705
+     ],
+     "clip": 0.010850694444444444
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 29,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "insufficient_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "insufficient_neutrals",
+    "measurement": {
+     "mid": 0.25882352941176473,
+     "grayCount": 2,
+     "sigma": 0.050887549201196085,
+     "avg": [
+      -0.1269632375810169,
+      0.041646749729409294,
+      -0.038689350370488484
+     ],
+     "clip": 0
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 30,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "insufficient_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "insufficient_neutrals",
+    "measurement": {
+     "mid": 0.38823529411764707,
+     "grayCount": 4,
+     "sigma": 0.014414951483025826,
+     "avg": [
+      -0.12766430543368104,
+      0.04938613114060997,
+      -0.11328988443993887
+     ],
+     "clip": 0
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 31,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "insufficient_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "insufficient_neutrals",
+    "measurement": {
+     "mid": 0.43137254901960786,
+     "grayCount": 2,
+     "sigma": 0.022742117106903107,
+     "avg": [
+      -0.0800785257300789,
+      0.038650895344594316,
+      -0.1470696091445856
+     ],
+     "clip": 0.00028935185185185184
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 32,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "low_confidence",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "balanced",
+    "measurement": {
+     "mid": 0.6196078431372549,
+     "grayCount": 112,
+     "sigma": 0.027976276660541196,
+     "avg": [
+      -0.11887037093046647,
+      0.047174970741184465,
+      -0.11728113870191048
+     ],
+     "clip": 0.010850694444444444
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 33,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "low_light",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "low_light",
+    "measurement": {
+     "mid": 0.14901960784313725,
+     "grayCount": 3,
+     "sigma": 0.08553591613500329,
+     "avg": [
+      0.0015886776524995556,
+      -0.001631379888551221,
+      0.011482133343081605
+     ],
+     "clip": 0
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 34,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "insufficient_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "insufficient_neutrals",
+    "measurement": {
+     "mid": 0.39215686274509803,
+     "grayCount": 0,
+     "sigma": 0,
+     "avg": [
+      0,
+      0,
+      0
+     ],
+     "clip": 0.001591435185185185
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  },
+  {
+   "id": 35,
+   "state": {
+    "algorithmVersion": "346.1",
+    "cameraCalibrationId": "REPLAY/identity",
+    "calibration": "NOT_RUN",
+    "exposureCurveId": "guard346",
+    "colorNodeGrid": "346.1",
+    "objectWeights": "soft color risk only; semantic masks off",
+    "gamutPolicy": "OKLCh/D65-sRGB",
+    "confidence": 0,
+    "wbResidual": [
+     1,
+     1,
+     1
+    ],
+    "hazeGate": 0,
+    "fallbackReason": "mixed_neutrals",
+    "cameraColorContext": {
+     "key": "REPLAY",
+     "awbMode": 1
+    },
+    "scene": "mixed_neutrals",
+    "measurement": {
+     "mid": 0.4196078431372549,
+     "grayCount": 24,
+     "sigma": 0.060824572710611535,
+     "avg": [
+      -0.02388400925889145,
+      0.017098416696234034,
+      -0.0990449757992552
+     ],
+     "clip": 0
+    },
+    "sceneCut": true
+   },
+   "changed": 0,
+   "peak": 0,
+   "clipped": 0
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+warning [.WebGL-0x22dc003be600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x22dc003be600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x22dc003be600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x22dc003be600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+warning Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#conc
+eye [scale, pixel delta, hold, release, stable] [[0.8588235294117647, 1, 'block', 'none', True], [0.7476816608996539, 0.8823529411764071, 'block', 'none', True], [0.6597191125585182, 0.13148788927304622, 'block', 'none', True]]
+PASS 5760 x 3840 with four layers

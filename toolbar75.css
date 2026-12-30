@@ -1,0 +1,72 @@
+body:not(.editing) #dock32 .cat75,body.old75 #dock32 button.cat75,body:not([data-tab23=edit]) #dock32 .cat75,body:not(.editing) #rail75,body.fullview23 #rail75,#rail75[hidden]{display:none!important}
+body.editing[data-tab23=edit] #dock32 button.cat75{flex:0 0 max(58px,16.666%);font-size:13px;order:-10}
+#rail75,.values75{color:#f1f4fc;background:linear-gradient(118deg,#232835f5,#11151df5);backdrop-filter:blur(15px);border:1px solid #ffffff27;border-radius:20px;box-shadow:0 8px 26px #0005}
+#rail75{display:flex;gap:6px;position:fixed;z-index:2400;left:max(6px,env(safe-area-inset-left));right:max(6px,env(safe-area-inset-right));bottom:calc(var(--dock61) + env(safe-area-inset-bottom) + 6px);padding:7px;overflow-x:auto;overscroll-behavior:contain;scrollbar-width:none}
+#rail75 button,#ops75 button,.values75 button,#rows75 button{font:inherit;border:0;border-radius:14px;min-height:42px;color:inherit;background:#ffffff0e;white-space:nowrap;padding:0 12px;flex:none;font-size:14px}
+body #rail75 button:active,body #dock32 .cat75[aria-expanded=true],.values75 button.yes71{background:#c3f956!important;color:#101411!important;border-radius:15px}
+body #dock32 button.cat75.here75,#rows75 .here75,.values75 [role=status]{color:#c3f956!important}
+.values75{width:min(350px,94vw);max-height:85dvh;padding:20px;margin:auto;overflow:auto}
+.values75 label,.row75,.line75{display:flex;align-items:center;gap:7px;margin:8px 0;justify-content:space-between}
+.values75 label input{width:50%;font-size:16px;height:40px;text-align:right}
+.values75 button{width:47%;margin:8px 1% 0}
+#rows75{max-height:52dvh;overflow:auto;overscroll-behavior:contain}
+.row75 span{touch-action:none;user-select:none;font-size:24px;padding:6px 10px}
+.row75 input{width:21px;height:21px;accent-color:#c3f956}
+#rows75 .row75 button:first-of-type{flex:1;overflow:hidden;text-overflow:ellipsis;text-align:left;min-width:0}
+#rows75 .group75{color:#c3f956;background:#b5f34f12;width:100%;text-align:left}
+#ops75{overflow-x:auto}
+.row75.drop75{outline:2px solid #c3f956;outline-offset:-2px}
+@media(orientation:landscape){#rows75{max-height:40dvh}#rail75{padding:4px}#rail75 button{min-height:37px}}
+
+/* AI Canvas R1.12 SourceImage chrome. No image filters or canvas overlays. */
+:root{--glass76:rgba(13,18,26,.88);--edge76:rgba(82,103,128,.62);--cyan76:#9cddea;--accent:var(--cyan76)!important}
+body.editing[data-tab23=edit]{--dock61:58px;--top61:49px}
+body[data-tab23=home],body.editing[data-tab23=edit] #stage{background-color:#10161f!important;background-image:radial-gradient(circle at 1px 1px,#6b86942d .8px,transparent 1px)!important;background-size:18px 18px!important}
+body.editing[data-tab23=edit] #stage{border-radius:18px}
+body.editing[data-tab23=edit] header #compactHead34 :is(#headUndo,#headRedo,#holdBefore,#albumBtn34,#exit34){display:inline-flex!important;align-items:center;justify-content:center;width:clamp(37px,11.5vw,46px)!important;min-width:0!important;height:44px!important;padding:0!important;margin:0!important;color:white}
+body.editing[data-tab23=edit] header #compactHead34 button svg{height:20px!important;width:20px!important}
+body.editing[data-tab23=edit] header #compactHead34 button:disabled{opacity:.38}
+body.editing[data-tab23=edit] header #compactHead34{gap:0!important}
+body.editing[data-tab23=edit] #floater32 :is(#zoom32,#full32){display:flex!important;align-items:center;justify-content:center;pointer-events:auto;font-size:12px;min-width:42px;height:44px;gap:4px}
+body.editing[data-tab23=edit][data-drawer61=open] #floater32 :is(#zoom32,#full32){display:none!important}
+body.editing[data-tab23=edit] #dock32 button.cat75{flex:0 0 70px;font-size:12px;letter-spacing:.02em;gap:4px;scroll-snap-align:start}
+body.editing[data-tab23=edit] #dock32{background:#0e1520f5!important;border-top:1px solid var(--edge76)!important;scroll-snap-type:x proximity;scrollbar-width:none}
+body.editing[data-tab23=edit] #dock32 button.cat75 svg{width:21px;height:21px;stroke-width:1.65}
+body.editing #dock32 button.cat75.here75{background:#94deef1a!important;color:var(--cyan76)!important;border-radius:15px}
+body.editing[data-tab23=edit] #dock32 button.cat75[aria-expanded=true],body #rail75 button:active{color:#0d202b!important;background:var(--cyan76)!important}
+body.editing #rail75,body.editing #tray40 #panel40,body dialog:is(#node69,#dlg72,#ai36,#warpDialog71,.values75),body #home #hero32,body.editing #looks35{
+ background:var(--glass76)!important;border:1px solid var(--edge76)!important;border-radius:22px!important;box-shadow:inset 0 1px 0 #ffffff29,0 18px 48px #0008!important;backdrop-filter:blur(26px) saturate(135%)!important}
+body #rail75 button{min-height:44px;font-size:14px;padding:0 15px;background:#293745;color:#edf6ff}
+#rail75:not([hidden]){animation:show76 160ms ease-out}
+@keyframes show76{from{opacity:.32;transform:translateY(5px)}}
+#list40 .row40{contain:layout style}
+body #node69.live76[open]{position:fixed!important;inset:env(safe-area-inset-top) 6px auto!important;width:calc(100% - 12px)!important;margin:0 auto!important;height:63dvh!important;max-height:63dvh!important;overflow:auto;padding:8px 12px!important}
+body #node69.live76 #photo66{max-height:clamp(100px,23dvh,245px)!important}
+body #node69.live76 .title69 small,body #node69.live76 #tip66{display:none!important}
+body #node69.live76 footer{position:sticky;bottom:0;background:#101925;padding:5px 0;z-index:5}
+body #node69.live76 .row69{margin:5px 0}
+body.light76.editing :is(#rail75,#tray40 #panel40,#looks35,dialog[open]),body.light76 #home #hero32{backdrop-filter:none!important;background:#121c27fa!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){body #rail75:not([hidden]){animation:none}}
+@media(max-width:490px){body.editing[data-tab23=edit] header #sizeBtn34{display:none!important}}
+body.editing[data-tab23=edit] main .left .stagecard>#stage{background:#10161f radial-gradient(circle at 1px 1px,#6b86942d .85px,transparent 1px) 0 0/18px 18px!important;border-radius:16px!important}
+body.editing[data-tab23=edit] main #stage #picture{background:transparent!important}
+body.editing[data-tab23=edit] header .headerActions #quickExport{min-height:42px!important}
+body.editing[data-tab23=edit] header #compactHead34 :is(#headUndo,#headRedo,#holdBefore,#albumBtn34,#exit34){width:clamp(37px,12.3vw,46px)!important}
+body.editing[data-tab23=edit] header #compactHead34{min-width:0}
+body.editing[data-tab23=edit] header #compactHead34 button:active{background:#89cbd626!important;border-radius:14px}
+body.editing #dock32 button.cat75[aria-expanded=true]{background-image:none!important;box-shadow:none!important}
+body #node69 .title69 small,body #home #drafts62,body #home #drafts62 button,body #node69 :is(#status69,#percent66){color:var(--cyan76)!important}
+body.editing[data-tab23=edit] #floater32 #action34 output{color:var(--cyan76)!important}
+body dialog#person36[open],body dialog#tray71[open]{border:1px solid var(--edge76);background:linear-gradient(140deg,#172334f9,#0d141efb)!important}
+body #node69.live76 #area66{max-width:100%;width:fit-content;margin:auto}
+@media(max-height:450px) and (orientation:landscape){
+ body #node69.live76 #edit66{width:48%;float:left;margin-right:2%}
+ body #node69.live76 #photo66{max-height:22dvh!important}
+ body #node69.live76 footer{position:static}
+ body #node69.live76 #status69{font-size:11px}
+}
+/* Keep the original controls in the same DOM. Legacy mode restores the complete original strip. */
+body.editing[data-tab23=edit]:not(.old75) #dock32>button:not(.cat75){display:none!important}
+body.editing[data-tab23=edit]:not(.old75) #dock32>button.cat75{flex:1 0 70px}
+body.editing[data-tab23=edit]:not(.old75) #dock32>button.cat75[aria-expanded=true]{background:#9cddea!important;color:#132734!important;border-radius:16px!important}
+body.editing[data-tab23=edit]:not(.old75) #dock32 #goLooks35{display:none!important}

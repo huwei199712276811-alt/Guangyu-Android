@@ -1,0 +1,1 @@
+PASS 750 synthetic profile cases including reference. Bounded monotone curves, parameter ranges, bright/dark response, neutral casts, blue dominant and transparent input.

@@ -1,0 +1,33 @@
+body{--accent:#ffbc70;--bg:#101112;--panel:#1a1b1c;--line:#353637}
+#home{max-width:680px;margin:auto}
+#home .homeTitle23{font-size:20px;letter-spacing:.04em;margin:20px 0 2px}
+#home .note{margin:8px 0 14px;line-height:1.7}
+#home .homeGrid23 button{border-radius:12px;min-height:86px;padding:15px;text-align:left;font-weight:650;font-size:15px}
+#home button small{font-size:11px;font-weight:400;margin-top:6px;display:block}
+#homeFilm31{display:block;position:relative;overflow:hidden;width:100%;text-align:left;padding:21px 18px 0;border:1px solid #554333;background:linear-gradient(120deg,#352519,#201f1e);color:#ffdfb9;border-radius:16px}
+#homeFilm31 span{font:11px monospace;letter-spacing:.12em}
+#homeFilm31 strong{font-size:25px;display:block;letter-spacing:1px;margin-top:14px}
+#homeFilm31 i{display:block;height:33px;margin:20px -18px 0;background:linear-gradient(90deg,#29353b,#507682 20%,#a2b5a7 35%,#ecd5b4 50%,#f0b271 62%,#c26440 82%,#532a21);mask:repeating-linear-gradient(90deg,black 0 11%,transparent 11% 11.35%)}
+.credits31{color:#bababa;font-size:12px;padding:14px 0;line-height:1.65}.credits31 pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#fp31,#geoPanel31{padding-top:7px;border-top:1px solid #424242;margin-top:6px}
+#fp31 .row,#geoPanel31 .row{margin:5px 0;gap:5px}
+#fp31 .printgrid31{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:10px}
+#swatch31 canvas{width:86px;height:108px;border-radius:5px}
+#fp31 label,#detail31 label{font-size:12px;color:#c5c4bf}
+#fp31 select{display:block;width:100%;height:39px;margin:3px 0}
+#fp31 output{min-width:35px;color:var(--accent)}
+#layerPanel28 #fp31 button,#layerPanel28 #geoPanel31 button,#layerPanel28>div:first-child button{min-height:42px;padding:5px 10px}
+#layerPanel28 #geoPanel31 select{width:83px;min-width:0;height:41px}
+#detail31 label{display:inline-flex;flex-direction:column;width:23%;margin:3px 1%}
+#detail31 input{width:100%;min-width:0;font-size:13px;padding:4px;height:36px}
+#layerPanel28 button.selected{border-color:var(--accent);color:var(--accent)}
+#layerPanel28 #fp31[hidden],#geoPanel31 [hidden]{display:none!important}
+body.maskEdit29 #layerPanel28>div:first-child{display:none}
+@media(max-width:760px){
+body.editing:not(.fullview23) .zoomFine25{display:none!important}
+body.editing:not(.fullview23) .zoomQuick25{justify-content:space-between}
+body.editing:not(.fullview23) #engine{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.editing:not(.fullview23) #stage{min-height:65px!important}
+#home{padding:12px 15px 26px}
+body.editing.compact23 #edit>.card:has(#layerPanel28) {padding-top:6px}
+}

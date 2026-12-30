@@ -1,0 +1,52 @@
+Base files present 811
+Modified baseline files
+36
+AndroidManifest.xml
+README.md
+assemble.py
+assets/index.html
+assets/lens74.js
+build.sh
+check64mask.py
+check65cloud.py
+check65eraser.py
+check65motion.py
+check69stack.py
+check70.py
+check71.py
+check71touch.py
+check75bindings.py
+check75export.py
+check75merge.py
+check75project.py
+check75ui.py
+crop66.js
+desk40.js
+fast46.js
+feature72.js
+java/CropProvider.java
+java/CutoutBridge.java
+java/LensFlow.java
+java/NodePolicy.java
+java/WebNode.java
+layer64.js
+materials71.js
+mobile61.js
+nodes69.js
+renderer75.js
+toolbar75.css
+toolbar75.js
+transform71.js
+Preserved assets/ai/ 5
+Preserved assets/lab/ 4
+Preserved compositor/ 6
+Preserved browser/ 1
+Preserved native/ 1
+All packaged assets match working tree 35
+assets/index.html 46dec3581a9586a53a735f05187e5f60d0794cb71f18389ed87e3e314d6e1890
+assets/lens74.js 7849dbfe195ed8e90445a7063d54734ed97f4e479d38e869597ebfa2b571bb9d
+assets/Compositor-MIT.txt dd4ed477fc9654db5aca736b822c1a61ae75c325b38742905d010d070b2f9a19
+assets/ai/scene.onnx 9a98d6daf3d926869ab8cc4c2ed7374a2bc23b889bb7ca3b0915d15e3c4756bb
+assets/ai/depth.onnx fcf51f1b230362b28690bb9d1809bf0431f29cad20534e3f589bd7285547f20d
+assets/lab/libraw.wasm 952ad840b341a420d0433979820917bca3716c3d51eefd091c7a1011c84995f4
+APK 89157521 7b95e11da976953f1bdf8b776cf73c8aca89f8e84c9c8043e9b279822fa3b32e

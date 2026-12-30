@@ -1,0 +1,1 @@
+PASS 9450 rect constraints, 1920 x 1677 free edge resize, diagonal and clamp

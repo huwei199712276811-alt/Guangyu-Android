@@ -1,0 +1,33 @@
+warning [.WebGL-0xb4c003be400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0xb4c003be400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning W1220 10:32:11.202000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1220 10:32:11.253000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning [.WebGL-0xb4c04090200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning W1220 10:32:14.119000 1922656 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+warning W1220 10:32:14.194000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1220 10:32:14.322000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1220 10:32:14.342000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning [.WebGL-0xb4c0408c000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+portrait canvas heights 306 650
+warning W1220 10:32:19.594000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1220 10:32:19.621000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1220 10:32:22.781000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1220 10:32:22.803000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1220 10:32:26.102000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1220 10:32:26.149000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1220 10:32:31.255000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1220 10:32:31.313000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1220 10:32:36.830000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1220 10:32:36.848000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1220 10:32:39.114000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1220 10:32:39.121000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+[['person36', 358, 358, 360], ['stage38', 358, 358, 359], ['info48', 338, 338, 349], ['tools36', 358, 358, 359], ['parts36', 332, 543, 346]]
+PASS portrait expand, restore, selection scroll

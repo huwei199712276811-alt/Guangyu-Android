@@ -1,0 +1,8 @@
+warning [.WebGL-0x1e2c00386400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[324, 324, '原片位置 280, 180\u3000·\u3000840 × 540 → 840 × 540']
+[1, True, '已建 2 层 · 收起网页后点移动缩放']
+[1, True, '已建 1 层 · 收起网页后点移动缩放']
+[1, False, '请返回原照片，先完成当前操作']
+合成透明图片层，基于原坐标和蒙版。保留时源层隐藏。 插在最高选中层上方，长边最多 4096。非连续选择可能改变遮挡关系。
+自然 · 亮度 P2 / 50 / 98　48 / 51 / 149　近溢色 49.8%　曝光 0.1 EV　冷暖 0　色调 0　高光 0　阴影 -2
+PASS retained job, 2+1 placements, modal guard, transform, eye, merge and editable grade

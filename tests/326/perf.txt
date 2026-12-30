@@ -1,0 +1,62 @@
+warning [.WebGL-0x1bac003b2400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x1bac003b2400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning W1220 05:28:14.352000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1220 05:28:14.405000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning [.WebGL-0x1bac02172000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning W1220 05:28:16.832000 1922656 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+warning W1220 05:28:16.952000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1220 05:28:17.004000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1220 05:28:17.022000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning [.WebGL-0x1bac02172600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+status 人物 1 / 2　·　单层预览
+warning W1220 05:28:21.442000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1220 05:28:21.461000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1220 05:28:24.040000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1220 05:28:24.059000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1220 05:28:26.265000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1220 05:28:26.324000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1220 05:28:37.933000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1220 05:28:37.971000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1220 05:28:46.998000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1220 05:28:47.028000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1220 05:28:51.930000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1220 05:28:51.938000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+status 点头像单选人物 · 每个人可独立调整
+本次打开实际推理 51 次 · 15.63 秒
+全图语义 1　人脸定位 4　发区寻脸 1　面部复检 2　明暗复检 2　发丝局部 4　人物分离 2　场景分区 1　相对深度 1　局部语义 4　遮挡局部 A 4　遮挡局部 B 12　独立遮挡物点选 12　场景语义 1
+定位 2 人 · 全图 512 × 341 · 有效发丝局部 4 片
+遮挡复检 16 块 · 独立物体提示 12 次 / 接受 5 个 · 锁定 95506 工作像素 · 基础模型路径；非人物不是纯后景。
+原图细结构复检 1 块（纹理仅用于调度）
+冲突局部补检 1 块 · 锚点冲突 0 · 软修正 0 工作像素
+内部遮挡加强 99291 · 减弱误扣 8220 工作像素
+原生分析 修正 152603 工作像素，其中深度支持 0
+场景模型 已参与 · 物体修正 0 · 人物保护 0 工作像素
+耗时只计模型调用。切换人物复用结果，百分比为全图选中占比。
+warning read Error
+    at proto.getImageData (eval at evaluate (:311:30), <anonymous>:4:63)
+    at scene40 (:4135:36)
+    at overlay40 (:4196:11)
+    at c.onpointerup.c.onpointercancel (:4
+warning read Error
+    at proto.getImageData (eval at evaluate (:311:30), <anonymous>:4:63)
+    at native45 (:6317:12)
+    at overlay40 (:4200:50)
+    at c.onpointerup.c.onpointercancel (:
+pinch {'moveReadbacks': 0, 'totalReadbacks': 3, 'times': [37.699999999953434, 7, 47.199999999953434, 8, 33.199999999953434, 35.199999999953434, 35.10000000009313, 71.0999999998603, 15.699999999953434, 69.60000000009313, 35.699999999953434, 34, 41.60000000009313, 36.5, 5, 58.39999999990687], 'zoom': '691 × 460  ·  2.3×'}
+PASS performance
+status 点头像单选人物 · 每个人可独立调整
+status 已生成透明 PNG · 691 × 460
+status 非人物（含前景遮挡物） · 78.0%
+status 已生成透明 PNG · 691 × 460
+complement max 0.0
+status 点头像单选人物 · 每个人可独立调整
+status 已生成透明 PNG · 691 × 460
+PASS native cut

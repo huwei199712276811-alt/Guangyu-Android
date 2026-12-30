@@ -1,0 +1,9 @@
+30.46874999999999 72 329.0625 585
+20-focus {'x': 0, 'y': 48, 'width': 390, 'height': 633}
+21-hold {'x': 0, 'y': 48, 'width': 390, 'height': 329.171875}
+PASS repair 75/70, 0/70, 245/255, camera settings retained
+22-divider {'x': 0, 'y': 48, 'width': 390, 'height': 279.171875}
+23-pip-zoom {'x': 0, 'y': 48, 'width': 390, 'height': 279.171875}
+24-position {'x': 0, 'y': 48, 'width': 390, 'height': 279.171875}
+PASS long-press cancel, link and 33³ CUBE data
+PASS simulated camera, Chromium pointer / touch / pinch only

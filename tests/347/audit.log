@@ -1,0 +1,7 @@
+Control source strings or equivalent branches located: 117 (static only)
+Source PNG / SVG references are not device screenshots
+36 other packaged asset or native files identical. Only assets/index.html differs within assets/ and lib/.
+Older HTML 281a9192b8537685e01181c2943f39f4d1a788e68820c85ca1ca54157098d3cd current d0c8ef2574ef3b1ce39991f0af34bc2f818175f301e6736a8a75d6a663647b7b
+camera346.json 964f50f426bb0784cb841ef126580c2b32ed29e5d9174ace4b39609c25b0223b
+looks344.json 4e02ca6503429882a286c456e0be160216a3241bd8d29c953668ac40dbe74aee
+Fallback counts: Counter({'insufficient_neutrals': 19, 'mixed_neutrals': 9, 'low_light': 4, 'low_confidence': 3})

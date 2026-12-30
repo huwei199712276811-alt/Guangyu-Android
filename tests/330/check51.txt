@@ -1,0 +1,8 @@
+PASS 1 only explicit annotations sampled; balanced cap
+PASS 2 actual gradient updates, grouped holdout, manual activation
+PASS 3 minimum group gate and cancel
+PASS 4 internal occluder candidate despite wrong coarse person prediction; anchor and oversized rejection
+PASS 5 single prompt soft only; two prompts lock; protected anchor unchanged
+PASS 6 model gate rejects malformed and disabled weights
+PASS 7 production integration call sites
+synthetic tests only; no real photo or Android accuracy validation

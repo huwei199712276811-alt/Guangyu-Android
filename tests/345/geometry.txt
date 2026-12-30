@@ -1,0 +1,3 @@
+PASS corners and asymmetric point checks 2304 + sensor crops
+PASS 10 RGB8 meter fixtures, Y' 709, transparent excluded; exact counts vs independent CPU calculation
+PASS Bayer test, clipped active region, row padding, black and white levels

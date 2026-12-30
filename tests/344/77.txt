@@ -1,0 +1,6 @@
+PASS same size / wrong hash rejected
+PASS new visual region with same previous Pin, data-pin-id, density srcset, port and feed exclusion
+PASS width srcset and task teardown
+PASS URL-only after document replacement cannot confirm receipt
+PASS non-Lens upload destination excluded
+PASS open shadow root file input discovery only

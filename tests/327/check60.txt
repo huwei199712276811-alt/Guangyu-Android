@@ -1,0 +1,1 @@
+PASS artificial 5760x3840 edge function only 22118400 pixels, zero mismatches between strips and tiles; 252778 soft results

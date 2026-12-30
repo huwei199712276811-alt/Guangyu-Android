@@ -1,0 +1,19 @@
+body #person36 #info48{display:flex;align-items:center;gap:4px;margin:0 10px;min-width:0;grid-row:3}
+body #person36 #info48 #note36{flex:1;min-width:0;margin:0;font-size:12px}
+#person36 #info48 #count48{display:flex;align-items:center;color:var(--accent);white-space:nowrap;background:#b4f55813;min-height:29px;border-radius:14px;padding:0 10px;font-size:11px;font-variant-numeric:tabular-nums}
+body #person36 #audit48{position:absolute;z-index:4;inset:auto 7px 5px;margin:auto;max-height:96%;max-width:420px;overflow:auto;color:#d7e0e6;font-size:12px;border-radius:21px;border:1px solid #ffffff24;padding:12px;background:#10191eef;backdrop-filter:blur(22px);line-height:1.68;box-shadow:0 9px 24px #0006}
+body #person36 #audit48 button{position:static;flex:1;font-size:12px;padding:5px 8px;border-radius:13px;background:#ffffff10;min-height:36px;white-space:nowrap}
+#person36 #audit48 div{display:flex;align-items:center;gap:6px}
+#person36 #audit48 b{flex:4;font-size:15px;color:#fff}
+body #person36 #audit48 #rerun48{color:#14210a;background:var(--accent);font-weight:600}
+body #person36 #audit48 button[aria-pressed=true]{background:#bcf84d24;color:var(--accent)}
+#person36 #audit48 p{margin:7px 0;font-size:12px;white-space:pre-line;color:#d8e3ea}
+#person36 #audit48 #mapStatus48{color:#a5b6c0;font-size:11px}
+#person36 #audit48 input{display:none}
+#person36 #audit48 #rowLens48{margin-bottom:6px}
+@media(orientation:landscape) and (min-width:580px) and (max-height:600px){body #person36 #info48{grid-area:3/1/4/2}}
+
+body #person36 #audit48 > div:first-child{position:sticky;top:-12px;background:#121c21;z-index:1;padding:5px 0}
+body #person36 #audit48 > div:first-child b{min-width:94px;font-size:14px}
+body #person36 #audit48 #rerun48{font-size:11px;padding:4px 9px}
+body #person36 #audit48 > div:first-child button{flex:none}

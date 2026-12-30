@@ -1,0 +1,7 @@
+warning [.WebGL-0x1824003c2600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x1824003c2600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x1824003c2600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x1824003c2600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+before [[[1520767, 'image/png'], [1137, 'image/png']], 1, 510, 300, '7ea35346887653ef351cf21e9b40b95f', '薄雾', 107811, 0.18527373671531677, 68]
+after [[[1520767, 'image/png'], [1137, 'image/png']], 1, 510, 300, '7ea35346887653ef351cf21e9b40b95f', '薄雾', 107811, 0.18527373671531677, 68]
+PASS two source files, second photo, LUT values, opacity, filter workspace, clear draft

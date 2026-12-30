@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/0357957bd3f8/v344/check68raw.py", line 1, in <module>
+    import tifffile,numpy as np
+ModuleNotFoundError: No module named 'tifffile'
