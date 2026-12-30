@@ -1,0 +1,14 @@
+Baseline entries 1398 changes ['AndroidManifest.xml', 'assemble.py', 'assets/index.html', 'browser/prepare.py', 'build.sh', 'camera344.js', 'compose347.js', 'desk40.js', 'glass345.js', 'java/LightCamera.java', 'java/LightPreview.java', 'java/MainActivity.java', 'lab37.js', 'light47.js', 'nodes69.js', 'photos.js', 'research347/unit.js', 'session347.js', 'studio35.js', 'tools347.js']
+Old SHA256 75d11ee5044801ac0819ffd06d1d6cc7d18a9861a45c8d3d4346ef07977cc8a4
+Candidate SHA256 e81a436eb5e58875fd82bf170fd121474e72e532320a2e686bef82e5507c0d9a
+Packaged resources and native libraries 37 39
+Byte differences in assets and lib ['assets/index.html']
+assets/index.html 2c31da606f5950c0c78a0b96d846d19b7a6cb06f00cb05b989d7d932f458f7d1
+looks344.json 4e02ca6503429882a286c456e0be160216a3241bd8d29c953668ac40dbe74aee
+color344.js 9f851b63e3c43e02c5230ddf8f39037cce8b7b2cb344aabfd18422ab83f6488c
+camera346.json 964f50f426bb0784cb841ef126580c2b32ed29e5d9174ace4b39609c25b0223b
+sensor346.js 5544c8d5739724f9a3ab4bd3b0c1db9657846664587dd46c51ef4883791426fb
+compose347.js 473d0856529192291b0289519a07d6911e7fa91f0f4e58c1e61b521c5aaf3373
+jpeg347.js c28f2a977f63912bfc77a1b432453e715e6b9599218ae1e8ff1519daab696285
+java/LightPreview.java 3495453cd0d1b2b1e8c26c4a82d751628fea2d215aab1b7afed781582c99d71b
+PASS source + archive identity; no claim of optical or physical camera parity.

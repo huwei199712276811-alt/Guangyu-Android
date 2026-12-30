@@ -1,0 +1,21 @@
+--------- beginning of crash
+12-29 07:52:13.867  1792  1915 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1915 (bt_stack_manage), pid 1792 (droid.bluetooth)
+12-29 07:53:53.625  2497  2545 I chromium: [1229/075353.547300:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-29 07:53:53.626  2497  2545 I cr_VariationsUtils: Failed reading seed file "/data/user/0/studio.lut.guangyu.beta/app_webview/variations_seed_new"
+12-29 07:53:53.642  2497  2545 I chromium: [1229/075353.641896:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-29 07:53:53.642  2497  2545 I cr_VariationsUtils: Failed reading seed file "/data/user/0/studio.lut.guangyu.beta/app_webview/variations_seed"
+12-29 07:53:54.113  2497  2542 D SharedPreferencesImpl: Time required to fsync /data/user/0/studio.lut.guangyu.beta/shared_prefs/WebViewChromiumPrefs.xml: [<1: 0, <2: 0, <4: 0, <8: 0, <16: 0, <32: 0, <64: 0, <1
+12-29 07:53:54.995   576   621 I ActivityManager: Start proc 2549:com.android.webview:webview_service/u0a113 for service {com.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-29 07:53:56.851   576  1527 I ActivityManager: Start proc 2564:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {studio.lut.guangyu.beta/org.chromium.c
+12-29 07:53:57.281  2497  2576 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-29 07:53:58.954  2564  2564 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessServ
+12-29 07:54:03.027  2564  2564 W ActivityThread: getPackageInfo() called with an older ApplicationInfo than the cached version for package studio.lut.guangyu.beta
+12-29 07:54:04.058   576   612 I BLASTSyncEngine: Unfinished container: Task{1c4da14 #8 type=standard A=10148:studio.lut.guangyu.beta}
+12-29 07:54:04.058   576   612 I BLASTSyncEngine:   ActivityRecord{3c60c67 u0 studio.lut.guangyu.beta/studio.lut.printlab.MainActivity t8} is relaunching
+12-29 07:54:04.058   576   612 I BLASTSyncEngine:   Window{a2e5b5e u0 Splash Screen studio.lut.guangyu.beta} HAS_DRAWN
+12-29 07:54:08.634   576  2604 E ActivityManager: ANR in com.android.phone
+12-29 07:54:09.686  2497  2501 I ut.guangyu.beta: Background concurrent mark compact GC freed 1586KB AllocSpace bytes, 4(144KB) LOS objects, 49% free, 2365KB/4731KB, paused 4.813ms,1.815ms total 658.833ms
+12-29 07:54:09.868  2497  2503 W ut.guangyu.beta: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/webview/webview.apk' with 2 weak references
+12-29 07:54:11.362  2497  2497 I ActivityThread: ApplicationInfo updating for studio.lut.guangyu.beta, new timestamp: 541841
+12-29 07:54:11.720   576  2485 W InputManager-JNI: Input channel object 'c51e15a studio.lut.guangyu.beta/studio.lut.printlab.MainActivity (client)' was disposed without first being removed with the input manage
+2497

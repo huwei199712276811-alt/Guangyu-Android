@@ -1,0 +1,26 @@
+12-29 07:55:21.399  2564  2607 W libc    : Access denied finding property "ro.debuggable"
+12-29 07:55:21.392  2564  2564 W CrRendererMain: type=1400 audit(0.0:59): avc:  denied  { read } for  name="u:object_r:userdebug_or_eng_prop:s0" dev="tmpfs" ino=349 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:objec
+12-29 07:55:21.403  2564  2607 W libc    : Access denied finding property "ro.debuggable"
+12-29 07:55:21.400  2564  2564 W CrRendererMain: type=1400 audit(0.0:60): avc:  denied  { read } for  name="u:object_r:userdebug_or_eng_prop:s0" dev="tmpfs" ino=349 scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:objec
+12-29 07:55:21.409  2564  2607 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-29 07:55:21.410  2564  2607 F DEBUG   : Build fingerprint: 'Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys'
+12-29 07:55:21.410  2564  2607 F DEBUG   : Revision: '0'
+12-29 07:55:21.410  2564  2607 F DEBUG   : ABI: 'x86_64'
+12-29 07:55:21.410  2564  2607 F DEBUG   : Timestamp: 2026-12-29 07:55:12.879850600+0900
+12-29 07:55:21.410  2564  2607 F DEBUG   : Process uptime: 78s
+12-29 07:55:21.411  2564  2607 F DEBUG   : Cmdline: com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-29 07:55:21.411  2564  2607 F DEBUG   : pid: 2564, tid: 2607, name: CrRendererMain  >>> com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 <<<
+12-29 07:55:21.411  2564  2607 F DEBUG   : uid: 99000
+12-29 07:55:21.416  2564  2607 F DEBUG   : signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr --------
+12-29 07:55:21.417  2564  2607 F DEBUG   :     rax 00000000b2987c00  rbx 000027c00020c000  rcx 0000000000007c76  rdx 000000000007ff88
+12-29 07:55:21.417  2564  2607 F DEBUG   :     r8  0000000000000000  r9  0000000080078071  r10 00000000000074db  r11 0000000000000042
+12-29 07:55:21.417  2564  2607 F DEBUG   :     r12 00007d4690941b90  r13 000027c000153c28  r14 00007d4637693e90  r15 0000000000000000
+12-29 07:55:21.417  2564  2607 F DEBUG   :     rdi 0000000000007c76  rsi 0000000000000008
+12-29 07:55:21.417  2564  2607 F DEBUG   :     rbp 000027c000000000  rsp 00007d4690941ab0  rip 00007d4632ad51cc
+12-29 07:55:21.417  2564  2607 F DEBUG   : 1 total frames
+12-29 07:55:21.417  2564  2607 F DEBUG   : backtrace:
+12-29 07:55:21.417  2564  2607 F DEBUG   :       #00 pc 00000000017971cc  /product/app/webview/webview.apk!libwebviewchromium.so (offset 0x7428000) (BuildId: 68dabd72c6088238cbfc9a5fbfe211f916771df5)
+12-29 07:55:21.877  1069  1069 I Zygote  : Process 2564 exited due to signal 5 (Trap)
+12-29 07:55:21.973  2497  2548 W cr_ChildProcessConn: onServiceDisconnected (crash or killed by oom): pid=2564 bindings:W  S
+12-29 07:55:22.078  2497  2497 E chromium: [ERROR:aw_browser_terminator.cc(154)] Renderer process (2564) crash detected (code 5).
+2497

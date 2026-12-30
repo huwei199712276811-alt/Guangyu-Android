@@ -1,0 +1,23 @@
+--------- beginning of crash
+12-29 07:52:13.867  1792  1915 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1915 (bt_stack_manage), pid 1792 (droid.bluetooth)
+12-29 07:55:07.574  2708  2708 W chromium: [1229/075507.574307:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 07:55:07.568  2708  2708 W main    : type=1400 audit(0.0:43): avc:  denied  { getsched } for  scontext=u:r:untrusted_app:s0:c148,c256,c512,c768 tcontext=u:r:isolated_app:s0:c512,c768 tclass=process permissive=
+12-29 07:55:07.606  2708  2708 W chromium: [1229/075507.606046:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 07:55:07.600  2708  2708 W main    : type=1400 audit(0.0:44): avc:  denied  { getsched } for  scontext=u:r:untrusted_app:s0:c148,c256,c512,c768 tcontext=u:r:isolated_app:s0:c512,c768 tclass=process permissive=
+12-29 07:55:07.629  2708  2708 W chromium: [1229/075507.628935:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 07:55:07.628  2708  2708 W main    : type=1400 audit(0.0:45): avc:  denied  { getsched } for  scontext=u:r:untrusted_app:s0:c148,c256,c512,c768 tcontext=u:r:isolated_app:s0:c512,c768 tclass=process permissive=
+12-29 07:55:07.648  2708  2708 W main    : type=1400 audit(0.0:46): avc:  denied  { getsched } for  scontext=u:r:untrusted_app:s0:c148,c256,c512,c768 tcontext=u:r:isolated_app:s0:c512,c768 tclass=process permissive=
+12-29 07:55:07.659  2708  2708 W chromium: [1229/075507.658997:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 07:55:07.679  2708  2708 W chromium: [1229/075507.679609:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 07:55:07.697  2708  2708 W chromium: [1229/075507.697526:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 07:55:07.701  2708  2708 W chromium: [1229/075507.701249:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 07:55:07.721  2708  2708 W chromium: [1229/075507.715770:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 07:55:07.731  2708  2708 W chromium: [1229/075507.731229:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 07:55:07.766  2708  2708 W chromium: [1229/075507.765805:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 07:55:07.774  2708  2708 W chromium: [1229/075507.773901:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 07:55:07.781  2708  2708 W chromium: [1229/075507.781140:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 07:55:07.783  2708  2708 W chromium: [1229/075507.783289:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 07:55:07.807  2708  2708 W chromium: [1229/075507.806914:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 07:55:07.818  2708  2708 W chromium: [1229/075507.818332:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 07:55:08.401  2708  2708 E chromium: [1229/075508.401374:ERROR:ptrace_client.cc(364)] Broker Open: access denied
+2497

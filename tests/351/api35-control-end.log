@@ -1,0 +1,9 @@
+12-29 07:56:25.313   576   621 I ActivityManager: Start proc 3234:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {example.wvcontrol/org.chromium.content.app.SandboxedProcessSer
+12-29 07:56:27.308  3234  3234 I cr_WebViewApkApp: Launched version=124.0.6367.219 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-29 07:56:37.727  3234  3254 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-29 07:57:30.382  3234  3254 F DEBUG   : Cmdline: com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-29 07:57:30.389  3234  3254 F DEBUG   : pid: 3234, tid: 3254, name: CrRendererMain  >>> com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 <<<
+12-29 07:57:30.389  3234  3254 F DEBUG   : signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr --------
+12-29 07:57:30.390  3234  3254 F DEBUG   :       #00 pc 00000000017971cc  /product/app/webview/webview.apk!libwebviewchromium.so (offset 0x7428000) (BuildId: 68dabd72c6088238cbfc9a5fbfe211f916771df5)
+12-29 07:57:31.162  3187  3187 E chromium: [ERROR:aw_browser_terminator.cc(154)] Renderer process (3234) crash detected (code 5).
+12-29 07:57:31.182  3187  3187 E Control351: Lost renderer didCrash=true

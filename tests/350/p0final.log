@@ -1,0 +1,17 @@
+OFFLINE Android bridge contract and editor integration only, not device tests
+专业
+手动曝光
+手动对焦
+收起参数
+专业
+恢复自动
+收起参数
+PASS T01 browser pointer tap, hold, drag, MF and manual AE retained; no photo or album
+画幅
+4:3
+PASS T02/T17 JPEG decoded 4:3 4000 3000 True False 9
+画幅
+4:5
+PASS T02/T17 JPEG decoded 4:5 2400 3000 True False 11
+画幅
+1:1

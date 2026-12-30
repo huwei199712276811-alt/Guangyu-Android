@@ -1,0 +1,33 @@
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 6153 ms
+Starting: Intent { cmp=example.wvcontrol/.Probe }
+Status: timeout
+LaunchState: UNKNOWN (-1)
+Activity: example.wvcontrol/.Probe
+WaitTime: 15442
+Complete
+12-29 07:56:31.303   576   612 W ProcessStats: Tracking association SourceState{6f1948c example.wvcontrol/10149 BTop #596} whose proc state 2 is better than process ProcessState{465a695 com.android.webview:webview_servic
+12-29 07:56:33.754   576  2481 D CoreBackPreview: Window{e4dfbc1 u0 example.wvcontrol/example.wvcontrol.Probe}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7
+12-29 07:56:36.161   576   609 W ziparchive: Unable to open '/data/app/~~sWnHOza7Y1ZIqvSVuNh2rQ==/example.wvcontrol-R7FHZbk_pB8D39fuwwHFdg==/base.dm': No such file or directory
+12-29 07:56:36.411   576   609 I ActivityTaskManager: Displayed example.wvcontrol/.Probe for user 0: +20s616ms
+12-29 07:56:37.762   576  1522 W InputManager-JNI: Input channel object '6f22b1a Splash Screen example.wvcontrol (client)' was disposed without first being removed with the input manager!
+12-29 07:56:38.269   576   746 I ImeTracker: example.wvcontrol:6b74e6d5: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-29 07:56:38.286   576   746 I ImeTracker: example.wvcontrol:6b74e6d5: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-29 07:56:42.133  3187  3191 I ample.wvcontrol: Background concurrent mark compact GC freed 1767KB AllocSpace bytes, 7(204KB) LOS objects, 49% free, 2361KB/4722KB, paused 705us,28.735ms total 992.413ms
+12-29 07:56:42.418  3187  3193 W ample.wvcontrol: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/webview/webview.apk' with 2 weak references
+12-29 07:56:43.844  3284  3284 W app_process64: type=1400 audit(0.0:69): avc:  denied  { read } for  name="u:object_r:userdebug_or_eng_prop:s0" dev="tmpfs" ino=349 scontext=u:r:untrusted_app:s0:c149,c256,c512,c768 tconte
+12-29 07:56:43.852  3284  3284 W app_process64: type=1400 audit(0.0:70): avc:  denied  { read } for  name="u:object_r:userdebug_or_eng_prop:s0" dev="tmpfs" ino=349 scontext=u:r:untrusted_app:s0:c149,c256,c512,c768 tconte
+12-29 07:56:43.944  3284  3284 W app_process64: type=1400 audit(0.0:71): avc:  denied  { read } for  name="u:object_r:userdebug_or_eng_prop:s0" dev="tmpfs" ino=349 scontext=u:r:untrusted_app:s0:c149,c256,c512,c768 tconte
+12-29 07:56:44.036  3284  3284 W app_process64: type=1400 audit(0.0:72): avc:  denied  { read } for  name="u:object_r:odsign_prop:s0" dev="tmpfs" ino=262 scontext=u:r:untrusted_app:s0:c149,c256,c512,c768 tcontext=u:objec
+12-29 07:56:44.044  3284  3284 W app_process64: type=1400 audit(0.0:73): avc:  denied  { read } for  name="u:object_r:userdebug_or_eng_prop:s0" dev="tmpfs" ino=349 scontext=u:r:untrusted_app:s0:c149,c256,c512,c768 tconte
+12-29 07:56:44.240  3284  3284 W app_process64: type=1400 audit(0.0:74): avc:  denied  { getattr } for  path="/apex/apex-info-list.xml" dev="tmpfs" ino=79 scontext=u:r:untrusted_app:s0:c149,c256,c512,c768 tcontext=u:obje
+12-29 07:56:48.472  3284  3284 W main    : type=1400 audit(0.0:75): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=90 scontext=u:r:untrusted_app:s0:c149,c256,c512,c768 tcontext=u:
+12-29 07:56:48.472  3284  3284 W main    : type=1400 audit(0.0:76): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=90 scontext=u:r:untrusted_app:s0:c149,c256,c512,c768 tcontext=u:
+12-29 07:56:48.472  3284  3284 W main    : type=1400 audit(0.0:77): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=90 scontext=u:r:untrusted_app:s0:c149,c256,c512,c768 tcontext=u:
+12-29 07:56:48.472  3284  3284 W main    : type=1400 audit(0.0:78): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=90 scontext=u:r:untrusted_app:s0:c149,c256,c512,c768 tcontext=u:
+12-29 07:56:48.472  3284  3284 W main    : type=1400 audit(0.0:79): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=90 scontext=u:r:untrusted_app:s0:c149,c256,c512,c768 tcontext=u:
+12-29 07:56:48.528  3284  3284 W main    : type=1400 audit(0.0:80): avc:  denied  { read } for  name="u:object_r:userdebug_or_eng_prop:s0" dev="tmpfs" ino=349 scontext=u:r:untrusted_app:s0:c149,c256,c512,c768 tcontext=u:
+12-29 07:56:53.507  3283  3351 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 3351 (bt_stack_manage), pid 3283 (droid.bluetooth)

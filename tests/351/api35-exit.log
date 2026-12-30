@@ -1,0 +1,5 @@
+  mCurrentFocus=Window{f4ba199 u0 studio.lut.guangyu.beta/studio.lut.printlab.MainActivity}
+  mFocusedApp=ActivityRecord{3c60c67 u0 studio.lut.guangyu.beta/studio.lut.printlab.MainActivity t8}
+  mCurrentFocus=Window{e4dfbc1 u0 example.wvcontrol/example.wvcontrol.Probe}
+  mFocusedApp=ActivityRecord{2501412 u0 example.wvcontrol/.Probe t9}
+    topResumedActivity=ActivityRecord{2501412 u0 example.wvcontrol/.Probe t9}
