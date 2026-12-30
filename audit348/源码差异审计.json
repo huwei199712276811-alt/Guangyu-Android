@@ -1,0 +1,18 @@
+{
+  "original_entries": 1398,
+  "identical": 1394,
+  "modified": [
+    "assemble.py",
+    "assets/index.html",
+    "camera344.js",
+    "glass345.js"
+  ],
+  "missing": [],
+  "new": [
+    "camera348.js",
+    "camera348.css",
+    "check348unit.js",
+    "check348ui.py",
+    "audit348/"
+  ]
+}
