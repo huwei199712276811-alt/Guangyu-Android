@@ -1,0 +1,55 @@
+OFFLINE Android bridge contract and editor integration only, not device tests
+专业
+手动曝光
+手动对焦
+收起参数
+专业
+恢复自动
+收起参数
+PASS T01 browser pointer tap, hold, drag, MF and manual AE retained; no photo or album
+画幅
+4:3
+PASS T02/T17 JPEG decoded 4:3 4000 3000 True False 9
+画幅
+4:5
+PASS T02/T17 JPEG decoded 4:5 2400 3000 True False 11
+画幅
+1:1
+PASS T02/T17 JPEG decoded 1:1 3000 3000 True False 13
+画幅
+更多画幅
+16:9
+PASS T02/T17 JPEG decoded 16:9 4000 2250 True False 15
+画幅
+更多画幅
+9:16
+PASS T02/T17 JPEG decoded 9:16 1683 2992 True False 17
+画幅
+3:2
+PASS T02/T17 JPEG decoded 3:2 3999 2666 True False 19
+画幅
+更多画幅
+3:4
+PASS T02/T17 JPEG decoded 3:4 2250 3000 True False 21
+画幅
+更多画幅
+2:3
+PASS T02/T17 JPEG decoded 2:3 2000 3000 True False 23
+画幅
+更多画幅
+5:4
+PASS T02/T17 JPEG decoded 5:4 3750 3000 True False 25
+画幅
+更多画幅
+21:9
+PASS T02/T17 JPEG decoded 21:9 3997 1713 True False 27
+画幅
+更多画幅
+9:6
+PASS T02/T17 JPEG decoded 9:6 3999 2666 True False 29
+画幅
+更多画幅
+3:9
+PASS T02/T17 JPEG decoded 3:9 1000 3000 True False 31
+画幅
+更多画幅

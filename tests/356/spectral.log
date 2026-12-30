@@ -1,0 +1,9 @@
+control 12 mean abs diff 0
+control 13 mean abs diff 0.01708060197821645
+control 14 mean abs diff 0.01120232072577181
+control 15 mean abs diff 0.012886368957919652
+control 16 mean abs diff 0.011641506218252428
+control 17 mean abs diff 0.008236809501846657
+control 18 mean abs diff 0.005225610213019836
+control 19 mean abs diff 0.004735262683904881
+native vs wasm 17496 0

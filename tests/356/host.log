@@ -1,0 +1,5 @@
+PASS live readiness expires at >300ms even if video delivery stops
+PASS keyframe selection / +-1.5 s / wait / stale / gap / memory
+PASS 48 kHz / transient stalls / 250ms sustained gap / 14-day clock origin
+PASS XMP directory, cover timestamp, JPEG pixels and EXIF, appended MP4 exact (2048, 1536) 105344 1626739
+PASS XMP directory, cover timestamp, JPEG pixels and EXIF, appended MP4 exact (97, 64) 105344 106869
