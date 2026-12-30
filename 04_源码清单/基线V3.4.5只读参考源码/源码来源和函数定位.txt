@@ -1,0 +1,9 @@
+﻿基线源码定位表（只读、非更新源码）
+来源：V3.4.5 Android源码原归档，SHA256 ea70926f4b35249ded42a58256fc33069d32b2d02a8e8420cf618b67e3967732
+camera344.js｜51834 字节｜SHA256 80593424fb2e996f40b664ba14c30c4f3b8ee7e596b996c6ee5acdfbe66ed1ac
+java/LightCamera.java｜40908 字节｜SHA256 47bc7dac6c7230420439bd0ab3940c54306d5278f915f5d41649525e802f0901
+java/FrameGeometry.java｜1730 字节｜SHA256 b7e9fb5bdc0df9bbd3fcf2a2b9d0dbcb2afd534c28d00109e737be6e6f20e0e3
+light47.js｜7294 字节｜SHA256 4dc2f35765639380604753b1eaf6d201c316b58f45304e9c01c351785ea2e684
+channels58.js｜5293 字节｜SHA256 95de872a6cd0002695fe813fdb6519758deff87d1057c1a0628ee0597c096b6b
+looks344.json｜17304 字节｜SHA256 4e02ca6503429882a286c456e0be160216a3241bd8d29c953668ac40dbe74aee
+camera344.js：lenses/zoomButtons/control/choose/configure/place/geo/outputSize/exportPhoto/commit/remember；LightCamera.java：scan/Rig.open/options/metadata/take；FrameGeometry.java：真实传感器和预览映射；light47.js：category47/correct47/scan47/heal47；channels58.js：grey58/planes58/fetchDepth58；looks344.json：50原摄影风格。最新工程以真实已完成的色彩引擎为准。仅作为只读证据，不得覆盖升级后的源码。

@@ -1,0 +1,611 @@
+package studio.lut.printlab;
+import android.app.Activity;
+import android.content.*;
+import android.content.pm.PackageManager;
+import android.graphics.*;
+import android.hardware.*;
+import android.hardware.camera2.*;
+import android.hardware.camera2.params.*;
+import android.media.*;
+import android.net.Uri;
+import android.os.*;
+import android.util.Base64;
+import android.util.Range;
+import android.util.Size;
+import android.view.*;
+import android.webkit.*;
+import android.widget.FrameLayout;
+import org.json.*;
+import java.io.*;
+import java.nio.ByteBuffer;
+import java.util.*;
+import java.util.concurrent.*;
+import static android.hardware.camera2.CameraCharacteristics.*;
+
+@SuppressWarnings("deprecation")
+final class LightCamera implements SensorEventListener {
+ static final String PREFIX="https://local.lut.invalid/capture/";
+ final Activity host;final WebView page;final FrameLayout root;final CameraManager manager;final SensorManager sensors;
+ final HandlerThread thread=new HandlerThread("light-camera");final Handler bg;
+ final ExecutorService storage=Executors.newSingleThreadExecutor();
+ final File vault;final Map<String,CameraCharacteristics> cameras=new LinkedHashMap<>();
+ final Set<String> pairs=new HashSet<>();
+ volatile LightPreview view;volatile boolean dead;volatile long epoch;volatile boolean visible;
+ volatile int pose=-1;int lastDisplay=-1;
+ File exporting;Rig rig;long lastLevel;
+ LightCamera(Activity h,WebView p,FrameLayout r){
+  host=h;page=p;root=r;vault=new File(h.getFilesDir(),"capture344");vault.mkdirs();
+  manager=h.getSystemService(CameraManager.class);sensors=h.getSystemService(SensorManager.class);
+  thread.start();bg=new Handler(thread.getLooper());
+ }
+ static JSONObject obj(Object... pairs){
+  JSONObject j=new JSONObject();try{for(int i=0;i<pairs.length;i+=2)j.put((String)pairs[i],pairs[i+1]);}catch(Exception ignored){}return j;
+ }
+ void event(long ticket,String what,Object data){
+  String js="window.photo344?.event("+JSONObject.quote(what)+","+data+")";
+  host.runOnUiThread(()->{if(!dead&&(ticket<0||ticket==epoch))page.evaluateJavascript(js,null);});
+ }
+ void note(long id,String what,String text){event(id,what,obj("text",text));}
+ int rotation(){return host.getWindowManager().getDefaultDisplay().getRotation()*90;}
+ @JavascriptInterface public void start(){host.runOnUiThread(()->{
+  if(dead)return;
+  if(host.checkSelfPermission(android.Manifest.permission.CAMERA)!=PackageManager.PERMISSION_GRANTED)host.requestPermissions(new String[]{android.Manifest.permission.CAMERA},344);
+  else grant(true);
+ });}
+ void grant(boolean ok){
+  if(!ok){note(-1,"denied","需要相机权限，照片与原工程未改变");return;}
+  if(dead||host.isFinishing())return;visible=true;pose=-1;lastDisplay=rotation();
+  Sensor sensor=sensors.getDefaultSensor(Sensor.TYPE_GRAVITY);if(sensor==null)sensor=sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER);
+  if(sensor!=null)sensors.registerListener(this,sensor,SensorManager.SENSOR_DELAY_UI);
+  long id=++epoch;bg.post(()->scan(id));
+ }
+ public void onAccuracyChanged(Sensor s,int a){}
+ public void onSensorChanged(SensorEvent e){
+  if(!visible||e.timestamp-lastLevel<120000000)return;lastLevel=e.timestamp;
+  int display=rotation();if(lastDisplay!=display){lastDisplay=display;long e0=epoch;bg.post(()->{if(e0!=epoch||rig==null||!rig.active())return;
+    for(Lane l:rig.lanes){l.display=display;l.turn=FrameGeometry.relative(l.sensor,display,l.front);l.settings.remove("fx");l.settings.remove("fy");}
+    event(e0,"display",obj("rotation",display));});}
+  double a=Math.toDegrees(Math.atan2(e.values[0],e.values[1]));
+  if(Math.hypot(e.values[0],e.values[1])>4){
+   if(Math.abs(Math.IEEEremainder(a,90))<38)pose=((int)Math.round(a/90)*90+360)%360;
+   event(epoch,"level",obj("deg",Math.IEEEremainder(a-display,360)));
+  }
+ }
+ static long area(Size s){return (long)s.getWidth()*s.getHeight();}
+ static JSONArray sizes(Size[] a){JSONArray j=new JSONArray();if(a!=null){Arrays.sort(a,Comparator.comparingLong(LightCamera::area).reversed());for(Size s:a)j.put(s.toString());}return j;}
+ static JSONArray arr(Object x){try{return new JSONArray(x);}catch(Exception e){return new JSONArray();}}
+ static JSONArray range(Range<?> x){return x==null?new JSONArray():new JSONArray().put(x.getLower()).put(x.getUpper());}
+ static boolean has(int[] a,int n){if(a!=null)for(int x:a)if(x==n)return true;return false;}
+ static JSONObject optics(CameraCharacteristics c,Float focal){
+  android.util.SizeF s=c.get(SENSOR_INFO_PHYSICAL_SIZE);Size px=c.get(SENSOR_INFO_PIXEL_ARRAY_SIZE);Rect a=c.get(SENSOR_INFO_ACTIVE_ARRAY_SIZE);
+  if(s==null||px==null||a==null||focal==null||focal<=0)return null;
+  double w=(double)s.getWidth()*a.width()/px.getWidth(),h=(double)s.getHeight()*a.height()/px.getHeight();
+  if(w<=0||h<=0)return null;
+  return obj("eqEstimate",Math.hypot(36,24)*focal/Math.hypot(w,h),"horizontalDeg",Math.toDegrees(2*Math.atan(w/(2*focal))),"verticalDeg",Math.toDegrees(2*Math.atan(h/(2*focal))));
+ }
+ JSONObject describe(String id,CameraCharacteristics c,String parent)throws JSONException{
+  StreamConfigurationMap sm=c.get(SCALER_STREAM_CONFIGURATION_MAP);
+  if(sm==null)return null;
+  Size[] jpg=sm.getOutputSizes(ImageFormat.JPEG),preview=sm.getOutputSizes(SurfaceTexture.class);
+  if(jpg==null||jpg.length==0||preview==null||preview.length==0)return null;
+  int[] caps=c.get(REQUEST_AVAILABLE_CAPABILITIES);
+  Range<Float> zoom=Build.VERSION.SDK_INT>=30?c.get(CONTROL_ZOOM_RATIO_RANGE):null;
+  Float max=c.get(SCALER_AVAILABLE_MAX_DIGITAL_ZOOM);
+  float[] fs=c.get(LENS_INFO_AVAILABLE_FOCAL_LENGTHS);JSONArray opt=new JSONArray();
+  if(fs!=null)for(float f:fs)opt.put(optics(c,f));
+  return obj("id",id,"parent",parent,"optics",opt,"pixelArray",String.valueOf(c.get(SENSOR_INFO_PIXEL_ARRAY_SIZE)),"maxAf",c.get(CONTROL_MAX_REGIONS_AF),"maxAe",c.get(CONTROL_MAX_REGIONS_AE),"facing",c.get(LENS_FACING),"orientation",c.get(SENSOR_ORIENTATION),
+   "physical",new JSONArray(c.getPhysicalCameraIds()),"focal",arr(c.get(LENS_INFO_AVAILABLE_FOCAL_LENGTHS)),
+   "sensor",String.valueOf(c.get(SENSOR_INFO_PHYSICAL_SIZE)),"active",String.valueOf(c.get(SENSOR_INFO_ACTIVE_ARRAY_SIZE)),
+   "apertures",arr(c.get(LENS_INFO_AVAILABLE_APERTURES)),"manual",has(caps,REQUEST_AVAILABLE_CAPABILITIES_MANUAL_SENSOR),"iso",range(c.get(SENSOR_INFO_SENSITIVITY_RANGE)),
+   "time",range(c.get(SENSOR_INFO_EXPOSURE_TIME_RANGE)),"ev",range(c.get(CONTROL_AE_COMPENSATION_RANGE)),
+   "ae",arr(c.get(CONTROL_AE_AVAILABLE_MODES)),"step",c.get(CONTROL_AE_COMPENSATION_STEP)==null?0:c.get(CONTROL_AE_COMPENSATION_STEP).doubleValue(),"focus",c.get(LENS_INFO_MINIMUM_FOCUS_DISTANCE),
+   "af",arr(c.get(CONTROL_AF_AVAILABLE_MODES)),"flash",c.get(FLASH_INFO_AVAILABLE),
+   "wb",arr(c.get(CONTROL_AWB_AVAILABLE_MODES)),"wbManual",has(caps,REQUEST_AVAILABLE_CAPABILITIES_MANUAL_POST_PROCESSING),
+   "ois",arr(c.get(LENS_INFO_AVAILABLE_OPTICAL_STABILIZATION)),"aeLock",c.get(CONTROL_AE_LOCK_AVAILABLE),
+   "zoom",zoom!=null?range(zoom):new JSONArray().put(1).put(max==null?1:max),"raw",has(caps,REQUEST_AVAILABLE_CAPABILITIES_RAW)?sizes(sm.getOutputSizes(ImageFormat.RAW_SENSOR)):new JSONArray(),
+   "jpeg",sizes(jpg),"high",sizes(sm.getHighResolutionOutputSizes(ImageFormat.JPEG)),"preview",sizes(preview),
+   "depth",has(caps,REQUEST_AVAILABLE_CAPABILITIES_DEPTH_OUTPUT)?sizes(sm.getOutputSizes(ImageFormat.DEPTH16)):new JSONArray(),
+   "exclusiveDepth",c.get(DEPTH_DEPTH_IS_EXCLUSIVE),"intrinsics",arr(c.get(LENS_INTRINSIC_CALIBRATION)),
+   "timestampSource",c.get(SENSOR_INFO_TIMESTAMP_SOURCE),"syncType",c.get(LOGICAL_MULTI_CAMERA_SENSOR_SYNC_TYPE),"hardware",c.get(INFO_SUPPORTED_HARDWARE_LEVEL));
+ }
+ void scan(long id){
+  try{
+   JSONArray list=new JSONArray(),comb=new JSONArray(),physical=new JSONArray();cameras.clear();pairs.clear();
+   for(String k:manager.getCameraIdList()){
+    CameraCharacteristics c=manager.getCameraCharacteristics(k);JSONObject d=describe(k,c,k);if(d==null)continue;
+    cameras.put(k,c);list.put(d);
+    if(Build.VERSION.SDK_INT>=29)for(String pid:c.getPhysicalCameraIds())try{
+     JSONObject p=describe(pid,manager.getCameraCharacteristics(pid),k);if(p!=null)physical.put(p);
+    }catch(Exception ignored){}
+   }
+   if(Build.VERSION.SDK_INT>=30)for(Set<String> group:manager.getConcurrentCameraIds())for(String a:group)for(String b:group)
+    if(a.compareTo(b)<0&&cameras.containsKey(a)&&cameras.containsKey(b)&&pairs.add(a+"|"+b)){pairs.add(b+"|"+a);comb.put(new JSONArray().put(a).put(b));}
+   event(id,"matrix",obj("api",Build.VERSION.SDK_INT,"model",Build.MODEL,"camera",list,"physical",physical,"pairs",comb,"rotation",rotation()));
+  }catch(Exception e){note(id,"error","镜头探测失败 "+e);}
+ }
+ void detach(){
+  LightPreview gl=view;view=null;
+  if(gl!=null){gl.released=true;root.removeView(gl);}
+  bg.post(()->{if(rig!=null){rig.release();rig=null;}if(gl!=null)gl.free();});
+ }
+ void stop(boolean pause){
+  if(!visible)return;epoch++;visible=false;sensors.unregisterListener(this);detach();page.setBackgroundColor(0xff101112);
+  if(pause)note(-1,"pause","已释放相机，请恢复取景");
+ }
+ @JavascriptInterface public void close(){host.runOnUiThread(()->stop(false));}
+ void destroy(){dead=true;stop(false);bg.post(()->{thread.quitSafely();storage.shutdown();});}
+ @JavascriptInterface public void configure(String json){host.runOnUiThread(()->{
+  if(!visible||dead)return;long id=++epoch;detach();
+  LightPreview gl=new LightPreview(host,new LightPreview.Events(){
+   public void ready(SurfaceTexture[] streams){bg.post(()->{
+    if(id!=epoch)return;
+    try{rig=new Rig(id);rig.open(new JSONArray(json),streams);}catch(Exception e){rig.fail(e.toString());}
+   });}
+   public void meter(int i,byte[] bytes,long now){if(epoch==id)event(id,"meter",obj("lane",i,"data",Base64.encodeToString(bytes,Base64.NO_WRAP),"ms",now));}
+   public void bins(int i,PhotoMeter data,long stamp,long rev,int mode,int w,int h,long delay){
+    if(id!=epoch)return;
+    JSONArray bins=new JSONArray();for(long[] x:data.bins)bins.put(arr(x));
+    event(id,"bins",obj("lane",i,"session",id,"bins",bins,"stamp",Long.toString(stamp),"rev",rev,"mode",mode,"w",w,"h",h,"n",data.count,"delayMs",delay));
+   }
+   public void error(String s){note(id,"error",s);}
+  });
+  view=gl;root.addView(gl,0,new FrameLayout.LayoutParams(-1,-1));page.setBackgroundColor(Color.TRANSPARENT);
+ });}
+ @JavascriptInterface public void layout(String info){
+  LightPreview v=view;if(v!=null)try{v.layout=new JSONArray(info);v.requestRender();}catch(Exception ignored){}
+ }
+ @JavascriptInterface public void grade(int i,String data){
+  LightPreview v=view;if(v!=null&&data.length()<200000)try{v.lut(i,Base64.decode(data,Base64.NO_WRAP));}catch(Exception ignored){}
+ }
+ @JavascriptInterface public void control(int i,String data){
+  long ticket=epoch;bg.post(()->{if(ticket!=epoch||rig==null||rig.stopped||rig.group!=null||i<0||i>=rig.lanes.size())return;
+   Lane l=rig.lanes.get(i);try{l.settings=new JSONObject(data);if(l.session!=null)l.update();}catch(Exception e){note(ticket,"warn","参数未生效 "+e);}});
+ }
+ @JavascriptInterface public void shoot(String recipe){
+  long ticket=epoch;bg.post(()->{if(ticket!=epoch||rig==null||rig.stopped){note(ticket,"failed","请先恢复取景");return;}
+   try{rig.shot(new JSONObject(recipe));}catch(Exception e){note(ticket,"failed",e.toString());}});
+ }
+ static Size select(Size[] all,String wanted){
+  if(all!=null)for(Size s:all)if(s.toString().equals(wanted))return s;return null;
+ }
+ static Size stream(Size[] all,Size target){
+  double best=Double.MAX_VALUE;Size found=null;
+  for(Size s:all){double d=Math.abs(Math.log(area(s)/1300000.))+100*Math.abs(Math.log((double)s.getWidth()/s.getHeight()*target.getHeight()/target.getWidth()))+(area(s)>2200000?12:0);
+   if(d<best){best=d;found=s;}}
+  return found;
+ }
+ final class Rig {
+  final long id;final List<Lane> lanes=new ArrayList<>();
+  boolean stopped,shared;int ready,opened;Group group;
+  Rig(long ticket){id=ticket;}
+  boolean active(){return !stopped&&id==epoch;}
+  void fail(String text){if(!active())return;release();note(id,"error",text);}
+  void release(){
+   if(stopped)return;stopped=true;if(group!=null)group.finish();
+   for(Lane l:lanes)l.release();
+  }
+  void open(JSONArray specs,SurfaceTexture[] streams)throws Exception{
+   if(specs.length()<1||specs.length()>2)throw new Exception("镜头数量无效");
+   for(int i=0;i<specs.length();i++){Lane l=new Lane(this,i);lanes.add(l);l.setup(specs.getJSONObject(i),streams[i]);}
+   if(lanes.size()==2){
+    Lane a=lanes.get(0),b=lanes.get(1);shared=a.cid.equals(b.cid);
+    if(shared){
+     if(a.pid.isEmpty()||b.pid.isEmpty()||a.pid.equals(b.pid))throw new Exception("请选择两个不同的物理流");
+     a.outputs.addAll(b.outputs);
+    }else{
+     if(Build.VERSION.SDK_INT<30||!pairs.contains(a.cid+"|"+b.cid))throw new Exception("系统未公布此并发组合");
+     Map<String,SessionConfiguration> map=new HashMap<>();for(Lane l:lanes)map.put(l.cid,l.config());
+     if(!manager.isConcurrentSessionConfigurationSupported(map))throw new Exception("不支持当前双摄尺寸，请改小 A 或 B 的尺寸");
+    }
+   }
+   for(Lane lane:lanes)if(!shared||lane.index==0)lane.connect();
+   bg.postDelayed(()->{if(active()&&ready<lanes.size())fail("相机会话超时，试用兼容尺寸或单摄");},13000);
+  }
+  void opened()throws Exception{
+   if(++opened!=(shared?1:lanes.size()))return;
+   for(Lane l:lanes){
+    if(shared&&l.index==1)break;
+    SessionConfiguration cfg=l.config();
+    try{if(!l.device.isSessionConfigurationSupported(cfg))throw new Exception("设备拒绝这个组合，请修改尺寸或关闭 RAW");}catch(UnsupportedOperationException ignored){}
+    l.device.createCaptureSession(cfg);
+   }
+  }
+  void shot(JSONObject recipe)throws Exception{
+   if(group!=null||ready!=lanes.size())throw new Exception("请等待当前照片保存或相机就绪");
+   Group g=group=new Group(this,recipe);
+   for(Lane l:lanes){l.clear();l.capture=g;}
+   for(Lane l:lanes)if(!shared||l.index==0)try{l.take(g);}catch(Exception e){g.error(l.index,e.toString());if(shared)g.error(1,e.toString());}
+   bg.postDelayed(()->{if(group==g){g.finish();fail("本组未完整收到，已保存成功的一路，请重新开启取景");}},16000);
+  }
+ }
+ final class Lane {
+  final Rig r;final int index;
+  CameraCharacteristics c,parent;String cid,pid;
+  String lastActive;CameraCharacteristics lastOptics;
+  int sensor,display;boolean front;Rect lastCrop;Float resultZoom;
+  JSONObject frame(){
+   LightPreview a=view;return a==null||r.id!=epoch?null:a.snapshots[index];
+  }
+  Size still,pv;
+  Surface preview;ImageReader jpg,raw,depth;CameraDevice device;CameraCaptureSession session;
+  final List<OutputConfiguration> outputs=new ArrayList<>();
+  JSONObject settings;int turn;long lastStatus;
+  final Map<Long,Image> photos=new HashMap<>(),negatives=new HashMap<>(),depths=new HashMap<>();
+  Group capture;TotalCaptureResult total;CaptureResult result;
+  Lane(Rig r,int i){this.r=r;index=i;}
+  void output(Surface surface){OutputConfiguration o=new OutputConfiguration(surface);if(!pid.isEmpty())o.setPhysicalCameraId(pid);outputs.add(o);}
+  void setup(JSONObject j,SurfaceTexture texture)throws Exception{
+   cid=j.getString("id");pid=j.optString("pid","");c=cameras.get(cid);settings=j.getJSONObject("settings");
+   if(c==null||!pid.isEmpty()&&!c.getPhysicalCameraIds().contains(pid))throw new Exception("镜头未开放");
+   parent=c;
+   if(!pid.isEmpty()){
+    if(Build.VERSION.SDK_INT<29)throw new Exception("系统未公开物理流能力，请用逻辑相机");
+    c=manager.getCameraCharacteristics(pid);
+   }
+   StreamConfigurationMap m=c.get(SCALER_STREAM_CONFIGURATION_MAP);
+   if(m==null)throw new Exception("未公开此镜头的输出规格");
+   still=select(m.getOutputSizes(ImageFormat.JPEG),j.getString("size"));
+   if(still==null)still=select(m.getHighResolutionOutputSizes(ImageFormat.JPEG),j.getString("size"));
+   if(still==null)throw new Exception("未提供此静态尺寸");
+   pv=stream(m.getOutputSizes(SurfaceTexture.class),still);
+   texture.setDefaultBufferSize(pv.getWidth(),pv.getHeight());preview=new Surface(texture);output(preview);
+   jpg=reader(still,ImageFormat.JPEG);
+   if(j.optBoolean("depth")){
+    if(!pid.isEmpty()||j.optBoolean("raw")||!Boolean.FALSE.equals(c.get(DEPTH_DEPTH_IS_EXCLUSIVE)))throw new Exception("此模式无法并行采集深度");
+    Size[] ds=m.getOutputSizes(ImageFormat.DEPTH16);
+    depth=reader(Collections.max(Arrays.asList(ds),Comparator.comparingLong(LightCamera::area)),ImageFormat.DEPTH16);
+   }
+   if(j.optBoolean("raw")){
+    if(r.lanes.size()>1||!has(c.get(REQUEST_AVAILABLE_CAPABILITIES),REQUEST_AVAILABLE_CAPABILITIES_RAW))throw new Exception("此组合不支持 RAW，请保留原镜头或手动关闭 RAW");
+    Size[] sizes=m.getOutputSizes(ImageFormat.RAW_SENSOR);
+    if(sizes==null||sizes.length==0)throw new Exception("无 RAW 输出");
+    raw=reader(Collections.max(Arrays.asList(sizes),Comparator.comparingLong(LightCamera::area)),ImageFormat.RAW_SENSOR);
+   }
+   sensor=c.get(SENSOR_ORIENTATION);front=c.get(LENS_FACING)==0;display=rotation();
+   turn=FrameGeometry.relative(sensor,display,front);settings.remove("fx");settings.remove("fy");
+  }
+  ImageReader reader(Size s,int format){
+   ImageReader z=ImageReader.newInstance(s.getWidth(),s.getHeight(),format,3);output(z.getSurface());
+   z.setOnImageAvailableListener(src->{
+    try{
+     Image f=src.acquireNextImage();if(f==null)return;
+     if(!r.active()||capture==null||capture.done){f.close();return;}
+     Map<Long,Image> q=format==ImageFormat.JPEG?photos:format==ImageFormat.DEPTH16?depths:negatives;
+     if(q.size()>1)drop(q);
+     Image old=q.put(f.getTimestamp(),f);if(old!=null)old.close();match();
+    }catch(Exception e){if(capture!=null)capture.error(index,e.toString());}
+   },bg);return z;
+  }
+  void drop(Map<Long,Image> m){for(Image im:m.values())im.close();m.clear();}
+  void clear(){drop(photos);drop(negatives);drop(depths);total=null;result=null;capture=null;}
+  void release(){
+   clear();if(session!=null)session.close();if(device!=null)device.close();
+   if(preview!=null)preview.release();
+   storage.execute(()->{if(depth!=null)depth.close();if(raw!=null)raw.close();if(jpg!=null)jpg.close();});
+  }
+  SessionConfiguration config(){return new SessionConfiguration(SessionConfiguration.SESSION_REGULAR,outputs,bg::post,new CameraCaptureSession.StateCallback(){
+   public void onConfigured(CameraCaptureSession s){
+    if(!r.active()){s.close();return;}session=s;
+    try{update();r.ready+=r.shared?2:1;
+     if(r.ready==r.lanes.size()){
+      JSONArray details=new JSONArray();for(Lane l:r.lanes)details.put(obj("id",l.cid,"pid",l.pid,"turn",l.turn,"preview",l.pv.toString(),"size",l.still.toString(),"raw",l.raw!=null));
+      event(r.id,"ready",obj("lanes",details,"session",r.id,"shared",r.shared,"rotation",rotation()));
+     }
+    }catch(Exception e){r.fail(e.toString());}
+   }
+   public void onConfigureFailed(CameraCaptureSession s){s.close();r.fail("静态输出配置失败，请改用兼容尺寸或单摄");}
+  });}
+  void connect()throws Exception{
+   manager.openCamera(cid,new CameraDevice.StateCallback(){
+    public void onOpened(CameraDevice d){if(!r.active()){d.close();return;}device=d;try{r.opened();}catch(Exception e){r.fail(e.toString());}}
+    public void onDisconnected(CameraDevice d){d.close();r.fail("镜头断开或被其他应用占用");}
+    public void onError(CameraDevice d,int code){d.close();r.fail("相机 "+cid+" 打开失败 · "+code);}
+   },bg);
+  }
+  ColorSpaceTransform lastMatrix;
+  <T>void set(CaptureRequest.Builder b,CaptureRequest.Key<T> k,T t){if(!pid.isEmpty()&&!r.shared&&parent.getAvailablePhysicalCameraRequestKeys()!=null&&parent.getAvailablePhysicalCameraRequestKeys().contains(k))b.setPhysicalCameraKey(k,t,pid);
+   else if(parent.getAvailableCaptureRequestKeys().contains(k))b.set(k,t);}
+  void options(CaptureRequest.Builder b)throws Exception{
+   if(Build.VERSION.SDK_INT>=31&&has(parent.get(SCALER_AVAILABLE_ROTATE_AND_CROP_MODES),0))set(b,CaptureRequest.SCALER_ROTATE_AND_CROP,0);
+   if(r.shared)return;
+   JSONObject p=settings;
+   Rect roi=new Rect(parent.get(SENSOR_INFO_ACTIVE_ARRAY_SIZE));
+   float zoom=(float)Math.max(.1,p.optDouble("zoom",1));
+   if(!pid.isEmpty())zoom=1;
+   else if(Build.VERSION.SDK_INT>=30&&c.get(CONTROL_ZOOM_RATIO_RANGE)!=null)set(b,CaptureRequest.CONTROL_ZOOM_RATIO,c.get(CONTROL_ZOOM_RATIO_RANGE).clamp(zoom));
+   else if(zoom>1){roi.inset((int)(roi.width()*(1-1/zoom)*.5),(int)(roi.height()*(1-1/zoom)*.5));set(b,CaptureRequest.SCALER_CROP_REGION,roi);}
+   String flash=p.optString("flash");
+   if(p.optBoolean("pro")&&has(c.get(REQUEST_AVAILABLE_CAPABILITIES),REQUEST_AVAILABLE_CAPABILITIES_MANUAL_SENSOR)){
+    set(b,CaptureRequest.CONTROL_AE_MODE,0);
+    set(b,CaptureRequest.SENSOR_EXPOSURE_TIME,c.get(SENSOR_INFO_EXPOSURE_TIME_RANGE).clamp(p.optLong("ns",10000000)));
+    set(b,CaptureRequest.SENSOR_SENSITIVITY,c.get(SENSOR_INFO_SENSITIVITY_RANGE).clamp(p.optInt("iso",100)));
+   }else{
+    int ae="auto".equals(flash)?2:"on".equals(flash)?3:1;
+    if(has(c.get(CONTROL_AE_AVAILABLE_MODES),ae))set(b,CaptureRequest.CONTROL_AE_MODE,ae);
+    Range<Integer> ev=c.get(CONTROL_AE_COMPENSATION_RANGE);if(ev!=null)set(b,CaptureRequest.CONTROL_AE_EXPOSURE_COMPENSATION,ev.clamp(p.optInt("ev",0)));
+    if(Boolean.TRUE.equals(c.get(CONTROL_AE_LOCK_AVAILABLE)))set(b,CaptureRequest.CONTROL_AE_LOCK,p.optBoolean("lock"));
+   }
+   if(Boolean.TRUE.equals(c.get(FLASH_INFO_AVAILABLE))&&"torch".equals(flash))set(b,CaptureRequest.FLASH_MODE,2);
+   int[] af=c.get(CONTROL_AF_AVAILABLE_MODES);
+   if(p.optBoolean("mf")&&has(af,0)){
+    set(b,CaptureRequest.CONTROL_AF_MODE,0);set(b,CaptureRequest.LENS_FOCUS_DISTANCE,(float)p.optDouble("diopter",0));
+   }else{
+    boolean single=has(af,1)&&(p.optBoolean("hold")||p.has("fx"));
+    if(single||has(af,4))set(b,CaptureRequest.CONTROL_AF_MODE,single?1:4);
+    if(p.has("fx")){
+     if(!pid.isEmpty()&&parent.getAvailablePhysicalCameraRequestKeys()!=null&&parent.getAvailablePhysicalCameraRequestKeys().contains(CaptureRequest.CONTROL_AF_REGIONS)&&parent.getAvailablePhysicalCameraRequestKeys().contains(CaptureRequest.CONTROL_AE_REGIONS))roi=new Rect(c.get(SENSOR_INFO_ACTIVE_ARRAY_SIZE));
+     if(lastCrop!=null&&pid.isEmpty()&&resultZoom!=null&&Math.abs(resultZoom-zoom)<.02)roi.set(lastCrop);
+     float[] hit=FrameGeometry.sensor(p.getDouble("fx"),p.getDouble("fy"),p.optInt("uvTurn",-1)==turn?turn:0);
+     double[] f=FrameGeometry.stream(roi.width(),roi.height(),(double)pv.getWidth()/pv.getHeight());
+     int k=Math.max(8,roi.width()/24);
+     int x=(int)(roi.left+roi.width()*(f[0]+hit[0]*f[2])),y=(int)(roi.top+roi.height()*(f[1]+hit[1]*f[3]));
+     Rect box=new Rect(x-k,y-k,x+k,y+k);
+     if(box.intersect(roi)){
+      MeteringRectangle[] mr={new MeteringRectangle(box,950)};
+      if(c.get(CONTROL_MAX_REGIONS_AF)>0)set(b,CaptureRequest.CONTROL_AF_REGIONS,mr);
+      if(c.get(CONTROL_MAX_REGIONS_AE)>0)set(b,CaptureRequest.CONTROL_AE_REGIONS,mr);
+     }
+    }
+   }
+   int wb=p.optInt("wb",1);
+   if(has(c.get(CONTROL_AWB_AVAILABLE_MODES),wb)){
+    set(b,CaptureRequest.CONTROL_AWB_MODE,wb);
+    if(wb==0){
+     float a=(float)Math.pow(p.optDouble("kelvin",5200)/5200,.64),d=(float)Math.pow(2,p.optDouble("bias",0)/100);
+     set(b,CaptureRequest.COLOR_CORRECTION_MODE,0);
+     set(b,CaptureRequest.COLOR_CORRECTION_GAINS,new RggbChannelVector(Math.max(1,2*a*d),1,1,Math.max(1,1.8f/a*d)));
+     if(lastMatrix!=null)set(b,CaptureRequest.COLOR_CORRECTION_TRANSFORM,lastMatrix);
+    }
+   }
+   if(p.has("f"))set(b,CaptureRequest.LENS_APERTURE,(float)p.getDouble("f"));
+   if(p.has("ois")&&has(c.get(LENS_INFO_AVAILABLE_OPTICAL_STABILIZATION),p.optInt("ois")))set(b,CaptureRequest.LENS_OPTICAL_STABILIZATION_MODE,p.optInt("ois"));
+  }
+  void target(CaptureRequest.Builder b,boolean shooting){
+   for(Lane l:r.lanes)if(l==this||r.shared){
+    if(shooting){b.addTarget(l.jpg.getSurface());if(l.raw!=null)b.addTarget(l.raw.getSurface());if(l.depth!=null)b.addTarget(l.depth.getSurface());}
+    else b.addTarget(l.preview);
+   }
+  }
+  JSONObject metadata(CaptureResult res,boolean child){
+   String actual=pid.isEmpty()?(Build.VERSION.SDK_INT>=29?res.get(CaptureResult.LOGICAL_MULTI_CAMERA_ACTIVE_PHYSICAL_ID):null):child?pid:null;
+   Rect region=res.get(CaptureResult.SCALER_CROP_REGION),active=c.get(SENSOR_INFO_ACTIVE_ARRAY_SIZE);
+   Float z=Build.VERSION.SDK_INT>=30?res.get(CaptureResult.CONTROL_ZOOM_RATIO):null;
+   if(z==null&&region!=null&&active!=null&&region.width()>0)z=(float)active.width()/region.width();
+   lastCrop=region;resultZoom=z;
+   CameraCharacteristics oc=c;
+   if(Build.VERSION.SDK_INT>=29&&actual!=null&&pid.isEmpty())try{if(!actual.equals(lastActive)){lastOptics=manager.getCameraCharacteristics(actual);lastActive=actual;}oc=lastOptics;}catch(Exception ignored){}
+   JSONObject geometry=obj("session",r.id,"logicalId",cid,"requestedPhysical",pid,"activePhysicalId",actual==null?"未知":actual,"facing",c.get(LENS_FACING),"sensor",sensor,"display",display,"pose",pose,"active",String.valueOf(active),"stream",pv.toString(),"jpegRequest",still.toString(),"rawRequest",raw==null?"off":raw.getWidth()+"x"+raw.getHeight(),"frame",frame(),"opticalEstimate",optics(oc,res.get(CaptureResult.LENS_FOCAL_LENGTH)));
+   if(region!=null)try{geometry.put("cropWidth",region.width()).put("cropHeight",region.height());}catch(Exception ignored){}
+   return obj("camera",cid,"physical",actual,"geometry",geometry,"requestedZoom",settings.optDouble("zoom",1),"effectiveZoom",z,"iso",res.get(CaptureResult.SENSOR_SENSITIVITY),"ns",res.get(CaptureResult.SENSOR_EXPOSURE_TIME),
+    "aperture",res.get(CaptureResult.LENS_APERTURE),"focal",res.get(CaptureResult.LENS_FOCAL_LENGTH),"wb",res.get(CaptureResult.CONTROL_AWB_MODE),
+    "focus",res.get(CaptureResult.LENS_FOCUS_DISTANCE),"af",res.get(CaptureResult.CONTROL_AF_STATE),"gains",String.valueOf(res.get(CaptureResult.COLOR_CORRECTION_GAINS)),
+    "sensorNs",String.valueOf(res.get(CaptureResult.SENSOR_TIMESTAMP)),"clock",c.get(SENSOR_INFO_TIMESTAMP_SOURCE),"turn",turn,
+    "crop",String.valueOf(res.get(CaptureResult.SCALER_CROP_REGION)),"intrinsics",arr(res.get(CaptureResult.LENS_INTRINSIC_CALIBRATION)),
+    "pose",arr(c.get(LENS_POSE_ROTATION)),"translation",arr(c.get(LENS_POSE_TRANSLATION)),"distortion",arr(c.get(LENS_DISTORTION)),"depth",depth==null?"none":"see depth0");
+  }
+  CaptureResult actual(TotalCaptureResult t){CaptureResult p=pid.isEmpty()?null:t.getPhysicalCameraResults().get(pid);return p==null?t:p;}
+  final CameraCaptureSession.CaptureCallback status=new CameraCaptureSession.CaptureCallback(){
+   public void onCaptureCompleted(CameraCaptureSession s,CaptureRequest rq,TotalCaptureResult t){
+    if(!r.active())return;
+    long now=SystemClock.elapsedRealtime();if(now-lastStatus<225)return;lastStatus=now;
+    if(t.get(CaptureResult.COLOR_CORRECTION_TRANSFORM)!=null)lastMatrix=t.get(CaptureResult.COLOR_CORRECTION_TRANSFORM);
+    for(Lane l:r.lanes)if(l==Lane.this||r.shared)event(r.id,"status",obj("lane",l.index,"meta",l.metadata(l.actual(t),l.actual(t)!=t)));
+   }
+  };
+  CaptureRequest.Builder request(int type)throws CameraAccessException{
+   if(pid.isEmpty())return device.createCaptureRequest(type);
+   Set<String> ids=new HashSet<>();for(Lane l:r.lanes)ids.add(l.pid);
+   return device.createCaptureRequest(type,ids);
+  }
+  void update()throws Exception{
+   CaptureRequest.Builder b=request(CameraDevice.TEMPLATE_PREVIEW);target(b,false);options(b);
+   if(settings.optBoolean("trigger")&&!r.shared&&has(c.get(CONTROL_AF_AVAILABLE_MODES),1)){
+    set(b,CaptureRequest.CONTROL_AF_TRIGGER,1);session.capture(b.build(),null,bg);set(b,CaptureRequest.CONTROL_AF_TRIGGER,0);settings.remove("trigger");
+   }
+   session.setRepeatingRequest(b.build(),status,bg);
+  }
+  void take(Group g)throws Exception{
+   CaptureRequest.Builder b=request(CameraDevice.TEMPLATE_STILL_CAPTURE);target(b,true);options(b);
+   set(b,CaptureRequest.JPEG_ORIENTATION,g.orientation[index]);set(b,CaptureRequest.JPEG_QUALITY,(byte)100);
+   session.capture(b.build(),new CameraCaptureSession.CaptureCallback(){
+    public void onCaptureCompleted(CameraCaptureSession s,CaptureRequest rq,TotalCaptureResult t){
+     if(!r.active()||g.done||g!=r.group)return;
+     for(Lane l:r.lanes)if(r.shared||l==Lane.this){l.total=t;l.result=l.actual(t);l.match();}
+    }
+    public void onCaptureFailed(CameraCaptureSession s,CaptureRequest q,CaptureFailure fail){
+     for(Lane l:r.lanes)if(l==Lane.this||r.shared)g.error(l.index,"静态请求失败 "+fail.getReason());
+    }
+   },bg);
+  }
+  Image found(Map<Long,Image> images){
+   Image im=images.remove(result.get(CaptureResult.SENSOR_TIMESTAMP));
+   return im!=null?im:images.remove(total.get(CaptureResult.SENSOR_TIMESTAMP));
+  }
+  JSONObject rawBins(Image im,CaptureResult t)throws Exception{
+   Integer cf=c.get(SENSOR_INFO_COLOR_FILTER_ARRANGEMENT);
+   if(cf==null||cf<0||cf>3)return null;
+   String pattern=new String[]{"RGGB","GRBG","GBRG","BGGR"}[cf];
+   Integer white=t.get(CaptureResult.SENSOR_DYNAMIC_WHITE_LEVEL);if(white==null)white=c.get(SENSOR_INFO_WHITE_LEVEL);
+   Rect src=c.get(SENSOR_INFO_PRE_CORRECTION_ACTIVE_ARRAY_SIZE);Size px=c.get(SENSOR_INFO_PIXEL_ARRAY_SIZE);
+   if(src==null||white==null||px==null||im.getWidth()!=px.getWidth()||im.getHeight()!=px.getHeight())return null;
+   float[] black=t.get(CaptureResult.SENSOR_DYNAMIC_BLACK_LEVEL);
+   if(black==null){BlackLevelPattern bp=c.get(SENSOR_BLACK_LEVEL_PATTERN);if(bp==null)return null;
+    black=new float[4];for(int k=0;k<4;k++)black[k]=bp.getOffsetForIndex(k%2,k/2);}
+   for(float v:black)if(!(v<white))return null;
+   Image.Plane plane=im.getPlanes()[0];
+   long[][] bins=PhotoMeter.mosaic(plane.getBuffer().duplicate().order(java.nio.ByteOrder.nativeOrder()),plane.getRowStride(),plane.getPixelStride(),src.left,src.top,src.right,src.bottom,black,white);
+   JSONArray data=new JSONArray();for(long[] channel:bins)data.put(arr(channel));
+   return obj("pattern",pattern,"black",arr(black),"white",white,"active",src.toString(),"bins",data);
+  }
+  void match(){
+   Group g=capture;if(g==null||g.done||result==null)return;
+   Image jpeg=found(photos),dng=found(negatives),z=found(depths);if(jpeg==null&&dng==null&&z==null)return;
+   final CaptureResult t=result;final JSONObject m=metadata(result,result!=total);
+   final int shot=g.orientation[index];
+   storage.execute(()->{
+    if(jpeg!=null)try{
+     long time=jpeg.getTimestamp();ByteBuffer bytes=jpeg.getPlanes()[0].getBuffer();
+     File dest=g.file(index,"jpg");File part=new File(dest+".tmp");
+     try(FileOutputStream out=new FileOutputStream(part)){while(bytes.hasRemaining())out.getChannel().write(bytes);out.getFD().sync();}
+     BitmapFactory.Options info=new BitmapFactory.Options();info.inJustDecodeBounds=true;BitmapFactory.decodeFile(part.getPath(),info);
+     if(info.outWidth<1||info.outHeight<1||!part.renameTo(dest))throw new IOException("JPEG 写入失败");
+     try{m.put("exifOrientation",new android.media.ExifInterface(dest.getPath()).getAttributeInt(android.media.ExifInterface.TAG_ORIENTATION,0));}catch(Exception ignored){}
+     m.put("shotTurn",shot).put("width",info.outWidth).put("height",info.outHeight).put("jpeg",dest.getName()).put("bytes",dest.length()).put("assetId",UUID.randomUUID().toString()).put("jpegNs",String.valueOf(time));
+     bg.post(()->g.saved(index,m,time));
+    }catch(Exception e){bg.post(()->g.error(index,e.toString()));}finally{jpeg.close();}
+    if(dng!=null)try(DngCreator writer=new DngCreator(c,t)){
+     File dest=g.file(index,"dng"),part=new File(dest+".tmp");
+     try(FileOutputStream out=new FileOutputStream(part)){
+      if(!pid.isEmpty()&&!m.has("physical"))throw new IOException("缺少物理 RAW 元数据");
+      writer.setOrientation(new int[]{1,6,3,8}[shot/90]);writer.writeImage(out,dng);
+     }
+     if(!part.renameTo(dest))throw new IOException();
+     JSONObject stats=obj("w",dng.getWidth(),"h",dng.getHeight(),"turn",shot,"timestamp",Long.toString(dng.getTimestamp()));
+     try{stats.put("bayer",rawBins(dng,t));}catch(Exception ignored){}
+     bg.post(()->{g.extra("rawInfo"+index,stats);g.extra("raw"+index,dest.getName());});
+    }catch(Exception e){bg.post(()->g.extra("rawError"+index,e.toString()));}finally{dng.close();}
+    if(z!=null)try{
+     Image.Plane plane=z.getPlanes()[0];ByteBuffer src=plane.getBuffer().order(java.nio.ByteOrder.nativeOrder());
+     int w=z.getWidth(),h=z.getHeight(),stride=plane.getRowStride(),step=plane.getPixelStride(),valid=0;
+     File dest=g.file(index,"depth16"),part=new File(dest+".tmp");
+     try(DataOutputStream out=new DataOutputStream(new BufferedOutputStream(new FileOutputStream(part)))){
+      for(int y=0;y<h;y++)for(int x=0;x<w;x++){
+       int v=src.getShort(src.position()+y*stride+x*step)&65535;
+       out.writeByte(v);out.writeByte(v>>>8);
+       if((v&8191)>0&&(v>>>13)!=1)valid++;
+      }
+     }
+     if(!part.renameTo(dest))throw new IOException("深度文件写入失败");
+     JSONObject dm=obj("format","DEPTH16_LE","width",w,"height",h,"validSamples",valid,"unit","mm","timestamp",String.valueOf(z.getTimestamp()),"registration","unverified","turn",shot,"file",dest.getName());
+     bg.post(()->g.extra("depth"+index,dm));
+    }catch(Exception e){bg.post(()->g.extra("depthError"+index,e.toString()));}finally{z.close();}
+   });
+  }
+ }
+ final class Group {
+  final String uuid=UUID.randomUUID().toString();
+  final Rig r;final File folder=new File(vault,uuid);
+  final long started=SystemClock.elapsedRealtime();
+  final JSONObject info;final JSONObject[] photo={null,null};final long[] clock=new long[2];
+  final boolean[] failed=new boolean[2];boolean done;
+  final int[] orientation=new int[2];
+  Group(Rig rig,JSONObject recipe)throws Exception{
+   r=rig;if(!folder.mkdir())throw new IOException("无法建立原片目录");
+   int device=pose<0?rotation():pose;
+   JSONArray frozen=new JSONArray();
+   for(Lane l:r.lanes){
+    orientation[l.index]=FrameGeometry.relative(l.sensor,device,l.front);
+    if(r.shared&&orientation[l.index]!=orientation[0])throw new IOException("物理镜头方向冲突，无法共用 JPEG 方向");
+    frozen.put(obj("turn",orientation[l.index],"previewTurn",l.turn,"frame",l.frame()));
+   }
+   info=obj("devicePose",device,"frames",frozen,"captureGroupId",uuid,"time",System.currentTimeMillis(),"model",Build.MODEL,"recipe",recipe,"count",r.lanes.size(),"shared",r.shared,"complete",false);
+   persist();
+  }
+  File file(int lane,String ext){return new File(folder,(lane==0?"A.":"B.")+ext);}
+  void persist(){
+   if(storage.isShutdown())return;
+   String json=info.toString();
+   storage.execute(()->{
+    try{
+     android.util.AtomicFile f=new android.util.AtomicFile(new File(folder,"meta.json"));FileOutputStream o=f.startWrite();
+     try{o.write(json.getBytes("UTF-8"));f.finishWrite(o);}catch(Exception e){f.failWrite(o);throw e;}
+    }catch(Exception e){note(r.id,"warn","配方写入失败，请检查存储空间");}
+   });
+  }
+  void error(int i,String message){if(done)return;failed[i]=true;extra("error"+i,message);}
+  void extra(String key,Object value){try{info.put(key,value);}catch(Exception ignored){}persist();check();}
+  void saved(int i,JSONObject m,long stamp){
+   photo[i]=m;clock[i]=stamp;
+   try{info.put("saveMs"+i,SystemClock.elapsedRealtime()-started);}catch(Exception ignored){}
+   extra(i==0?"A":"B",m);
+  }
+  void check(){
+   if(done)return;
+   for(Lane l:r.lanes){int i=l.index;if(!failed[i]&&(photo[i]==null||l.raw!=null&&!info.has("raw"+i)&&!info.has("rawError"+i)||l.depth!=null&&!info.has("depth"+i)&&!info.has("depthError"+i)))return;}
+   finish();
+  }
+  void finish(){
+   if(done)return;done=true;r.group=null;
+   boolean complete=true;
+   for(Lane l:r.lanes)if(photo[l.index]==null||l.raw!=null&&!info.has("raw"+l.index)||l.depth!=null&&!info.has("depth"+l.index))complete=false;
+   try{
+    info.put("complete",complete).put("elapsedMs",SystemClock.elapsedRealtime()-started);
+    if(photo[0]!=null&&photo[1]!=null){
+     boolean common=photo[0].optInt("clock")==1&&photo[1].optInt("clock")==1;
+     if(common&&!r.shared)info.put("deltaMs",Math.abs(clock[0]-clock[1])/1e6);
+     info.put("sync",r.shared?"同一逻辑请求，物理同步未证实":common?"独立请求 · 可比时基":"时基不可比");
+    }
+   }catch(Exception ignored){}
+   persist();event(r.id,"saved",info);
+  }
+ }
+ File locate(String key,String file){
+  if(key==null||file==null||!key.matches("[0-9a-f-]{36}")||!file.matches("[AB]\\.(jpg|dng|depth16)|meta\\.json"))return null;
+  return new File(new File(vault,key),file);
+ }
+ WebResourceResponse read(String url){
+  try{String[] parts=url.substring(PREFIX.length()).split("/");if(parts.length==2){
+   if(parts[1].matches("[AB][.]thumb[.]jpg")){
+    File src=locate(parts[0],parts[1].substring(0,1)+".jpg");
+    if(src!=null&&src.isFile()){
+     File small=new File(host.getCacheDir(),parts[0]+parts[1]);
+     synchronized(vault){if(!small.exists())thumb(src,small);}
+     if(small.exists())return new WebResourceResponse("image/jpeg",null,new FileInputStream(small));
+    }
+   }
+   File f=locate(parts[0],parts[1]);if(f!=null&&f.isFile())return new WebResourceResponse(url.endsWith("jpg")?"image/jpeg":url.endsWith("json")?"application/json":"application/octet-stream",null,new FileInputStream(f));
+  }}catch(Exception ignored){}
+  return new WebResourceResponse("text/plain","utf-8",404,"Missing",null,new ByteArrayInputStream(new byte[0]));
+ }
+ @JavascriptInterface public void copyCameraInfo(String info){
+  if(info==null||info.length()>256000||!visible)return;
+  host.runOnUiThread(()->{if(!visible)return;host.getSystemService(android.content.ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("光屿相机诊断",info));note(epoch,"warn","镜头诊断已复制");});
+ }
+ static void thumb(File src,File out){
+  try{
+   BitmapFactory.Options o=new BitmapFactory.Options();o.inJustDecodeBounds=true;BitmapFactory.decodeFile(src.getPath(),o);
+   o.inJustDecodeBounds=false;o.inSampleSize=1;
+   while(Math.max(o.outWidth,o.outHeight)/o.inSampleSize>384)o.inSampleSize*=2;
+   Bitmap bmp=BitmapFactory.decodeFile(src.getPath(),o);if(bmp==null)return;
+   int code=new android.media.ExifInterface(src.getPath()).getAttributeInt(android.media.ExifInterface.TAG_ORIENTATION,1);int angle=code==6?90:code==8?270:code==3?180:0;
+   if(angle!=0){Matrix m=new Matrix();m.postRotate(angle);Bitmap upright=Bitmap.createBitmap(bmp,0,0,bmp.getWidth(),bmp.getHeight(),m,true);if(upright!=bmp)bmp.recycle();bmp=upright;}
+   File tmp=new File(out+".tmp");try(FileOutputStream file=new FileOutputStream(tmp)){if(!bmp.compress(Bitmap.CompressFormat.JPEG,86,file))return;}finally{bmp.recycle();}
+   tmp.renameTo(out);
+  }catch(Exception ignored){}
+ }
+ @JavascriptInterface public void album(){
+  storage.execute(()->{
+   File[] folders=vault.listFiles();JSONArray items=new JSONArray();
+   if(folders!=null){
+    Arrays.sort(folders,(l,r)->Long.compare(r.lastModified(),l.lastModified()));
+    for(File folder:folders){
+     try{
+      File m=new File(folder,"meta.json");
+      JSONObject meta=m.exists()?new JSONObject(new String(new android.util.AtomicFile(m).readFully(),"UTF-8")):new JSONObject();
+      if(!new File(folder,"A.jpg").exists()&&!new File(folder,"B.jpg").exists()&&!new File(folder,"A.dng").exists()&&!new File(folder,"B.dng").exists())continue;
+      items.put(obj("id",folder.getName(),"time",meta.optLong("time",folder.lastModified()),"complete",meta.optBoolean("complete"),"count",meta.optInt("count",1)));
+     }catch(Exception ignored){}
+    }
+   }
+   event(-1,"album",items);
+  });
+ }
+ @JavascriptInterface public void export(String id,String name){host.runOnUiThread(()->{
+  File file=locate(id,name);
+  if(file==null||!file.exists()||exporting!=null){note(-1,"warn","文件不可用或正在保存");return;}
+  exporting=file;
+  try{
+   host.startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+    .setType(name.endsWith("jpg")?"image/jpeg":name.endsWith("dng")?"image/x-adobe-dng":name.endsWith("depth16")?"application/octet-stream":"application/json")
+    .putExtra(Intent.EXTRA_TITLE,"GY-"+id.substring(0,8)+"-"+name),344);
+  }catch(Exception e){exporting=null;note(-1,"warn","无法启动文件保存");}
+ });}
+ void exported(Uri u){
+  File f=exporting;exporting=null;if(f==null||u==null||!"content".equals(u.getScheme()))return;
+  storage.execute(()->{
+   try(InputStream in=new FileInputStream(f);OutputStream out=host.getContentResolver().openOutputStream(u,"wt")){
+    byte[] buf=new byte[65536];int k;while((k=in.read(buf))!=-1)out.write(buf,0,k);out.flush();note(-1,"warn","已复制原始文件");
+   }catch(Exception e){note(-1,"warn","导出失败，原件保留");}
+  });
+ }
+}

@@ -1,0 +1,118 @@
+﻿目录,控件,设计键,源码,范围,对应矢量,核验范围
+相机 / 镜头及硬件,返回,left,camera344.js · LightCamera.java,,left,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,记录,history,camera344.js · LightCamera.java,,history,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,重新连接,reset,camera344.js · LightCamera.java,,reset,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,镜头 · 双摄,dual,camera344.js · LightCamera.java,,dual,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,专业,sliders,camera344.js · LightCamera.java,,sliders,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,画幅,ratio,camera344.js · LightCamera.java,,ratio,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,风格,color,camera344.js · LightCamera.java,,color,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,拍照,camera,camera344.js · LightCamera.java,,camera,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,恢复,reset,camera344.js · LightCamera.java,,reset,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,闪光关,flash,camera344.js · LightCamera.java,,flash,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,常亮,flash,camera344.js · LightCamera.java,,flash,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,自动闪,flash,camera344.js · LightCamera.java,,flash,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,闪光开,flash,camera344.js · LightCamera.java,,flash,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,网格,grid,camera344.js · LightCamera.java,,grid,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,仪表,hist,camera344.js · LightCamera.java,,hist,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,斑马纹,texture,camera344.js · LightCamera.java,,texture,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,峰值,focus,camera344.js · LightCamera.java,,focus,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,辅助关,eyeoff,camera344.js · LightCamera.java,,eyeoff,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,定时,timer,camera344.js · LightCamera.java,,timer,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,连拍,stack,camera344.js · LightCamera.java,,stack,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,恢复自动,reset,camera344.js · LightCamera.java,,reset,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,手动曝光,sun,camera344.js · LightCamera.java,,sun,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,自动曝光,sun,camera344.js · LightCamera.java,,sun,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,锁 AE,lock,camera344.js · LightCamera.java,,lock,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,锁 AF,lockFocus,camera344.js · LightCamera.java,,lockFocus,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,手动对焦,focus,camera344.js · LightCamera.java,,focus,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,ISO,sun,camera344.js · LightCamera.java,,sun,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,曝光 ms,timer,camera344.js · LightCamera.java,,timer,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,补偿步数,half,camera344.js · LightCamera.java,,half,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,焦点 D,focus,camera344.js · LightCamera.java,,focus,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,变焦 ×,zoom,camera344.js · LightCamera.java,,zoom,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,传感器白平衡,thermo,camera344.js · LightCamera.java,,thermo,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,镜头光圈,aperture,camera344.js · LightCamera.java,,aperture,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,光学防抖,move,camera344.js · LightCamera.java,,move,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,RAW + JPEG,photo,camera344.js · LightCamera.java,,photo,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,深度图,depth,camera344.js · LightCamera.java,,depth,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,色温 K,thermo,camera344.js · LightCamera.java,"[2000, 10000, 5200, 50]",thermo,打包路径可用，未逐控件验收
+相机 / 镜头及硬件,色偏,color,camera344.js · LightCamera.java,"[-60, 60, 0, 1]",color,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,原始,ratio,camera344.js layoutTools,,ratio,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,1:1,ratio,camera344.js layoutTools,,ratio,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,3:4,ratio,camera344.js layoutTools,,ratio,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,4:3,ratio,camera344.js layoutTools,,ratio,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,4:5,ratio,camera344.js layoutTools,,ratio,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,5:4,ratio,camera344.js layoutTools,,ratio,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,2:3,ratio,camera344.js layoutTools,,ratio,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,3:2,ratio,camera344.js layoutTools,,ratio,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,9:6,ratio,camera344.js layoutTools,,ratio,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,9:16,ratio,camera344.js layoutTools,,ratio,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,16:9,ratio,camera344.js layoutTools,,ratio,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,21:9,ratio,camera344.js layoutTools,,ratio,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,3:9,ratio,camera344.js layoutTools,,ratio,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,1:3,ratio,camera344.js layoutTools,,ratio,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,应用,check,camera344.js layoutTools,,check,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,互换,swap,camera344.js layoutTools,,swap,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,存模板,save,camera344.js layoutTools,,save,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,读取模板,folder,camera344.js layoutTools,,folder,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,完整留边,fill61,camera344.js layoutTools,,fill61,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,裁满画框,crop,camera344.js layoutTools,,crop,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,镜像,flipH,camera344.js layoutTools,,flipH,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,居中,focus,camera344.js layoutTools,,focus,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,上下,tb,camera344.js layoutTools,,tb,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,左右,lr,camera344.js layoutTools,,lr,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,画中画,pip,camera344.js layoutTools,,pip,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,独立双图,dual,camera344.js layoutTools,,dual,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,主副交换,swap,camera344.js layoutTools,,swap,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,缩放,zoom,camera344.js layoutTools,"[0.05, 1, 0.36, 0.005]",zoom,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,宽高比,ratio,camera344.js layoutTools,"[0.1, 6, 0.75, 0.005]",ratio,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,横向,move,camera344.js layoutTools,"[0, 1, 0.92, 0.005]",move,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,纵向,move,camera344.js layoutTools,"[0, 1, 0.1, 0.005]",move,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,不透明度,opacity,camera344.js layoutTools,"[0, 1, 1, 0.005]",opacity,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,圆角,rect,camera344.js layoutTools,"[0, 0.5, 0, 0.005]",rect,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,边线,rect,camera344.js layoutTools,"[0, 0.1, 0, 0.005]",rect,打包路径可用，未逐控件验收
+相机 / 任意画幅和双摄布局,分隔线,split,camera344.js layoutTools,"[0.05, 0.95, 0.5, 0.001]",split,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,光屿中性,color,camera344.js creative() 原有参数范围,,color,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,摄影风格,film,camera344.js creative() 原有参数范围,,film,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,收藏风格,star,camera344.js creative() 原有参数范围,,star,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,联动,link,camera344.js creative() 原有参数范围,,link,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,自动去灰,half,camera344.js creative() 原有参数范围,,half,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,锁定去灰,lock,camera344.js creative() 原有参数范围,,lock,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,关闭去灰,eyeoff,camera344.js creative() 原有参数范围,,eyeoff,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,手动去灰,sliders,camera344.js creative() 原有参数范围,,sliders,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,保存配方,save,camera344.js creative() 原有参数范围,,save,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,读取配方,folder,camera344.js creative() 原有参数范围,,folder,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,导出 CUBE,export,camera344.js creative() 原有参数范围,,export,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,附加色表,cube,camera344.js creative() 原有参数范围,,cube,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,冲洗近似,film,camera344.js creative() 原有参数范围,,film,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,相纸近似,photo,camera344.js creative() 原有参数范围,,photo,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,风格浓度,opacity,camera344.js creative() 原有参数范围,"[0, 1, 1, 0.01]",opacity,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,去灰量,half,camera344.js creative() 原有参数范围,"[0, 1, 0.5, 0.01]",half,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,色表浓度,cube,camera344.js creative() 原有参数范围,"[0, 1, 1, 0.01]",cube,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,创意曝光,sun,camera344.js creative() 原有参数范围,"[-2, 2, 0, 0.001]",sun,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,反差,half,camera344.js creative() 原有参数范围,"[-0.45, 0.45, 0, 0.001]",half,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,阴影,moon,camera344.js creative() 原有参数范围,"[-0.48, 0.48, 0, 0.001]",moon,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,高光,light,camera344.js creative() 原有参数范围,"[-0.48, 0.48, 0, 0.001]",light,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,中间调,curve,camera344.js creative() 原有参数范围,"[-0.42, 0.42, 0, 0.001]",curve,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,黑位,black,camera344.js creative() 原有参数范围,"[-0.15, 0.15, 0, 0.001]",black,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,白位,white,camera344.js creative() 原有参数范围,"[-0.15, 0.15, 0, 0.001]",white,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,暖色,thermo,camera344.js creative() 原有参数范围,"[-0.08, 0.08, 0, 0.001]",thermo,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,色偏,color,camera344.js creative() 原有参数范围,"[-0.08, 0.08, 0, 0.001]",color,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,饱和度,circle,camera344.js creative() 原有参数范围,"[-0.8, 0.8, 0, 0.001]",circle,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,自然饱和,color,camera344.js creative() 原有参数范围,"[-0.6, 0.6, 0, 0.001]",color,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,肤色保护,face:匀肤,camera344.js creative() 原有参数范围,"[0, 1, 1, 0.001]",face_匀肤,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,红相,color,camera344.js creative() 原有参数范围,"[-45, 45, 0, 1]",color,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,绿相,color,camera344.js creative() 原有参数范围,"[-45, 45, 0, 1]",color,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,蓝相,color,camera344.js creative() 原有参数范围,"[-45, 45, 0, 1]",color,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,红彩度,color,camera344.js creative() 原有参数范围,"[-0.8, 0.8, 0, 0.001]",color,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,绿彩度,color,camera344.js creative() 原有参数范围,"[-0.8, 0.8, 0, 0.001]",color,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,蓝彩度,color,camera344.js creative() 原有参数范围,"[-0.8, 0.8, 0, 0.001]",color,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,阴影暖,color,camera344.js creative() 原有参数范围,"[-0.06, 0.06, 0, 0.001]",color,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,阴影偏,color,camera344.js creative() 原有参数范围,"[-0.06, 0.06, 0, 0.001]",color,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,中调暖,color,camera344.js creative() 原有参数范围,"[-0.06, 0.06, 0, 0.001]",color,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,中调偏,color,camera344.js creative() 原有参数范围,"[-0.06, 0.06, 0, 0.001]",color,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,高光暖,color,camera344.js creative() 原有参数范围,"[-0.06, 0.06, 0, 0.001]",color,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,高光偏,color,camera344.js creative() 原有参数范围,"[-0.06, 0.06, 0, 0.001]",color,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,颗粒,grain,camera344.js creative() 原有参数范围,"[0, 0.3, 0, 0.001]",grain,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,晕光,halo,camera344.js creative() 原有参数范围,"[0, 100, 0, 1]",halo,打包路径可用，未逐控件验收
+相机 / 独立色彩与摄影风格,质感,texture,camera344.js creative() 原有参数范围,"[0, 100, 0, 1]",texture,打包路径可用，未逐控件验收
