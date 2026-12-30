@@ -1,0 +1,22 @@
+OFFLINE Android bridge contract and editor integration only, not device tests
+镜头 · 多摄
+0 + 1
+画幅
+1:1
+上下
+B
+风格
+反相负片
+片边
+完成并收起
+专业
+全部拍摄工具
+触边范围
+PASS stale revision gated, dual resume, diagnostics, negative
+frozen [{'dst': [0, 0, 1200, 600], 'uv': [0, 0, 1, 1]}, {'dst': [0, 600, 1200, 600], 'uv': [0, 0, 1, 1]}]
+return 原片已保存 · 已生成合成件
+PASS A thumbnail routed from the saved group
+PASS JPEG (1296, 1332) [(215, 92, 87), (215, 92, 87), (215, 92, 87), (214, 76, 154)] ICC 456 EXIF None
+warning [.WebGL-0x3ae40015c200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x3ae40015c200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+PASS full size editor source import (1296, 1332)

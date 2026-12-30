@@ -1,0 +1,2 @@
+PASS 31942 FIFO blocks, 31192 spilled, full rejection, ring wrap, drain, no visible temp file
+PASS concurrent producer+consumer, exact byte equality over 8500 blocks; 4 invalid lengths rejected

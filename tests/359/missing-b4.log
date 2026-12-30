@@ -1,0 +1,13 @@
+build/Guangyu-3.4.8-beta.6.apk build/recheck-wdNp02.apk differ: byte 2471, line 2
+12-30 16:12:22.129  1516  1516 W asset   : Asset path build/Guangyu-3.4.8-beta.4.apk is neither a directory nor file (type=1).
+ERROR: dump failed because assets could not be loaded
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+  File "<stdin>", line 5, in query
+  File "<stdin>", line 4, in cmd
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/workspace/scratch/0357957bd3f8/sdk/android-15/aapt', 'dump', 'badging', 'build/Guangyu-3.4.8-beta.4.apk']' returned non-zero exit status 1.
