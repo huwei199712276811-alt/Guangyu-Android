@@ -1,0 +1,16 @@
+PASS intercepted HTML https://www.pinterest.com/ permitted False
+PASS intercepted HTML https://www.pinterest.com/search/pins/?q=test permitted False
+PASS intercepted HTML https://www.pinterest.com/pin-creation-tool/ permitted False
+PASS intercepted HTML https://i.pinimg.com/test permitted False
+PASS intercepted HTML https://unsplash.com/s/photos/wave permitted False
+PASS intercepted HTML https://www.photopea.com/ permitted True
+PASS intercepted HTML https://pixlr.com/e/ permitted True
+PASS intercepted HTML https://lens.google.com/ permitted True
+PASS intercepted HTML https://www.bing.com/visualsearch permitted True
+PASS intercepted HTML https://yandex.com/images/ permitted True
+PASS intercepted HTML https://www.photopea.com.example.net/ permitted False
+PASS intercepted HTML https://yandex.com/login permitted False
+PASS intercepted HTML https://www.canva.cn/features/remove-background/ permitted True
+PASS intercepted HTML https://www.remove.bg/zh/upload permitted True
+PASS intercepted HTML https://www.canva.cn/login/ permitted False
+PASS intercepted HTML https://www.canva.cn.unknown.invalid/features/remove-background/ permitted False

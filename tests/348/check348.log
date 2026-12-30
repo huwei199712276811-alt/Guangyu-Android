@@ -1,0 +1,23 @@
+OFFLINE Android bridge contract and editor integration only, not device tests
+镜头 · 多摄
+0 + 1
+专业
+手动曝光
+风格
+B
+画幅
+左右
+3:2
+裁满画框
+mock GL LUT sizes and composition [143748, 143748] [[0, 0.05706380208333333, 0.06486486486486487, 0.44293619791666666, 0.28730996621621624, 0.25, 0, 0.5, 1, 0, 0, 0, 0, 1, 0, 0.01, 0, 13, 0, 0, 0, 5, 0], [1, 0.5, 0.06486486486486487, 0.44293619791666666, 0.28730996621621624, 0.25, 0, 0.5, 1, 0, 1, 0, 0, 1, 0, 0.07, 1, 13, 0, 0, 0, 5, 0]]
+拍摄记录
+查看与编辑
+按构图导出
+layout (1200, 800) (229, 123, 73) (124, 124, 124)
+独立图层
+warning [.WebGL-0x2a4400160200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x2a4400160200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+commit ['正在准备完整图片与调色参数…', True, 3]
+project [['A · 高级肤色', 15629, 'a', [[0, 0], [600, 0], [600, 800], [0, 800]], 33], ['B · 红滤黑白', 15629, 'b', [[600, 0], [1200, 0], [1200, 800], [600, 800]], 33]]
+新建调色图层
+PASS offline dual UI, distinct recipes, project pack/unpack, undo/redo and adjustment

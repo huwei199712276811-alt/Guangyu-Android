@@ -1,0 +1,13 @@
+warning [.WebGL-0x23bc003be600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x23bc003be600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+canvas 320 620 {'x': 0, 'y': 0, 'width': 320, 'height': 546} dock {'x': 0, 'y': 546, 'width': 320, 'height': 74}
+warning [.WebGL-0x23bc003be600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x23bc003be600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+canvas 390 844 {'x': 0, 'y': 0, 'width': 390, 'height': 770} dock {'x': 0, 'y': 770, 'width': 390, 'height': 74}
+canvas 430 930 {'x': 0, 'y': 0, 'width': 430, 'height': 856} dock {'x': 0, 'y': 856, 'width': 430, 'height': 74}
+canvas 740 360 {'x': 0, 'y': 0, 'width': 740, 'height': 308} dock {'x': 0, 'y': 308, 'width': 740, 'height': 52}
+canvas 360 740 {'x': 0, 'y': 0, 'width': 360, 'height': 666} dock {'x': 0, 'y': 666, 'width': 360, 'height': 74}
+full {'x': 0, 'y': 0, 'width': 360, 'height': 740}
+swipe 180
+curve pane curve
+PASS picker, layout, tools, swipe, channels, full, export back, album

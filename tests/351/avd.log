@@ -1,0 +1,11 @@
+x86_64,x86
+0
+
+1
+x86_64,x86
+Current WebView Update Service state
+  Fallback logic enabled: false
+  Multiprocess enabled: true
+  Current WebView package (name, version): (com.android.webview, 83.0.4103.120)
+  Minimum targetSdkVersion: 30
+  Minimum WebView version code: 410412056

@@ -1,0 +1,130 @@
+/* The canvas uses all space above the tool rail. No geometry animation on the image. */
+body #clean61,body:not(.editing) #dock32 :is(#tone61,#direct38,#scope40,#switch58),body #dock32 #flag40,body #floater32 #fit61{display:none!important}
+body[data-tab23=home] #home{padding:0 4px 16px}
+body[data-tab23=home] #title61{display:flex;align-items:center;justify-content:space-between;margin:20px 4px 16px}
+#title61 strong{font-size:25px;letter-spacing:.02em;font-weight:650}
+#title61 span{font-size:11px;color:#b4bec3;display:flex;align-items:center;gap:7px}
+#title61 span:before{content:'';width:6px;height:6px;background:#c6f75e;border-radius:50%}
+body[data-tab23=home] #home #import32{display:grid;grid-template-columns:1fr 30%;gap:10px;margin:0}
+body[data-tab23=home] #home #import32 button{font-size:15px;height:60px;gap:7px;border-radius:17px}
+body[data-tab23=home] #home #import32 #homePhoto{background:#c2fa58!important;box-shadow:none}
+body[data-tab23=home] #home #import32 #batch34{font-size:14px}
+body[data-tab23=home] #home #formats33{margin:5px 0 14px}
+body #home #hero32{border-radius:22px;padding:10px}
+body #home #hero32 .line32{margin:0 4px 8px}
+body #home #frame32{height:clamp(175px,29dvh,290px);border-radius:15px}
+#note61 summary{list-style:none;display:flex;align-items:center;gap:8px;padding:14px 5px;font-size:13px;color:#cdd2db}
+#note61 summary:after{content:'＋';margin-left:auto}
+#note61[open] summary:after{content:'－'}
+#note61 #text32>div:first-child:has(svg){display:none}
+body.editing[data-tab23=edit]{background:#080809;--dock61:74px;--top61:52px;--bg61:#101013;--accent:#c3f956}
+body.editing[data-tab23=edit] #dots37{display:none}
+body.editing[data-tab23=edit] main{margin:0!important;width:100%!important;max-width:none!important;gap:0!important;background:#080809;flex-direction:column!important;position:relative}
+body.editing[data-tab23=edit] main .left{position:relative;gap:0!important;flex:1 1 0!important;width:100%!important;min-height:0!important;padding:0!important;margin:0!important}
+body.editing[data-tab23=edit] main .left .stagecard{padding:0!important;margin:0!important;gap:0!important;width:100%;height:100%;display:flex!important;flex-direction:column;flex:1 1 0!important;box-shadow:none!important;border-radius:0!important;border:none!important;background:#080809!important;min-height:0}
+body.editing[data-tab23=edit] main .left .stagecard>#stage{width:100%!important;max-width:none;flex:1 1 0!important;min-height:0!important;max-height:none!important;margin:0!important;box-shadow:none!important;border-radius:0!important;background:#080809!important}
+body.editing[data-tab23=edit] header{position:absolute!important;inset:0 0 auto 0;z-index:44;background:linear-gradient(#0009,transparent)!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important;border-radius:0!important;height:var(--top61)!important;max-width:none!important;padding:0 7px!important;pointer-events:none}
+body.editing[data-tab23=edit] header button{pointer-events:auto}
+body.editing[data-tab23=edit] header #compactHead34{gap:2px}
+body.editing[data-tab23=edit] header button:not(#quickExport){text-shadow:0 1px 5px #000;min-width:38px;color:white}
+body.editing[data-tab23=edit] header button svg,body.editing[data-drawer61=closed] #floater32 svg{filter:drop-shadow(0 1px 2px #0009)}
+body.editing[data-tab23=edit] header #quickExport{background:#c3f956!important;border-radius:11px;font-size:14px;height:35px;padding:0 15px!important}
+body.editing[data-tab23=edit] header #sizeBtn34{display:none!important}
+body.editing[data-tab23=edit] #tray40 #layers40{top:var(--top61);height:34px;min-width:48px;border-radius:18px;box-shadow:none;backdrop-filter:none;background:#101113a6}
+body.editing[data-tab23=edit] #tray40 #panel40{top:calc(var(--top61) + 39px);max-height:min(55dvh,calc(100dvh - 175px));overflow:auto}
+body.editing[data-tab23=edit] main .right{background:var(--bg61)!important;box-shadow:none!important;border:0!important;margin:0!important;border-radius:0!important;max-height:44dvh!important;width:100%!important;padding:0 12px!important;backdrop-filter:none!important;flex:0 0 min(var(--drawer),42dvh)!important;overscroll-behavior:contain;scrollbar-width:none}
+body.editing[data-tab23=edit].single34{--drawer:109px}
+body.editing[data-tab23=edit].brushMode43{--drawer:206px}
+body.editing[data-tab23=edit][data-drawer61=closed] main .right,body.editing[data-tab23=edit].fullview23 main .right{display:none!important}
+body.editing[data-tab23=edit] #floater32{width:100%!important;max-width:none!important;height:44px!important;min-height:44px!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;border-radius:0!important;padding:0 9px!important;background:var(--bg61)!important;margin:0!important;gap:2px;touch-action:pan-x}
+body.editing[data-tab23=edit] #floater32 button{min-width:39px;min-height:40px;margin:0;flex:none}
+body.editing[data-tab23=edit] #floater32 #fold61{order:99}
+body.editing[data-tab23=edit] #floater32 #detailBtn34{margin:auto}
+body.editing[data-tab23=edit] #floater32 #action34{min-width:0;flex:1}
+body.editing[data-tab23=edit] #floater32 #fine34{touch-action:none}
+body.editing[data-tab23=edit] #floater32 #rail34{min-width:0}
+body.editing[data-tab23=edit][data-drawer61=closed] #floater32{position:absolute;bottom:0;left:0;z-index:30;height:51px!important;background:linear-gradient(transparent,#0009)!important;pointer-events:none}
+body.editing[data-drawer61=closed] #floater32 button{pointer-events:auto}
+body.editing[data-drawer61=closed] #floater32 :is(#action34,#detailBtn34,#pick32,#fold61){display:none!important}
+body.editing[data-drawer61=closed] #floater32 #fit61{display:flex!important;align-items:center;justify-content:center;gap:5px;font-size:12px;min-height:36px;border:1px solid #ffffff1a;border-radius:21px;background:#222327bc;color:#f5f5f6;margin:auto;padding:0 14px}
+body.editing[data-drawer61=closed] #floater32 #fit61 svg{width:16px}
+body.editing[data-drawer61=closed] #tray40 :is(#bar58,#strip47){bottom:54px}
+body.editing[data-tab23=edit] #dock32{display:flex!important;flex-wrap:nowrap;justify-content:flex-start;align-items:center;width:100%!important;max-width:none!important;height:calc(var(--dock61) + env(safe-area-inset-bottom));margin:0!important;gap:0;padding:0 3px env(safe-area-inset-bottom)!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;border:none!important;border-radius:0!important;background:#0b0b0d!important;box-shadow:inset 0 1px #ffffff10!important;backdrop-filter:none!important}
+body.editing[data-tab23=edit] #dock32 button{display:flex;position:relative;flex:0 0 clamp(60px,17.7vw,86px);min-width:0;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:none!important;box-shadow:none!important;border:0;border-radius:0;font-size:12px;color:#eeeef0;margin:0;padding:0;touch-action:pan-x;white-space:nowrap}
+body.editing[data-tab23=edit] #dock32 button svg{display:block;width:22px;height:22px;stroke-width:1.6}
+body.editing[data-tab23=edit] #dock32 :is(#gohome,#gofilters,#gorecords){display:none!important}
+body.editing[data-tab23=edit] #dock32 button:after{display:none!important}
+body.editing[data-tab23=edit][data-drawer61=open]:not(.looks35) #dock32 button.on32,body.editing[data-tab23=edit].looks35[data-drawer61=open] #dock32 #goLooks35,body.editing[data-tab23=edit] #dock32 button[aria-expanded=true]{color:var(--accent)!important}
+body.editing[data-tab23=edit] #dock32 #scope40.warn40:before{content:'';position:absolute;top:16%;left:calc(50% + 10px);height:6px;width:6px;border-radius:50%;background:#ffc565}
+body.editing[data-tab23=edit] #edit #editTabs{height:39px;gap:4px;overflow-x:auto}
+body.editing[data-tab23=edit] #edit #editTabs button{height:35px;padding:0 9px;min-width:45px}
+body.editing[data-tab23=edit] #edit .toolbar23{min-height:61px;overflow-x:auto;gap:3px}
+body.editing[data-tab23=edit] #edit .toolbar23 button{min-height:59px;min-width:61px}
+body.editing[data-tab23=edit] :is(#dock32,#editTabs,.toolbar23,#swatches35)::-webkit-scrollbar{display:none}
+body.editing[data-tab23=edit].looks35{--drawer:166px}
+body.editing[data-tab23=edit].looks35 #fp31 #looks35{gap:6px;padding:0}
+body.editing[data-tab23=edit] #layerPanel28 #lookTop35 button{min-height:34px}
+body.editing[data-tab23=edit] #swatches35{min-height:71px}
+body.editing[data-tab23=edit] #layerPanel28 #swatches35 .look35{height:71px;width:62px}
+body.editing[data-tab23=edit] #mixLine35{height:36px}
+body.editing[data-tab23=edit].fullview23 #dock32,body.editing[data-tab23=edit].fullview23 header,body.editing[data-tab23=edit].fullview23 #floater32{display:none!important}
+body.editing[data-tab23=edit].fullview23 #clean61{position:absolute;top:10px;left:10px;z-index:60;display:flex!important;align-items:center;gap:4px;padding:0 13px;height:42px;background:#111b;border-radius:25px;border:1px solid #fff2;color:#fff;transition:opacity .18s}
+body.editing.fullview23:not(.brushMode43) #clean61.fade61{opacity:0;pointer-events:none}
+@media(min-width:780px){body.editing[data-tab23=edit] #dock32{justify-content:center}}
+@media(max-width:360px){body.editing[data-tab23=edit] #floater32{padding:0 5px!important;gap:0}body.editing[data-tab23=edit] #floater32 button{min-width:35px}body.editing[data-tab23=edit] #floater32 #detailBtn34 svg{display:none}}
+@media(max-height:520px) and (orientation:landscape){
+ body.editing[data-tab23=edit]{--dock61:52px;--top61:42px}
+ body.editing[data-tab23=edit] #dock32 button{flex-direction:row;flex-basis:88px;font-size:12px}
+ body.editing[data-tab23=edit] #dock32 button svg{width:18px;height:18px}
+ body.editing[data-tab23=edit] #floater32{height:40px!important;min-height:40px!important}
+ body.editing[data-tab23=edit] main .right{flex-basis:min(var(--drawer),34dvh)!important}
+ body.editing[data-tab23=edit] #tray40 #panel40{top:40px;max-height:calc(100dvh - 104px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ body.editing[data-drawer61=open] .right #edit{animation:show61 .14s ease-out}
+ @keyframes show61{from{opacity:.6;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
+body.editing[data-tab23=edit] #dock32{padding:0 0 calc(5px + env(safe-area-inset-bottom))!important}
+body.editing[data-tab23=edit] #dock32 button{flex-basis:clamp(52px,16.66666%,86px)}
+body #railHint61{display:none}
+body.editing:not(.fullview23) #railHint61:not([hidden]){position:absolute;display:block;bottom:calc(5px + env(safe-area-inset-bottom));height:3px;width:48px;left:calc(50% - 24px);pointer-events:none;border-radius:2px;overflow:hidden;background:#39393e}
+#railHint61 i{display:block;height:100%;background:#b2b2b5;border-radius:2px}
+body.editing[data-tab23=edit] #dock32 #scope40{font-size:11px}
+body.editing[data-tab23=edit] #dock32 #scope40 svg{flex:none}
+body.editing[data-tab23=edit][data-drawer61=open] #editTabs{scrollbar-width:none}
+body.editing #stage :is(.zoomControls25,.stageTools23){display:none!important}
+body.editing[data-tab23=edit] #floater32 #holdBefore{touch-action:none}
+body.editing[data-tab23=edit] #floater32 #headUndo:disabled,body.editing[data-tab23=edit] #floater32 #headRedo:disabled{opacity:.46}
+body.editing[data-tab23=edit] #tray40 #panel40{z-index:1}
+@media (min-width:775px){body.editing[data-tab23=edit] #dock32{justify-content:center}}
+@media(max-height:520px) and (orientation:landscape){
+ body.editing[data-tab23=edit] #dock32 button{flex-basis:86px}
+ body.editing[data-tab23=edit] #dock32 #scope40{flex-basis:94px}
+ body.editing[data-tab23=edit] #tray40 #layers40{top:44px}
+}
+body.editing[data-tab23=edit][data-tool32=edit][data-edit-pane=curve][data-drawer61=open] #dock32 #goedit{color:#eeeef0!important}
+body.editing[data-tab23=edit][data-tool32=edit][data-edit-pane=curve][data-drawer61=open] #dock32 #tone61{color:var(--accent)!important}
+body[data-tab23] dialog#person36[open] #wide61{display:flex;flex:none;gap:5px;align-items:center;padding:0 8px;min-height:29px;height:29px;background:#ffffff0d;color:#d3dadf;border-radius:14px;border:0;font-size:12px}
+#wide61 svg{width:15px;height:15px}
+body[data-tab23] dialog#person36.wide61[open]{grid-template-rows:46px minmax(0,1fr) 42px 0 0!important;gap:0}
+body[data-tab23] dialog#person36.wide61 #wide61{color:#c3f956;min-height:36px}
+body[data-tab23] dialog#person36.wide61 :is(#tools36,#footAI36){display:none!important}
+body[data-tab23] dialog#person36[open] #parts36{display:flex;align-items:center;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;flex-wrap:nowrap;padding-bottom:2px}
+body[data-tab23] dialog#person36[open] #parts36 button{flex:0 0 auto;min-width:59px;padding:0 13px;border-radius:19px}
+body[data-tab23] dialog#person36[open] #tools36{margin:0;border-radius:0;padding:5px 12px;background:#121215;box-shadow:none;border:0}
+body[data-tab23] dialog#person36[open] #stage38{border-radius:0;background:#080809}
+body[data-tab23] dialog#person36[open] #footAI36{padding:6px 12px 9px}
+@media(orientation:portrait){
+ body[data-tab23] dialog#person36[open]:not(.wide61):has(#groups38:not([hidden])){grid-template-rows:45px minmax(0,1fr) 35px min(224px,35dvh) 58px}
+}
+/* One bounded grid column. The parts row scrolls independently of the canvas. */
+body[data-tab23] dialog#person36[open]{grid-template-columns:minmax(0,1fr)!important}
+body[data-tab23] dialog#person36[open]>*,#person36 :is(#scroll38,#groups38,#parts36,#tools36){min-width:0;max-width:100%;box-sizing:border-box}
+body[data-tab23] dialog#person36[open] #parts36{width:100%;overflow-y:hidden;flex-shrink:0}
+body[data-tab23] dialog#person36[open] #info48 #note36{min-width:0;flex:1}
+body[data-tab23] dialog#person36[open] #scroll38{overflow-x:hidden}
+@media(orientation:landscape) and (min-width:580px) and (max-height:600px){
+ body[data-tab23] dialog#person36[open]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ body[data-tab23] dialog#person36[open]:not(.wide61){grid-template-rows:44px minmax(0,1fr) 56px!important}
+ body[data-tab23] dialog#person36.wide61[open] :is(#stage38,#info48){grid-column:1/-1}
+}

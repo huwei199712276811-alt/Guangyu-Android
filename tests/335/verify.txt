@@ -1,0 +1,32 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V3.0 Signer: certificate DN: CN=LUT Studio Test, O=Local Development
+V3.0 Signer: certificate SHA-256 digest: 93b9ded8b8bbce190e6b27d3cf86bd6d2dbbbea035c41eaf4943bbd68b364ac2
+V3.0 Signer: certificate SHA-1 digest: 2e4b495f280e7703d7f7aa4021d53d3592ffea8b
+V3.0 Signer: certificate MD5 digest: b40c8468b87d0ef28a2b94fb71a3ed9c
+V3.0 Signer: key algorithm: RSA
+V3.0 Signer: key size (bits): 3072
+V3.0 Signer: public key SHA-256 digest: 027c4a565682c6bf99dd834de7d36af3cadf9007908b33dbc7faf04b35cded84
+V3.0 Signer: public key SHA-1 digest: 40afe326459a0b7934d861d9780ace518bba3396
+V3.0 Signer: public key MD5 digest: f1367ce8aa535b81fb2e871f12a48caa
+APK zipalign -c -P 16 4 passed
+package: name='studio.lut.testlab323' versionCode='33500' versionName='3.3.5' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+sdkVersion:'28'
+targetSdkVersion:'35'
+launchable-activity: name='studio.lut.printlab.MainActivity'  label='' icon=''
+native-code: 'arm64-v8a'
+lib/arm64-v8a/libmozglue.so 1209568
+lib/arm64-v8a/libxul.so 156136328
+lib/arm64-v8a/libonnxruntime.so 18214224
+assets/omni.ja 15636484
+META-INF/services/kotlinx.coroutines.internal.MainDispatcherFactory 52
+PASS packaged assets, DEX descriptors, CRC, Java services and native libraries
+APK bytes 188708329
+2379d62dc291ffc4ffff4d9e3bbbb8783dbfee1bf4e0757a87653218cd140c88  build/LUT-Studio-3.3.5.apk

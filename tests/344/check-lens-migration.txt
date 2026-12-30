@@ -1,0 +1,1 @@
+PASS 10 assertions: claim once, request snapshots, resume navigation, exclude previous results, fail closed on homepage. Synthetic DOM only.

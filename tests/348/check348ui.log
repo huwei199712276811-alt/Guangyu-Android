@@ -1,0 +1,13 @@
+01-home {'x': 0, 'y': 48, 'width': 390, 'height': 633}
+02-tools {'x': 0, 'y': 48, 'width': 390, 'height': 633}
+03-pro {'x': 0, 'y': 48, 'width': 390, 'height': 329.171875}
+04-picker {'x': 0, 'y': 48, 'width': 390, 'height': 329.171875}
+05-wb {'x': 0, 'y': 48, 'width': 390, 'height': 329.171875}
+05b-temperature {'x': 0, 'y': 48, 'width': 390, 'height': 329.171875}
+06-ratio {'x': 0, 'y': 48, 'width': 390, 'height': 329.171875}
+07-lens {'x': 0, 'y': 48, 'width': 390, 'height': 329.171875}
+08-dual {'x': 0, 'y': 48, 'width': 390, 'height': 279.171875}
+09-pip {'x': 0, 'y': 48, 'width': 390, 'height': 279.171875}
+10-styles {'x': 0, 'y': 48, 'width': 390, 'height': 279.171875}
+11-landscape {'x': 0, 'y': 48, 'width': 514.84375, 'height': 262}
+PASS: live control, actual commands, UI groups, 50 styles, ratios, and dual layout with simulated camera only.

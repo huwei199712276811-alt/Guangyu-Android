@@ -1,0 +1,30 @@
+Performing Streamed Install
+Success
+Starting: Intent { cmp=studio.lut.guangyu.beta/studio.lut.printlab.MainActivity }
+Status: ok
+LaunchState: UNKNOWN (-1)
+Activity: com.android.launcher3/.uioverrides.QuickstepLauncher
+WaitTime: 4605
+Complete
+12-29 01:13:28.768  3085  3085 W chromium: [1229/011328.768534:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 01:13:28.779  3085  3085 W chromium: [1229/011328.779310:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 01:13:28.795  3085  3085 W chromium: [1229/011328.795705:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 01:13:28.798  3085  3085 W chromium: [1229/011328.798131:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 01:13:28.820  3085  3085 W chromium: [1229/011328.820595:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 01:13:28.829  3085  3085 W chromium: [1229/011328.829267:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 01:13:28.837  3085  3085 W chromium: [1229/011328.837424:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 01:13:28.842  3085  3085 W chromium: [1229/011328.842057:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 01:13:28.848  3085  3085 W chromium: [1229/011328.848841:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 01:13:28.856  3085  3085 W chromium: [1229/011328.856813:WARNING:process_reader_linux.cc(95)] sched_getscheduler: Permission denied (13)
+12-29 01:13:29.232  3085  3085 E chromium: [1229/011329.232493:ERROR:file_io_posix.cc(145)] open /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq: Permission denied (13)
+12-29 01:13:29.238  3085  3085 E chromium: [1229/011329.237882:ERROR:ptrace_client.cc(364)] Broker Open: access denied
+--------- beginning of crash
+12-29 01:13:31.214  3085  3085 E chromium: [1229/011331.213778:ERROR:socket.cc(182)] incorrect payload size 0
+12-29 01:13:31.270  3085  3085 D AndroidRuntime: Shutting down VM
+12-29 01:13:36.198  2962  2962 E chromium: [ERROR:aw_browser_terminator.cc(154)] Renderer process (3046) crash detected (code 5).
+12-29 01:13:36.220  2962  2962 F chromium: [FATAL:crashpad_client_linux.cc(745)] Render process (3046)'s crash wasn't handled by all associated  webviews, triggering application crash.
+12-29 01:13:49.731  3136  3136 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 01:13:49.788  3136  3136 I AndroidRuntime: Using default boot image
+12-29 01:13:49.791  3136  3136 I AndroidRuntime: Leaving lock profiling enabled
+12-29 01:13:53.381  3136  3136 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 01:13:53.857  3136  3136 D AndroidRuntime: Shutting down VM

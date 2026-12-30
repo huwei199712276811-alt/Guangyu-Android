@@ -1,0 +1,88 @@
+/* Frosted canvas, phone layout. Only panels, never the image pixels, receive blur. */
+body[data-tab23]{--accent:#c4fa64;--rim:#ffffff22;--muted:#b7bdcd;--panel:#151a24;--text:#f7faff;--glass37:radial-gradient(ellipse at 48% -15%,#ffffff10,transparent 75%),linear-gradient(118deg,#e5eeff09,#ffffff01 70%),rgba(15,17,23,.55);background-color:#0c1018!important;background-image:radial-gradient(ellipse at 0% 4%,#31537195,transparent 55%),radial-gradient(ellipse at 106% 54%,#20685d7a,transparent 49%),radial-gradient(ellipse at 4% 108%,#4133648c,transparent 56%)!important;color:#f3f6fc;isolation:isolate}
+body .dots37{position:fixed;pointer-events:none;inset:0;z-index:-1;background:radial-gradient(circle,#e0f0ff1f .78px,transparent 1px) center/19px 19px}
+body[data-tab23] main{background:transparent}
+body[data-tab23=home] header :is(button,#brand32),body[data-tab23] header #brand32,body[data-tab23] header #brand32 small{color:#f5f8ff}
+body[data-tab23] #brand32 svg path:first-child{fill:#b6e4ff}body[data-tab23] #brand32 svg path:nth-child(2){fill:#98aafa}body[data-tab23] #brand32 svg path:last-child{fill:#6be8ce}
+body[data-tab23] #brand32 small{font-size:9px;opacity:.7}
+body[data-tab23] #dock32,body[data-tab23=home] #home :is(#hero32,#text32),body[data-tab23]:not(.editing) .right .card,body[data-tab23] dialog:not(#lab37),body[data-tab23] #cubeImportModal27 .cubeModalCard27,body[data-tab23].editing:not(.fullview23) main .right,body[data-tab23] #floater32,body[data-tab23].editing header,body #bottom37,body #job32{
+ background:var(--glass37)!important;backdrop-filter:blur(30px) saturate(120%);-webkit-backdrop-filter:blur(30px) saturate(120%);border:1px solid #ffffff1e!important;box-shadow:inset 0 1px #ffffff0e,0 8px 32px #0003;border-radius:22px;color:#f5f6fc}
+body[data-tab23] dialog:not(#lab37){background-color:#111622cf!important}
+body[data-tab23] dialog::backdrop{background:#02050a99;backdrop-filter:blur(7px)}
+body[data-tab23] dialog[open]{animation:enter37 .23s cubic-bezier(.22,.87,.34,1)}
+@keyframes enter37{from{opacity:.45;translate:0 12px}to{opacity:1;translate:0 0}}
+body[data-tab23] #home #hero32{padding:11px;overflow:hidden}
+body[data-tab23] #home #hero32 .line32{margin:1px 4px 10px}
+body[data-tab23] #home #frame32{height:clamp(184px,29dvh,370px);border-radius:14px}
+body[data-tab23] #home #hero32 #heroTag32{color:var(--accent);font-size:12px}
+body[data-tab23] #home #import32{margin:4px 0 0;grid-template-columns:1.25fr 1fr}
+body[data-tab23] #home #import32 :is(#homePhoto,#batch34){height:53px;font-size:15px;border-radius:18px;background:#e7eeff18!important;border:1px solid #ffffff30;color:white!important;backdrop-filter:blur(22px)}
+body[data-tab23] #home #import32 #homePhoto{background:linear-gradient(110deg,#d6ff89,#b2ef4b)!important;color:#192209!important;border:0}
+body[data-tab23] #home #import32 #homePhoto svg{color:inherit}
+body[data-tab23] #home #formats33{margin:1px 0 4px;border:none}
+body[data-tab23] #home #formats33 button{color:#e7eff9}
+body[data-tab23] #home #shortcuts32{grid-template-columns:1.15fr 1fr 1fr;gap:6px;margin:10px 0}
+body[data-tab23] #home #shortcuts32 button{color:#ebf1ff;background:#d0e2f60f;backdrop-filter:blur(20px);border-color:#ffffff1f;white-space:nowrap;font-size:12px;padding:0 3px;gap:5px}
+body[data-tab23] #home #shortcuts32 #labHome37{background:#bcfa5014;border-color:#c4fa6445;color:var(--accent)}
+body[data-tab23] #home #hero32 .line32 svg,body[data-tab23] #home #shortcuts32 svg,body[data-tab23] #home #text32 svg{color:inherit}
+body[data-tab23] #home #text32 :is(input,textarea){color:#fff}
+body[data-tab23] #home #text32 :is(input,textarea)::placeholder,body[data-tab23] #home :is(#text32 small,details.credits31 summary,details.credits31){color:#b6c1d1}
+body[data-tab23] #home #text32 .memofoot32{border-color:#ffffff18}
+body[data-tab23] #home #text32 button,body[data-tab23] #sheet32 svg{color:var(--accent)}
+body #motion37{margin:9px auto 0;display:block;border:0;background:none;font-size:11px;color:#b7c4d5;min-height:30px}
+body[data-tab23] #dock32{border-radius:24px;width:calc(100% - 20px);padding:4px;margin:6px auto max(6px,env(safe-area-inset-bottom));gap:3px}
+body[data-tab23] #dock32 button{background:none;color:#cad2df;border-radius:19px;min-width:0;height:49px;gap:4px;padding:0;font-size:11px;transition:background .18s,color .18s,transform .15s}
+body[data-tab23] #dock32 button svg{display:block;width:18px;height:18px;fill:none}
+body[data-tab23] #dock32 button.on32,body[data-tab23].editing.looks35 #dock32 #goLooks35{box-shadow:inset 0 1px #f1ffcc22;background:#bcf96020;color:var(--accent)}
+body[data-tab23].editing.looks35 #dock32 #gofilm{box-shadow:none;background:none}
+body[data-tab23] #dock32 button:after{display:none}
+body[data-tab23].editing header{border:0!important;border-radius:0 0 16px 16px;border-bottom:1px solid #ffffff14!important}
+body[data-tab23].editing:not(.fullview23) main .stagecard>#stage{background:#0e1116;border-radius:11px!important}
+body[data-tab23].editing:not(.fullview23) main .right{margin:0 7px;padding:0 9px!important;border-radius:19px}
+body[data-tab23].editing:not(.fullview23) #floater32{width:calc(100% - 14px);height:46px;min-height:46px;border-radius:18px;margin:5px auto;padding:0 8px;flex-shrink:0}
+body[data-tab23] :is(#album34 #atop34 *,#album34 #adesc34,#album34 #closeA34,#album34 #afoot34 #append35,#sheet32 strong,#sheet32 #dismiss32){color:#e8eff6}
+body[data-tab23] #album34 :is(#afoot34,#atop34,#bulk35){background:transparent}
+body[data-tab23] :is(.card36,#edit .layerRow28,#layerPanel28 button:not(.primary),#sheet32 .menuGrid32 button,.sheet36 button:not(.primary),#services37 button){background-color:#d5e2fc0e;border-color:#ffffff1e}
+body[data-tab23] #edit #layerList28 .layerRow28.on{background:#bde9701c}
+body[data-tab23] :is(.sheet36,#filters,#layerPanel28) button.selected{color:var(--accent);background-color:#c1fa4f20!important}
+body[data-tab23] #layerPanel28 #fp31 #openLab37{background:#bdf7611a;border:1px solid #bdf76148;color:var(--accent);white-space:nowrap;font-size:12px;padding:0 3px}
+body[data-tab23] #layerPanel28 #fp31 .row button{font-size:12px;white-space:nowrap;padding:0 2px}
+body[data-tab23] button{transition:transform .14s,background-color .18s,border-color .18s,color .18s}
+body[data-tab23] button:active{transform:scale(.963)}
+#lab37{--labline:#fff2;background:radial-gradient(ellipse at 92% 99%,#254e4d,transparent 55%),radial-gradient(ellipse at 5% 9%,#283b58,transparent 48%),#0c111a;width:min(100%,700px);height:100dvh;max-width:100%;max-height:100dvh;padding:0;border:0;color:#eff4ff;margin:auto;overscroll-behavior:contain}
+#lab37[open]{display:flex;flex-direction:column}
+.bar37,.labInfo37{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;gap:8px;flex:none}
+#lab37 button{min-height:40px;border:none;font-size:13px;padding:0 12px;border-radius:14px}
+#lab37 .bar37 b{font-size:16px;letter-spacing:1px}
+#lab37 .bar37 button{min-width:82px}
+#proofArea37{position:relative;flex:1;min-height:0;background:#0c1016;overflow:hidden;border-radius:15px;display:flex;align-items:center;justify-content:center}
+#proofLab37{object-fit:contain;min-width:0;max-height:100%;height:100%;width:100%}
+#proofHint37{position:absolute;top:12px;left:12px;background:#03060977;backdrop-filter:blur(12px);padding:5px 10px;font-size:10px;border-radius:12px}
+.labInfo37 #info37{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#dae4f1}
+#lab37 .labInfo37 button{flex:none;background:none;color:var(--accent);padding:0 4px;font-size:12px;touch-action:none;user-select:none}
+#bottom37{margin:0 7px 8px;height:clamp(232px,34dvh,306px);padding:6px 12px;display:flex;flex-direction:column;overflow:hidden}
+#tabs37{display:flex;gap:2px;justify-content:space-between;flex:none;border-bottom:1px solid var(--labline);padding-bottom:4px}
+#lab37 #tabs37 button{flex:1;white-space:nowrap;padding:0 2px;background:none;color:#bcc6d5}
+#lab37 #tabs37 button.on37{background:#c1fa4f1e;color:var(--accent)}
+#options37{flex:1;min-height:0;overflow:auto;padding:5px 1px}
+#options37 p{font-size:12px;line-height:1.7;color:#b8c6d7}
+.range37,.sel37,.preset37{display:flex;align-items:center;gap:10px;font-size:13px;min-height:clamp(43px,6.1dvh,57px)}
+#options37 .range37 label{width:80px;color:#e8f1fa}
+#options37 .range37 input{flex:1;min-width:0}
+#options37 .range37 button{min-width:66px;background:none;text-align:right;color:var(--accent);font:13px monospace;padding:0 2px}
+#options37 :is(input:not([type=range]),select){flex:1;min-width:0;color:#f4f7fd;background:#06091269;height:39px;padding:0 9px;font-size:13px;border-radius:12px;border-color:#ffffff1f}
+#options37 .sel37 select{margin-left:auto;flex:0 0 74%;max-width:74%}
+#options37 .preset37 button:first-child{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left}
+#options37 .preset37 button:last-child{color:var(--accent)}
+@media(max-height:510px){body[data-tab23] #dock32 button{height:36px}body[data-tab23] #dock32 button svg{display:none}body[data-tab23] #dock32{margin:2px auto;padding:2px}#lab37[open]{display:grid;grid-template:50px minmax(0,1fr) 42px / 1fr 1fr}.bar37{grid-column:1/-1}#proofArea37{grid-column:1;grid-row:2;height:100%}#bottom37{grid-column:2;grid-row:2/4;height:auto}.labInfo37{grid-column:1;grid-row:3;overflow:hidden}}
+@supports not (backdrop-filter:blur(1px)){body[data-tab23]{--glass37:#151c28f7}}
+@media(prefers-reduced-motion:reduce){body[data-tab23] *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+body.still37 *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+#lab37 #tabs37,.proofKeys68,.strip68{display:flex;overflow-x:auto;flex:none;gap:5px;scrollbar-width:none}
+#lab37 #tabs37 button{min-width:40px;flex:1 0 auto}
+#lab37 .proofKeys68 button,#lab37 .strip68 button{padding:4px 8px;min-height:34px;flex:1 0 auto;font-size:12px;background:#fff1;color:#d5dce4}
+#lab37 .proofKeys68 button.on37,#lab37 .strip68 button.on37{color:#cbff64;box-shadow:inset 0 0 0 1px #c5fe51}
+#lab37 .strip68 button{width:100px;max-width:114px;padding:4px;font-size:11px}
+.strip68{padding:6px 0}
+.strip68 canvas{width:100%;height:auto;border-radius:9px;display:block;margin-bottom:4px;background:#081018}
+.strip68 span{white-space:nowrap;display:block;text-overflow:ellipsis;overflow:hidden}

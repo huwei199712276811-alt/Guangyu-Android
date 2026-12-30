@@ -1,0 +1,30 @@
+{
+  "testArtifact": "08b19b75ed1dacd57f6a2118a4ab3d0740ce6ecaa4ac25773d5134c7876fc6ee",
+  "passed_host": "26 base groups, 2 legacy exports, 13 reference renders, 520 geometry checks, camera bridge fixtures",
+  "unverified": [
+    "physical capture",
+    "installation and migration",
+    "surface and placement calibration",
+    "runtime thermal, fps, AF/AE"
+  ],
+  "not_implemented": [
+    "independent live and video",
+    "30 remaining release templates incl. uncalibrated and aliases",
+    "dedicated GPU material cache"
+  ],
+  "hashes": [
+    "Decoded RGBA film ecbf9db0e908e09a0e235b55f6b5f42c49e8e44953b6316e3b69ed3f06777184",
+    "Decoded RGBA paper 18afb8bcbf498eb65199afa77f510690514a94460609c2271a6f9bca5c849e8c"
+  ],
+  "sources": {
+    "mount349.js": "49a556a645a0f6ac3f72ceb97868249711c7b54d5183e8b8292680ab8211e6df",
+    "frames349.json": "832ec49dcb77cc9b5dc4cff516b03bcba5f194916bc6325bcf26c5bef4fdd537",
+    "edge349.js": "0aa3c13b75cba2c1fc655dac6c1fc2962c525e476744fa9238ea1a493ceefb54",
+    "edge349.css": "317ef7a1dc388e61fb7d8abdbf9c6edcf1492f27f7657d9a80b3535fa48cd055",
+    "camera349.js": "0afabf0d44bd983de6f6202f8991f92d5f7835987d8d2ebe78c544ef1b8700f9",
+    "lab37.js": "e95723a0df5991336638d2774c73f0a1a8746519bd1ce6d5d676ca138fb754b8",
+    "camera344.js": "a1ea3d0059074b31f41621cfd2677512c4d653e34136b6066c0e10cb51754e72",
+    "compose347.js": "c5e0428ce200ff0d0573bfe682bc9ae28724f7e3b1dbc9a291350c9b2ac2a8a6",
+    "assets/index.html": "17846e7816acf9fe4a1f56e6b542e2517fe490a45f04068a8b8a20b3407dedf7"
+  }
+}

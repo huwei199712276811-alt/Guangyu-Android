@@ -1,0 +1,336 @@
+﻿光屿调色｜相机 UI 图片索引（逐张编号、名称、用途、来源）
+所有 R 图是检索到的第三方公开网页参考预览缩略图，不宣称原始高清、官方截图或已实机验证；原照片不改变，标注版仅增加外部标题和说明。D图为自绘方案示意，不是APK实际截图。
+
+R01 R01_仪表与对焦辅助.jpg
+标注图：02_网络参考图/标注图/R01_仪表与对焦辅助_标注.png
+原图：02_网络参考图/R01_仪表与对焦辅助.jpg
+功能用途：对焦峰值、斑马纹/高光提示、手动对焦滑杆；第三方iOS 27报道图，不当作本机实测。
+对应面板：D08 对焦、锁AF与取景辅助；D11 直方图、仪表、网格与水平线；D20 拍后输出、重新构图与统计
+来源网页：iOS 27 Adds Histograms and Focus Peaking to iPhone Camera (https://www.megamobilecontent.com/news/2026/09/09/ios-27-camera-histograms-focus-peaking-variable-aperture/)
+图片检索URL：https://www.megamobilecontent.com/contents/media/media_1788944413_29d417be.jpg
+
+R02 R02_专业曝光光圈快门白平衡.jpg
+标注图：02_网络参考图/标注图/R02_专业曝光光圈快门白平衡_标注.png
+原图：02_网络参考图/R02_专业曝光光圈快门白平衡.jpg
+功能用途：专业控制浮层、实时取景比例和参数分栏；Final Cut Camera视频界面，仅借布局。
+对应面板：D07 手动ISO与曝光时间；D10 传感器白平衡、色温K与色偏；D17 去灰、配方、CUBE与联动
+来源网页：Lanzan Apple Final Cut Camera 2.4 y Final Cut Pro 12.4 - Control de apertura en el iPhone 18 Pro, salida SDI limpia y reenfoque cinemático en posproducción | CineD (https://www.cined.com/es/apple-final-cut-camera-2-4-and-final-cut-pro-12-4-released-iphone-18-pro-aperture-control-clean-sdi-out-cinematic-refocus-in-post/?page-account=forget-password)
+图片检索URL：https://www.cined.com/content/uploads/2026/10/Apple-Final-Cut-Camera-variable-aperture-scaled.jpg
+
+R03 R03_相机主页与工具展开.jpg
+标注图：02_网络参考图/标注图/R03_相机主页与工具展开_标注.png
+原图：02_网络参考图/R03_相机主页与工具展开.jpg
+功能用途：相机取景、快门、倍率、底部控制菜单；第三方产品参考，主要用于主页。
+对应面板：D01 相机首页与取景区；D02 单摄镜头、物理焦距与倍率；D04 闪光、定时与现有连拍入口；D12 画幅及自定义比例模板；D13 留边、裁满、镜像及构图位置；D16 实时摄影风格主页与预览；D19 拍摄记录、查看编辑与原片输出
+来源网页：iPhone 18 Pro:  Everything We Know | MacRumors (https://www.macrumors.com/roundup/iphone-18-pro/)
+图片检索URL：https://images.macrumors.com/article-new/2026/09/iphone-18-pro-photographic-styles.jpeg
+
+R04 R04_格式及参数弹层.jpg
+标注图：02_网络参考图/标注图/R04_格式及参数弹层_标注.png
+原图：02_网络参考图/R04_格式及参数弹层.jpg
+功能用途：格式选择菜单与参数状态列；仅借信息收纳，不移植视频编码/Log等。
+对应面板：D05 分辨率、RAW、深度与格式；D20 拍后输出、重新构图与统计；D21 相机诊断、异常、恢复及可用性
+来源网页：Lanzan Apple Final Cut Camera 2.4 y Final Cut Pro 12.4 - Control de apertura en el iPhone 18 Pro, salida SDI limpia y reenfoque cinemático en posproducción | CineD (https://www.cined.com/es/apple-final-cut-camera-2-4-and-final-cut-pro-12-4-released-iphone-18-pro-aperture-control-clean-sdi-out-cinematic-refocus-in-post/)
+图片检索URL：https://www.cined.com/content/uploads/2026/10/Apple-Final-Cut-Camera-09.jpg
+
+R05 R05_实拍光圈与仪表.jpg
+标注图：02_网络参考图/标注图/R05_实拍光圈与仪表_标注.png
+原图：02_网络参考图/R05_实拍光圈与仪表.jpg
+功能用途：实机手持横屏构图、可变光圈与小型仪表；第三方18 Pro Max评测。
+对应面板：D01 相机首页与取景区；D02 单摄镜头、物理焦距与倍率；D09 光圈、光学防抖与设备条件；D11 直方图、仪表、网格与水平线
+来源网页：iPhone 18 Pro and iPhone 18 Pro Max reviews – faster, heavier, and more expensive (https://mobidevices.com/en/iphone-18-pro-reviews)
+图片检索URL：https://mobidevices.com/images/2026/09/apple-iphone-18-pro-max-burgundy_5.jpeg
+
+R06 R06_白平衡预设.jpg
+标注图：02_网络参考图/标注图/R06_白平衡预设_标注.png
+原图：02_网络参考图/R06_白平衡预设.jpg
+功能用途：白平衡预设列表与温度数值；早期Final Cut Camera辅助参考，不复制数值。
+对应面板：D10 传感器白平衡、色温K与色偏
+来源网页：Final Cut Camera: sau 17 năm iPhone mới có manual shooting (https://tinhte.vn/thread/final-cut-camera-sau-17-nam-iphone-moi-co-manual-shooting.3800038/)
+图片检索URL：https://storage-tinhte.vncdn.vn/data/attachment-files/vnetwork/2024/06/8371689_ec1a2a9c36507d69a66e738e5fd6b408.jpg
+
+R07 R07_三个专业工具入口.jpg
+标注图：02_网络参考图/标注图/R07_三个专业工具入口_标注.png
+原图：02_网络参考图/R07_三个专业工具入口.jpg
+功能用途：光圈、直方图、白平衡三类专业线性图标；零售图，非实机交付证据。
+对应面板：D09 光圈、光学防抖与设备条件；D10 传感器白平衡、色温K与色偏；D11 直方图、仪表、网格与水平线
+来源网页：Apple iPhone 18 Pro Max 256GB burgundy červená - PGS.sk (https://www.pgs.sk/apple-iphone-18-pro-max-256gb-burgundy-cervena-4p284523)
+图片检索URL：https://doc.smarty.sk/pic/59a6ad4c84da4e158b9ef2cb00a2d12b-600-600.webp
+
+R08 R08_早期相机工具栏参考.jpg
+标注图：02_网络参考图/标注图/R08_早期相机工具栏参考_标注.png
+原图：02_网络参考图/R08_早期相机工具栏参考.jpg
+功能用途：更早期苹果相机的收起/展开展示、横向小图标；辅助参考而非18系列原厂图。
+对应面板：D04 闪光、定时与现有连拍入口；D12 画幅及自定义比例模板；D13 留边、裁满、镜像及构图位置
+来源网页：10 ajustes de la cámara del iPhone para hacer mejores fotos y vídeos (https://www.elnacional.cat/es/tecnologia/10-ajustes-de-la-camara-del-iphone-para-hacer-mejores-fotos-y-videos_1571483_102.html)
+图片检索URL：https://cdn.ipadizate.com/2022/12/App-camara-ajustes.jpg
+
+R09 R09_手动曝光刻度.jpg
+标注图：02_网络参考图/标注图/R09_手动曝光刻度_标注.png
+原图：02_网络参考图/R09_手动曝光刻度.jpg
+功能用途：Final Cut Camera紧凑曝光/格式状态列、ISO及温度数值布局；不复制视频规格。
+对应面板：D06 传感器曝光补偿、AE与恢复自动；D07 手动ISO与曝光时间；D18 摄影风格内全部精细参数
+来源网页：Lanzan Apple Final Cut Camera 2.4 y Final Cut Pro 12.4 - Control de apertura en el iPhone 18 Pro, salida SDI limpia y reenfoque cinemático en posproducción | CineD (https://www.cined.com/es/apple-final-cut-camera-2-4-and-final-cut-pro-12-4-released-iphone-18-pro-aperture-control-clean-sdi-out-cinematic-refocus-in-post/)
+图片检索URL：https://www.cined.com/content/uploads/2026/10/Apple-Final-Cut-Camera-10.jpg
+
+R10 R10_色温与辅助工具.jpg
+标注图：02_网络参考图/标注图/R10_色温与辅助工具_标注.png
+原图：02_网络参考图/R10_色温与辅助工具.jpg
+功能用途：横向白平衡刻度和辅助工具菜单；早期Final Cut Camera示例。
+对应面板：D08 对焦、锁AF与取景辅助；D10 传感器白平衡、色温K与色偏；D11 直方图、仪表、网格与水平线
+来源网页：Apple’s free Final Cut Camera app just landed for iPhones and iPads – here’s how to use it | TechRadar (https://www.techradar.com/phones/iphone/apples-free-final-cut-camera-app-just-landed-for-iphones-and-ipads-heres-how-to-use-it)
+图片检索URL：https://cdn.mos.cms.futurecdn.net/42mNPt3D2U96NVANYXHodm.jpg
+
+R11 R11_相机完整工具菜单.jpg
+标注图：02_网络参考图/标注图/R11_相机完整工具菜单_标注.png
+原图：02_网络参考图/R11_相机完整工具菜单.jpg
+功能用途：iPhone 18 Pro 实机图，工具宫格、专业项收纳；仅借可发现性及布局。
+对应面板：D01 相机首页与取景区；D04 闪光、定时与现有连拍入口；D05 分辨率、RAW、深度与格式；D12 画幅及自定义比例模板；D15 画中画位置、比例与材质；D21 相机诊断、异常、恢复及可用性
+来源网页：iPhone 18 Pro Fotostile und Blende | NETZWELT (https://www.netzwelt.de/galerie/28264-iphone-18-pro-fotostile-blende.html)
+图片检索URL：https://img.netzwelt.de/dw1600_dh900_sw0_sh0_sx0_sy0_sr16x9_nu0/picture/original/2026/09/-stile-erstmalig--473788.jpg
+
+R12 R12_实时取景与专业数据.jpg
+标注图：02_网络参考图/标注图/R12_实时取景与专业数据_标注.png
+原图：02_网络参考图/R12_实时取景与专业数据.jpg
+功能用途：iPhone 18 Pro Max 实机取景、专业控制和小型计数；第三方上手报道。
+对应面板：D01 相机首页与取景区；D02 单摄镜头、物理焦距与倍率；D03 双摄镜头组合与A/B路选择；D14 双摄布局、主副切换与分隔线
+来源网页：Trên tay iPhone 18 Pro Max màu Xanh băng thanh trước ngày mở bán | Znews.vn (https://tech.zingnews.vn/tren-tay-iphone-18-pro-max-mau-xanh-bang-thanh-truoc-ngay-mo-ban-post1683884.html)
+图片检索URL：https://photo.znews.vn/Uploaded/ygtmvd/2026_09_17/iPhone_18_Pro_Max_5_znews.jpg
+
+R13 R13_实时横向风格选择.jpg
+标注图：02_网络参考图/标注图/R13_实时横向风格选择_标注.png
+原图：02_网络参考图/R13_实时横向风格选择.jpg
+功能用途：iPhone 18 Pro 实拍式风格横向缩略图选择，主预览和收起；不复制预设算法。
+对应面板：D16 实时摄影风格主页与预览；D17 去灰、配方、CUBE与联动；D18 摄影风格内全部精细参数；D19 拍摄记录、查看编辑与原片输出
+来源网页：iPhone 18 Pro全色系實際顏色一次看！勃根地紅耐看、冰川藍陽光照映會變色 | 2026蘋果新品亮相 | udn科技玩家 (https://tech.udn.com/tech/story/124206/9762401)
+图片检索URL：https://pgw.udn.com.tw/gw/photo.php?M=1&exp=3600&s=Y&sh=720&sw=1280&u=https%3A%2F%2Fuc.udn.com.tw%2Fphoto%2Ft3%2F2026%2F09%2F18%2F35339961.jpg&w=1050&x=0&y=0
+
+R14 R14_风格分类与复位.jpg
+标注图：02_网络参考图/标注图/R14_风格分类与复位_标注.png
+原图：02_网络参考图/R14_风格分类与复位.jpg
+功能用途：摄影风格分类、数值调节与复位；不移植苹果柔肤、纹理等算法。
+对应面板：D16 实时摄影风格主页与预览；D17 去灰、配方、CUBE与联动；D18 摄影风格内全部精细参数
+来源网页：Les nouveaux styles photographiques ne devraient pas être une exclusivité des iPhone 18 Pro - iGeneration (https://www.igen.fr/iphone/2026/09/les-nouveaux-styles-photographiques-ne-devraient-pas-etre-une-exclusivite-des-iphone-18-pro-158193)
+图片检索URL：https://cdn.mgig.fr/2026/09/mg-f5468193-w3240.jpg
+
+R15 R15_曝光正负调节.jpg
+标注图：02_网络参考图/标注图/R15_曝光正负调节_标注.png
+原图：02_网络参考图/R15_曝光正负调节.jpg
+功能用途：正负曝光与选择框视觉对比；通用iPhone旧款/版本辅助参考。
+对应面板：D06 传感器曝光补偿、AE与恢复自动
+来源网页：Best iPhone Camera Settings: Complete Guide 2026 (https://fixthephoto.com/best-iphone-camera-settings.html)
+图片检索URL：https://fixthephoto.com/images/content/iphone-photo-settings-exposure-slider.jpg
+
+R16 R16_实机摄影风格面板.jpg
+标注图：02_网络参考图/标注图/R16_实机摄影风格面板_标注.png
+原图：02_网络参考图/R16_实机摄影风格面板.jpg
+功能用途：iPhone 18 Pro Max 实机风格面板，底部选择与实时预览；仅参考交互。
+对应面板：D16 实时摄影风格主页与预览
+来源网页：Trên tay camera iPhone 18 Pro Max: mịn da xài ổn, Starburst đẹp... (https://tinhte.vn/thread/tren-tay-camera-iphone-18-pro-max-min-da-xai-on-starburst-dep.4178097/)
+图片检索URL：https://photo2.tinhte.vn/data/attachment-files/2026/09/9099660_tinhte-khang-tren-tay-camera-iphone-18-pro-5.jpg
+
+R17 R17_曝光刻度与倍率.jpg
+标注图：02_网络参考图/标注图/R17_曝光刻度与倍率_标注.png
+原图：02_网络参考图/R17_曝光刻度与倍率.jpg
+功能用途：横向曝光刻度、倍率和快门的布局；较早版本，辅助参考。
+对应面板：D02 单摄镜头、物理焦距与倍率；D06 传感器曝光补偿、AE与恢复自动
+来源网页：16 iPhone Camera Features To Help You Take Better Photos (https://shotkit.com/iphone-camera/)
+图片检索URL：https://shotkit.com/wp-content/uploads/2023/02/iPhone_camera_features_1.jpg
+
+R18 R18_自动手动光圈选择.jpg
+标注图：02_网络参考图/标注图/R18_自动手动光圈选择_标注.png
+原图：02_网络参考图/R18_自动手动光圈选择.jpg
+功能用途：iPhone 18 Pro 光圈自动/手动、数值和刻度；第三方上手图。
+对应面板：D07 手动ISO与曝光时间；D09 光圈、光学防抖与设备条件
+来源网页：Hands on: iPhone 18 Pro is all about the cameras (https://appleinsider.com/articles/26/09/10/hands-on-iphone-18-pro-is-all-about-the-cameras)
+图片检索URL：https://media.appleinsider.com/gallery/68928-145238-Pro-Camera-Controls-iPhone-18-Pro-xl.jpg
+
+R19 R19_对焦框旁竖向曝光滑块.jpg
+标注图：02_网络参考图/标注图/R19_对焦框旁竖向曝光滑块_标注.png
+原图：02_网络参考图/R19_对焦框旁竖向曝光滑块.jpg
+功能用途：点按焦点框旁竖向曝光控制、主取景比例；通用苹果相机参考。
+对应面板：D06 传感器曝光补偿、AE与恢复自动；D08 对焦、锁AF与取景辅助
+来源网页：How to capture today's solar eclipse with an iPhone — take the best shot possible without damaging your eyes or your camera | iMore (https://www.imore.com/iphone/how-i-plan-to-capture-the-solar-eclipse-with-my-iphone-essential-tips-to-get-the-best-photos-with-your-smartphone)
+图片检索URL：https://cdn.mos.cms.futurecdn.net/8evLBkSxFLeqvDuZFT9NNY-1200-80.png
+
+E01 E01_V3.4.5_模拟镜头列表.png
+来源：LUT-Studio-3.4.5-Verification.html，已交付版本离线报告内嵌图片
+用途：V3.4.5离线参数注入的镜头列表；观察顶栏、镜头区、底部功能入口。不是小米真机相机截图。
+
+E02 E02_V3.4.5_双路布局与直方图.png
+来源：LUT-Studio-3.4.5-Verification.html，已交付版本离线报告内嵌图片
+用途：V3.4.5离线双路矩形与测试直方图；观察分路布局与仪表。取景没有真实手机画面。
+
+D01_相机首页与取景区.png
+类型：原创布局示意；非实装画面。
+对应功能：返回、拍摄记录、恢复、重新连接、镜头·双摄 / 专业 / 画幅 / 风格、快门、取景/状态栏、网格、仪表、辅助、定时、连拍、闪光、静态尺寸
+参考：R03 R05 R11 R12 E01
+
+D02_单摄镜头、物理焦距与倍率.png
+类型：原创布局示意；非实装画面。
+对应功能：前摄 / 后摄系统候选、物理候选、快速倍率、连续变焦、请求/有效倍率
+参考：R03 R05 R12 R17 E01
+
+D03_双摄镜头组合与A-B路选择.png
+类型：原创布局示意；非实装画面。
+对应功能：并发候选、逻辑双流候选、A / B 当前路、共享自动控制、重连 / JPEG 尺寸
+参考：R12 E01 E02（相近设计，无同等原厂UI）
+
+D04_闪光、定时与现有连拍入口.png
+类型：原创布局示意；非实装画面。
+对应功能：闪光灯、定时、原有连拍、拍摄等待
+参考：R08 R11 R03
+
+D05_分辨率、RAW、深度与格式.png
+类型：原创布局示意；非实装画面。
+对应功能：静态尺寸 / JPEG、RAW + JPEG、深度图、状态文字
+参考：R04 R11 E01
+
+D06_传感器曝光补偿、AE与恢复自动.png
+类型：原创布局示意；非实装画面。
+对应功能：恢复自动、AE 自动/手动、锁 AE、曝光补偿、点按对焦曝光组合
+参考：R15 R17 R19 R09
+
+D07_手动ISO与曝光时间.png
+类型：原创布局示意；非实装画面。
+对应功能：ISO、曝光时间、自动/手动曝光、手动曝光闪光
+参考：R02 R09 R18
+
+D08_对焦、锁AF与取景辅助.png
+类型：原创布局示意；非实装画面。
+对应功能：锁 AF、手动对焦、焦点 D、点按对焦、辅助取景
+参考：R01 R10 R19
+
+D09_光圈、光学防抖与设备条件.png
+类型：原创布局示意；非实装画面。
+对应功能：镜头光圈、光圈自动、光学防抖、条件不支持
+参考：R05 R07 R18
+
+D10_传感器白平衡、色温K与色偏.png
+类型：原创布局示意；非实装画面。
+对应功能：传感器白平衡、色温 K、色偏、状态说明
+参考：R06 R10 R02 R07
+
+D11-01_直方图、仪表、网格与水平线.png
+类型：原创布局示意；非实装画面。
+对应功能：网格、仪表、来源、通道、纵轴、实时剪切/RAW
+参考：R01 R05 R07 R10 E02
+
+D11-02_直方图、仪表、网格与水平线.png
+类型：原创布局示意；非实装画面。
+对应功能：水平线
+参考：R01 R05 R07 R10 E02
+
+D12_画幅及自定义比例模板.png
+类型：原创布局示意；非实装画面。
+对应功能：原始 & 预设比例、自定义宽∶高、互换、存模板/读取模板
+参考：R08 R11 R03 E02（相近）
+
+D13_留边、裁满、镜像及构图位置.png
+类型：原创布局示意；非实装画面。
+对应功能：完整留边/裁满画框、镜像、居中、水平/垂直位置
+参考：R03 R08 E02（自研相似）
+
+D14_双摄布局、主副切换与分隔线.png
+类型：原创布局示意；非实装画面。
+对应功能：上下 / 左右 / 画中画 / 独立双图、主副交换、分隔比例预设、分隔线
+参考：E02；R12相近（独立双摄样式自研）
+
+D15_画中画位置、比例与材质.png
+类型：原创布局示意；非实装画面。
+对应功能：缩放、宽高比、横向/纵向、不透明度、圆角、边线
+参考：E02；R11相近（自研）
+
+D16_实时摄影风格主页与预览.png
+类型：原创布局示意；非实装画面。
+对应功能：光屿中性、50套摄影风格、收藏、A/B联动、按住原图、风格浓度
+参考：R13 R14 R16 R03
+
+D17_去灰、配方、CUBE与联动.png
+类型：原创布局示意；非实装画面。
+对应功能：去灰、去灰量、保存/读取配方、导出 CUBE、附加色表、色表浓度
+参考：R13 R14 R02（相似设计）
+
+D18-01_摄影风格内全部精细参数.png
+类型：原创布局示意；非实装画面。
+对应功能：创意曝光、反差、阴影、高光、中间调、黑位
+参考：R14 R13 R09（相似，自研刻度）
+
+D18-02_摄影风格内全部精细参数.png
+类型：原创布局示意；非实装画面。
+对应功能：白位、暖色、色偏、饱和度、自然饱和、肤色保护
+参考：R14 R13 R09（相似，自研刻度）
+
+D18-03_摄影风格内全部精细参数.png
+类型：原创布局示意；非实装画面。
+对应功能：红相、绿相、蓝相、红彩度、绿彩度、蓝彩度
+参考：R14 R13 R09（相似，自研刻度）
+
+D18-04_摄影风格内全部精细参数.png
+类型：原创布局示意；非实装画面。
+对应功能：阴影暖、阴影偏、中调暖、中调偏、高光暖、高光偏
+参考：R14 R13 R09（相似，自研刻度）
+
+D18-05_摄影风格内全部精细参数.png
+类型：原创布局示意；非实装画面。
+对应功能：颗粒、晕光、质感、冲洗近似、相纸近似
+参考：R14 R13 R09（相似，自研刻度）
+
+D19_拍摄记录、查看编辑与原片输出.png
+类型：原创布局示意；非实装画面。
+对应功能：拍摄记录、浏览、选择、查看与编辑、导出记录/原片、继续拍摄 / 回贴主画布、实际捕获参数
+参考：E01；R03 R13相似布局（非苹果相册同步）
+
+D20_拍后输出、重新构图与统计.png
+类型：原创布局示意；非实装画面。
+对应功能：导出 A/B 原片、DNG、深度、直接编辑原片、中性成片 / A或B风格成片、按构图导出 / 追加独立画布、当前路成片直方图 / RAW图、风格试色页
+参考：E02 R04 R01（自研相似）
+
+D21_相机诊断、异常、恢复及可用性.png
+类型：原创布局示意；非实装画面。
+对应功能：镜头能力与会话记录、复制诊断、初始化/连接/首帧/超时、断帧/系统未确认、任意页面返回/前后台恢复
+参考：R04 R11 E01 E02（相似）
+
+官方资料（规范/功能证据，与第三方图分别记录）
+官方01 主界面/规格：https://www.apple.com/iphone-18-pro/
+官方02 设备规格：https://www.apple.com/iphone-18-pro/specs/
+官方03 原生工具与辅助：https://support.apple.com/guide/iphone/use-camera-tools-iph3dc593597/27/ios/27
+官方04 专业相机工具：https://support.apple.com/guide/iphone/use-advanced-camera-tools-ipht182e41vsz41/ios
+官方05 曝光和白平衡：https://support.apple.com/guide/final-cut-camera/adjust-exposure-and-white-balance-deve37e999e1/ios
+官方06 变焦及对焦：https://support.apple.com/guide/final-cut-camera/adjust-zoom-and-focus-dev35227411d/2.4/ios/26.6
+官方07 构图辅助：https://support.apple.com/guide/final-cut-camera/use-onscreen-camera-guides-dev0a969eb0b/ios
+官方08 图表与叠加：https://support.apple.com/guide/final-cut-camera/use-video-scopes-and-overlays-deva751720e2/ios
+官方09 摄影风格：https://support.apple.com/en-ke/guide/iphone/iph629d2cd37/ios
+官方10 RAW交互：https://support.apple.com/guide/iphone/take-apple-proraw-photos-iphae1e882a3/27/ios/27
+官方11 状态保留：https://support.apple.com/guide/iphone/save-camera-settings-iph62000de98/27/ios/27
+官方12 相机基本操作：https://support.apple.com/guide/iphone/camera-basics-iph263472f78/ios
+
+原有相机SVG图标：04_源码清单/原有相机图标路径/。文件名为原映射键，来源V3.4.5的design345资源；用于核对功能语义，非新设计或外部参考图。逐项对应见117条原控件逐项对应设计图.csv。
+
+
+03_光屿面板设计示意/D12-补充_标准比例分组与像素保护.png
+名称：标准画幅比例分组与像素保护。用途：原始/常用/横竖屏/电影画幅/自定义及模板的统一UI；展示原片与裁切范围区别。来源：根据V3.4.5旧D12能力和用户最新确认原创绘图；非苹果截图、非实装。
+
+
+最新双摄专项增补（用户2026-12-27 23:04—23:10实测反馈）
+01_现有界面证据/E03_双摄重新构图_6528方形超限.jpg｜来源：本次用户上传真机截图（私人研发证据），对应第十章，功能用途见文件名及10.1。
+01_现有界面证据/E04_双摄记录_两张分别展示.jpg｜来源：本次用户上传真机截图（私人研发证据），对应第十章，功能用途见文件名及10.1。
+01_现有界面证据/E05_双摄取景_宽度不齐与参数遮挡.jpg｜来源：本次用户上传真机截图（私人研发证据），对应第十章，功能用途见文件名及10.1。
+03_光屿面板设计示意/D14-补充_双摄统一取景与单张成片.png｜原创结构图；用途：上下、左右、画中画、默认单张记录与回贴；对应D14/D15/D19/D20/D21。
+
+01_现有界面证据/E06_单摄实时画幅切换显示异常_4比5.jpg｜来源：用户2026-12-27 23:13真机问题截图，功能用途：复现实时画幅切换并检查取景及成片一致性；对应D12、第十一章。单帧显示4:5数学上正确，切换故障仍待真机复现。
+
+01_现有界面证据/E07_后置镜头组合固定_物理2和3.jpg｜用户23:16真机截图；用途：确认当前后摄2+3和前后候选显示，其他镜头需实际探测；对应D02/D03及第十二章。
+03_光屿面板设计示意/D03-补充_全镜头多选与同步取景.png｜原创交互示意；用途：分组、多选、真实并发和单张合成；示例不是支持能力证明。
+
+01_现有界面证据/E08_相机现有直方图及专业辅助.jpg｜用户23:25真机截图，对应D11/D16、第十三章；用途见文件名。
+01_现有界面证据/E09_用户标注触边范围通道曝光提示自动修复.jpg｜用户23:25真机截图，对应D11/D16、第十三章；用途见文件名。
+03_光屿面板设计示意/D11-D16补充_负片曝光提示通道及自动修复.png｜原创界面示意，展示实时高光/溢色/暗部、阈值、通道、负片和修复。
+
+01_现有界面证据/E10_光屿实拍画质_用户提供照片.jpg｜用户23:31上传，对应第十四章；图一为用户提供光屿实拍、图二为原厂相机预览截图，不是同尺度受控原片对照。
+01_现有界面证据/E11_小米原厂相机画质_预览截图.jpg｜用户23:31上传，对应第十四章；图一为用户提供光屿实拍、图二为原厂相机预览截图，不是同尺度受控原片对照。
+03_光屿面板设计示意/D02-补充_真实镜头名称焦段自动切换与画质验收.png｜原创焦段选择及画质验收示意；官方名义焦距与实际物理ID分开。
+
+03_光屿面板设计示意/D02-增补_原生焦段最佳画质模式.png｜原创控件示意，对应第十五章；原生焦段模式与自动变焦并列。
+
+最终补充：所有图片及SVG精确路径、类型、尺寸文件字节与SHA256见04_源码清单/全部参考素材精确定位及校验.csv；各REQu对应实际文件、验收见最终需求-面板-素材-验收对应表.csv。

@@ -1,0 +1,7 @@
+swap expected 1:2.39, actual 1200:800
+border commands expected [], actual [0]
+Traceback (most recent call last):
+  File "/workspace/scratch/0357957bd3f8/studio/check351geometry.py", line 3, in <module>
+    exec(s+"""
+  File "<string>", line 60, in <module>
+AssertionError

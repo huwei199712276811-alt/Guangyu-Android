@@ -1,0 +1,9 @@
+FRONT 1 contain 4:5
+REAR 0 contain {}
+FRONT AGAIN 1 True
+FROZEN [960, 1200] [{'dst': [80, 0, 800, 1200], 'uv': [0, 0, 1, 1]}]
+Traceback (most recent call last):
+  File "/workspace/scratch/0357957bd3f8/studio/check350switch.py", line 3, in <module>
+    exec(s+"""
+  File "<string>", line 64, in <module>
+AssertionError

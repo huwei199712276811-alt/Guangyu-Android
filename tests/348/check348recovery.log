@@ -1,0 +1,6 @@
+PASS deferred resume once, ratio retained
+PASS expired stream cancels delayed shot
+PASS pause cancels countdown
+PASS exit cancels pending resume
+PASS unreported white balance, inconsistent active array, missing frame ID
+PASS stale connection, size mismatch, duplicate metadata, native lock and manual mode

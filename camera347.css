@@ -1,0 +1,36 @@
+/* Camera scope only. Keep the center transparent for the native preview surface. */
+html.g345 body[data-tab23] #deck344{--ice:#a4f0e2;--key:#97ead9;--track:#ffffff36;--ink:#f3fafb;--line:#d5f9ff20;--cell:#dcf5ff0c;--panel:#101b25f5}
+html.g345 body[data-tab23] #deck344>.row344{padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right));background:linear-gradient(108deg,#192833fa,#0a111bed)!important;gap:5px;box-shadow:inset 0 1px #fff1!important}
+html.g345 body[data-tab23] #deck344 #tray344{background:linear-gradient(122deg,#22343ff7,#101722fa 79%)!important;border-radius:21px 21px 0 0!important;border:1px solid #c8f7ff2b!important;box-shadow:inset 0 1px #ffffff0d,0 -12px 28px #0002!important;padding-block:4px}
+html.g345 body[data-tab23] #deck344 .row344 :is(button,select,input){min-height:48px;min-width:48px;font-size:13px;letter-spacing:.01em}
+html.g345 body[data-tab23] #deck344 .row344 :is(button,select){padding-inline:10px;gap:4px}
+html.g345 body[data-tab23] #deck344 #fire344{width:64px;height:64px;background:#fcffff!important;border:3px solid #f7ffff!important;box-shadow:inset 0 0 0 4px #172431,0 0 0 1px #fff3!important}
+html.g345 body[data-tab23] #deck344 #fire344:active{scale:.91}
+html.g345 body[data-tab23] #deck344 #note344{color:var(--ice)!important;background:#0e1821f5!important;text-align:center;min-height:27px;line-height:18px}
+html.g345 body[data-tab23] #deck344 .row344:has(+ #foot344){scroll-snap-type:x proximity}
+html.g345 body[data-tab23] #deck344 #tray344 .row344:has(input[type=range]){background:linear-gradient(90deg,#ffffff0a,transparent)!important;margin:3px 6px;border-radius:14px;padding-block:0}
+html.g345 body[data-tab23] #deck344 output{font-weight:600;white-space:nowrap;color:#9ff5da}
+html.g345 body[data-tab23] #deck344 #info344{max-height:34%;overflow:hidden;background:#051116bc;padding:5px 9px;line-height:1.5;letter-spacing:.02em}
+html.g345 body[data-tab23] #deck344 #ev347{writing-mode:vertical-lr;direction:rtl;pointer-events:auto;touch-action:none;width:45px;min-width:44px;height:154px;accent-color:#ffdb72;background:#04121bbb;padding:8px;border-radius:22px}
+html.g345 body[data-tab23] #deck344 #depth347{pointer-events:auto;inset:0;background:#0e1821;z-index:3}
+#depth347 canvas{width:100%;height:100%;object-fit:contain}
+#deck344 #abort347{position:absolute;top:15%;right:12px;z-index:8;background:#203c48;color:white;min-height:48px}
+html.g345 body[data-tab23] #deck344 .strip345 button{gap:2px}
+@media (orientation:landscape){
+ html.g345 body[data-tab23] #deck344:not(.listing){padding-right:calc(39vw + env(safe-area-inset-right))}
+ html.g345 body[data-tab23] #deck344 #tray344{width:39vw;right:env(safe-area-inset-right);top:env(safe-area-inset-top);bottom:calc(79px + env(safe-area-inset-bottom));border-radius:19px!important}
+ html.g345 body[data-tab23] #deck344 #foot344{width:39vw;right:env(safe-area-inset-right);bottom:env(safe-area-inset-bottom);flex-wrap:nowrap;justify-content:safe center}
+ html.g345 body[data-tab23] #deck344 #foot344 button{padding-inline:6px}
+ html.g345 body[data-tab23] #deck344 #hist344{width:126px;height:58px;left:auto;right:7px;bottom:7px}
+}
+@media (max-width:380px){html.g345 body[data-tab23] #deck344>.row344 :is(button,select){font-size:12px;padding-inline:7px}}
+html.g345 body[data-tab23] #deck344 #categories347{justify-content:safe center;gap:4px;padding-inline:6px}
+html.g345 body[data-tab23] #deck344 #categories347 button{flex:1 0 48px;flex-direction:column;align-items:center;gap:2px;padding:4px 3px;min-height:51px;font-size:12px}
+html.g345 body[data-tab23] #deck344 #categories347 button:has(svg){flex-basis:52px}
+html.g345 body[data-tab23] #deck344 #categories347 button:has(svg):has(+ button + button + button){flex-basis:76px}
+html.g345 body[data-tab23] #deck344 #categories347 button svg{margin:0!important;width:21px;height:21px}
+html.g345 body[data-tab23] #deck344 #result347{position:absolute;top:24%;left:50%;transform:translateX(-50%);max-width:92%;white-space:normal;text-align:center;pointer-events:none;background:#061623e8;padding:10px 14px;border-radius:18px;box-shadow:0 1px 4px #04111b66}
+html.g345 body[data-tab23] #deck344 #tray344 .row344:has(input[type=range]) span{font-size:13px}
+html.g345 body[data-tab23] #deck344 #tray344 input[type=range]{background:repeating-linear-gradient(90deg,#c3d5e65c 0 1px,transparent 1px 5%) 0 88%/100% 4px no-repeat!important}
+html.g345 body[data-tab23] #deck344 .row344 button.on344{color:#9bf6de!important;border:1px solid #8ae6d475!important;box-shadow:inset 0 1px #aaffeb22!important;background:linear-gradient(120deg,#23534ecc,#213d43c7)!important}
+html.g345 body[data-tab23] #deck344 #tray344 details summary{min-height:48px;padding:15px 12px;color:#b4d4db}

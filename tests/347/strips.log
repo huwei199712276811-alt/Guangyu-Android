@@ -1,0 +1,4 @@
+Chromium baseline .98 → restart JPEG → Pillow full decode (6528, 6528) bytes 6304703
+0 max diff per channel ((0, 2), (0, 1), (0, 2)) difference box (11, 255, 6494, 256)
+256 max diff per channel ((0, 2), (0, 1), (0, 2)) difference box (12, 0, 6495, 256)
+6400 max diff per channel ((0, 2), (0, 1), (0, 2)) difference box (113, 0, 6346, 1)
