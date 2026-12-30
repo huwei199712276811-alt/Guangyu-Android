@@ -26,4 +26,4 @@ lib/arm64-v8a/libonnxruntime.so 18214224
 lib/arm64-v8a/libonnxruntime4j_jni.so 100600
 PASS packaged assets, DEX descriptors, CRC, Java services and native libraries
 APK bytes 97214557
-752f0bfcae762976809ac1ba224148fe12e474736ba39f4b44044f8e20950cae  build/Guangyu-3.4.8-beta.6.apk
+51a0af254950b27cba7a05255443b6a44d080a3cb5b261ca271f0062d80ba99d  build/Guangyu-3.4.8-beta.6.apk

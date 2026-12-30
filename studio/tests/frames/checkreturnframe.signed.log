@@ -25,8 +25,8 @@ B
 反相负片
 输出
 独立图层
-warning [.WebGL-0xa140013c200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-warning [.WebGL-0xa140013c200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x1b1c00160200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x1b1c00160200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
 preserved and edited camera frame without baking
 editor ['原始调色', 'A · 高级肤色', 'B · 红滤黑白']
 PASS isolated post-capture layers, bypass, threshold, strength, undo, redo and project round trip

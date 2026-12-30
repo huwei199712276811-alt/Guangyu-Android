@@ -1,5 +1,5 @@
-warning [.WebGL-0x30c400160200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-warning [.WebGL-0x30c400160200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x3b5c0015c200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x3b5c0015c200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
 PNG F05 1772×962 1641d29783791f
 PNG F06 1768×962 b380b9b3ba2632
 PNG F09 2020×962 c1ffeab4635ad0

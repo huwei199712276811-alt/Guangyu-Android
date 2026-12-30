@@ -7,4 +7,4 @@ lib/x86_64/libonnxruntime4j_jni.so PT_LOAD alignment [16384, 16384]
 lib/arm64-v8a/libonnxruntime.so PT_LOAD alignment [16384, 16384, 16384]
 lib/arm64-v8a/libonnxruntime4j_jni.so PT_LOAD alignment [16384, 16384]
 PASS permissions, independent package, content authorities and native library checks
-Candidate 752f0bfcae762976809ac1ba224148fe12e474736ba39f4b44044f8e20950cae
+Candidate 51a0af254950b27cba7a05255443b6a44d080a3cb5b261ca271f0062d80ba99d

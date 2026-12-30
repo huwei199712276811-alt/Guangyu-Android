@@ -1,9 +1,9 @@
 Baseline entries 1398 changes ['AndroidManifest.xml', 'assemble.py', 'assets/index.html', 'assets/lab/photo.wasm', 'browser/prepare.py', 'build.sh', 'camera344.js', 'compose347.js', 'darkroom/mobile.cpp', 'desk40.js', 'glass345.js', 'java/LightCamera.java', 'java/LightPreview.java', 'java/MainActivity.java', 'java/WebNode.java', 'lab37.js', 'labworker.js', 'light47.js', 'nodes69.js', 'photos.js', 'research347/unit.js', 'session347.js', 'studio35.js', 'tools347.js']
 Old SHA256 75d11ee5044801ac0819ffd06d1d6cc7d18a9861a45c8d3d4346ef07977cc8a4
-Candidate SHA256 752f0bfcae762976809ac1ba224148fe12e474736ba39f4b44044f8e20950cae
+Candidate SHA256 51a0af254950b27cba7a05255443b6a44d080a3cb5b261ca271f0062d80ba99d
 Packaged resources and native libraries 37 39
 Byte differences in assets and lib ['assets/lab/photo.wasm', 'assets/index.html']
-assets/index.html 60a3f9801ccb65e06bfa610ca8a45af39d82c2381277a2c19361283f591d0675
+assets/index.html 3cba75912e920a61fa946c1202c24c65d78aa1a3f568d1ba3f0a9d299a2f0db0
 looks344.json 4e02ca6503429882a286c456e0be160216a3241bd8d29c953668ac40dbe74aee
 color344.js 9f851b63e3c43e02c5230ddf8f39037cce8b7b2cb344aabfd18422ab83f6488c
 camera346.json 964f50f426bb0784cb841ef126580c2b32ed29e5d9174ace4b39609c25b0223b

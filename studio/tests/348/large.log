@@ -16,4 +16,4 @@ return 原片已保存 · 已生成合成件
 PASS A thumbnail routed from the saved group
 PASS JPEG (6528, 6528) [(215, 92, 87), (215, 92, 87), (214, 76, 154), (214, 76, 154)] ICC 456 EXIF None
 PASS full size editor source import 6528
-warning [.WebGL-0xf3c00160200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x3cac00160200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
