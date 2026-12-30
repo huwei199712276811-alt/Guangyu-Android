@@ -1,0 +1,24 @@
+--------- beginning of main
+12-30 11:18:13.350  4434  4434 I WebViewFactory: Loading com.android.webview version 124.0.6367.219 (code 636771907)
+12-30 11:18:14.380  4434  4454 E chromium: [1230/111814.355738:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+12-30 11:18:16.346  4434  4462 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/studio.lut.guangyu.beta/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-30 11:18:16.372  4434  4462 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-30 11:18:32.403  4511  4511 E chromium: [1230/111832.379350:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:18:32.416  4511  4511 E chromium: [1230/111832.416414:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:18:32.429  4511  4511 E chromium: [1230/111832.429065:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:18:32.445  4511  4511 E chromium: [1230/111832.445674:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:18:32.448  4511  4511 E chromium: [1230/111832.448607:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:18:32.453  4511  4511 E chromium: [1230/111832.453184:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:18:32.459  4511  4511 E chromium: [1230/111832.459397:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:18:32.467  4511  4511 E chromium: [1230/111832.467351:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:18:32.469  4511  4511 E chromium: [1230/111832.469051:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:18:32.472  4511  4511 E chromium: [1230/111832.472577:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:18:32.481  4511  4511 E chromium: [1230/111832.480955:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:18:32.482  4511  4511 E chromium: [1230/111832.482061:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:18:32.485  4511  4511 E chromium: [1230/111832.484963:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:18:32.490  4511  4511 E chromium: [1230/111832.490635:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:18:32.789  4511  4511 E chromium: [1230/111832.788864:ERROR:ptrace_client.cc(61)] PtraceBroker ReadMemory: I/O error (5)
+12-30 11:18:49.171  4511  4511 E chromium: [1230/111849.171183:ERROR:ptrace_client.cc(364)] Broker Open: access denied
+12-30 11:18:52.011  4511  4511 E chromium: [1230/111852.011576:ERROR:socket.cc(182)] incorrect payload size 0
+12-30 11:19:00.238  4434  4434 E chromium: [ERROR:aw_browser_terminator.cc(154)] Renderer process (4469) crash detected (code 5).
+12-30 11:19:00.704  4434  4460 E chromium: [ERROR:directory_reader_posix.cc(43)] opendir /data/user/0/studio.lut.guangyu.beta/cache/WebView/Crashpad/attachments/85550a74-d2b2-4c16-80ce-29bd58bb29c9: No such file or directory (2)

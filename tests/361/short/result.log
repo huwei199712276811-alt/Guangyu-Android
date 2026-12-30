@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/e0af73e3fd98/next/tests/357/check-capture.py", line 13, in <module>
+    assert a['complete'] and a['captureGroupId']==j.name and a['count']==1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

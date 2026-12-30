@@ -1,0 +1,7 @@
+silent h264 packets 20 first,last 0.0 4.145778 max_gap 0.4988769999999998 mean_gap 0.21819884210526316
+WARN: deliberate slow input and/or emulator frame stall; not real-time verification
+sound hevc packets 20 first,last 0.0 8.974 max_gap 2.805922 mean_gap 0.47231578947368424
+WARN: deliberate slow input and/or emulator frame stall; not real-time verification
+sound aac packets 422 first,last 0.0 8.981333 max_gap 0.021334000000001296 mean_gap 0.021333332541567693
+audio decoded duration 9.002666666666666 start and end offsets 0.0 -0.011332999999998705
+PASS file structure, decode, packet monotonicity and endpoints only

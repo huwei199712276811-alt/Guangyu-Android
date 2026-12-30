@@ -1,0 +1,10 @@
+warning [.WebGL-0x2b6400160200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x2b6400160200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+0 1d365cd5255e b88f000bcd5a
+1 b88f000bcd5a 1b5f222ae83b
+2 1b5f222ae83b 96e099ca8f75
+3 96e099ca8f75 515a2123f60b
+4 515a2123f60b 9109d7c20e40
+5 9109d7c20e40 bee0a759735f
+6 bee0a759735f f9ce5ee81c60
+PASS signed HTML and WASM / 7 parameter changes / commit and reopen

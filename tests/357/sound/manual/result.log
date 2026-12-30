@@ -1,0 +1,9 @@
+Camera2 JPEG (640, 480) sensor/JPEG ns 1562927266467 delay ms 9693 sha256 29711f346d8fd991565887a99dcd9aa6a264742fb2967db03c18cf62ca410738
+source0.jpg (120, 160)
+still0.jpg (120, 160)
+verifyMovie354 exit 1
+Traceback (most recent call last):
+  File "/workspace/scratch/e0af73e3fd98/studio/tests/357/check-capture.py", line 28, in <module>
+    assert result.returncode in (0,2),result.stderr
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b''

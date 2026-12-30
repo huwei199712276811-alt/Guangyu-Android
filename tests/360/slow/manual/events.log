@@ -1,0 +1,9 @@
+--------- beginning of main
+12-30 16:22:05.213  3121  3121 I RealCam352: matrix {"api":35,"model":"Android SDK built for x86_64","camera":[{"id":"0","parent":"0","optics":[{"eqEstimate":35.69495626028117,"horizontalDeg":51.732714908523015,"verticalDeg":39.96621503801579}],"noiseM
+12-30 16:22:07.626  3121  3121 I RealCam352: ready {"lanes":[{"id":"0","pid":"","turn":90,"preview":"160x120","size":"640x480","raw":false}],"session":2,"ack347":true,"shared":false,"rotation":0}
+12-30 16:22:10.321  3121  3121 I RealCam352: applied {"session":2,"rev":3}
+12-30 16:22:16.641  3121  3221 I RealCam352: first preview before recording 670681282114
+12-30 16:22:35.749  3121  3121 I RealCam352: record352 {"session":2,"id":"9bc68e64-d15d-4da0-8da4-203dbe87cf22","state":"saving","text":"正在封装视频","periodNotice":" · A 路快门限制 ≤4.00 fps","timeMs":0,"optics":"A 未知 · 3.3 mm ","width":120,"height":160,"longInter
+12-30 16:22:39.410  3121  3121 I RealCam352: record352 {"session":2,"id":"9bc68e64-d15d-4da0-8da4-203dbe87cf22","state":"idle","text":"未收到新帧，停止录制","periodNotice":" · A 路快门限制 ≤4.00 fps","timeMs":0,"optics":"A 未知 · 3.3 mm ","width":120,"height":160,"longInt
+12-30 16:22:39.475  3121  3121 I RealCam352: DONE {"session":2,"id":"9bc68e64-d15d-4da0-8da4-203dbe87cf22","state":"idle","text":"未收到新帧，停止录制","periodNotice":" · A 路快门限制 ≤4.00 fps","timeMs":0,"optics":"A 未知 · 3.3 mm ","width":120,"height":160,"longIntervals":0,"targetFps":15,"freeMb":0}
+12-30 16:22:44.590  3121  3121 I RealCam352: pause {"text":"已释放相机，请恢复取景"}

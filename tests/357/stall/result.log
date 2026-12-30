@@ -1,0 +1,6 @@
+65536 audio 193 strictly increasing pts and dts in 1/48000
+65536 video 20 strictly increasing pts and dts in 1/90000
+requested bytes 65536 capacityFrames 32768 pause ms 1103.863355 captureGaps 1 missingMs 346.2083333333333 packetGaps 0 lagMs 1070.958 tailMs -10.81099999999946
+192000 audio 202 strictly increasing pts and dts in 1/48000
+192000 video 20 strictly increasing pts and dts in 1/90000
+requested bytes 192000 capacityFrames 96000 pause ms 1100.993493 captureGaps 0 missingMs 0.0 packetGaps 0 lagMs 1066.583 tailMs -11.556000000000566

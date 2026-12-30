@@ -1,0 +1,14 @@
+submitted 54 stored 54 54 clock first-frame-arrival arrival ms 0.0 issue 已保存视频 · 存在长帧间隔，详情见录像记录
+audioPackets 3251
+audioGaps 0
+audioCaptureGaps 0
+audioFirstUs 0
+audioLastUs 69333333
+audioEndDeltaUs -9915
+nonzeroInput True
+pcmPeakBlocks 1534
+pcmLimitBlocks 8942
+largestAudioWriteFrames 1024
+aacPrimingFrames 2048
+clockMaxLagUs 479416
+PASS queue and paired frame accounting only

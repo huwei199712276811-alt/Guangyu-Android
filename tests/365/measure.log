@@ -1,0 +1,23 @@
+tests/357/manual/b1d3ff67-8482-41ed-bcb8-ef1f66fcde0e/A.mp4 36 0 None None 1076911 2
+tests/357/manual/b1d3ff67-8482-41ed-bcb8-ef1f66fcde0e/render.mp4 36 0 None None 1076911 3
+tests/357/motion/LiveA.mp4 79 148 0 -2667 40000 0
+tests/357/mux/silent.mp4 20 0 None None 269811 0
+tests/357/mux/sound.mp4 20 333 0 -15900 2095422 0
+tests/357/parallel/A.mp4 12 0 None None 40000 0
+tests/357/parallel/B.mp4 12 0 None None 40000 0
+tests/357/parallel/C.mp4 12 0 None None 40000 0
+tests/357/parallel/D.mp4 12 0 None None 40000 0
+tests/357/parallel/render.mp4 12 0 None None 40000 0
+tests/357/sound/manual/d9beddf1-2222-4ff0-99f8-93b4690bda65/A.mp4 14 0 None None 2611722 1
+tests/357/sound/manual/d9beddf1-2222-4ff0-99f8-93b4690bda65/render.mp4 12 556 0 15789 2611722 2
+tests/357/stall/192000.mp4 20 202 0 -11556 337344 0
+tests/357/stall/65536.mp4 20 193 0 -10811 321189 0
+tests/360/short-retry/manual/ae46bfa8-cc2a-4f04-9fe7-602989c74bc5/A.mp4 11 0 None None 4650933 1
+tests/360/short-retry/manual/ae46bfa8-cc2a-4f04-9fe7-602989c74bc5/render.mp4 11 429 0 -21400833 4650933 2
+tests/361/short/manual/54dca9f1-bda1-4fc2-b765-410a5e2d0161/A.mp4 4 0 None None 5117567 0
+tests/361/short/manual/54dca9f1-bda1-4fc2-b765-410a5e2d0161/render.mp4 4 535 173500 -13789 5117567 0
+tests/362/spill/marker.mp4 20 37 0 -10667 40000 14
+tests/365/markers/marker.mp4 20 37 0 -10667 40000 14
+tests/365/slow/manual/fb721f6b-4e10-4e6b-9e1d-64fc3c0061a5/A.mp4 54 0 None None 3716411 10
+tests/365/slow/manual/fb721f6b-4e10-4e6b-9e1d-64fc3c0061a5/render.mp4 54 3251 0 -9911 3716411 15
+Decoded clips: 22 video frames: 495 PCM windows: 1226

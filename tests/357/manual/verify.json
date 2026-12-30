@@ -1,0 +1,39 @@
+{
+  "id": "b1d3ff67-8482-41ed-bcb8-ef1f66fcde0e",
+  "streams": {
+    "A.mp4": {
+      "sha256": "feed824503be01a45ce53fc08edfd0bc1ef0ac5688666734051401e8261470db",
+      "codec": "h264",
+      "frames": 36,
+      "audio": 0,
+      "size": [
+        120,
+        160
+      ]
+    },
+    "render.mp4": {
+      "sha256": "2f82ed6a77cd5f8cc4968cf711968b83ba83a6b73af40a6f0548ca39ddc79beb",
+      "codec": "h264",
+      "frames": 36,
+      "audio": 0,
+      "size": [
+        120,
+        160
+      ]
+    }
+  },
+  "pairedFrames": 36,
+  "peakSkewMs": 0,
+  "maxGapMs": 1076.9111111111113,
+  "intervalsOver1p5": [
+    35,
+    35
+  ],
+  "marks": 1,
+  "errors": [],
+  "warnings": [
+    "frame interval above 1.5 nominal periods",
+    "已保存视频 · 存在长帧间隔，详情见录像记录"
+  ],
+  "performanceAccepted": false
+}

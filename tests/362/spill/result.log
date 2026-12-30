@@ -1,0 +1,5 @@
+frames 20 video marks [ 5 13 19] PCM marks [ 9600 24960 36480]
+offsets in ms [0.0, 0.0, 0.0] change 0.0
+end offset ms -10.667000000000094
+PASS synthetic PCM source / Android codecs / MP4 marker timing only
+PASS 18 of 20 PCM blocks spilled, decoded marks preserved

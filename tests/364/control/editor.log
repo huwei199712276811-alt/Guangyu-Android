@@ -1,0 +1,11 @@
+--------- beginning of main
+12-30 21:39:05.753  4573  4573 I WebViewFactory: Loading com.android.webview version 124.0.6367.219 (code 636771907)
+12-30 21:39:06.270  4573  4593 E chromium: [1230/213906.268078:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+12-30 21:39:08.192  4573  4602 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/studio.lut.guangyu.beta/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-30 21:39:08.194  4573  4602 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-30 21:39:08.244  4573  4602 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/studio.lut.guangyu.beta/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-30 21:39:08.277  4573  4602 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-30 21:39:36.450  4658  4658 E chromium: [1230/213936.450130:ERROR:ptrace_client.cc(364)] Broker Open: access denied
+12-30 21:39:37.746  4658  4658 E chromium: [1230/213937.746240:ERROR:socket.cc(182)] incorrect payload size 0
+12-30 21:39:43.210  4573  4573 E chromium: [ERROR:aw_browser_terminator.cc(154)] Renderer process (4608) crash detected (code 5).
+12-30 21:39:43.521  4573  4602 E chromium: [ERROR:directory_reader_posix.cc(43)] opendir /data/user/0/studio.lut.guangyu.beta/cache/WebView/Crashpad/attachments/62678c43-5bdd-4097-9e13-9c2ab8c2ece3: No such file or directory (2)

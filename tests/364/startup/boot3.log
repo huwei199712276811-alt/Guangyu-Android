@@ -1,0 +1,19 @@
+INFO         | Android emulator version 37.4.5.0 (build_id 17302827) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+INFO         | Found systemPath /workspace/scratch/0357957bd3f8/sdk/system-images/android-35/default/x86_64/
+INFO         | Changing default hw.initialOrientation to portrait
+
+INFO         | Increasing RAM size to 4096MB
+INFO         | Guest GLES Driver: Auto (ext controls)
+INFO         | emuglConfig_init: vulkan_mode_selected:lavapipe gles_mode_selected:swiftshader
+INFO         | Checking system compatibility:
+INFO         |   Checking: hasSufficientDiskSpace
+INFO         |      Ok: Disk space requirements to run avd: `Pixel` are met
+INFO         |   Checking: hasSufficientHwGpu
+INFO         |      Ok: Hardware GPU compatibility checks are not required
+INFO         |   Checking: hasSufficientSystem
+WARNING      | Downloaded protobuf file is corrupt.
+INFO         |      Warning: Suggested minimum system RAM to run avd 'Pixel' is 16384 MiB (available: 9967 MiB)
+USER_WARNING | Suggested minimum system RAM to run avd 'Pixel' is 16384 MiB (available: 9967 MiB).
+WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
+ERROR        | Software CPU emulation (-accel off) is not supported. A hardware CPU accelerator is required (or set ANDROID_I_WANT_MY_TCG=yes to force TCG software emulation).

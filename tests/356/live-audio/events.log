@@ -1,0 +1,4 @@
+--------- beginning of main
+12-30 11:19:38.308  4616  4635 I GY-AAC  : probe c2.android.aac.encoder frames=2048
+12-30 11:19:40.639  4616  4634 I GYliveAAC: priming 2048 chunks 37 PCM scrubbed
+12-30 11:19:41.632  4616  4634 I GYliveAAC: DONE
