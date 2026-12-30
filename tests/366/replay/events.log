@@ -1,0 +1,9 @@
+--------- beginning of main
+12-30 21:51:09.016  6115  6115 I GY366   : warn {"text":"JPEG 已保存至拍摄记录"}
+12-30 21:51:09.188  6115  6115 I GY366   : warn {"text":"JPEG 请求超时，请改用视频截帧"}
+12-30 21:51:09.308  6115  6115 I GY366   : warn {"text":"JPEG 已保存至拍摄记录"}
+12-30 21:51:09.388  6115  6115 I GY366   : warn {"text":"JPEG 请求超时，请改用视频截帧"}
+12-30 21:51:09.536  6115  6115 I GY366   : warn {"text":"JPEG 请求超时，请改用视频截帧"}
+12-30 21:51:09.651  6115  6115 I GY366   : warn {"text":"JPEG 已保存至拍摄记录"}
+12-30 21:51:09.772  6115  6115 I GY366   : warn {"text":"JPEG 请求超时，请改用视频截帧"}
+12-30 21:51:09.883  6115  6140 I GY366   : PASS 21 checks / Android AtomicFile / synthetic callbacks with AV365 JPEG

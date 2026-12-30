@@ -1,0 +1,7 @@
+--------- beginning of main
+12-30 21:48:48.473  5790  5790 I WebViewFactory: Loading com.android.webview version 124.0.6367.219 (code 636771907)
+12-30 21:48:48.984  5790  5811 E chromium: [1230/214848.932372:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+12-30 21:49:07.393  5860  5860 E chromium: [1230/214907.393456:ERROR:ptrace_client.cc(364)] Broker Open: access denied
+12-30 21:49:08.301  5860  5860 E chromium: [1230/214908.300773:ERROR:socket.cc(182)] incorrect payload size 0
+12-30 21:49:12.504  5790  5790 E chromium: [ERROR:aw_browser_terminator.cc(154)] Renderer process (5825) crash detected (code 5).
+12-30 21:49:12.704  5790  5814 E chromium: [ERROR:directory_reader_posix.cc(43)] opendir /data/user/0/studio.lut.guangyu.beta/cache/WebView/Crashpad/attachments/24580f63-3e63-406c-b5f2-f9a9f2250a91: No such file or directory (2)

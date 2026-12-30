@@ -1,0 +1,37 @@
+﻿范围,状态,实测和限制,证据
+AV365 构建,通过,版本码 34806，Beta 6，v3 签名，同一输入重复签名一致。干净重编 43 个非签名文件相同，整包哈希不同。,"365/verify.log, reuse.log, clean-files.log, clean-build.log"
+历史回归,通过指定范围,26 组主机通过，475 条跟踪记录不代表真机通过。,"354/final-regression.log, 348/status"
+摄像界面,模拟通过,APK 内资源，模拟回调，检查单路、双路、四路，含目标、等待帧、已提交速率和长间隔。,"365/ui/rate.log, ui/result.log, rate.log"
+实况延迟写盘,合成通过,延迟 10 秒仍保留 89 个图像单元，检查时间戳变化与超过 300 ms 的缺口。,364/pin.log
+PCM 队列,通过指定范围,"31,942 块顺序测试、8,500 块并发测试、4 组错误长度。曾发现满队列释放后无法再次写入，修复后同例通过。","362/initial-failure.log, spool.log"
+音频预录窗口,数学通过,"576,003 个采样位置和 12 个边界。该验证不证明实拍内容同步。",363/window.log
+362/markers 编解码脉冲,未取得通过记录,"tall
+Success
+Starting: Intent { cmp=example.markers354/studio.lut.printlab.Probe }
+Error type 3
+Error: Activity class {example.markers354/studio.lut.printlab.Probe} does not exist.","362/markers/run.log, events.log, result.log"
+362/spill 编解码脉冲,合成通过,"frames 20 video marks [ 5 13 19] PCM marks [ 9600 24960 36480] / offsets in ms [0.0, 0.0, 0.0] change 0.0 / end offset ms -10.667000000000094。专用测试将内存限额设为两块，20 块中 18 块写入临时文件。","362/spill/run.log, events.log, result.log"
+365/markers 编解码脉冲,合成通过,"frames 20 video marks [ 5 13 19] PCM marks [ 9600 24960 36480] / offsets in ms [0.0, 0.0, 0.0] change 0.0 / end offset ms -10.667000000000094","365/markers/run.log, events.log, result.log"
+357/manual,存在失败或告警,"提交 36，落盘 [36, 36]，成片 3.119 fps，最长间隔 1076.911 ms。静音。独立 JPEG 640×480，5671 ms。已保存视频 · 存在长帧间隔，详情见录像记录",357/manual/b1d3ff67-8482-41ed-bcb8-ef1f66fcde0e/movie.json
+357/sound/manual,存在失败或告警,"提交 13，落盘 [14, 12]，成片 0.934 fps，最长间隔 2611.719 ms。音频包 556，首包 0 µs，尾差 15785 µs，采集缺口 0，PCM 峰值 None，写入临时文件 未记录 块。独立 JPEG 640×480，9693 ms。录制中断 · 编码异常 · java.io.IOException: 录音中断 · java.io.IOException: 音频队列超限",357/sound/manual/d9beddf1-2222-4ff0-99f8-93b4690bda65/movie.json
+360/short-retry/manual,存在失败或告警,"提交 11，落盘 [11, 11]，成片 0.328 fps，最长间隔 4650.929 ms。音频包 429，首包 0 µs，尾差 -21400832 µs，采集缺口 0，PCM 峰值 750，写入临时文件 未记录 块。独立 JPEG 未验证成功。录音中断 · java.io.IOException: 音频队列超限",360/short-retry/manual/ae46bfa8-cc2a-4f04-9fe7-602989c74bc5/movie.json / 360/short-retry/validate.log
+361/short/manual,存在失败或告警,"提交 4，落盘 [4, 4]，成片 0.260 fps，最长间隔 5117.562 ms。音频包 535，首包 173479 µs，尾差 -13812 µs，采集缺口 0，PCM 峰值 750，写入临时文件 未记录 块。独立 JPEG 未验证成功。未收到新帧，停止录制 · 纹理通知 3 次，首帧输入 373 ms，提交 4535 ms，步骤 8",361/short/manual/54dca9f1-bda1-4fc2-b765-410a5e2d0161/movie.json / 361/short/validate.log
+364/short/manual,未通过,"{""session"":2,""id"":""7719c4a1-271e-4b30-85ef-1dd15850def2"",""state"":""idle"",""text"":""未收到新帧，停止录制"",""periodNotice"":"""",""timeMs"":0,""width"":120,""height"":160,""longIntervals"":0,""targetFps"":15,""freeMb"":0}",364/short/manual/events.log
+365/slow/manual,存在失败或告警,"提交 54，落盘 [54, 54]，成片 0.765 fps，最长间隔 3716.414 ms。音频包 3251，首包 0 µs，尾差 -9915 µs，采集缺口 0，PCM 峰值 1534，写入临时文件 823 块。独立 JPEG 未验证成功。已保存视频 · 存在长帧间隔，详情见录像记录",365/slow/manual/fb721f6b-4e10-4e6b-9e1d-64fc3c0061a5/movie.json / 365/slow/validate.log
+365/short/manual,未通过,"{""session"":2,""id"":""2868ea44-4f1b-4b04-ad09-857077adca8c"",""state"":""idle"",""text"":""未收到新帧，停止录制"",""periodNotice"":"""",""timeMs"":0,""width"":120,""height"":160,""longIntervals"":0,""targetFps"":15,""submittedRates"":[{""lane"":0,""width"":120,""height"":160,""fps"":0}],""freeMb"":0}",365/short/manual/events.log
+357/live,动态失败,"12 秒内未取得连续实况。['motion=false static=true'] Camera2 JPEG (640, 480) sensor/JPEG ns 1119665264302 delay ms 8830 sha256 33a45f8f8f171fa3bf9a8f5e353147ce474483723add4cac4f94b7f1e82d3325
+PASS independent stat","357/live/events.log, result.log"
+364/live,动态失败,"12 秒内未取得连续实况。['motion=false static=true'] Camera2 JPEG (640, 480) sensor/JPEG ns 1093560486392 delay ms 3899 sha256 4c3da2abf4c5d6bdf914d9bb4f3e528dab6cbea59010d86022a434dc1bbc8c0d
+PASS independent stat","364/live/events.log, result.log"
+365/live,动态失败,"12 秒内未取得连续实况。['motion=false static=true'] Camera2 JPEG (640, 480) sensor/JPEG ns 1660483144949 delay ms 4401 sha256 32deb72bbb6178769a5e67753eb4e7ca144dcff2ecb58b24156f59ecc62b791c
+PASS independent stat","365/live/events.log, result.log"
+364 覆盖安装,通过安装核对,已安装文件 SHA-256 与候选一致,"364/control/installed.sha256, run.log"
+364 minimal,失败,WebView 渲染进程崩溃 ['00000000017971cc'],364/control/minimal.log
+364 editor,失败,WebView 渲染进程崩溃 ['00000000017971cc'],364/control/editor.log
+365 覆盖安装,通过安装核对,已安装文件 SHA-256 与候选一致,"365/control/installed.sha256, run.log"
+365 minimal,失败,WebView 渲染进程崩溃 ['00000000017971cc'],365/control/minimal.log
+365 editor,失败,WebView 渲染进程崩溃 ['00000000017971cc'],365/control/editor.log
+多路文件,合成通过,分路与合成的五路编码器测试使用合成图案。实际前后镜头并发、热稳定与色差未验收。,"357/parallel, 365/multi.log"
+光谱冲印,部分实现,"132 材料、8,820 字段、639 组默认搭配核对。七项参数变化、提交及重新打开测试。独立相纸验收尚未完成。","365/material.log, checkPrint354.log, 356/spectral.log"
+网页专项,实站测试未通过,5 站在测试环境返回空响应。模拟上传、下载、回贴和站点状态测试不替代实际网站与账号。,"365/sites.log, check71web.log, check73web.log, transfer.log"
+后续阶段,未进入,第一阶段仍有未完成及失败项目，第二阶段 12 模块与第三阶段 7 部分、9 项算法未实施。,365/ledger.csv

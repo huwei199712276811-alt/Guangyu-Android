@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/e0af73e3fd98/current/tests/362/validate.py", line 7, in <module>
+    m,=d.glob("*/movie.json")
+    ^^
+ValueError: not enough values to unpack (expected 1, got 0)

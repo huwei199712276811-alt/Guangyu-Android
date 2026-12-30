@@ -1,0 +1,2 @@
+PASS 244 Java vs NumPy; signed PCM16, cross-buffer zeros, gap boundaries, odd length rejected
+AV365 slow decoded PCM only, not microphone raw: 3329024 frames, zeros / longest / peak (2922614, 2878695, 10)
