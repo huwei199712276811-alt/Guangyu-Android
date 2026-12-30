@@ -1,0 +1,9 @@
+tests/360/short-retry/manual clock sensor-realtime input intervals >1.5x 10 rate skips 0 skew skips 0
+snapshot callback, save, elapsed ms None None 41152
+A.mp4 video 11 packets, median/max ms 3081.538 4650.933
+measured fps 0.328 target 15 same long intervals as input True
+render.mp4 audio 429 packets, median/max ms 21.333 21.334
+render.mp4 video 11 packets, median/max ms 3081.538 4650.933
+measured fps 0.328 target 15 same long intervals as input True
+tail ms -21400.833
+{'aacPrimingFrames': 2048, 'audioCaptureGaps': 0, 'audioMissingFrames': 0, 'audioGaps': 0, 'audioTimestampFallbacks': 25, 'nonzeroInput': True, 'clockMaxLagUs': 1297125}

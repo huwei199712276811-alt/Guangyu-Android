@@ -1,0 +1,4 @@
+build/Guangyu-3.4.8-beta.6.apk build/recheck-InaP4A.apk differ: byte 2471, line 2
+package: name='studio.lut.guangyu.beta' versionCode='34804' versionName='3.4.8-beta.4' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15' Signer #1 certificate SHA-256 digest: e8115dbb3e5b101028dd09683cdee13d8817dcf1767d5ca92a11937dce6f02cf
+package: name='studio.lut.guangyu.beta' versionCode='34806' versionName='3.4.8-beta.6' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15' Signer #1 certificate SHA-256 digest: e8115dbb3e5b101028dd09683cdee13d8817dcf1767d5ca92a11937dce6f02cf
+changed files ['AndroidManifest.xml', 'classes.dex', 'assets/index.html', 'assets/lab/photo.wasm', 'META-INF/GUANGYU-.SF', 'META-INF/GUANGYU-.RSA', 'META-INF/MANIFEST.MF']

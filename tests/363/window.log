@@ -1,0 +1,13 @@
+PASS 576003 48 kHz PCM start positions, 12 rounding and invalid edge cases
+PASS queue drains without added silence chunk=1024 lagMs=100
+PASS queue drains without added silence chunk=1024 lagMs=683
+PASS queue drains without added silence chunk=1024 lagMs=840
+PASS queue drains without added silence chunk=1024 lagMs=1500
+PASS queue drains without added silence chunk=1024 lagMs=1950
+PASS lost data 200ms still detected at 1024
+PASS queue drains without added silence chunk=2048 lagMs=100
+PASS queue drains without added silence chunk=2048 lagMs=683
+PASS queue drains without added silence chunk=2048 lagMs=840
+PASS queue drains without added silence chunk=2048 lagMs=1500
+PASS queue drains without added silence chunk=2048 lagMs=1950
+PASS lost data 200ms still detected at 2048
