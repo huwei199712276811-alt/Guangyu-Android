@@ -1,0 +1,8 @@
+warning [.WebGL-0x3714003a2600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[324, 324, '原片位置 280, 180\u3000·\u3000840 × 540 → 840 × 540']
+['正在生成裁片…', None, None]
+['已锁定回贴位置。可以收起网页等待处理。', ['原始调色', 'Bing 识图 · 840×540']]
+project [870, [280, 180, 840, 540]]
+special cache {'builds': 1, 'hits': 2, 'skipped': 4}
+(1400, 900) [(35, 195, 35), (0, 46, 254), (0, 46, 254), (0, 46, 254), (0, 46, 254), (0, 46, 254), (185, 10, 20)]
+PASS mock Bing JPEG, project reload, ROI and cross-tile pixel tests

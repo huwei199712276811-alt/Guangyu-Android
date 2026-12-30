@@ -1,0 +1,4 @@
+PASS isolated page www.pinterest.com received PNG, no file injection
+PASS isolated page i.pinimg.com received PNG, no file injection
+PASS isolated page unsplash.com received PNG, no file injection
+PASS isolated page images.unsplash.com received PNG, no file injection

@@ -1,0 +1,15 @@
+b1b4dcfe86eb6a8dbd5895b32f39cae6b4b8bdd78f6ce71728e7a4aa56f6a574  ../studio/build/Guangyu-3.4.8-beta.4.apk
+Performing Streamed Install
+Success
+package:/data/app/~~LhKBOTkJtP9ZO0H1xlYusQ==/studio.lut.guangyu.beta-Skv5UdfYppjk2IGSOSWuew==/base.apk
+    primaryCpuAbi=x86_64
+    versionCode=34804 minSdk=28 targetSdk=35
+    versionName=3.4.8-beta.4
+Starting: Intent { cmp=studio.lut.guangyu.beta/studio.lut.printlab.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: studio.lut.guangyu.beta/studio.lut.printlab.MainActivity
+TotalTime: 10380
+WaitTime: 10444
+Complete
+    mResumedActivity: ActivityRecord{7a81dc u0 studio.lut.guangyu.beta/studio.lut.printlab.MainActivity t11}

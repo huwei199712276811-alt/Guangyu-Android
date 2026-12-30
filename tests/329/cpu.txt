@@ -1,0 +1,9 @@
+[{'skinFrames': 0, 'gpuFrames': 0, 'partialFrames': 0, 'pixels': 0, 'fullFrames': 1, 'error': 'WebGL2 不可用'}, 'CPU 空间效果', True, 360, 418]
+bounds [[10, 350], [56, 290], [56, 290], [227.984375, 292]]
+36 moves with settle 0.831
+[{'skinFrames': 0, 'gpuFrames': 0, 'partialFrames': 36, 'pixels': 92664, 'fullFrames': 1, 'error': 'WebGL2 不可用'}, 'CPU 空间效果', True, 360, 418]
+full redraws during moves 0
+drag/committed diff 0 0.0 0
+ink 3808
+stats {'skinFrames': 0, 'gpuFrames': 0, 'partialFrames': 36, 'pixels': 92664, 'fullFrames': 2, 'error': 'WebGL2 不可用'}
+PASS

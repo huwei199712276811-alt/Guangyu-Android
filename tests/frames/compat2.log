@@ -1,0 +1,8 @@
+warning [.WebGL-0x319c00161e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x319c00161e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+film {'layer': 'Kodak Vision 800T · Vision 2383', 'frame': {'style': 'film', 'pad': 4, 'bottom': 3, 'text': ''}, 'zoom': '适应 · 11%'}
+export (1166, 2518) (16, 16, 16, 255)
+Decoded RGBA film ecbf9db0e908e09a0e235b55f6b5f42c49e8e44953b6316e3b69ed3f06777184
+paper {'layer': 'Kodak Vision 800T · Vision 2383', 'frame': {'style': 'paper', 'pad': 12, 'bottom': 15, 'text': ''}, 'zoom': '适应 · 10%'}
+export (1340, 2822) (246, 243, 235, 255)
+Decoded RGBA paper 18afb8bcbf498eb65199afa77f510690514a94460609c2271a6f9bca5c849e8c

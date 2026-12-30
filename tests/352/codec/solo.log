@@ -1,0 +1,10 @@
+Starting: Intent { cmp=example.codec352/studio.lut.printlab.Probe }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+--------- beginning of main
+12-29 14:02:58.216  2349  2391 I GYtest352: camera=0 sizes=7 codecs=[{"name":"c2.android.avc.encoder","mime":"video\/avc","instances":32,"minBps":1,"maxBps":12000000,"hardware":false},{"name":"c2.android.hevc.encoder","mime":"video\/hevc","instances":32,"minBps":1,"maxBps":10000000,"hardware":false}] ranges=[[15,15],[5,30],[15,30],[30,30]]
+12-29 14:03:01.303  2349  2391 I GYtest352: camera=1 sizes=15 codecs=[{"name":"c2.android.avc.encoder","mime":"video\/avc","instances":32,"minBps":1,"maxBps":12000000,"hardware":false},{"name":"c2.android.hevc.encoder","mime":"video\/hevc","instances":32,"minBps":1,"maxBps":10000000,"hardware":false}] ranges=[[15,15],[7,30],[15,30],[30,30]]
+12-29 14:03:06.986  2349  2548 I GYtest352: {max-bitrate=500000, crop-right=319, level=4096, mime=video/avc, profile=65536, bitrate=500000, intra-refresh-period=0, color-standard=1, csd-1=java.nio.HeapByteBuffer[pos=0 lim=10 cap=10], color-transfer=3, crop-bottom=239, video-qp-average=0, crop-left=0, width=320, bitrate-mode=1, color-range=2, crop-top=0, frame-rate=25, height=240, csd-0=java.nio.HeapByteBuffer[pos=0 lim=21 cap=21]}
+12-29 14:03:11.534  2349  2548 I GYtest352: video/avc count=12 PTS=true error=null
+12-29 14:03:18.962  2349  2598 I GYtest352: {max-bitrate=500000, crop-right=319, level=4, mime=video/hevc, profile=1, bitrate=500000, color-standard=1, color-transfer=3, crop-bottom=239, video-qp-average=0, crop-left=0, width=320, bitrate-mode=1, color-range=2, crop-top=0, frame-rate=25, height=240, csd-0=java.nio.HeapByteBuffer[pos=0 lim=79 cap=79]}
+12-29 14:03:40.946  2349  2598 I GYtest352: video/hevc count=12 PTS=true error=null
+12-29 14:03:40.957  2349  2391 I GYtest352: DONE

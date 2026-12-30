@@ -1,0 +1,22 @@
+Performing Streamed Install
+Success
+Current WebView Update Service state
+  Fallback logic enabled: false
+  Multiprocess enabled: true
+  Current WebView package (name, version): (com.android.webview, 124.0.6367.219)
+  Minimum targetSdkVersion: 30
+  Minimum WebView version code: 410412056
+  Number of relros started: 2
+  Number of relros finished: 0
+  WebView package dirty: false
+  Any WebView package installed: true
+  Preferred WebView package (name, version): (com.android.webview, 124.0.6367.219)
+  WebView packages:
+    Valid package com.android.webview (versionName: 124.0.6367.219, versionCode: 636771907, targetSdkVersion: 34) is  installed/enabled for all users
+Starting: Intent { cmp=studio.lut.guangyu.beta/studio.lut.printlab.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: studio.lut.guangyu.beta/studio.lut.printlab.MainActivity
+TotalTime: 9989
+WaitTime: 10025
+Complete

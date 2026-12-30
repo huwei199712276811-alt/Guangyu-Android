@@ -1,0 +1,2 @@
+PASS simulated Lens trigger, repeated file fill, paste, drop, shadow roots, ambiguity, profile field exclusion, no refresh
+PASS local Photopea frame protocol double, checked done, ArrayBuffer, saveToOE and blob readback

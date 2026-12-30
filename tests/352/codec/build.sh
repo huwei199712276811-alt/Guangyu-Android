@@ -1,0 +1,12 @@
+set -eu
+p=tests/352/codec
+d=build/codec352
+mkdir -p "$d";find "$d" -name '*.class' -delete
+"$BUILD_TOOLS/aapt2" link -I "$ANDROID_JAR" --manifest "$p/AndroidManifest.xml" -o "$d/base.apk"
+java -m jdk.compiler/com.sun.tools.javac.Main -source 8 -target 8 -cp "$ANDROID_JAR" -d "$d" "$p/Probe.java" java/VideoMatrix352.java java/SurfaceEncoder352.java "$@"
+"$BUILD_TOOLS/d8" --min-api 28 --lib "$ANDROID_JAR" --output "$d" "$d"/studio/lut/printlab/*.class
+(cd "$d";zip -q base.apk classes.dex)
+"$BUILD_TOOLS/zipalign" -f 4 "$d/base.apk" "$d/tmp.apk"
+T=$(mktemp -d);trap 'rm -f "$T/probe.jks";rmdir "$T"' EXIT
+keytool -genkeypair -alias emulator-only -keyalg RSA -validity 2 -keystore "$T/probe.jks" -storepass temporary -dname CN=Emulator
+"$BUILD_TOOLS/apksigner" sign --ks "$T/probe.jks" --ks-pass pass:temporary --out "$d/control.apk" "$d/tmp.apk"

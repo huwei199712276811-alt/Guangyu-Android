@@ -1,0 +1,12 @@
+warning [.WebGL-0x4a4003ba400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x4a4003ba400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x4a4003ba400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x4a4003ba400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[5760, 3840, 1, 2, [['原始调色', 100], ['薄雾', 80]], 1000, 667]
+create sync ms, calls [30, {'sizePicture': 1, 'renderImage': 1}]
+create settled {'sizePicture': 2, 'renderImage': 1, 'read': 601920, 'drawSpatial29': 1, 'getRecord': 1}
+pan down ms, max frame gap ms, calls [0, 20, {}]
+settled [True, 1, {'read': 661941, 'drawSpatial29': 1, 'getRecord': 1}]
+pinch down ms, max frame gap ms, calls [0, 17, {}]
+settled [True, 1.95, {'read': 828008, 'drawSpatial29': 1, 'getRecord': 1}]
+PASS 22MP, mask, pan and pinch

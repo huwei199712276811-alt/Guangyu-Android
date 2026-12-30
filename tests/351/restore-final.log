@@ -1,0 +1,2 @@
+PASS unavailable full landmarks do not enable tracking
+PASS unstable card excluded, confirmed same-lens resume restores gain once and retains tint, changed lens never receives anchor

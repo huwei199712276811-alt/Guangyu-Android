@@ -1,0 +1,36 @@
+[
+  {
+    "file": "A.mp4",
+    "sha256": "79ddd252ebe2ac7ef65cb7f65182e1f87da6a2dded5e7269e571f7badc452709",
+    "streams": [
+      {
+        "codec": "h264",
+        "packets": 11,
+        "duration": 8.2459,
+        "max_gap": 1.690288888888889,
+        "dimensions": [
+          120,
+          160
+        ]
+      }
+    ],
+    "decodedRgbSha": "dc71d53dfa6ab800bbd6167bd4498245a1bb28f119ec058d0482defc43ea06a3"
+  },
+  {
+    "file": "render.mp4",
+    "sha256": "5e69884ccf30cf5ac2ba5e5ff496c0fb040c435a6ae45425f0b1247961edf598",
+    "streams": [
+      {
+        "codec": "h264",
+        "packets": 11,
+        "duration": 8.2459,
+        "max_gap": 1.690288888888889,
+        "dimensions": [
+          120,
+          160
+        ]
+      }
+    ],
+    "decodedRgbSha": "bc5d3eba08a55a7430181ccee8008d428a2f3175cb1dd934c4896f7a69afd5b9"
+  }
+]

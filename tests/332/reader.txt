@@ -1,0 +1,7 @@
+expected False response -1
+expected False response -1
+expected True response 267728
+expected True response 267728
+expected False response -1
+expected False response -1
+PASS visible alpha, downloaded blob and multichunk; rejects opaque, offscreen, untrusted downloads and wrong aspect

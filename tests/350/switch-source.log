@@ -1,0 +1,5 @@
+FRONT 1 cover 4:5
+REAR 0 cover {'pro': True, 'lock': False, 'iso': 632, 'ns': 10000000, 'flash': 'off'}
+FRONT AGAIN 1 True
+FROZEN [800, 1000] [{'dst': [0, 0, 800, 1000], 'uv': [0, 0.08333333333333333, 1, 0.8333333333333334]}]
+PASS single camera switch restores physical settings, 4:5 native crop preserved, host only

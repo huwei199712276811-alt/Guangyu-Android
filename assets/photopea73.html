@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src https://www.photopea.com; connect-src blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>*{box-sizing:border-box}body{margin:0;background:#151b24;color:#cef48b;font:13px system-ui}iframe{width:100%;height:100vh;border:0;display:block}p{position:absolute;top:35%;width:100%;line-height:1.7;text-align:center;background:#192331e8;padding:16px;pointer-events:none}</style>
+<iframe id="pp" title="Photopea" allow="fullscreen"></iframe><p id="status">正在启动 Photopea…</p>
+<script>
+'use strict';
+const frame=document.getElementById('pp'),tip=document.getElementById('status'),origin73='https://www.photopea.com';
+let state='boot',until=0,receipt='',result=null;
+const show=s=>{tip.hidden=!s;tip.textContent=s};
+function send(value,next){
+ if(state!=='ready')return false;
+ state=next;until=Date.now()+60000;
+ frame.contentWindow.postMessage(value,origin73);return true
+}
+addEventListener('message',e=>{
+ if(e.source!==frame.contentWindow||e.origin!==origin73)return;
+ if(e.data instanceof ArrayBuffer&&state==='export'){
+  if(e.data.byteLength&&e.data.byteLength<=33554432)result=new Blob([e.data],{type:'image/png'});
+  return
+ }
+ if(e.data==='done'){
+  if(state==='opening')receipt='loaded';
+  if(state==='export'&&!result)receipt='empty';
+  state='ready';show('')
+ }
+});
+window.pp73={
+ state(){if(Date.now()>until&&until&&state!=='ready'){receipt='timeout';state='ready'}return state},
+ load(file){receipt='pending';return send(file,'opening')},
+ save(){if(state!=='ready')return false;result=null;receipt='pending';return send('if(app.documents.length) app.activeDocument.saveToOE("png");','export')},
+ result(){if(result){let u=URL.createObjectURL(result);result=null;setTimeout(()=>URL.revokeObjectURL(u),90000);return u}return receipt}
+};
+frame.src=origin73+'/#'+encodeURIComponent(JSON.stringify({files:[],environment:{intro:false}}));
+setTimeout(()=>{if(state==='boot')show('Photopea 尚未就绪。请检查网络，或在菜单中用 Chrome 打开。')},22000)
+</script></html>

@@ -1,0 +1,17 @@
+warning [.WebGL-0x353c00151e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x353c00151e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+PNG F05 1772×962 1641d29783791f
+PNG F06 1768×962 b380b9b3ba2632
+PNG F09 2020×962 c1ffeab4635ad0
+PNG F10 2020×962 35578ab7b87796
+PNG F23 1076×1308 e5fe156711a48c
+PNG F24 1076×1308 1ee8bdf5ecf37c
+PNG F25 1213×1474 e1355f1f685e37
+PNG F27 1102×1360 85be7efd184d42
+PNG F32 836×1332 3733973f0b9f73
+PNG F33 836×1332 12bdcd13a365ea
+PNG F38 1114×1332 dacfd3eec3ca07
+PNG F39 1114×1332 3d376c2fa54bc1
+PNG F42 1673×1332 79cd1e7aaba001
+PASS deterministic texture and unaltered interior pixels
+PASS zero bypass pixel parity
