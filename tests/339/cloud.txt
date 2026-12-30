@@ -1,0 +1,36 @@
+warning [.WebGL-0x92c003b6400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning W1226 04:13:55.948000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1226 04:13:55.999000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning [.WebGL-0x92c03ca6400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning W1226 04:13:58.286000 1922656 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+warning W1226 04:13:58.362000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1226 04:13:58.461000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1226 04:13:58.479000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning [.WebGL-0x92c03ca9400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x92c03ca9400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+warning W1226 04:14:02.650000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1226 04:14:02.692000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1226 04:14:06.044000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1226 04:14:06.058000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1226 04:14:08.721000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1226 04:14:08.742000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1226 04:14:19.361000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1226 04:14:19.454000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1226 04:14:30.695000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1226 04:14:30.758000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1226 04:14:35.736000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1226 04:14:35.751000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+local ML ['已细化 · 519,632 像素', 691, 752]
+crop 全部人物 · 618 × 629 → 618 × 629
+simulated return 返回 618 × 629 · 按原片位置回贴。新建后可重新绘制、反相、羽化或继续选区。
+png (691, 752) (227, 280, 537, 595)
+[[73, 123, 618, 629], 618, 629, 10768, '云抠图 · 全部人物']
+PASS real local detection, simulated 402 and WebP alpha, full-frame transparency, ROI and project reload

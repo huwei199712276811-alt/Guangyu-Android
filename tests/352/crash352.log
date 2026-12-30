@@ -1,0 +1,5 @@
+--------- beginning of crash
+12-29 13:58:12.873   949  1114 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1114 (bt_stack_manage), pid 949 (droid.bluetooth)
+12-29 14:00:03.598  1268  1495 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1495 (bt_stack_manage), pid 1268 (droid.bluetooth)
+  ACTIVITY example.codec352/studio.lut.printlab.Probe 8352aef pid=2349 userId=0 uid=10150 displayId=0(type=INTERNAL)
+  ACTIVITY com.android.launcher3/.uioverrides.QuickstepLauncher 82077aa pid=1324 userId=0 uid=10120 displayId=0(type=INTERNAL)

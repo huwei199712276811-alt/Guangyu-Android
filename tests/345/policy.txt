@@ -1,0 +1,1 @@
+PASS URL allowlist, login exclusions, history minimization and JPEG filter

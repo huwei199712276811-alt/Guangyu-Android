@@ -1,0 +1,5 @@
+A peak RGB code error 7.0 mix vs source 2.0 min blue step 12.0
+B peak RGB code error 8.0 mix vs source 1.0 min blue step 15.0
+C peak RGB code error 4.099999999999994 mix vs source 0.0 min blue step 16.0
+D peak RGB code error 5.099999999999994 mix vs source 0.0 min blue step 16.0
+PASS 4 generated sources plus 1 quadrant render. No physical camera or real-time assertion.

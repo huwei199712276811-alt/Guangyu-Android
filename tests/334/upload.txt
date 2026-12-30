@@ -1,0 +1,4 @@
+PASS intercepted HTML https://www.canva.cn/features/remove-background/ permitted True
+PASS intercepted HTML https://www.remove.bg/zh/upload permitted True
+PASS intercepted HTML https://www.canva.cn/login/ permitted False
+PASS intercepted HTML https://www.canva.cn.unknown.invalid/features/remove-background/ permitted False

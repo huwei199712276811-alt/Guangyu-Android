@@ -1,0 +1,26 @@
+warning [.WebGL-0x1084003ba400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x1084003ba400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning W1220 10:32:10.913000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1220 10:32:10.982000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning [.WebGL-0x108403a4e000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning W1220 10:32:13.582000 1922656 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+warning W1220 10:32:13.675000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1220 10:32:13.820000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1220 10:32:13.843000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning [.WebGL-0x10840245a000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+status 人物 1 / 2　·　单层预览
+restored [[0, [83, 25, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0]]]
+previous vs 3.2.8 (752, 691, 3) max delta 0
+previous vs 3.2.8 (300, 510, 3) max delta 0
+warning W1220 10:32:25.733000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1220 10:32:25.850000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1220 10:32:28.571000 1922656 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+warning W1220 10:32:28.647000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+warning INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+warning W1220 10:32:28.779000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+warning W1220 10:32:28.797000 1922656 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+status 人物 1 / 2　·　单层预览
+old layer + new control, no duplication PASS

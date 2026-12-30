@@ -1,0 +1,39 @@
+body dialog.material71{box-sizing:border-box;max-width:none;width:min(96vw,510px);max-height:94dvh;overflow:auto;overscroll-behavior:contain;margin:auto;background:linear-gradient(155deg,#21252e,#121418 68%);border:1px solid #fff2;border-radius:23px;padding:14px;color:#f2f4fa;font:14px/1.45 system-ui,sans-serif;box-shadow:0 24px 72px #0008}
+body dialog.material71[open]{display:flex;flex-direction:column;gap:10px}
+body dialog.material71::backdrop{background:#05070bd4}
+.material71>div{flex:none}
+.material71 .head71,.material71 .bar71,.material71 .options71,#tools71,#quick71,#pickBar71{display:flex;align-items:center;gap:6px}
+.material71 strong{font-size:19px;flex:1}
+.material71 .options71,#pickBar71{justify-content:space-between}
+.material71 label,#pickBar71 label{display:flex;align-items:center;gap:6px;color:#d1d5db}
+.material71 input,#pickBar71 input{accent-color:#c3fb58;margin:0}
+.material71 input[type=checkbox],#pickBar71 input{width:18px;height:18px}
+.material71 select{font-size:14px;padding:6px;background:#111318;color:#eee;border-radius:9px}
+body dialog.material71 button,body #quick71 button,body #tools71 button,body #pickBar71 button{display:inline-flex;align-items:center;justify-content:center;min-width:0;min-height:38px;height:auto;color:#f3f5f7;font-size:14px;white-space:nowrap;line-height:1.25;padding:6px 9px;background:#ffffff0d;border:1px solid #ffffff08;border-radius:12px}
+body dialog.material71 .bar71 button,#quick71 button,#tools71 button{flex:1;padding:5px 2px}
+body dialog.material71 .head71 button:last-child{font-size:24px;width:38px;padding:0}
+body dialog.material71 button.active71,body #pickBar71 button,body #tools71 button{background:#b2e44b18;color:#c3fa5f}
+body dialog.material71 .bar71 button.yes71{background:#c3fb58;color:#17200c;font-weight:650;flex:1.55;min-height:44px;font-size:16px}
+body dialog.material71 button:disabled{opacity:.42}
+body #tools71 button[hidden],body #pickBar71[hidden]{display:none!important}
+#quick71,#tools71{margin:5px 0}
+body #tools71 button,body #pickBar71 button{font-size:13px;min-height:30px}
+#pickBar71{font-size:13px;padding:3px}
+#count71,#tip71,#msg71{color:#bbc3cf;font-size:13px}
+#tip71{min-height:38px}
+#count71,#value71{color:#cbfa72}
+#amount71{width:1px;flex:1;min-width:0}
+#value71{width:42px;text-align:right}
+#strip71{display:flex;align-items:center;gap:8px;overflow-x:auto;overflow-y:hidden;min-height:152px;scroll-snap-type:x proximity;background:#090b0e70;border-radius:15px;padding:7px;overscroll-behavior-x:contain}
+#strip71 p{margin:auto 8px;color:#b8c0cd;font-size:14px}
+body dialog #strip71 button{position:relative;flex:none;display:flex;width:109px;padding:4px;flex-direction:column;align-items:stretch;gap:3px;scroll-snap-align:start}
+body #strip71 button[aria-pressed=true]{border-color:#c3fb58;background:#c3fb5818}
+#strip71 button span{position:absolute;right:7px;top:7px;background:#c3fb58;color:#131711;font-weight:700;font-size:12px;padding:3px 6px;border-radius:10px}
+#strip71 button span:empty{display:none}
+#strip71 img{width:99px;height:91px;border-radius:9px;object-fit:contain;background:#090b0e}
+#strip71 b{font-weight:500;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+#strip71 small{font-size:11px;color:#aeb7c6}
+#stage71{position:static;align-self:center;display:block;flex:none;touch-action:none;width:min(100%,54dvh);height:auto;aspect-ratio:680/550;border-radius:14px}
+@media(max-height:660px){body dialog.material71[open]{gap:6px;padding:10px}#stage71{width:min(100%,45dvh)}}
+@media(max-width:350px){body dialog.material71{padding:10px}body dialog.material71 button{font-size:13px}.material71 strong{font-size:16px}}
+body dialog.material71 #lock71{flex:.91}

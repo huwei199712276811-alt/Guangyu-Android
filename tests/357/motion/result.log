@@ -1,0 +1,5 @@
+frames 79 video marks [ 8 40 73] PCM marks [ 15360  76800 140160]
+offsets in ms [0.0, 0.0, 0.0] change 0.0
+end offset ms -2.667000000000197
+PASS synthetic PCM source / Android codecs / MP4 marker timing only
+PASS synthetic 1.60s before / 1.52s after, cross-ring audio and exact JPEG cover pixels, XMP and MP4. No device gallery acceptance.

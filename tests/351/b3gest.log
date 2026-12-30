@@ -1,0 +1,6 @@
+PASS simulated pointers single no shoot/album/close
+PASS simulated pointers dual no shoot/album/close
+PASS simulated pointers lr no shoot/album/close
+PASS simulated pointers pip no shoot/album/close
+PASS B mirror independent of A under swap and foreground restore, ephemeral AF stripped
+PASS shutter drag-out does not fire

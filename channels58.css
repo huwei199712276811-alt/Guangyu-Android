@@ -1,0 +1,13 @@
+body #afterLayer #pane58{position:absolute;inset:0;pointer-events:none;z-index:1}
+body #afterLayer #pane58[hidden]{display:none!important}
+body #tray40 #switch58{left:58%;transform:translateX(-50%);font-size:12px;padding:0 10px}
+body #tray40.west40 #switch58{left:42%}
+#tray40 #bar58{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;width:min(96%,412px);text-align:center;pointer-events:auto}
+#tray40 #keys58{display:flex;align-items:center;gap:2px;padding:5px;background:#10161bed;border:1px solid #ffffff24;border-radius:24px;box-shadow:0 6px 16px #0003;backdrop-filter:blur(18px)}
+#tray40 #keys58 button{height:36px;min-width:0;flex:1 0 0;padding:0;border-radius:19px;font-size:13px}
+#tray40 #keys58 button:is(:first-child,:nth-child(2),:nth-child(6),:nth-child(7)){flex:1.32}
+#tray40 #keys58 button:nth-child(3){color:#ff9087}#tray40 #keys58 button:nth-child(4){color:#9af9ba}#tray40 #keys58 button:nth-child(5){color:#a6caff}
+#tray40 #keys58 button:last-child{font-size:20px}
+#tray40 #keys58 button[aria-pressed=true]{color:#12170b;background:var(--accent40);font-weight:650}
+#tray40 #hint58{display:inline-block;padding:4px 12px;background:#0d151ad9;border-radius:14px;font-size:11px;margin:0 auto 5px;color:#fff}
+@media(max-width:350px){#tray40 #scope40{max-width:116px;overflow:hidden}#tray40 #switch58 svg{display:none}}

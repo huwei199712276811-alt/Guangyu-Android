@@ -1,0 +1,7 @@
+asset/lib count before, after, changed: 37 37 ['assets/index.html']
+index sha256 281a9192b8537685e01181c2943f39f4d1a788e68820c85ca1ca54157098d3cd
+mapping controls, groups, vectors: 707 46 136
+unique unmatched {'原文字控件'}
+Exact menu labels, IDs, order, click handler types 9 105
+editor screenshot diff bbox in photo rectangle None
+PASS

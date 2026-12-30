@@ -1,0 +1,1374 @@
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -1,3 +1,3 @@
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="studio.lut.guangyu.beta" android:versionCode="34803" android:versionName="3.4.8-beta.3">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="studio.lut.guangyu.beta" android:versionCode="34804" android:versionName="3.4.8-beta.4">
+  <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+--- a/assemble.py
++++ b/assemble.py
+@@ -258,5 +258,5 @@
+  assert n['id']==index and (n['h_angle_deg'],n['L_norm'],n['C_norm'])==(index//15*30,index//3%5/4,index%3/2)
+  assert not n['enabled'] or (n['source_pairs_count']>0 and n['measured_reference'] and n['fitted_or_initialized']=='fitted')
+-camera=read("camera344.js").replace("__CAMERA349__",read("camera349.js")+"\n"+read("camera350.js")).replace("__UI348__",read("camera348.js")).replace("__MODULE347__",read("jpeg347.js")+"\n"+read("session347.js")+"\n"+read("compose347.js")+"\n"+read("tools347.js")).replace("__SENSOR346__",read("sensor346.js")).replace("__CONFIG346__",json.dumps(policy346,separators=(',',':'))).replace("__PROFILES344__",read("looks344.json")).replace("__ENGINE344__",read("color344.js"))
++camera=read("camera344.js").replace("__CAMERA349__",read("camera349.js")+"\n"+read("camera350.js")+"\n"+read("camera351.js")).replace("__UI348__",read("camera348.js")).replace("__MODULE347__",read("jpeg347.js")+"\n"+read("session347.js")+"\n"+read("compose347.js")+"\n"+read("tools347.js")).replace("__SENSOR346__",read("sensor346.js")).replace("__CONFIG346__",json.dumps(policy346,separators=(',',':'))).replace("__PROFILES344__",read("looks344.json")).replace("__ENGINE344__",read("color344.js"))
+ patch('</head>','<style>'+read('edge349.css')+'</style></head>')
+ patch('function stageRect25(){','window.resize349=()=>{geometry63=null;view25.fitMode=true;reflowViewport25()};function stageRect25(){')
+--- a/audit351.py
++++ b/audit351.py
+@@ -0,0 +1,40 @@
++from pathlib import Path
++import csv,hashlib,difflib,re,zipfile,json
++d=Path("tests/351")
++sha=lambda b:hashlib.sha256(b).hexdigest()
++old=Path('../beta3-frozen')
++assert old.exists()
++def files(root):
++ for f in sorted(root.rglob('*')):
++  if not f.is_file():continue
++  name=f.relative_to(root)
++  if name.parts[0] in ['tests','build','assets'] or '__pycache__' in name.parts:continue
++  yield name
++with (d/'源码变更.csv').open('w',encoding='utf-8-sig') as t,(d/'beta3-to-4.diff').open('w') as out:
++ w=csv.writer(t);w.writerow(['路径','旧SHA256','新SHA256','增行','删行','位置'])
++ for f in sorted(set(files(old))|set(files(Path('.')))):
++  assert f.exists(),f
++  a=(old/f).read_bytes() if (old/f).exists() else b'';b=f.read_bytes()
++  if a==b:continue
++  diff=list(difflib.unified_diff(a.decode().splitlines(True),b.decode().splitlines(True),'a/'+str(f),'b/'+str(f),n=2))
++  out.writelines(diff)
++  w.writerow([str(f),sha(a) if a else '',sha(b),sum(l.startswith('+') for l in diff[2:]),sum(l.startswith('-') for l in diff[2:]),' '.join(re.findall('^@@ .+? @@',''.join(diff),re.M))])
++  print(str(f))
++with (d/'包内文件.csv').open('w',encoding='utf-8-sig') as f:
++ w=csv.writer(f);w.writerow(['包内路径','Beta 3 SHA256','Beta 4 SHA256','相同'])
++ with zipfile.ZipFile('../deliver/Guangyu-3.4.8-beta.3.apk') as prev,zipfile.ZipFile('build/Guangyu-3.4.8-beta.4.apk') as cur:
++  assert set(prev.namelist())<=set(cur.namelist())
++  for k in sorted(cur.namelist()):
++   a=sha(prev.read(k)) if k in prev.namelist() else ''
++   b=sha(cur.read(k));w.writerow([k,a,b,a==b])
++spec=d/'spec';spec.mkdir(exist_ok=True)
++with (d/'输入原文索引.csv').open('w',encoding='utf-8-sig') as f:
++ w=csv.writer(f);w.writerow(['原文','行','SHA256(不含行尾)','内容','状态'])
++ for p in sorted(Path('../upload').glob('*.txt'))+[Path('tests/pending/web-workbench.txt')]:
++  b=p.read_bytes();text=b.decode('utf-8-sig');print(p.name,len(b),sha(b))
++  if p.name=='web-workbench.txt':
++   assert sha(b)=='3d9516b6f8422a2b760cde3e41c34b0829f3d18afd8b69b5734b47881c6a4661'
++   assert re.findall(r'^(\d+)\. ',text,re.M)==[str(x) for x in range(1,11)]
++  else:(spec/p.name).write_bytes(b)
++  label='见逐条对照.csv' if '相机UI' in p.name else '原片边链路仅回归，未全项验收' if '片边' in p.name else '既有资源保留，升级尚未验收' if '光谱' in p.name else '等待相机阶段完成，未动网页专项'
++  for n,s in enumerate(text.splitlines(),1): w.writerow([p.name,n,sha(s.encode()),s,label])
+--- a/browser/prepare.py
++++ b/browser/prepare.py
+@@ -45,5 +45,5 @@
+    if len(z.read(i))>30:(jars/(p.stem+'-'+Path(i).name)).write_bytes(z.read(i))
+   if i.startswith('res/'):z.extract(i,B/p.stem)
+-  if i.startswith('jni/arm64-v8a/') or i.startswith('assets/'):
++  if i.startswith(('jni/arm64-v8a/','jni/x86_64/')) or i.startswith('assets/'):
+    out=B/(i.replace('jni/','lib/'));out.parent.mkdir(parents=True,exist_ok=True);out.write_bytes(z.read(i))
+  if (B/p.stem/'res').exists():compile_res(B/p.stem/'res')
+--- a/build.sh
++++ b/build.sh
+@@ -34,3 +34,3 @@
+ "$BT/apksigner" sign --ks "$D/guangyu.p12" --ks-key-alias guangyu-beta --ks-pass "file:$D/guangyu.pass" --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false --out "$TEMP_APK" "$B/aligned.apk"
+ UNSIGNED=0 BUILD_TOOLS="$BT" APK="$TEMP_APK" bash verify348.sh
+-mv "$TEMP_APK" "$B/Guangyu-3.4.8-beta.3.apk"
++mv "$TEMP_APK" "$B/Guangyu-3.4.8-beta.4.apk"
+--- a/camera344.js
++++ b/camera344.js
+@@ -35,11 +35,11 @@
+  const result={id,pid,size:[...d.jpeg,...d.high].includes(size)?size:d.jpeg[0],raw:!pair&&!!d.raw.length&&(old.raw??false),settings:sessionSettings350(old.settings||{}),a:old.a||fresh(),
+   fit:layout.aspect?(layout.explicitFit350&&old.fit==='contain'?'contain':'cover'):'contain',
+-  offset350:!!old.offset350,x:old.offset350?clamp(old.x??.5):.5,y:old.offset350?clamp(old.y??.5):.5,mirror:false};mirrors350(result,old,d.facing===0);return result
+-}
+-function remember(){if(!live()||!lanes.length||desired347||rollback350)return;persistNow347();save('layout',layout);for(const l of lanes){const settings=sessionSettings350(l.settings);save(key(l),{a:l.a,settings,fit:l.fit,x:l.x,y:l.y,offset350:!!l.offset350,mirrorPreview:l.mirrorPreview,mirrorOutput:l.mirror,raw:dual()?read(key(l),{}).raw:l.raw});save(key(l)+(dual()?'pair':'single'),l.size)}}
++  offsetSensor351:!!old.offsetSensor351,offset350:!!old.offset350,x:old.offset350?clamp(old.x??.5):.5,y:old.offset350?clamp(old.y??.5):.5,mirror:false};mirrors350(result,old,d.facing===0);return result
++}
++function remember(){if(!live()||!lanes.length||desired347||rollback350)return;persistNow347();save('layout',layout);for(const l of lanes){const settings=sessionSettings350(l.settings);save(key(l),{a:l.a,settings,fit:l.fit,x:l.x,y:l.y,offsetSensor351:!!l.offsetSensor351,offset350:!!l.offset350,mirrorPreview:l.mirrorPreview,mirrorOutput:l.mirror,raw:dual()?read(key(l),{}).raw:l.raw});save(key(l)+(dual()?'pair':'single'),l.size)}}
+ setInterval(()=>{
+  if(!live()||!ready||(waiting&&!counting347))return;
+  for(const l of lanes){
+-  if(!l.stale&&expired348(l)){
++  if(!l.stale&&expired348(l)){clear351(l);
+    if(counting347){countId347++;left=0;counting347=waiting=false;render()}
+    l.stale=true;updateLenses();$('fire344').disabled=true;msg('未收到新帧 · 请检查镜头或在镜头面板重连')
+@@ -57,5 +57,5 @@
+  open()
+ }
+-function show(type){
++function show(type){lanes.forEach(clear351);
+  clearQueue350();token350=null;
+  clearTimeout(backTimer350);rollback350=null;loupe350=expanded350=false;hideWheel350();
+@@ -80,8 +80,8 @@
+  switching350=performance.now();clearQueue350();token350=null;
+  loupe350=false;hideWheel350();
+- if(!live()||waiting||pause347||!lanes.length)return;cancel350();bounds=null;desired347=null;settled347=false;applied347=revision347=-1;ack347=false;remember();ready=false;areas=[];clearTimeout(deadline);which=Math.min(which,lanes.length-1);
++ if(!live()||waiting||pause347||!lanes.length)return;cancel350();lanes.forEach(clear351);bounds=null;desired347=null;settled347=false;applied347=revision347=-1;ack347=false;remember();ready=false;areas=[];clearTimeout(deadline);which=Math.min(which,lanes.length-1);
+  shared=dual()&&lanes[0].id===lanes[1].id;
+- session=null;lastMeter=null;seq++;hist.getContext("2d").clearRect(0,0,hist.width,hist.height);for(const l of lanes){delete l.settings.fx;delete l.settings.fy;delete l.thumb;delete l.pending;l.stale=false;l.turn=0;l.meta=null;delete l.tick;delete l.fps;l.good347=0;delete l.lastLensFrame348;delete l.verified347;l.m=null;l.colorState=S.empty(key(l));delete l.applied346;delete l.pending346;l.serial=(l.serial||0)+1}
+- render();msg('验证静态流组合…');N().configure(JSON.stringify(lanes.map(({id,pid,size,raw,depth,settings})=>({id,pid,size,raw,depth,settings}))));
++ session=null;lastMeter=null;seq++;hist.getContext("2d").clearRect(0,0,hist.width,hist.height);for(const l of lanes){l.seq351=0;l.controlAt351=0;delete l.settings.fx;delete l.settings.fy;delete l.thumb;delete l.pending;l.stale=false;l.turn=0;l.meta=null;delete l.tick;delete l.fps;l.good347=0;delete l.lastLensFrame348;delete l.verified347;l.m=null;l.colorState=S.empty(key(l));delete l.applied346;delete l.pending346;l.serial=(l.serial||0)+1}
++ render();msg('验证静态流组合…');N().configure(JSON.stringify(lanes.map(l=>({id:l.id,pid:l.pid,size:l.size,raw:l.raw,depth:l.depth,settings:requestSettings351(l,l.settings)}))));
+  deadline=setTimeout(()=>{if(!ready&&live()){if(fallback350('连接超时'))return;lastFailure='连接超时，请换尺寸或恢复相机';render();msg(lastFailure)}},12000)
+ }
+@@ -90,5 +90,5 @@
+  if(cur()?.raw&&(pair.length>1||!descriptor(...pair[0]).raw.length||read(pair[0][0]+'_'+(pair[0][1]||''),{}).raw===false)&&!confirm('此选择将使用 JPEG。确定切换？取消可保留当前 RAW。'))return;
+  remember();if(!dual()&&pair.length===1)saveRoute350();lanes.forEach(l=>l.worker?.terminate());lanes=pair.map(([id,pid])=>make(id,pid,pair.length>=2));which=0;tab='镜头';configure()}
+-function record(l){const {id,pid,size,turn,raw,depth,preview,settings,a,fit,x,y,mirror,m}=l;const lane={front:live()?cap(l)?.facing===0:l.front===true,mirrorPreview:l.mirrorPreview,mirrorOutput:l.mirror,sourceCrop:crop350(l),diag:l.diag,laneId:key(l),focusMode:l.focusMode,displayScale:l.displayScale,id,pid,size,turn,raw,depth,preview,settings,a,fit,x,y,mirror,m};
++function record(l){const {id,pid,size,turn,raw,depth,preview,settings,a,fit,x,y,mirror,m}=l;const lane={offsetSensor351:l.offsetSensor351,front:live()?cap(l)?.facing===0:l.front===true,mirrorPreview:l.mirrorPreview,mirrorOutput:l.mirror,sourceCrop:crop350(l),diag:l.diag,laneId:key(l),focusMode:l.focusMode,displayScale:l.displayScale,id,pid,size,turn,raw,depth,preview,settings,a,fit,x,y,mirror,m};
+  if(l.colorState){
+   const sent=l.applied346;
+@@ -114,8 +114,13 @@
+ function control(l,v){if(!ready||!live()||shared||waiting||pause347||!lanes.includes(l))return;
+  if(queue350.has(l))flush350(l);
++ if(v.mf||v.hold||v.afMode===1||v.fx!=null)v.eye351=false;
++ if(v.eye351===false||'zoom' in v)clearEye351(l);
++ if(v.wb!=null&&l.samples351){clearTimeout(l.samples351.timer);l.samples351=null}
+  if('zoom' in v){
+  delete l.settings.fx;delete l.settings.fy;l.pending=v.zoom;l.requestedAt=performance.now();
+  seq++;$('fire344').disabled=true;updateLenses()
+- }Object.assign(l.settings,v);N().control(lanes.indexOf(l),JSON.stringify(l.settings));delete l.settings.trigger;delete l.settings.releaseAF;dirty347()}
++ }Object.assign(l.settings,v);l.seq351=++seq351;l.controlAt351=performance.now();
++ const sent=requestSettings351(l,{...l.settings,...(l.settings.eye351?l.eyePoint351:null),seq351:l.seq351});
++ N().control(lanes.indexOf(l),JSON.stringify(sent));delete l.settings.trigger;delete l.settings.releaseAF;dirty347()}
+ function context346(l,d){
+  const z=l.meta||{},s=l.settings||{},space=d.dataSpace||0,physical=z.physical||l.pid||'unknown';
+@@ -285,5 +290,5 @@
+  }
+  if(type==='back'){back348();return}
+- if(type==='display'&&matrix&&ready){cancel350();
++ if(type==='display'&&matrix&&ready){cancel350();lanes.forEach(clear351);
+   if(counting347){left=0;counting347=waiting=false;countId347++;render();msg('方向变化，请重新确认构图')}
+   matrix.rotation=d.rotation;
+@@ -292,6 +297,6 @@
+  }
+  if(['error','pause','failed','denied'].includes(type)){
+-  cancel350();token350=null;if(type==='error'&&fallback350(d.text))return;clearTimeout(deadline);counting347=false;countId347++;waiting=false;left=0;if(type!=='failed')ready=false;
+-  lastFailure=d.text;if(lanes.length){tab='镜头';render()}else if(type==='denied'){bar.replaceChildren();act(bar,'‹ 返回',()=>show(''));act(bar,'重试授权',open);act(bar,'拍摄记录',album)}
++  cancel350();token350=null;lanes.forEach(clear351);if(type==='error'&&fallback350(d.text))return;clearTimeout(deadline);counting347=false;countId347++;waiting=false;left=0;if(type!=='failed')ready=false;
++  lastFailure=d.text;if(lanes.length){tab='镜头';render()}else if(type==='denied'||type==='error'){bar.replaceChildren();act(bar,'‹ 返回',()=>show(''));act(bar,'重试授权',open);act(bar,'拍摄记录',album)}
+   msg(d.text);return
+  }
+@@ -318,8 +323,19 @@
+   lastMeter=d;hist.style.visibility='visible';plot(hist,d,('ABCD'[which])+(d.mode===1?' · 基础':' · 风格')+' RGB8');return
+  }
++ if(type==='rejected351'){
++  if(d.seq351!==l.seq351)return;
++  clear351(l);l.settings=sessionSettings350(d.settings||{});l.seq351=d.settings?.seq351||0;l.sentGray351=d.settings?.grayId351||null;
++  delete l.pending;render();msg(d.text);return
++ }
+  if(type==='status'){
++  if(d.seq351!=null&&d.seq351!==(l.seq351||0))return;
++  if(l.controlAt351&&d.seq351===l.seq351){stamp350('requestToResult',performance.now()-l.controlAt351);l.controlAt351=0}
+   const old=l.meta?.geometry;if(d.meta.geometry?.session!=null&&d.meta.geometry.session!==session)return;
+   if(Number.isFinite(d.meta.frameNumber)&&d.meta.frameNumber<=l.meta?.frameNumber)return;
+-  l.meta=d.meta;feedback350(l);focusReport350(l,d.meta);verifyLens347(l,l.meta);
++  const prevID=physical351(l);l.meta=d.meta;
++  syncGray351(l);
++  if((prevID!==physical351(l))&&l===cur()&&tab==='专业'&&!waiting&&!drag&&!tray.querySelector(':active'))render();
++  feedback350(l);if(d.focusSeq351==null||d.focusSeq351===l.settings.focusSeq351)focusReport350(l,d.meta);
++  grayReport351(l,d.meta);track351(l,d);verifyLens347(l,l.meta);
+   if(l.pending!=null&&(Math.abs(l.pending-d.meta.effectiveZoom)<.016||performance.now()-l.requestedAt>1700)){
+    if(!(Math.abs(l.pending-d.meta.effectiveZoom)<.016))msg('系统未确认所请求的倍率，请核对实际回报');if(Math.abs(l.pending-d.meta.effectiveZoom)<.016){stamp350('zoomReply',performance.now()-l.requestedAt);pulse350()}delete l.pending
+@@ -387,5 +403,5 @@
+  let r=row(tray);
+  if(shared){el('small',tray,null,'物理流共用自动控制。色彩可以分别设置。');return}
+- act(r,'恢复自动',()=>{l.settings={};control(l,l.focusMode==='native'||l.pid?{zoom:1}:{});render()});
++ act(r,'恢复自动',()=>{clear351(l);l.settings={};control(l,l.focusMode==='native'||l.pid?{zoom:1}:{});render()});
+  if(d.manual&&d.iso.length&&d.time.length){
+   const segment=row(tray);segment.dataset.section='曝光与对焦';
+@@ -413,4 +429,5 @@
+  if(d.ois.length>1)menu(r,d.ois.map(x=>[x,x?'防抖开':'防抖关']),s.ois??'',x=>control(l,{ois:+x}),'光学防抖');
+  if(s.wb===0){slider('色温 K',s.kelvin||5200,2000,10000,50,x=>control(l,{kelvin:x}));slider('色偏',s.bias||0,-60,60,1,x=>control(l,{bias:x}));el('small',tray,null,'色温换算采用近似增益，待镜头灰卡校准')}
++ card351(l,d,s);
+ }
+ function updateLenses(){
+@@ -438,5 +455,7 @@
+ }
+ function diagnose(){
+- return JSON.stringify({latencyMs:times350,intent:desired347||plan347(),applied347,build:'3.4.8-beta.3 / 34803 · frame345 · SDR346',matrix,ready,session,lastFailure,selected:recipe(),results:lanes.map(l=>l.meta),meter:lastMeter&&{...lastMeter,bins:undefined}},null,2)
++ let preview351=null;
++ try{preview351=JSON.parse(N()?.previewTiming351?.()||'null')}catch{}
++ return JSON.stringify({preview351,latencyMs:times350,intent:desired347||plan347(),applied347,build:'3.4.8-beta.4 / 34804 · frame345 · SDR346',matrix,ready,session,lastFailure,selected:recipe(),results:lanes.map(l=>l.meta),meter:lastMeter&&{...lastMeter,bins:undefined}},null,2)
+ }
+ function lenses(){
+@@ -484,9 +503,20 @@
+  rationals350(rows);const number=v=>{let n=el('input',r);n.type='number';n.min=0;n.step='any';n.value=v;return n};
+  const wh=layout.aspect?ratioLabel347().split(':').map(Number):dims(lanes[0]);
+- const w=number(wh[0]);w.ariaLabel='画幅宽';el('b',r,null,'∶');const h=number(wh[1]);h.ariaLabel='画幅高';act(r,'应用',()=>set(+w.value,+h.value));act(r,'互换',()=>set(wh[1],wh[0]));
+- act(r,'存模板',()=>{save('template',layout);render();msg('已保存当前画幅和布局')});if(read('template',null))act(r,'读取模板',()=>{layout=read('template',baseLayout());if(layout.aspect&&!layout.explicitFit350)for(const lane of lanes)lane.fit='cover';render()});
++ const w=number(wh[0]);w.ariaLabel='画幅宽';el('b',r,null,'∶');const h=number(wh[1]);h.ariaLabel='画幅高';act(r,'应用',()=>set(+w.value,+h.value));act(r,'互换',()=>set(+h.value,+w.value));
++ act(r,'存模板',()=>{save('template',{...layout,fits351:lanes.map(l=>l.fit)});render();msg('已保存当前画幅和布局')});
++ if(read('template',null))act(r,'读取模板',()=>{
++  const t=read('template',null),[W,H]=dims(lanes[0]);
++  if(!t||!Number.isFinite(t.aspect)||t.aspect<0)return msg('画幅模板无效');
++  if(t.aspect){
++   const pq=rational350(...String(t.ratioTitle||t.aspect+':1').split(':').map(Number));
++   if(!pq||Math.abs(pq[0]/pq[1]-t.aspect)>1e-9||!dual()&&(pq[0]>W||pq[1]>H))return msg('模板比例与当前原片不兼容');
++   t.pq=pq
++  }
++  const fits=t.fits351;delete t.fits351;layout=t;
++  lanes.forEach((lane,i)=>{lane.fit=!t.aspect||t.explicitFit350&&fits?.[i]==='contain'?'contain':'cover';lane.displayScale=1});render()
++ });
+  r=row(tray);for(let [k,v] of [['contain','完整留边'],['cover','裁满画框']])act(r,v,()=>{l.fit=k;l.displayScale=1;layout.explicitFit350=true;render()},l.fit===k);
+  mirrorsPanel350(r,l);act(r,'居中',()=>{l.offset350=false;l.x=l.y=.5;l.displayScale=1;render()});
+- if(l.fit==='cover')for(let k of ['x','y'])slider(k==='x'?'水平位置':'垂直位置',l[k],0,1,.001,x=>{l.offset350=true;l[k]=x;change()});
++ if(l.fit==='cover')for(let k of ['x','y'])slider(k==='x'?'水平位置':'垂直位置',l[k],0,1,.001,x=>{l.offsetSensor351=l.offset350=true;l[k]=x;change()});
+  if(dual()){
+   if(lanes.length>2){
+@@ -607,9 +637,9 @@
+  const boxes=boxes347(w,h);
+  return lanes.map((l,i)=>{
+-  let [W,H]=dims(l),g=C.geo(l,W,H,boxes[i]);const crop=crop350(l);
++  let [W,H]=dims(l),g=C.geo(l.offsetSensor351?{...l,mirror:false}:l,W,H,boxes[i]);const crop=crop350(l);
+   if(crop){const [a,b,c,d]=crop;g={dst:boxes[i].slice(),uv:[a/W,b/H,c/W,d/H]}}
+   else if(l.displayScale>1){
+    const zoom=l.displayScale;
+-   for(let k=0;k<2;k++){const length=g.uv[k+2]/zoom;g.uv[k+2]=length;g.uv[k]=(1-length)*(k?l.y:l.mirror?1-l.x:l.x)}
++   for(let k=0;k<2;k++){const length=g.uv[k+2]/zoom;g.uv[k+2]=length;g.uv[k]=(1-length)*(k?l.y:!l.offsetSensor351&&l.mirror?1-l.x:l.x)}
+   }
+   g.dst[0]+=dx;g.dst[1]+=dy;
+@@ -634,5 +664,5 @@
+ }
+ function place(){
+- if(!live()||!ready||pause347||waiting||!lanes.length)return;dirty347();$('depth347')?.remove();const {left,top,width,height}=stage.getBoundingClientRect(),r=aspect();
++ if(!live()||!ready||pause347||waiting||!lanes.length)return;stage.querySelectorAll('.eyeMark351').forEach(b=>b.remove());dirty347();$('depth347')?.remove();const {left,top,width,height}=stage.getBoundingClientRect(),r=aspect();
+  let w=Math.min(width,height*r),h=w/r,x=left+(width-w)/2,y=top+(height-h)/2;
+  const framed=showMount349(width,height,left,top);if(framed)[x,y,w,h]=framed;
+@@ -673,11 +703,15 @@
+  let x=e.clientX,y=e.clientY;stage.setPointerCapture(e.pointerId);points.set(e.pointerId,[x,y]);
+  if(points.size>1){if(drag){clearTimeout(drag.timer);
+-  const l=lanes[drag.i];drag.dist=Math.max(1,Math.hypot(drag.x-x,drag.y-y));
++  if(points.size>2){cancel350();return}
++  const l=lanes[drag.i],first=points.values().next().value;drag.dist=Math.max(1,Math.hypot(first[0]-x,first[1]-y));
+   drag.scale=pip(drag.i)?layout.pips?.[drag.i]?.scale||layout.scale:dual()?l.displayScale||1:l.settings.zoom??1;drag.moved=true;drag.split=false
+  }return}
+- const [a,b,w,h]=bounds,i=order().reverse().find(k=>{const [u,v,r,t]=areas[k].dst;if(!(r>0&&t>0&&x>=u&&x<=u+r&&y>=v&&y<=v+t))return false;
+- if(!pip(k))return true;const radius=layout.radius*Math.min(r,t),inset=layout.border*Math.min(r,t);return x>u+inset&&x<u+r-inset&&y>v+inset&&y<v+t-inset&&layout.alpha>0&&Math.hypot(Math.max(0,Math.abs(x-u-r/2)-r/2+radius),Math.max(0,Math.abs(y-v-t/2)-t/2+radius))<=Math.max(0,radius-inset)});
++ const [a,b,w,h]=bounds;let border351=false;const i=order().reverse().find(k=>{const [u,v,r,t]=areas[k].dst;if(!(r>0&&t>0&&x>=u&&x<=u+r&&y>=v&&y<=v+t))return false;
++ if(!pip(k))return true;const radius=layout.radius*Math.min(r,t),inset=layout.border*Math.min(r,t);if(layout.alpha<=0)return false;
++ const dist=Math.hypot(Math.max(0,Math.abs(x-u-r/2)-r/2+radius),Math.max(0,Math.abs(y-v-t/2)-t/2+radius));
++ if(dist>radius)return false;
++ border351=!!inset&&(x<=u+inset||x>=u+r-inset||y<=v+inset||y>=v+t-inset||dist>Math.max(0,radius-inset));return true});
+  const lr=lanes.length>2||layout.mode==='lr',split=dual()&&layout.mode!=='pip'&&Math.abs((lr?x-a:y-b)-layout.split*(lr?w:h))<24&&x>=a&&x<=a+w&&y>=b&&y<=b+h&&!(lanes.length===3&&y>b+h/2);
+- if(i==null&&!split)return;
++ if(border351||i==null&&!split)return;
+  drag={x,y,rev:revision347,empty:i==null,i:i??which,split,lr,px:layout.pips?.[i]?.x??layout.x,py:layout.pips?.[i]?.y??layout.y,lx:lanes[i]?.x,ly:lanes[i]?.y};
+  const q=drag;if(live()&&!q.empty&&!split)q.timer=setTimeout(()=>{if(drag===q&&!q.moved&&points.size===1){q.held=true;focus350(q,true)}},holdMs350())
+@@ -687,4 +721,5 @@
+  const x=e.clientX,y=e.clientY,q=drag,[a,b,w,h]=bounds,dx=x-q.x,dy=y-q.y,l=lanes[q.i];
+  points.set(e.pointerId,[x,y]);if(!q.moved&&Math.hypot(dx,dy)<5)return;clearTimeout(q.timer);q.moved=true;
++ if(q.dist&&points.size!==2)return;
+  if(q.dist&&points.size===2){let [u,v]=[...points.values()];const z=q.scale*Math.hypot(u[0]-v[0],u[1]-v[1])/q.dist;
+   if(pip(q.i))pipState347(q.i).scale=clamp(z,.05,1);
+@@ -696,5 +731,6 @@
+  else if(pip(q.i)){const box=boxes347(w,h)[q.i],snap=t=>t<.035?0:t>.965?1:t;pipState347(q.i).x=snap(q.px+dx/Math.max(1,w-box[2]));pipState347(q.i).y=snap(q.py+dy/Math.max(1,h-box[3]))}
+  else if(l.fit==='cover'||l.displayScale>1){
+-  let {dst,uv}=areas[q.i];l.offset350=true;l.x=clamp(q.lx-(crop350(l)&&(live()?l.mirrorPreview:l.mirror)?-dx:dx)*uv[2]/(dst[2]*Math.max(.001,1-uv[2])));l.y=clamp(q.ly-dy*uv[3]/(dst[3]*Math.max(.001,1-uv[3])))
++  let {dst,uv}=areas[q.i];if(!l.offsetSensor351&&l.mirror&&!crop350(l))q.lx=1-q.lx;
++  l.offsetSensor351=l.offset350=true;l.x=clamp(q.lx-((live()?l.mirrorPreview:l.mirror)?-dx:dx)*uv[2]/(dst[2]*Math.max(.001,1-uv[2])));l.y=clamp(q.ly-dy*uv[3]/(dst[3]*Math.max(.001,1-uv[3])))
+  }else return;
+  if(live()){cancelAnimationFrame(raf);raf=requestAnimationFrame(place)}else scheduleStill()
+--- a/camera348.css
++++ b/camera348.css
+@@ -252,2 +252,7 @@
+ #deck344 .group348.collapsed350>h3[role=button]:after{content:"⌄"}
+ #deck344 .center350{position:absolute}
++#deck344 .eyeMark351{position:absolute;pointer-events:none;width:24px;height:24px;transform:translate(-50%,-50%);border:1.5px dashed #fff;border-radius:50%;box-shadow:0 0 0 1px #11232cb0;z-index:2}
++#deck344 .eyeMark351[data-ok=true]{border:2px solid #91ffe2}
++#deck344 #eyeInfo351{white-space:normal;line-height:1.45}
++#deck344 :is(button,summary,input):focus-visible{outline:2px solid #a7fff2;outline-offset:-2px}
++@media (prefers-reduced-motion:reduce){#deck344 *,#deck344 *:before,#deck344 *:after{animation:none!important;transition:none!important}}
+--- a/camera348.js
++++ b/camera348.js
+@@ -98,5 +98,5 @@
+    const group=el('section',tray);group.className='group348';group.setAttribute('aria-label',k);
+    el('h3',group,null,k);groups.set(k,group);
+-   const b=el('button',index,null,k);b.onclick=()=>{group.classList.remove('collapsed350');jump348(group)};
++   const b=el('button',index,null,k);b.onclick=()=>{group.classList.remove('collapsed350');group.querySelector('h3').setAttribute('aria-expanded','true');jump348(group)};
+    const head=group.querySelector('h3');head.tabIndex=0;head.role='button';head.setAttribute('aria-expanded','true');
+    head.onclick=()=>head.setAttribute('aria-expanded',String(!group.classList.toggle('collapsed350')));
+--- a/camera350.js
++++ b/camera350.js
+@@ -35,5 +35,5 @@
+  const {dst:[a,b,w,h],uv:[u,v,U,V]}=areas[i];
+  const X=u+U*(l.mirrorPreview?1-(x-a)/w:(x-a)/w),Y=v+V*(y-b)/h;
+- const command={hold:!!(hold&&af),lock:!!(hold&&ae),trigger:af,releaseAF:!!s.hold||!!s.fx};
++ const command={focusSeq351:++seq351,eye351:false,hold:!!(hold&&af),lock:!!(hold&&ae),trigger:af,releaseAF:!!s.hold||s.fx!=null};
+  if(af||ae)Object.assign(command,{fx:clamp(X),fy:clamp(Y),uvTurn:l.turn});
+  control(l,command);
+@@ -42,5 +42,5 @@
+  clearTimeout(focusTimer);focusOwner350={l,af,hold,frame:l.meta?.frameNumber};focus.hidden=false;
+  focus.dataset.state='search';focus.textContent=hold?'锁…':af?'寻焦':'测光';
+- focusTimer=setTimeout(()=>{focus.hidden=true;focusOwner350=null},hold?2400:900);
++ focusTimer=setTimeout(()=>{if(focus.dataset.state==='search'&&focusOwner350?.af)msg('对焦未确认 · 请重选清晰边缘');focus.hidden=true;focusOwner350=null},hold?2400:900);
+  if(!hold)requestAnimationFrame(()=>{if(live()&&cur()===l&&!pause347)focus347(l,x-r.left,y-r.top)});
+  render();msg((hold?'已请求锁定 ':'点按 · ')+(af?'AF ':'')+(ae?'AE ':'')+(s.mf?'保持 MF ':'')+(s.pro?'保持手动曝光':''))
+@@ -65,5 +65,5 @@
+ function rational350(x,y){
+  let a=Math.round(x*1e6),b=Math.round(y*1e6),u=a,v=b;
+- if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||!a||!b||Math.abs(a/b-x/y)>1e-10)return null;
++ if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||a<=0||b<=0||Math.abs(a/b-x/y)>1e-10)return null;
+  while(v)[u,v]=[v,u%v];return [a/u,b/u]
+ }
+@@ -152,4 +152,5 @@
+   act(r,name,()=>{delete s.fx;delete s.fy;control(l,{afMode:v,mf:false,hold:false,trigger:v===1});render()},!s.mf&&(s.afMode??(d.af.includes(4)?4:1))===v)
+  }
++ eyeButton351(r,l,d,s);
+  if(s.hold||s.lock)act(r,'解除锁定',()=>{delete s.fx;delete s.fy;control(l,{hold:false,lock:false,releaseAF:true});render()});
+  if(d.banding?.length&&!s.pro)menu(r,[['','跟随设备'],...d.banding.map(v=>[v,['关闭','50 Hz','60 Hz','自动'][v]])],s.banding??'',v=>{if(!v)delete s.banding;control(l,v?{banding:+v}:{})},'抗频闪');
+@@ -162,5 +163,5 @@
+  const requested=s.wb===0?s.kelvin||5200:'';
+  const actual=m?'ISO '+(m.iso??'—')+' · '+(m.ns?+(m.ns/1e6).toFixed(4):'—')+' ms · '+(['MF','AF-S','微距','连续视频','AF-C'][m.afMode]||'焦点待确认')+' · WB '+(m.wb??'—')+(m.wb===0?' 增益 '+(m.gains??'待回报'):'')+(m.banding!=null?' · 抗频闪 '+(['关','50 Hz','60 Hz','自动'][m.banding]||'—'):''):'等待回报';
+- const t='请求 '+desired+(requested?' · '+requested+' K 增益估算 · 偏移 '+(s.bias||0):'')+'\n回报 '+actual;
++ const t='请求 '+desired+(m?.aeLocked351!=null?' · AE 回报'+(m.aeLocked351?'锁定':'未锁'):'')+(s.wb===0&&s.grayId351?(s.grayId351===physical351(l)&&s.grayId351===l.sentGray351?' · 灰卡单点参考':' · 灰卡暂停，等待镜头') :'')+(requested?' · '+requested+' K 增益估算 · 偏移 '+(s.bias||0):'')+'\n回报 '+actual;
+  if(v.textContent!==t)v.textContent=t
+ }
+@@ -247,5 +248,5 @@
+ function clearQueue350(){for(const q of queue350.values())cancelAnimationFrame(q.frame);queue350.clear()}
+ function sessionSettings350(s){
+- const {fx,fy,trigger,uvTurn,releaseAF,...settings}=s;
++ const {fx,fy,trigger,uvTurn,releaseAF,focusSeq351,seq351,...settings}=s;
+  return settings
+ }
+--- a/camera351.js
++++ b/camera351.js
+@@ -0,0 +1,128 @@
++// Eye locations are session-only. Never store Face arrays in a recipe.
++let seq351=0;
++function canEye351(l,d=cap(l)){
++ return !l.pid&&d.faceRead351&&d.faceCount351>0&&d.faceModes351?.includes(2)&&d.maxAf>0&&d.af?.includes(4)
++}
++function clearEye351(l){
++ if(!l)return;
++ clearTimeout(l.eyeTimer351);l.eyePoint351=null;l.track351=null;
++ $('eye351-'+lanes.indexOf(l))?.remove()
++}
++function eyeButton351(r,l,d,s){
++ if(!canEye351(l,d)){el('small',r,null,'眼部追踪需独立流、完整眼位回报与连续对焦区域');return}
++ const b=act(r,'眼部追踪',()=>{
++  clearEye351(l);delete s.fx;delete s.fy;
++  control(l,{eye351:!s.eye351,afMode:4,releaseAF:true,hold:false});render()
++ },s.eye351);
++ b.disabled=!!(s.mf||s.hold);
++ if(s.eye351)el('small',r,'eyeInfo351','等待硬件眼位 · 点按取景退出追踪')
++}
++function track351(l,d){
++ if(!l.settings.eye351||shared||!canEye351(l)||l.settings.mf||l.settings.hold)return;
++ const i=lanes.indexOf(l),g=areas[i],status=l===cur()&&$('eyeInfo351');
++ if(!g||d.turn351!==l.turn||!hitReady()||waiting||pause347||drag||l.pending)return;
++ const [x,y,w,h]=g.dst,[u,v,U,V]=g.uv;
++ if(!(w>0&&h>0&&U>0&&V>0))return;
++ const hits=[];
++ for(const p of d.eyes351||[]){
++  const a=(p.u-u)/U,b=(p.v-v)/V;
++  if(!(a>=0&&a<=1&&b>=0&&b<=1))continue;
++  const X=x+w*(l.mirrorPreview?1-a:a),Y=y+h*b;
++  if(layout.mode==='pip'&&order().slice(order().indexOf(i)+1).some(k=>{const [A,B,W,H]=areas[k].dst;return layout.alpha>0&&X>=A&&Y>=B&&X<=A+W&&Y<=B+H}))continue;
++  if(pip(i)){
++   const radius=Math.min(w,h)*layout.radius,pad=Math.min(w,h)*layout.border;
++   if(Math.min(a*w,(1-a)*w,b*h,(1-b)*h)<pad||Math.hypot(Math.max(0,Math.abs(a-.5)*w-w/2+radius),Math.max(0,Math.abs(b-.5)*h-h/2+radius))>Math.max(0,radius-pad))continue
++  }
++  hits.push({...p,X,Y,rank:(p.id===l.track351?.id?4:0)+(p.id===l.track351?.id&&p.side===l.track351?.side?2:0)+p.score/100-Math.hypot(a-.5,b-.5)})
++ }
++ const p=hits.sort((a,b)=>b.rank-a.rank)[0];
++ const name='eye351-'+i;
++ if(!p){
++  $(name)?.remove();
++  if(status)status.textContent='未收到可用眼位 · 连续对焦';
++  if(l.eyePoint351){clearEye351(l);control(l,{})}
++  return
++ }
++ const r=stage.getBoundingClientRect(),box=$(name)||el('div',stage,name);
++ box.className='eyeMark351';box.ariaHidden='true';box.style.left=p.X-r.left+'px';box.style.top=p.Y-r.top+'px';
++ box.dataset.ok=String([2,4].includes(d.meta.af));
++ if(status)status.textContent='硬件眼位 · '+(box.dataset.ok==='true'?'AF 已合焦':'等待 AF');
++ clearTimeout(l.eyeTimer351);
++ l.eyeTimer351=setTimeout(()=>{if(!lanes.includes(l))return;clearEye351(l);if(status)status.textContent='眼位超时';if(live()&&l.settings.eye351&&ready&&!waiting&&!pause347)control(l,{})},1100);
++ const a=l.eyePoint351;l.track351=p;
++ if(!a||Math.hypot((p.u-a.fx)*w/U,(p.v-a.fy)*h/V)>Math.max(4,Math.min(w,h)*.026)){
++  l.eyePoint351={fx:p.u,fy:p.v,uvTurn:l.turn};control(l,{})
++ }
++}
++function physical351(l,m=l.meta){
++ if(l.pid)return m?.physical===l.pid?l.pid:null;
++ return m?.physical||(!cap(l).physical?.length?l.id:null)
++}
++// Remember the opt-in separately from the parameters actually sent to Camera2.
++// A logical camera can temporarily stop reporting its physical lens.
++function requestSettings351(l,p){
++ const send={...p};
++ if(!l.meta||p.wb!==0||!p.grayId351||p.grayId351!==physical351(l)||!Array.isArray(p.gray351)||p.gray351.length!==5){
++  delete send.gray351;delete send.grayId351
++ }
++ l.sentGray351=send.grayId351||null;
++ return send
++}
++function syncGray351(l){
++ const s=l.settings,id=physical351(l);
++ if(!s.grayId351||waiting||shared||pause347||!ready)return;
++ if(id&&s.grayId351!==id){
++  delete s.gray351;delete s.grayId351;control(l,{});
++  msg('实际镜头已更换，已停用上一镜头的灰卡参考');return
++ }
++ const match=s.wb===0&&id&&Array.isArray(s.gray351)&&s.gray351?.length===5?id:null;
++ if((l.sentGray351||null)!==match){
++  control(l,{});
++  if(!id)msg('暂未确认镜头 · 已暂停灰卡参考')
++ }
++}
++function grayKey351(l,id){return 'card351.'+JSON.stringify([matrix.model,l.id,l.pid,id])}
++function grayReport351(l,m){
++ const a=l.samples351;if(!a)return;
++ const id=physical351(l,m),g=m.gain351;
++ if(!id||a.id!==id||m.wb!==1||m.awbState!==2||m.awbLock||!Array.isArray(g)||g.length!==4||!g.every(v=>Number.isFinite(v)&&v>=1&&v<=32)){
++  a.frames=[];return
++ }
++ a.frames.push(g);if(a.frames.length>8)a.frames.shift();
++ if(a.frames.length!==8)return;
++ const gain=g.map((_,j)=>a.frames.reduce((s,f)=>s+f[j],0)/8);
++ if(a.frames.some(f=>f.some((v,j)=>Math.abs(v/gain[j]-1)>.03)))return;
++ clearTimeout(a.timer);l.samples351=null;
++ if(!live()||waiting||shared||session!==a.session||l!==cur()||l.settings.wb===0)return;
++ if(!confirm('确认灰卡覆盖画面、照明实测为 '+a.k+' K？将使用镜头 '+id+' 的 8 帧自动白平衡均值 '+gain.map(v=>v.toFixed(3)).join(' / ')+' 作为单点参考。其他色温仍为估算。')){render();return}
++ const ref={k:a.k,gain,id,at:Date.now(),n:8};
++ save(grayKey351(l,id),ref);render();msg('已记录单点参考 · 手动白平衡中可选用')
++}
++function card351(l,d,s){
++ if(!d.wbManual||!d.wb?.includes(0)||!d.wb.includes(1))return;
++ const id=physical351(l),r=row(tray);r.dataset.section='镜头白平衡';
++ el('small',r,null,'灰卡单点参考 · 固定已知色温光源，整幅放置中性灰卡。仅手动 WB 按需使用。');
++ if(!id)el('small',r,null,'等待实际镜头 ID');
++ if((s.wb??1)===1){
++  const b=act(r,l.samples351?'取消采样':'采集灰卡',()=>{
++   if(l.samples351){clearTimeout(l.samples351.timer);l.samples351=null;render();return}
++   const id=physical351(l);if(!id)return msg('当前未确认实际镜头，无法采样');
++   const k=Number(prompt('输入测得的照明色温 K（2000 至 10000，步进 50）',''));
++   if(!Number.isInteger(k)||k<2000||k>10000||k%50)return msg('未采样 · 请提供有效参考色温');
++   const a=l.samples351={k,id,session,frames:[]};
++   a.timer=setTimeout(()=>{if(l.samples351!==a)return;l.samples351=null;if(live()&&session===a.session&&cur()===l&&!waiting){render();msg('未得到 8 帧连续稳定增益，参考未改变')}},12000);render();msg('等待 8 帧稳定自动白平衡回报')
++  });b.disabled=!!shared
++ }else if(s.wb!==0)el('small',r,null,'采样需先选择自动白平衡');
++ const ref=id&&read(grayKey351(l,id),null);
++ if(ref?.id===id&&ref?.gain?.length===4){
++  el('small',r,null,'镜头 '+id+' · '+ref.k+' K · '+ref.gain.map(v=>v.toFixed(3)).join(' / '));
++  if(s.wb===0)act(r,'使用灰卡参考',()=>{
++   if(physical351(l)!==id)return msg('镜头已切换，请重新打开面板');
++   if(s.grayId351===id){delete s.gray351;delete s.grayId351;control(l,{})}
++   else control(l,{gray351:[ref.k,...ref.gain],grayId351:id,kelvin:ref.k,bias:0});
++   render()
++  },s.grayId351===id);
++  act(r,'清除参考',()=>{if(!confirm('清除此镜头的单点参考？'))return;save(grayKey351(l,id),null);delete s.gray351;delete s.grayId351;control(l,{});render()})
++ }
++}
++function clear351(l){clearEye351(l);clearTimeout(l.samples351?.timer);l.samples351=null}
+--- a/check351.sh
++++ b/check351.sh
+@@ -0,0 +1,4 @@
++set -e
++export APK=build/Guangyu-3.4.8-beta.4.apk
++for s in geometry pro restore;do python -u check351$s.py >tests/351/$s-final.log 2>&1; done
++bash math351.sh >tests/351/math.log
+--- a/check351geometry.py
++++ b/check351geometry.py
+@@ -0,0 +1,22 @@
++from pathlib import Path
++s=Path('check348gestures.py').read_text().split(' x,y,w,h=rectangle()')[0]
++exec(s+"""
++ hit('画幅');hit('更多画幅')
++ for n,v in [('画幅宽','2.39'),('画幅高','1')]:
++  p.locator('#tray344 [aria-label="'+n+'"]').fill(v)
++ hit('互换');p.wait_for_timeout(250)
++ swapped=ev("JSON.parse(localStorage['lg344.session347']).layout.ratioTitle||''")
++ print('swap expected 1:2.39, actual',swapped)
++ hit('原始');hit('镜头 · 多摄');hit('0 + 1');ready();hit('画幅');hit('画中画')
++ slide('边线',.09);slide('横向',.5);slide('纵向',.5);hit('收起参数')
++ a,bx=rectangle()
++ x,y,w,h=bx
++ ev('cmds.length=0')
++ p.touchscreen.tap(x+min(w,h)*.04,y+h*.5);p.wait_for_timeout(160)
++ leaked=ev('cmds.map(a=>a[0])');print('border commands expected [], actual',leaked)
++ p.touchscreen.tap(x+.5*w,y+.5*h);p.wait_for_timeout(160)
++ assert ev('cmds.at(-1)[0]')==1
++ assert not errs,errs
++ assert not leaked and swapped=='1:2.39'
++ print('PASS T01/T05 PiP border no AF leak, center lane B, T17 pending custom swap')
++""")
+--- a/check351pro.py
++++ b/check351pro.py
+@@ -0,0 +1,44 @@
++from pathlib import Path
++s=Path('check348gestures.py').read_text().split(' x,y,w,h=rectangle()')[0].replace("af=[0,1],","af=[0,1,4],faceRead351=True,faceCount351=5,faceModes351=[0,1,2],maxAf=1,maxAe=1,")
++exec(s+"""
++ hit('专业');hit('眼部追踪')
++ assert ev("cmds.at(-1)[1].eye351&&cmds.at(-1)[1].afMode===4")
++ ev('''()=>{
++  window.i351=0;window.frame351=(faces=[],g=[2.125,1,1,1.75],sn=null,physical='4')=>photo344.event('status',{lane:0,turn351:90,session:epoch,seq351:sn??cmds.at(-1)[1].seq351,meta:{frameNumber:++i351,physical,iso:120,wb:1,awbState:2,af:2,afMode:4,gain351:g,effectiveZoom:1,geometry:{cropWidth:4000,cropHeight:3000}},eyes351:faces})
++  window.mine=[{id:4,side:0,score:90,u:.43,v:.52}];frame351(mine)
++ }''')
++ print('eye hit',ev('cmds.at(-1)'))
++ assert ev("!!$('eye351-0')&&cmds.at(-1)[1].fx===.43&&cmds.at(-1)[1].fy===.52")
++ ev("frame351([],null,0)");assert ev("!!$('eye351-0')")
++ ev("frame351(mine)");assert ev('cmds.length===2')
++ ev("frame351()");assert ev("!$('eye351-0')&&!('fx' in cmds.at(-1)[1])")
++ print('PASS C05 projected eye + AF-C command, jitter, stale and empty face data')
++ hit('眼部追踪')
++ ev("window.prompt=()=> '5000'");hit('采集灰卡')
++ ev('''()=>{for(let i=0;i<7;i++)frame351();frame351([],null);for(let i=0;i<7;i++)frame351()}''')
++ assert not ev("Object.keys(localStorage).some(k=>k.includes('card351'))")
++ ev("frame351()");assert ev("Object.keys(localStorage).some(k=>k.includes('card351'))")
++ pick('传感器白平衡','手动白平衡');hit('使用灰卡参考')
++ assert ev("cmds.at(-1)[1].gray351.join()==='5000,2.125,1,1,1.75'&&cmds.at(-1)[1].grayId351==='4'")
++ slide('色偏',-15);assert ev("cmds.at(-1)[1].bias===-15")
++ p.wait_for_timeout(210);p.screenshot(path='tests/351/card-ui.png')
++ ev("frame351([],null,null,null)")
++ assert ev("!cmds.at(-1)[1].gray351 && !$('report350').textContent.includes('灰卡单点参考')")
++ ev("frame351()")
++ assert ev("cmds.at(-1)[1].grayId351==='4'&&cmds.at(-1)[1].bias===-15")
++ count=ev('cmds.length')
++ ev("frame351();frame351()");assert ev('cmds.length')==count
++ print('PASS C07 missing physical ID suspends, returns once on same ID; no feedback loop')
++ ev("frame351([],null,null,'5')");assert not p.locator('#tray344').get_by_role('button',name='使用灰卡参考').count()
++ ev("frame351([],null,null,'4')");hit('清除参考')
++ assert ev("!cmds.at(-1)[1].gray351")
++ print('PASS C07 stable window, null reset, 8 frames, tint, per physical ID isolation, delete; fixture only')
++ hit('恢复自动');hit('收起参数')
++ x,y,w,h=rectangle()[0];p.touchscreen.tap(x+w*.4,y+h*.4)
++ ev('''()=>{let c=cmds.at(-1)[1];photo344.event('status',{lane:0,session:epoch,focusSeq351:c.focusSeq351-1,seq351:c.seq351,meta:{frameNumber:++i351,af:4,physical:'4',effectiveZoom:1}})}''')
++ assert ev("$('focus344').dataset.state==='search'")
++ ev('''()=>{let c=cmds.at(-1)[1];photo344.event('status',{lane:0,session:epoch,focusSeq351:c.focusSeq351,seq351:c.seq351,meta:{frameNumber:++i351,af:5,physical:'4',effectiveZoom:1}})}''')
++ assert ev("$('focus344').dataset.state==='fail'")
++ assert not errs,errs
++ print('PASS T05 stale AF rejected, real sequence failure shown on host bridge')
++""")
+--- a/check351restore.py
++++ b/check351restore.py
+@@ -0,0 +1,33 @@
++"""Bridge tests in packaged HTML. No physical calibration or hardware verdict."""
++from pathlib import Path
++s=Path('check348gestures.py').read_text().split(' x,y,w,h=rectangle()')[0]
++# LightCamera.java ready sends only stream properties, never the requested settings.
++s=s.replace('...l,turn:i?', 'id:l.id,pid:l.pid,size:l.size,raw:l.raw,turn:i?')
++exec(s+"""
++ hit('专业')
++ assert not p.locator('#tray344').get_by_role('button',name='眼部追踪').count()
++ print('PASS unavailable full landmarks do not enable tracking')
++ ev("window.prompt=()=> '5000'")
++ hit('采集灰卡')
++ ev('''()=>{window.fill351=(g)=>photo344.event("status",{session:epoch,lane:0,meta:{wb:1,physical:'4',awbState:2,af:2,gain351:g,effectiveZoom:1,geometry:{cropWidth:4000,cropHeight:3000}}});
++ window.steady=[2,1,1,1.6];for(let k=0;k<12;k++)fill351(k%2?steady:[2.5,1,1,1.2])}''')
++ assert not ev("Object.keys(localStorage).some(k=>k.includes('card351'))")
++ ev("()=>{for(let i=0;i<8;i++)fill351(steady)}")
++ assert ev("Object.keys(localStorage).some(k=>k.includes('card351'))")
++ pick('传感器白平衡','手动白平衡');hit('使用灰卡参考')
++ slide('色偏',12);p.wait_for_timeout(280)
++ ev("photo344.event('pause',{});photo344.event('resume',{})")
++ ev("d=>photo344.event('matrix',d)",matrix)
++ assert ev("!testL[0].settings.gray351&&testL[0].settings.bias===12")
++ ev("cmds.length=0")
++ ready();p.wait_for_timeout(180)
++ assert ev("cmds.length===1 && cmds[0][1].gray351.length===5 && cmds[0][1].gray351.every((x,i)=>Math.abs(x-[5000,2,1,1,1.6][i])<1e-12) && cmds[0][1].bias===12"),ev("cmds")
++ ev("photo344.event('pause',{});photo344.event('resume',{})")
++ ev("d=>photo344.event('matrix',d)",matrix)
++ assert ev("!testL[0].settings.gray351")
++ ev("cmds.length=0;photo344.event('ready',{session:++epoch,rotation:0,shared:false,lanes:testL.map(l=>({id:l.id,pid:l.pid,size:l.size,raw:l.raw,turn:90,preview:'1280x720'}))})")
++ ev("photo344.event('status',{session:epoch,lane:0,meta:{physical:'5',effectiveZoom:1,geometry:{cropWidth:4000,cropHeight:3000}}})")
++ assert ev('cmds.length===1&&!cmds[0][1].gray351&&!cmds[0][1].grayId351')
++ assert not errs,errs
++ print('PASS unstable card excluded, confirmed same-lens resume restores gain once and retains tint, changed lens never receives anchor')
++""")
+--- a/device348.py
++++ b/device348.py
+@@ -19,5 +19,5 @@
+ if run('getprop','ro.kernel.qemu').strip()=='1':raise SystemExit('Physical phone required')
+ version=re.search(r'versionName=([^\s]+)',run('dumpsys','package',pkg))
+-if not version or version[1] != '3.4.8-beta.3':raise SystemExit('Unexpected version')
++if not version or version[1] != '3.4.8-beta.4':raise SystemExit('Unexpected version')
+ if a.out.exists():raise SystemExit('Choose a new output file')
+ def frames():
+--- a/device351.py
++++ b/device351.py
+@@ -0,0 +1,32 @@
++"""只读取已安装的本候选包与系统统计，显式选择截屏；不会安装、覆盖、清数据、上传、启动拍摄或导出照片。"""
++from pathlib import Path
++from datetime import datetime
++import hashlib,json,argparse,subprocess,os,re
++p=argparse.ArgumentParser()
++p.add_argument("case",help="例如 T05-near-before")
++p.add_argument("--serial",required=True)
++p.add_argument("--apk",type=Path,required=True)
++p.add_argument("--screen",action="store_true",help="允许当前屏幕截图，确认无隐私后使用")
++p.add_argument("--adb",default="adb")
++a=p.parse_args()
++assert re.fullmatch(r'T(0[1-9]|1[0-7])[-_A-Za-z0-9]*',a.case)
++pkg="studio.lut.guangyu.beta"
++def adb(*args):return subprocess.check_output([a.adb,"-s",a.serial,*args],timeout=90)
++def shell(*args):return adb("shell",*args).decode().strip()
++remote=shell("pm","path",pkg).splitlines()[0].removeprefix("package:")
++if not remote.startswith('/data/app/') or not remote.endswith('/base.apk'):raise SystemExit('请核查安装包路径')
++sha=hashlib.sha256(a.apk.read_bytes()).hexdigest()
++if shell("sha256sum",remote).split()[0]!=sha:raise SystemExit("设备APK与指定文件不一致，停止记录")
++out=Path("device-evidence")/(a.case+'-'+datetime.now().strftime('%Y%m%dT%H%M%S%f'))
++out.mkdir(parents=True)
++m={v:shell('getprop',v) for v in ('ro.product.model','ro.product.manufacturer','ro.build.fingerprint','ro.boot.qemu','ro.build.version.sdk')}
++m.update(sha256=sha,package=pkg,case=a.case,verdict='待人工对照，不能自动判定',timestamp=datetime.now().astimezone().isoformat())
++(out/'identity.json').write_text(json.dumps(m,ensure_ascii=False,indent=2),encoding='utf-8')
++for name,args in {'memory':['meminfo',pkg],'ui':['gfxinfo',pkg,'framestats'],'temperature':['thermalservice'],'battery':['battery']}.items():
++ try:(out/(name+'.txt')).write_text(shell('dumpsys',*args),encoding='utf-8')
++ except subprocess.SubprocessError as e:(out/(name+'.error')).write_text(type(e).__name__)
++if a.screen:
++ data=adb('exec-out','screencap','-p')
++ if not data.startswith(b'\x89PNG'):raise SystemExit('截图失败')
++ (out/'view.png').write_bytes(data)
++print(out)
+--- a/extra351.sh
++++ b/extra351.sh
+@@ -0,0 +1,6 @@
++set -eu
++export APK=build/Guangyu-3.4.8-beta.4.apk
++for t in checkmount.js checkcamframe checkreturnframe checkframe checkcatalog; do
++ if [[ $t == *.js ]]; then node "$t"; else python -u "$t.py";fi > "tests/frames/$t.signed.log" 2>&1
++ echo "$t PASS"
++done
+--- a/java/CameraMath351.java
++++ b/java/CameraMath351.java
+@@ -0,0 +1,23 @@
++package studio.lut.printlab;
++
++/** All normalized points are in the unmirrored, upright preview. */
++final class CameraMath351 {
++ static float[] project(int x,int y,int left,int top,int width,int height,int pw,int ph,int rotation){
++  if(width<=0||height<=0||pw<=0||ph<=0||rotation%90!=0)return null;
++  double[] f=FrameGeometry.stream(width,height,(double)pw/ph);
++  double a=((x-(double)left)/width-f[0])/f[2], b=((y-(double)top)/height-f[1])/f[3];
++  if(a<0||b<0||a>1||b>1)return null;
++  return FrameGeometry.sensor(a,b,(360-rotation%360)%360);
++ }
++ static float[] gains(double kelvin,double bias,double[] ref){
++  if(!Double.isFinite(kelvin)||!Double.isFinite(bias)||kelvin<2000||kelvin>10000||Math.abs(bias)>60)
++   throw new IllegalArgumentException("白平衡值超出有效范围");
++  if(ref!=null){
++   if(ref.length!=5||ref[0]<2000||ref[0]>10000||!Double.isFinite(ref[0]))throw new IllegalArgumentException("灰卡锚点无效");
++   for(int i=1;i<5;i++)if(!Double.isFinite(ref[i])||ref[i]<1||ref[i]>32)throw new IllegalArgumentException("灰卡增益无效");
++  }
++  float a=(float)Math.pow(kelvin/(ref==null?5200:ref[0]),.64),d=(float)Math.pow(2,bias/100);
++  if(ref==null)return new float[]{Math.max(1,2*a*d),1,1,Math.max(1,1.8f/a*d)};
++  return new float[]{Math.max(1,(float)ref[1]*a*d),(float)ref[2],(float)ref[3],Math.max(1,(float)ref[4]/a*d)};
++ }
++}
+--- a/java/LightCamera.java
++++ b/java/LightCamera.java
+@@ -95,5 +95,7 @@
+   float[] fs=c.get(LENS_INFO_AVAILABLE_FOCAL_LENGTHS);JSONArray opt=new JSONArray();
+   if(fs!=null)for(float f:fs)opt.put(optics(c,f));
+-  return obj("id",id,"parent",parent,"optics",opt,"noiseModes",arr(c.get(NOISE_REDUCTION_AVAILABLE_NOISE_REDUCTION_MODES)),"edgeModes",arr(c.get(EDGE_AVAILABLE_EDGE_MODES)),"videoStabilization",arr(c.get(CONTROL_AVAILABLE_VIDEO_STABILIZATION_MODES)),"syncType",c.get(LOGICAL_MULTI_CAMERA_SENSOR_SYNC_TYPE),"maxStreams",c.get(REQUEST_MAX_NUM_OUTPUT_PROC),"maxStillStreams",c.get(REQUEST_MAX_NUM_OUTPUT_PROC_STALLING),"pixelArray",String.valueOf(c.get(SENSOR_INFO_PIXEL_ARRAY_SIZE)),"maxAf",c.get(CONTROL_MAX_REGIONS_AF),"maxAe",c.get(CONTROL_MAX_REGIONS_AE),"facing",c.get(LENS_FACING),"orientation",c.get(SENSOR_ORIENTATION),
++  return obj("id",id,"parent",parent,"optics",opt,"noiseModes",arr(c.get(NOISE_REDUCTION_AVAILABLE_NOISE_REDUCTION_MODES)),"edgeModes",arr(c.get(EDGE_AVAILABLE_EDGE_MODES)),"videoStabilization",arr(c.get(CONTROL_AVAILABLE_VIDEO_STABILIZATION_MODES)),"syncType",c.get(LOGICAL_MULTI_CAMERA_SENSOR_SYNC_TYPE),"maxStreams",c.get(REQUEST_MAX_NUM_OUTPUT_PROC),"maxStillStreams",c.get(REQUEST_MAX_NUM_OUTPUT_PROC_STALLING),"pixelArray",String.valueOf(c.get(SENSOR_INFO_PIXEL_ARRAY_SIZE)),"faceModes351",arr(c.get(STATISTICS_INFO_AVAILABLE_FACE_DETECT_MODES)),
++   "faceCount351",c.get(STATISTICS_INFO_MAX_FACE_COUNT),"faceRead351",c.getAvailableCaptureResultKeys().contains(CaptureResult.STATISTICS_FACES)&&c.getAvailableCaptureRequestKeys().contains(CaptureRequest.STATISTICS_FACE_DETECT_MODE),
++   "maxAf",c.get(CONTROL_MAX_REGIONS_AF),"maxAe",c.get(CONTROL_MAX_REGIONS_AE),"facing",c.get(LENS_FACING),"orientation",c.get(SENSOR_ORIENTATION),
+    "physical",new JSONArray(c.getPhysicalCameraIds()),"focal",arr(c.get(LENS_INFO_AVAILABLE_FOCAL_LENGTHS)),
+    "sensor",String.valueOf(c.get(SENSOR_INFO_PHYSICAL_SIZE)),"active",String.valueOf(c.get(SENSOR_INFO_ACTIVE_ARRAY_SIZE)),
+@@ -140,5 +142,5 @@
+  void stop(boolean pause){
+   if(pause){foreground=false;suspended|=visible;}else{suspended=false;pendingGrant=false;}
+-  if(!visible)return;epoch++;visible=false;sensors.unregisterListener(this);detach();page.setBackgroundColor(0xff101112);
++  if(!visible)return;epoch++;visible=false;sensors.unregisterListener(this);detach();if(!dead)page.setBackgroundColor(0xff101112);
+   if(pause)note(-1,"pause","已释放相机，请恢复取景");
+  }
+@@ -171,5 +173,14 @@
+  @JavascriptInterface public void control(int i,String data){
+   long ticket=epoch;bg.post(()->{if(ticket!=epoch||rig==null||rig.stopped||rig.group!=null||i<0||i>=rig.lanes.size())return;
+-   Lane l=rig.lanes.get(i);try{l.settings=new JSONObject(data);if(l.session!=null)l.update();}catch(Exception e){note(ticket,"warn","参数未生效 "+e);}});
++   Lane l=rig.lanes.get(i);JSONObject previous=l.settings;
++   try{l.settings=new JSONObject(data);if(l.settings.optBoolean("eye351")&&!l.tracking351())throw new IllegalArgumentException("当前镜头无法启用眼部追踪");if(l.session!=null)l.update();}
++   catch(Exception e){long seq=l.settings.optLong("seq351");l.settings=previous;event(ticket,"rejected351",obj("seq351",seq,"session",ticket,"lane",i,"settings",previous,"text","参数未生效 · "+e.getClass().getSimpleName()));}});
++ }
++ @JavascriptInterface public String previewTiming351(){
++  LightPreview a=view;
++  return obj("glIntervalCount_p50ms_p95ms_maxMs_fps",a==null?new JSONArray():arr(a.previewTiming.summary()),
++    "thermal",Build.VERSION.SDK_INT>=29?host.getSystemService(PowerManager.class).getCurrentThermalStatus():null,
++    "batteryPercent",host.getSystemService(BatteryManager.class).getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY),
++    "javaHeapUsed",Runtime.getRuntime().totalMemory()-Runtime.getRuntime().freeMemory()).toString();
+  }
+  @JavascriptInterface public void tick350(){page.post(()->{if(visible&&!dead)page.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);});}
+@@ -233,8 +244,12 @@
+    long minimum=recipe.toString().getBytes("UTF-8").length;
+    for(Lane l:lanes){
++    minimum+=area(l.still);
+     if(l.raw!=null)minimum+=2L*l.raw.getWidth()*l.raw.getHeight();
+     if(l.depth!=null)minimum+=2L*l.depth.getWidth()*l.depth.getHeight();
+    }
+-   if(vault.getUsableSpace()<=minimum)throw new IOException("存储空间不足，请释放空间后重试");
++   BatteryManager power=host.getSystemService(BatteryManager.class);
++   int battery=power.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY);
++   if(battery>=0&&battery<=5&&!power.isCharging())note(id,"warn","低电量 · 请连接电源，勿在写入完成前退出");
++   if(vault.getUsableSpace()<=minimum)throw new IOException("可用空间低于本组预留预算 "+((minimum+1048575)/1048576)+" MB，请释放空间后重试");
+    JSONArray frozen=recipe.getJSONObject("geometry").getJSONArray("orientation");
+    for(Lane l:lanes)if(frozen.getInt(l.index)!=l.turn)throw new Exception("方向已变化，请确认新取景后拍摄");
+@@ -249,5 +264,5 @@
+   final Rig r;final int index;
+   CameraCharacteristics c,parent;String cid,pid;
+-  String lastActive;CameraCharacteristics lastOptics;
++  String lastActive,confirmedLens351;CameraCharacteristics lastOptics;
+   int sensor,display;boolean front;Rect lastCrop;Float resultZoom;
+   JSONObject frame(){
+@@ -331,4 +346,26 @@
+   }
+   ColorSpaceTransform lastMatrix;
++  long request351;
++  boolean tracking351(){
++   return !r.shared&&pid.isEmpty()&&settings.optBoolean("eye351")&&!settings.optBoolean("mf")&&!settings.optBoolean("hold")
++    &&has(c.get(STATISTICS_INFO_AVAILABLE_FACE_DETECT_MODES),2)&&has(c.get(CONTROL_AF_AVAILABLE_MODES),4)&&c.get(CONTROL_MAX_REGIONS_AF)>0;
++  }
++  JSONArray eyes351(CaptureResult result){
++   JSONArray candidates=new JSONArray();
++   if(!tracking351()||!Integer.valueOf(2).equals(result.get(CaptureResult.STATISTICS_FACE_DETECT_MODE)))return candidates;
++   Face[] faces=result.get(CaptureResult.STATISTICS_FACES);
++   Rect roi=result.get(CaptureResult.SCALER_CROP_REGION);
++   if(faces==null||roi==null||!Integer.valueOf(4).equals(result.get(CaptureResult.CONTROL_AF_MODE)))return candidates;
++   for(Face face:faces){
++    if(face.getId()==Face.ID_UNSUPPORTED||face.getScore()<50)continue;
++    Point[] pair={face.getLeftEyePosition(),face.getRightEyePosition()};
++    for(int side=0;side<2;side++){
++     Point p=pair[side];if(p==null||!face.getBounds().contains(p.x,p.y))continue;
++     float[] uv=CameraMath351.project(p.x,p.y,roi.left,roi.top,roi.width(),roi.height(),pv.getWidth(),pv.getHeight(),turn);
++     if(uv!=null)candidates.put(obj("id",face.getId(),"side",side,"u",uv[0],"v",uv[1],"score",face.getScore()));
++    }
++   }
++   return candidates;
++  }
+   <T>void set(CaptureRequest.Builder b,CaptureRequest.Key<T> k,T t){if(!pid.isEmpty()&&!r.shared&&parent.getAvailablePhysicalCameraRequestKeys()!=null&&parent.getAvailablePhysicalCameraRequestKeys().contains(k))b.setPhysicalCameraKey(k,t,pid);
+    else if(parent.getAvailableCaptureRequestKeys().contains(k))b.set(k,t);}
+@@ -337,4 +374,5 @@
+    if(r.shared)return;
+    JSONObject p=settings;
++   if(tracking351())set(b,CaptureRequest.STATISTICS_FACE_DETECT_MODE,2);
+    Rect roi=new Rect(parent.get(SENSOR_INFO_ACTIVE_ARRAY_SIZE));
+    float zoom=(float)Math.max(.1,p.optDouble("zoom",1));
+@@ -374,5 +412,5 @@
+       MeteringRectangle[] mr={new MeteringRectangle(box,950)};
+       if(!p.optBoolean("mf")&&c.get(CONTROL_MAX_REGIONS_AF)>0)set(b,CaptureRequest.CONTROL_AF_REGIONS,mr);
+-      if(!p.optBoolean("pro")&&c.get(CONTROL_MAX_REGIONS_AE)>0)set(b,CaptureRequest.CONTROL_AE_REGIONS,mr);
++      if(!tracking351()&&!p.optBoolean("pro")&&c.get(CONTROL_MAX_REGIONS_AE)>0)set(b,CaptureRequest.CONTROL_AE_REGIONS,mr);
+      }
+     }
+@@ -381,7 +419,11 @@
+     set(b,CaptureRequest.CONTROL_AWB_MODE,wb);
+     if(wb==0){
+-     float a=(float)Math.pow(p.optDouble("kelvin",5200)/5200,.64),d=(float)Math.pow(2,p.optDouble("bias",0)/100);
++     JSONArray ref=p.optJSONArray("gray351");double[] anchor=null;
++     if(ref!=null&&ref.length()==5&&p.optString("grayId351").equals(confirmedLens351)){
++      anchor=new double[5];for(int i=0;i<5;i++)anchor[i]=ref.getDouble(i);
++     }
++     float[] gains=CameraMath351.gains(p.optDouble("kelvin",5200),p.optDouble("bias",0),anchor);
+      set(b,CaptureRequest.COLOR_CORRECTION_MODE,0);
+-     set(b,CaptureRequest.COLOR_CORRECTION_GAINS,new RggbChannelVector(Math.max(1,2*a*d),1,1,Math.max(1,1.8f/a*d)));
++     set(b,CaptureRequest.COLOR_CORRECTION_GAINS,new RggbChannelVector(gains[0],gains[1],gains[2],gains[3]));
+      if(lastMatrix!=null)set(b,CaptureRequest.COLOR_CORRECTION_TRANSFORM,lastMatrix);
+     }
+@@ -402,4 +444,6 @@
+    if(z==null&&region!=null&&active!=null&&region.width()>0)z=(float)active.width()/region.width();
+    lastCrop=region;resultZoom=z;
++   // Never use cached optics as proof of lens identity in a later frame.
++   confirmedLens351=actual!=null?actual:pid.isEmpty()&&parent.getPhysicalCameraIds().isEmpty()?cid:null;
+    CameraCharacteristics oc=c;
+    if(Build.VERSION.SDK_INT>=29&&actual!=null&&pid.isEmpty())try{if(!actual.equals(lastActive)){lastOptics=manager.getCameraCharacteristics(actual);lastActive=actual;}oc=lastOptics;}catch(Exception ignored){}
+@@ -409,7 +453,10 @@
+     if(active!=null)geometry.put("activeWidth",active.width()).put("activeHeight",active.height()).put("fullActive",active.equals(region));
+    }catch(Exception ignored){}
++   RggbChannelVector g=res.get(CaptureResult.COLOR_CORRECTION_GAINS);
+    Integer steps=res.get(CaptureResult.CONTROL_AE_EXPOSURE_COMPENSATION);
+    android.util.Rational step=c.get(CONTROL_AE_COMPENSATION_STEP);
+-   return obj("camera",cid,"physical",actual,"frameNumber",res.getFrameNumber(),"noiseMode",res.get(CaptureResult.NOISE_REDUCTION_MODE),"edgeMode",res.get(CaptureResult.EDGE_MODE),"oisMode",res.get(CaptureResult.LENS_OPTICAL_STABILIZATION_MODE),"syncType",parent.get(LOGICAL_MULTI_CAMERA_SENSOR_SYNC_TYPE),"aeMode",res.get(CaptureResult.CONTROL_AE_MODE),"banding",res.get(CaptureResult.CONTROL_AE_ANTIBANDING_MODE),"aeState",res.get(CaptureResult.CONTROL_AE_STATE),
++   return obj("camera",cid,"physical",actual,"frameNumber",res.getFrameNumber(),"aeLocked351",res.get(CaptureResult.CONTROL_AE_LOCK),
++    "gain351",g==null?null:arr(new float[]{g.getRed(),g.getGreenEven(),g.getGreenOdd(),g.getBlue()}),
++    "afRegion351",Arrays.toString(res.get(CaptureResult.CONTROL_AF_REGIONS)),"aeRegion351",Arrays.toString(res.get(CaptureResult.CONTROL_AE_REGIONS)),"noiseMode",res.get(CaptureResult.NOISE_REDUCTION_MODE),"edgeMode",res.get(CaptureResult.EDGE_MODE),"oisMode",res.get(CaptureResult.LENS_OPTICAL_STABILIZATION_MODE),"syncType",parent.get(LOGICAL_MULTI_CAMERA_SENSOR_SYNC_TYPE),"aeMode",res.get(CaptureResult.CONTROL_AE_MODE),"banding",res.get(CaptureResult.CONTROL_AE_ANTIBANDING_MODE),"aeState",res.get(CaptureResult.CONTROL_AE_STATE),
+     "evSteps",steps,"ev",steps!=null&&step!=null?steps*step.doubleValue():null,"awbState",res.get(CaptureResult.CONTROL_AWB_STATE),
+     "awbLock",res.get(CaptureResult.CONTROL_AWB_LOCK),"colorTransform",String.valueOf(res.get(CaptureResult.COLOR_CORRECTION_TRANSFORM)),"geometry",geometry,"requestedZoom",settings.optDouble("zoom",1),"effectiveZoom",z,"iso",res.get(CaptureResult.SENSOR_SENSITIVITY),"ns",res.get(CaptureResult.SENSOR_EXPOSURE_TIME),
+@@ -423,8 +470,13 @@
+   final CameraCaptureSession.CaptureCallback status=new CameraCaptureSession.CaptureCallback(){
+    public void onCaptureCompleted(CameraCaptureSession s,CaptureRequest rq,TotalCaptureResult t){
+-    if(!r.active())return;
+-    long now=SystemClock.elapsedRealtime();if(now-lastStatus<225)return;lastStatus=now;
++    if(!r.active()||!Long.valueOf(request351).equals(rq.getTag()))return;
++    long now=SystemClock.elapsedRealtime();if(now-lastStatus<(tracking351()?120:225))return;lastStatus=now;
+     if(t.get(CaptureResult.COLOR_CORRECTION_TRANSFORM)!=null)lastMatrix=t.get(CaptureResult.COLOR_CORRECTION_TRANSFORM);
+-    for(Lane l:r.lanes)if(l==Lane.this||r.shared)event(r.id,"status",obj("lane",l.index,"meta",l.metadata(l.actual(t),l.actual(t)!=t)));
++    for(Lane l:r.lanes)if(l==Lane.this||r.shared){
++     CaptureResult value=l.actual(t);
++     event(r.id,"status",obj("lane",l.index,"session",r.id,"meta",l.metadata(value,value!=t),
++      "turn351",l.turn,"focusSeq351",l.settings.optLong("focusSeq351",0),
++      "seq351",l.settings.optLong("seq351",0),"eyes351",l.eyes351(value)));
++    }
+    }
+   };
+@@ -442,7 +494,9 @@
+     set(b,CaptureRequest.CONTROL_AF_TRIGGER,1);session.capture(b.build(),null,bg);set(b,CaptureRequest.CONTROL_AF_TRIGGER,0);settings.remove("trigger");
+    }
+-   session.setRepeatingRequest(b.build(),status,bg);
++   long serial=request351+1;b.setTag(serial);
++   session.setRepeatingRequest(b.build(),status,bg);request351=serial;
+   }
+   void take(Group g)throws Exception{
++   if(!r.active()||!visible||!foreground)throw new IOException("已离开取景，停止提交");
+    CaptureRequest.Builder b=request(CameraDevice.TEMPLATE_STILL_CAPTURE);target(b,true);options(b);
+    set(b,CaptureRequest.JPEG_ORIENTATION,g.orientation[index]);set(b,CaptureRequest.JPEG_QUALITY,(byte)100);
+@@ -450,4 +504,5 @@
+     public void onCaptureCompleted(CameraCaptureSession s,CaptureRequest rq,TotalCaptureResult t){
+      if(!r.active()||g.done||g!=r.group)return;
++     try{g.info.put("captureCallbackMs"+index,SystemClock.elapsedRealtime()-g.started);}catch(JSONException ignored){}
+      for(Lane l:r.lanes)if(r.shared||l==Lane.this){l.total=t;l.result=l.actual(t);l.match();}
+     }
+@@ -505,5 +560,5 @@
+       writer.setOrientation(new int[]{1,6,3,8}[shot/90]);writer.writeImage(out,dng);
+      }
+-     if(!part.renameTo(dest))throw new IOException();
++     if(part.length()==0||!part.renameTo(dest))throw new IOException();
+      JSONObject stats=obj("w",dng.getWidth(),"h",dng.getHeight(),"turn",shot,"timestamp",Long.toString(dng.getTimestamp()),"sourceFormat","RAW_SENSOR","captureSnapshotId",m.optString("captureSnapshotId"),"captureResult",metadataForRaw);
+      try{stats.put("bayer",rawBins(dng,t));}catch(Exception ignored){}
+--- a/java/LightPreview.java
++++ b/java/LightPreview.java
+@@ -132,10 +132,11 @@
+   }else{sample.clear();glReadPixels(0,0,sw,sh,GL_RGBA,GL_UNSIGNED_BYTE,sample);dispatch();}
+  }
++ final PreviewTiming351 previewTiming=new PreviewTiming351();
+  public void onDrawFrame(GL10 gl){
+   if(released||program==0)return;
+   try{
+-   JSONArray list=layout;long now=android.os.SystemClock.elapsedRealtime();
++   boolean arrived=false;JSONArray list=layout;long now=android.os.SystemClock.elapsedRealtime();
+    for(int i=0;i<4;i++){boolean changed;synchronized(fresh){changed=fresh[i];fresh[i]=false;}
+-    if(changed){glActiveTexture(GL_TEXTURE0);buffers[i].updateTexImage();buffers[i].getTransformMatrix(matrix[i]);lastStamp[i]=buffers[i].getTimestamp();valid[i]=true;}}
++    if(changed){arrived=true;glActiveTexture(GL_TEXTURE0);buffers[i].updateTexImage();buffers[i].getTransformMatrix(matrix[i]);lastStamp[i]=buffers[i].getTimestamp();valid[i]=true;}}
+    glBindFramebuffer(GL_FRAMEBUFFER,0);glViewport(0,0,w,h);glClearColor(.025f,.028f,.033f,1);glClear(GL_COLOR_BUFFER_BIT);
+    for(int j=0;j<list.length();j++)draw(list.getJSONArray(j),0);
+@@ -153,4 +154,5 @@
+     long rev=list.getJSONArray(0).optLong(17);boolean good=true;
+     for(int j=0;j<list.length();j++)good&=valid[list.getJSONArray(j).getInt(0)];
++    if(good&&arrived)previewTiming.fresh(System.nanoTime());
+     if(good&&rev!=appliedRevision){appliedRevision=rev;events.applied(rev);}
+    }
+--- a/java/MainActivity.java
++++ b/java/MainActivity.java
+@@ -19,5 +19,5 @@
+  private CutoutBridge cutout;
+  private ValueCallback<Uri[]> pick;
+- private boolean multi;
++ private boolean multi,released351;
+  private final PhotoDecoder codec=new PhotoDecoder();
+  private final OutputBridge output=new OutputBridge();
+@@ -41,4 +41,24 @@
+   camera=new LightCamera(this,w,box);w.addJavascriptInterface(camera,"Camera344");
+   w.setWebViewClient(new WebViewClient(){
++   @Override public boolean onRenderProcessGone(WebView view,RenderProcessGoneDetail detail){
++    if(view!=w)return true;
++    w=null;
++    box.removeView(view);
++    release351(true);
++    view.destroy();
++    if(isFinishing()||isDestroyed())return true;
++    LinearLayout panel=new LinearLayout(MainActivity.this);
++    panel.setOrientation(LinearLayout.VERTICAL);panel.setGravity(Gravity.CENTER);
++    int pad=(int)(24*getResources().getDisplayMetrics().density);
++    panel.setPadding(pad,pad,pad,pad);panel.setBackgroundColor(0xff101112);
++    TextView info=new TextView(MainActivity.this);
++    android.content.pm.PackageInfo pkg=WebView.getCurrentWebViewPackage();
++    info.setText((detail.didCrash()?"画面渲染异常退出":"系统已回收画面渲染进程")+"\n相机已关闭。可重新打开并检查上次保存的工程，未保存的操作可能丢失。若反复出现，请检查系统 WebView 更新。\nWebView "+(pkg==null?"未知":pkg.versionName));
++    info.setTextColor(0xfff5f6fa);info.setTextSize(17);info.setPadding(0,0,0,pad);panel.addView(info);
++    Button retry=new Button(MainActivity.this);retry.setText("重新打开");
++    retry.setOnClickListener(v->{retry.setEnabled(false);recreate();});panel.addView(retry);
++    Button exit=new Button(MainActivity.this);exit.setText("退出");exit.setOnClickListener(v->finish());panel.addView(exit);
++    box.addView(panel,new FrameLayout.LayoutParams(-1,-1));return true;
++   }
+    @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return true;}
+    @Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest r){
+@@ -97,5 +117,5 @@
+  }
+  @Override protected void onActivityResult(int req,int result,Intent data){
+-  super.onActivityResult(req,result,data);
++  super.onActivityResult(req,result,data);if(released351)return;
+   if(req==344){camera.exported(result==RESULT_OK&&data!=null?data.getData():null);return;}
+   if(req==74){if(cutout!=null)cutout.chromeReturned();return;}
+@@ -225,11 +245,11 @@
+  }
+  @Override public void onConfigurationChanged(android.content.res.Configuration c){
+-  super.onConfigurationChanged(c);if(cutout!=null)cutout.theme345();
++  super.onConfigurationChanged(c);if(released351)return;if(cutout!=null)cutout.theme345();
+   if(w!=null)w.evaluateJavascript("window.theme345?.()",null);
+  }
+- @Override protected void onResume(){super.onResume();if(camera!=null)camera.foreground();if(cutout!=null)cutout.nodeResume();}
+- public void onRequestPermissionsResult(int code,String[] p,int[] result){super.onRequestPermissionsResult(code,p,result);if(code==344)camera.grant(result.length>0&&result[0]==0);}
+- @Override protected void onPause(){if(cutout!=null)cutout.nodePause();if(w!=null)w.evaluateJavascript("if(window.saveSession62)window.saveSession62()",null);camera.stop(true);super.onPause();}
+- @Override public void onBackPressed(){
++ @Override protected void onResume(){super.onResume();if(released351)return;if(camera!=null)camera.foreground();if(cutout!=null)cutout.nodeResume();}
++ public void onRequestPermissionsResult(int code,String[] p,int[] result){super.onRequestPermissionsResult(code,p,result);if(!released351&&code==344)camera.grant(result.length>0&&result[0]==0);}
++ @Override protected void onPause(){if(released351){super.onPause();return;}if(cutout!=null)cutout.nodePause();if(w!=null)w.evaluateJavascript("if(window.saveSession62)window.saveSession62()",null);camera.stop(true);super.onPause();}
++ @Override public void onBackPressed(){if(released351){finish();return;}
+   // Only the page knows whether Back dismisses a picker or exits the camera.
+   // show() calls Camera344.close() on actual exit.
+@@ -237,7 +257,18 @@
+   if(cutout!=null&&cutout.back())return;
+   w.evaluateJavascript("window.back31 ? back31() : false",v->{
+-   if(!"true".equals(v))new AlertDialog.Builder(this).setMessage("退出调色？未保存的修改会丢失。").setNegativeButton("继续编辑",null).setPositiveButton("退出",(d,x)->finish()).show();
+-  });
+- }
+- @Override protected void onDestroy(){environment.close();camera.destroy();if(cutout!=null)cutout.close();if(mobile!=null)mobile.shutdown();if(pick!=null)pick.onReceiveValue(null);w.destroy();codec.reset();output.abort();super.onDestroy();}
++   if(!released351&&!isFinishing()&&!"true".equals(v))new AlertDialog.Builder(this).setMessage("退出调色？未保存的修改会丢失。").setNegativeButton("继续编辑",null).setPositiveButton("退出",(d,x)->finish()).show();
++  });
++ }
++ private void release351(boolean lost){
++  if(released351)return;
++  released351=true;
++  environment.close();camera.destroy();if(cutout!=null)cutout.close();if(mobile!=null)mobile.shutdown();
++  if(!lost&&pick!=null)pick.onReceiveValue(null);
++  pick=null;codec.reset();output.abort();
++ }
++ @Override protected void onDestroy(){
++  release351(false);
++  if(w!=null){if(w.getParent() instanceof ViewGroup)((ViewGroup)w.getParent()).removeView(w);w.destroy();w=null;}
++  super.onDestroy();
++ }
+ }
+--- a/java/PreviewTiming351.java
++++ b/java/PreviewTiming351.java
+@@ -0,0 +1,21 @@
++package studio.lut.printlab;
++import java.util.Arrays;
++
++/** Intervals between freshly submitted frames on the GL thread, not presentation times. */
++final class PreviewTiming351 {
++ private final long[] intervals=new long[240];
++ private int n,head;
++ private long last;
++ synchronized void fresh(long now){
++  if(last!=0 && now>last){
++   intervals[head]=now-last;head=(head+1)%intervals.length;n=Math.min(n+1,intervals.length);
++  }
++  last=now;
++ }
++ synchronized double[] summary(){
++  if(n==0)return new double[0];
++  long[] a=Arrays.copyOf(intervals,n);Arrays.sort(a);
++  double sum=0;for(long t:a)sum+=t;
++  return new double[]{n,a[(n-1)/2]/1e6,a[(int)Math.ceil(.95*n)-1]/1e6,a[n-1]/1e6,n*1e9/sum};
++ }
++}
+--- a/math351.sh
++++ b/math351.sh
+@@ -0,0 +1,4 @@
++set -eu
++mkdir -p build/test351
++java -m jdk.compiler/com.sun.tools.javac.Main -d build/test351 java/PreviewTiming351.java java/CameraMath351.java java/FrameGeometry.java tests/351/Math351.java
++java -cp build/test351 studio.lut.printlab.Math351
+--- a/pin351.sh
++++ b/pin351.sh
+@@ -0,0 +1,29 @@
++set -eu
++export APK=build/Guangyu-3.4.8-beta.4.apk
++D="${GUANGYU_KEY_DIR:-../.guangyu-signing}"
++t=$(mktemp build/recheck-XXXXXX.apk)
++trap 'rm -f "$t"' EXIT
++"$BUILD_TOOLS/apksigner" sign --ks "$D/guangyu.p12" --ks-key-alias guangyu-beta --ks-pass "file:$D/guangyu.pass" --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false --out "$t" build/aligned.apk
++"$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$t" >tests/348/reuse.log
++cmp "$APK" "$t" && echo 'repeat signing produced identical APK bytes' >>tests/348/reuse.log
++python verify348beta.py ../inputs/*apk "$APK" >tests/348/isolation.log
++python - <<'PY'
++import zipfile,subprocess,os,re
++paths=['build/Guangyu-3.4.8-beta.3.apk',os.environ['APK']]
++def query(p):
++ def cmd(c,*a):return subprocess.check_output([os.environ['BUILD_TOOLS']+'/'+c,*a,p],text=True)
++ badge=cmd('aapt','dump','badging').splitlines()[0]
++ cert=next(x for x in cmd('apksigner','verify','--print-certs').splitlines() if 'certificate SHA-256 digest:' in x)
++ print(badge,cert)
++ return badge.split(' versionCode')[0],cert,int(re.search("versionCode='(.*?)'",badge)[1])
++a,b=map(query,paths)
++assert a[:2]==b[:2] and b[2]>a[2]
++with zipfile.ZipFile(paths[0]) as z,zipfile.ZipFile(paths[1]) as n:
++ assert set(n.namelist())-set(z.namelist())=={'lib/x86_64/libonnxruntime.so','lib/x86_64/libonnxruntime4j_jni.so'} and set(z.namelist())<=set(n.namelist())
++ import zipfile
++ with zipfile.ZipFile('native/onnxruntime-android-1.22.0.aar') as aar:
++  for k in ['lib/x86_64/libonnxruntime.so','lib/x86_64/libonnxruntime4j_jni.so']:
++   assert n.read(k)==aar.read('jni/'+k[4:])
++ print('changed files',[k for k in z.namelist() if n.read(k)!=z.read(k)])
++ assert all(z.read(k)==n.read(k) for k in z.namelist() if k.startswith(('lib/','assets/')) and k!='assets/index.html')
++PY
+--- a/read351.py
++++ b/read351.py
+@@ -0,0 +1,81 @@
++from pathlib import Path
++import re,csv,hashlib,zipfile,io,json
++from PIL import Image,ImageDraw
++d=Path('tests/351');ref=Path('tests/348/reference')
++m=next(Path('../upload').glob('*最终标准化*'),d/'master.txt')
++raw=m.read_bytes()
++sha=lambda b:hashlib.sha256(b).hexdigest()
++assert len(raw)==320449 and sha(raw)=='837898302579fa7020e6354ee6f6d42ba53f8a7a999567c752d87579434dc04a'
++assert (ref/'stages.txt').read_bytes() in raw and len((ref/'stages.txt').read_bytes())==279987
++(d/'master.txt').write_bytes(raw)
++lines=raw.decode('utf-8-sig').splitlines()
++old=Path('tests/350/master.tsv').read_text().splitlines()
++assert len(old)==len(lines)==1677
++for n,s in enumerate(lines,1):assert old[n-1].split('\t',2)==[str(n),sha(s.encode()),s]
++with zipfile.ZipFile(ref/'brief.zip') as z:
++ pics=[]
++ with (d/'inputs.csv').open('w',encoding='utf-8-sig') as out:
++  w=csv.writer(out);w.writerow(['文件','字节','SHA256','解码尺寸'])
++  for f,size,h in list(csv.reader(z.read('文件清单_SHA256.csv').decode('utf-8-sig').splitlines()))[1:]:
++   dat=z.read(f);assert len(dat)==int(size) and sha(dat)==h
++   dim=''
++   if f.lower().endswith(('.png','.jpg','.jpeg','.webp')):
++    im=Image.open(io.BytesIO(dat));im.load();dim=str(im.size);im.thumbnail((100,124));pics.append((Path(f).name.split('_')[0],im.convert('RGB')))
++   w.writerow([f,size,h,dim])
++ tile=Image.new('RGB',(1100,146*((len(pics)+9)//10)),'#505050');dr=ImageDraw.Draw(tile)
++ for i,(name,im) in enumerate(pics):
++  x=i%10*110;y=i//10*146;tile.paste(im,(x,y));dr.text((x,y+125),name[:10],fill='white')
++ tile.save(d/'refs.jpg',quality=82)
++print('decoded',len(pics))
++design=list(csv.reader(next(ref.glob('*全部*csv')).read_text(encoding='utf-8-sig').splitlines()))[1:]
++ctrl=list(csv.reader(next(ref.glob('*117*csv')).read_text(encoding='utf-8-sig').splitlines()))[1:]
++panels='render lenses lenses render render hardware hardware hardware hardware hardware instrument layoutTools layoutTools boxes347 pipState347 creative creative creative drawAlbum outputTools diagnose'.split()
++labels='fire mirrors350 render wheel350 focus350 hardware hardware instrument fire remember pins350 outputSize choose configure showMount349 configure crop350'.split()
++ch=[3,17,17,13,12,12,4,10,4,4,12,7,8]
++q=[3,4,5,1,2,17,9,12]
++groups=[(1587,1),(1592,2),(1597,3),(1601,4),(1605,5),(1609,6),(1613,7),(1617,8),(1621,9),(1625,10),(1629,11),(1633,12),(1637,13),(1641,14),(1645,15),(1649,16),(1663,17)]
++sec='';D=0;key='';part='';output=[]
++for i,s in enumerate(lines,1):
++ t=s.strip()
++ if re.match('^(第.{1,4}[章篇部]|【|附录|[一二三四五六七八九]、)',t):sec=t[:60]
++ dm=re.match(r'D(\d\d)(-\d+)?',t)
++ if dm and 117<=i<406:D=int(dm[1])
++ if i in (406,591,876,1226,1354,1476):D=0
++ c=0;key='';method='';expected='';params='';src=''
++ if not t:continue
++ if i in [1226,1358]:key='表头'
++ elif 1227<=i<=1353:
++  r=design[i-1227];assert next(csv.reader([s]))==r
++  key=r[0];D=int(key[1:3]);params=r[3];expected=r[4];src=r[6]
++ elif 1359<=i<=1475 or 474<=i<=590:
++  j=i-(1359 if i>=1359 else 474);r=ctrl[j];key='CTRL%03d'%(j+1);D=int(r[3].split()[0][1:]);params=r[5];expected=r[8];src=r[4]
++  if i>=1359:assert next(csv.reader([s]))==r,(i,key)
++  else:assert s.split('｜')[2]==r[1],(i,key)
++ elif i in [1354,1476,591]:D=0
++ elif 117<=i<406 and dm and dm[2]:
++  key=dm[0];r=next((r for r in design if r[0]==key),None)
++  if r:params=r[3];expected=r[4];src=r[6]
++ elif 422<=i<=471:key='LG%02d'%(i-421);method='creative';params=json.dumps(json.load(open('looks344.json'))[i-422],ensure_ascii=False)
++ elif 81<=i<=93:key='REQ%02d'%(i-80);c=ch[i-81]
++ elif i>=1587:c=next(v for a,v in reversed(groups) if i>=a);key=('T' if t.startswith(('T','验收T')) or 1672<=i<=1676 else 'C')+'%02d'%c
++ elif 1479<=i<=1580:key='G4'
++ elif i in range(7,22,2):key=t[:3];c=q[(i-7)//2]
++ elif 611<=i<=678:c=next(v for a,v in [(671,4),(661,4),(652,8),(642,13),(633,17),(611,13)] if i>=a)
++ elif 706<=i<=875:
++  if re.search(r'D\d\d',t):D=int(re.search(r'D(\d\d)',t)[1])
++ elif 884<=i<=1225:
++  match=re.match(r'([RED]\d\d)',t)
++  if match:part=match[1]
++  key=part
++ if 1178<=i<=1225: key="参考"
++ if D and D<=21:
++  method=panels[D-1];key=key or 'D%02d'%D;c=[3,4,13,9,12,6,6,5,6,7,8,17,2,13,13,7,7,7,12,12,14][D-1]
++ if c and not method:method=labels[c-1]
++ if not key:key='C%02d'%c if c else '原文'
++ clauses=[t] if (1226<=i<=1475 or 'https://' in t or '｜' in t and t.startswith('D')) else re.split('(?<=[。；])',t)
++ assert ''.join(clauses)==t
++ for j,item in enumerate(clauses,1):
++  if item:output.append([i,j,sec,key,c,method,item,params,expected,src])
++with (d/'requirements.csv').open('w',encoding='utf-8-sig') as f:
++ w=csv.writer(f);w.writerow(['原文行','分句','章','关联ID','C','查找函数','原文','参数','预期','参考']);w.writerows(output)
++print(len(lines),len(output),len(set(a[0] for a in output)))
+--- a/regress348.sh
++++ b/regress348.sh
+@@ -20,5 +20,6 @@
+  done
+ }
+-testset check348 check348details check348still check344raw check344gl check348gl check344.js test345.sh &
++testset check348
++testset check348details check348still check344raw check344gl check348gl check344.js test345.sh &
+ testset check348cam check348gestures check348more check348optical check348recovery check75project check75math.js check-lens-migration.js &
+ testset check348pixels.js check348risk.js check348output check348flow check348ui check348unit.js research347/unit.js check75export &
+--- a/run351.sh
++++ b/run351.sh
+@@ -0,0 +1,25 @@
++set -euxo pipefail
++export APK=build/Guangyu-3.4.8-beta.4.apk
++d=tests/350
++bash build.sh >tests/348/build.log 2>&1
++bash verify348.sh >tests/348/package.log 2>&1
++if APK=build/aligned.apk bash verify348.sh >tests/348/signature-gate.log 2>&1; then exit 1;fi
++bash pin351.sh >$d/pin.log 2>&1
++python verify348baseline.py ../inputs/*Source.zip ../inputs/*apk "$APK" >tests/348/baseline.log
++bash regress348.sh >$d/host.log 2>&1 &
++pid=$!
++sleep 1
++until grep -q '^check348 ' tests/348/status; do kill -0 $pid; sleep 2; done
++bash check351.sh
++python -u check350.py >$d/p0final.log 2>&1
++python -u check350pro.py >$d/profinal.log 2>&1
++python -u check350switch.py >$d/switch-final.log 2>&1
++python -u check350state.py >$d/state.log 2>&1
++python -u check350editor.py >$d/editor.log 2>&1
++bash extra351.sh >$d/frames.log 2>&1
++python -u checkframespixels.py >$d/framepixel.log 2>&1
++wait $pid
++python verify348host.py
++python -u bench350.py >$d/after.log 2>&1
++python verify351.py
++python trace351.py >tests/351/counts.log
+--- a/session347.js
++++ b/session347.js
+@@ -5,5 +5,5 @@
+  return {v:1,revision350:1,captureMode:'photo',which,tab,layout,grid,aid,assist,timer,burst,mode:histogramMode348,channel,axis,linked,
+  lanes:lanes.map(l=>{const settings=sessionSettings350(l.settings);
+- return {laneId:key(l),id:l.id,pid:l.pid,size:l.size,raw:l.raw,depth:l.depth,settings,a:l.a,fit:l.fit,x:l.x,y:l.y,mirror:l.mirror,mirrorPreview:l.mirrorPreview,mirrorOutput:l.mirror,offset350:l.offset350,
++ return {laneId:key(l),id:l.id,pid:l.pid,size:l.size,raw:l.raw,depth:l.depth,settings,a:l.a,fit:l.fit,x:l.x,y:l.y,mirror:l.mirror,mirrorPreview:l.mirrorPreview,mirrorOutput:l.mirror,offsetSensor351:l.offsetSensor351,offset350:l.offset350,
+  focusMode:l.focusMode,normal:l.normal?{...l.normal,settings:sessionSettings350(l.normal.settings||{})}:undefined,displayScale:l.displayScale,diag:l.diag}})}
+ }
+@@ -31,4 +31,5 @@
+   if(l.focusMode==='native'||l.focusMode==='optical'||l.pid)s.zoom=1;
+   if(l.focusMode==='native')l.displayScale=1;
++  if(s.eye351&&(!canEye351(l,d)||s.mf||s.hold)){delete s.eye351;stale=true}
+   if(s.mf&&(!d.focus||!d.af?.includes(0))){delete s.mf;delete s.diopter;stale=true}
+   if(s.banding!=null&&!d.banding?.includes(s.banding)){delete s.banding;stale=true}
+@@ -52,5 +53,5 @@
+ function stop347(){
+  if(!live())return;
+- if(pause347)return;clearTimeout(backTimer350);loupe350=false;hideWheel350();clearQueue350();token350=null;
++ if(pause347)return;lanes.forEach(clear351);clearTimeout(backTimer350);loupe350=false;hideWheel350();clearQueue350();token350=null;
+  clearTimeout(persist347);persistNow347();rollback350=null;pause347=true;ready=false;waiting=false;run++;
+  counting347=false;countId347++;left=0;session=null;applied347=revision347=-1;
+@@ -94,5 +95,5 @@
+  if(l.id!==c.id||l.pid!==c.pid)n.raw=!!(l.raw&&!dual()&&c.d.raw.length);
+  if(l.id===c.id&&l.pid===c.pid)Object.assign(n,{mirror:l.mirror,mirrorOutput:l.mirror,mirrorPreview:l.mirrorPreview,settings:sessionSettings350(l.settings),size:l.size,depth:l.depth,raw:l.raw});
+- Object.assign(n,{a:clone(l.a),normal,focusMode:auto?'optical':'native',fit:l.fit,x:l.x,y:l.y,offset350:l.offset350,diag:l.diag});
++ Object.assign(n,{a:clone(l.a),normal,focusMode:auto?'optical':'native',fit:l.fit,x:l.x,y:l.y,offsetSensor351:l.offsetSensor351,offset350:l.offset350,diag:l.diag});
+  n.settings.zoom=1;n.displayScale=1;
+  remember();saveRoute350();l.worker?.terminate();lanes[which]=n;configure()
+@@ -109,5 +110,5 @@
+  if(b.settings)n.settings=sessionSettings350(b.settings);
+  n.settings.zoom=b.pid?1:zoom;
+- Object.assign(n,{fit:l.fit,x:l.x,y:l.y,offset350:l.offset350,diag:l.diag,displayScale:b.displayScale||1});
++ Object.assign(n,{fit:l.fit,x:l.x,y:l.y,offsetSensor351:l.offsetSensor351,offset350:l.offset350,diag:l.diag,displayScale:b.displayScale||1});
+  remember();saveRoute350();l.worker?.terminate();lanes[which]=n;configure()
+ }
+--- a/trace351.py
++++ b/trace351.py
+@@ -0,0 +1,74 @@
++"""分句保真索引。相关代码定位不能自动证明实际行为、相机支持或视觉通过。"""
++from pathlib import Path
++import csv,json,re,collections,hashlib
++d=Path('tests/351')
++lines=(d/'master.txt').read_text(encoding='utf-8-sig').splitlines()
++def table(path):
++ with open(path,encoding='utf-8-sig',newline='') as f:return list(csv.reader(f))
++def write(name,rows):
++ with (d/name).open('w',encoding='utf-8-sig',newline='') as f:csv.writer(f).writerows(rows)
++a,*items=table(d/'requirements.csv')
++summary={r[0]:r for r in table('tests/350/trace.csv')[1:]}
++byc={k:next(r for key,r in summary.items() if key.startswith('C%02d-L'%k)) for k in range(1,18)}
++locations={}
++for path in ['camera344.js','camera348.js','camera349.js','camera350.js','camera351.js','session347.js','compose347.js','tools347.js']:
++ for i,l in enumerate(Path(path).read_text().splitlines(),1):
++  m=re.match(r'\s*(?:async )?function (\w+)\(',l)
++  if m:locations[m[1]]=f'{path}:{i} {m[1]}'
++for path,pat in [('java/MainActivity.java','onRenderProcessGone'),('java/LightCamera.java','tracking351 eyes351 previewTiming351'),('java/CameraMath351.java','project gains')]:
++ for f in pat.split():
++  for i,l in enumerate(Path(path).read_text().splitlines(),1):
++   if re.search(r'\s'+f+r'\(',l) and not 'if(' in l:
++    locations[f]=f'{path}:{i} {f}';break
++tags=['','fire shutterButton350 focus350','mirrors350 mirrorBox350 compose347','section348 top348 rationals350','wheel350 verifyLens347','track351 eyes351 project focusReport350','hardware350 tune350 feedback350','card351 grayReport351 gains','assists350 instrument','fire','restore347 persistNow347','pins350 previewTiming351 post350','outputSize compose347','boxes347 geo configure','onRenderProcessGone stop347','showMount349 commit','', 'crop350 rational350 snapshot347']
++changes=['','拦截画中画圆角、边框及多指释放误触','裁切偏移量保存方向标记，复用原有双镜像开关','补充折叠状态，原视觉及布局仍需逐屏核对','沿用拨盘及实际镜头确认，未新增镜头','新增完整硬件眼位回报、连续区域对焦、超时清理与请求序号','回传 AE 锁和区域，过期请求拒收','实测增益单点锚定流程，未取得设备校准样本','沿用取景仪表与叠加，采样需真机对照','只回归已有照片行为，实况及录像未实施','保存裁切坐标标记，继承会话恢复','补充近240次 GL 提交间隔统计，非屏幕帧率','静态尺寸与像素回读回归，未改变原成像链路','修正叠放边框触焦，未对相机并发作保证','渲染进程退出释放主相机并提供手动恢复，低电与热状态观测','保留现有片边并回归；独立相纸无新增','同一证书版本递增，增加同源 x86_64 库用于模拟器','修正自定义比例互换、模板与裁切映射']
++panel=[3,4,13,9,12,6,6,5,6,7,8,17,2,13,13,7,7,7,12,12,14]
++rmap=[5,6,3,12,8,7,3,3,6,7,8,3,7,7,6,7,6,6,6]
++t={int(m[1]):s for s in lines[1585:] if (m:=re.match(r'^(?:验收)?T(\d\d)：',s))}
++t[16]='核对签名、独立包名、版本递增、升级前后工程及原图摘要与实际安装。'
++t[17]=' '.join(lines[1671:1676])
++assert set(t)==set(range(1,18))
++out=[a+['分句ID','范围','对照索引','实查函数入口（相关，不等于已满足）','本轮所在模块改动或保留','测试步骤及预期（与本行原文共同核对）','本地记录路径','模块测试边界（不可外推）','条款结论','真机结果','缺口或门禁']]
++alltext=collections.defaultdict(str);counts=collections.defaultdict(collections.Counter)
++for row in items:
++ i,j=int(row[0]),int(row[1]);txt=row[6];key=row[3];c=int(row[4]);alltext[i]+=txt
++ g4=i in (51,52) or 1479<=i<=1580 or i==1676 or i==1654
++ if 1049<=i<=1177 and key.startswith('D'):c=panel[int(key[1:3])-1];row[5]='render lenses lenses render render hardware hardware hardware hardware hardware instrument layoutTools layoutTools boxes347 pipState347 creative creative creative drawAlbum outputTools diagnose'.split()[int(key[1:3])-1]
++ if 889<=i<=1040 and key.startswith('R'):c=rmap[int(key[1:3])-1]
++ if 1041<=i<=1048:c=4 if i<=1044 else 13
++ if 1178<=i<=1225:
++  key=row[3]='参考';c=0
++  for x,y in [('D12',17),('E03',12),('E04',12),('E05',13),('D14',13),('E06',17),('E07',4),('E08',8),('E09',8),('D11',8),('E10',12),('E11',12),('D02',4)]:
++   if x+'_' in txt or x+'-' in txt:c=y;break
++ if 422<=i<=471:c=7
++ if 107<=i<=115:c=3
++ if 680<=i<=686:c=[16,10,17,12,3,8,16][i-680]
++ if 1650<=i<=1656:c=[16,1,3,10,9,15,16][i-1650]
++ if i==1654:g4=True
++ if g4:c=0;key=row[3]='G4'
++ if not c and not g4:
++  for rx,n in [('眼部|对焦|焦点',5),('白平衡|色温',7),('镜像',2),('误拍',1),('画幅|比例',17),('焦段|切镜',4),('曝光',6),('相纸|片边',15),('直方图',8),('多摄|双摄',13),('恢复|保留设置',10),('像素|画质',12),('面板|布局|控件',3),('签名|交付|版本',16)]:
++   if re.search(rx,txt):c=n;break
++ row[4]=str(c)
++ r=summary.get(key) if c and key.startswith(('D','CTRL','REQ','M0')) else None
++ r=r or byc.get(c)
++ fid='L%04d.%02d'%(i,j)
++ anchors=[locations[k] for k in (row[5]+' '+tags[c]).split() if k in locations]
++ if c==16:anchors.append('build.sh:1 / verify348.sh:1 / pin351.sh:1')
++ if key.startswith('LG'):anchors.insert(0,'looks344.json ['+str(i-422)+']')
++ if not c:row[5]='';anchors=[]
++ status='阶段门禁阻塞' if g4 else '资料或约束待复核' if not c else '部分实现' if c in (5,7,9,14,15) else '关联实现待验'
++ group='第二阶段' if g4 else '第一阶段及继承' if c else '资料与约束'
++ gap='未进入动态拍摄阶段' if g4 else '无独立验收证据' if not c else '需逐项对照小米原始输出、UI及设备回报'
++ if c==5:gap='须设备支持FULL并返回有效眼位，未实测追焦'
++ if c==7:gap='无已知照明色卡与实测增益，不能宣称色准'
++ if c==9:gap='动态操作未实施，仅既有静态行为'
++ if c==15:gap='片边已回归部分链路，未验收独立相纸及同步'
++ if key=='D20-04':gap+='。输入审计发现两个版本描述不同，见 input.log'
++ counts[group][status]+=1
++ out.append(row+[fid,group,r[2] if r else '', ' | '.join(dict.fromkeys(anchors)) or ('无，阶段未进入' if g4 else '资料，见 master.txt 同行'), changes[c],t.get(c,'按第四部分原文动态用例，未放行' if g4 else '核对原文与输入清单'),(r[5]+(' | tests/351/restore-final.log' if c in (5,7,10) else '')) if r else ('无，阶段未进入' if g4 else 'tests/351/inputs.csv'),r[4] if r else '仅索引',status,'未执行',gap])
++assert all(alltext.get(i,'')==s.strip() for i,s in enumerate(lines,1))
++write('逐条对照.csv',out)
++write('真机验收记录.csv',[['用例','原文验收条件或构建核验','固件及镜头','输入','请求','回报','文件或截图SHA256','实际','结论']]+[['T%02d'%n,t[n],'','','','','','','未执行'] for n in sorted(t)])
++print(json.dumps(counts,ensure_ascii=False))
++print(len(out)-1,'segments;',len(alltext),'nonblank lines; all reconstruct exactly. No device verdict.')
+--- a/verify348.sh
++++ b/verify348.sh
+@@ -1,7 +1,7 @@
+ #!/bin/bash
+ set -eu
+-export APK="${APK:-build/Guangyu-3.4.8-beta.3.apk}"
++export APK="${APK:-build/Guangyu-3.4.8-beta.4.apk}"
+ BT=${BUILD_TOOLS:-$ANDROID_HOME/build-tools/35.0.0}
+-"$BT/aapt" dump badging "$APK" | grep -F "package: name='studio.lut.guangyu.beta' versionCode='34803' versionName='3.4.8-beta.3'"
++"$BT/aapt" dump badging "$APK" | grep -F "package: name='studio.lut.guangyu.beta' versionCode='34804' versionName='3.4.8-beta.4'"
+ if [[ "${UNSIGNED:-0}" == 1 && "$APK" == build/aligned.apk ]];then
+  echo "UNSIGNED PACKAGE INSPECTION ONLY"
+@@ -22,5 +22,5 @@
+  assert not z.testzip()
+  assert b'studio.lut.guangyu.beta.crop'.decode().encode('utf-16-le') in z.read('AndroidManifest.xml') or b'studio.lut.guangyu.beta.crop' in z.read('AndroidManifest.xml')
+- assert '关于光屿调色 · 3.4.8-beta.3'.encode() in z.read('assets/index.html')
++ assert '关于光屿调色 · 3.4.8-beta.4'.encode() in z.read('assets/index.html')
+  assert not any(s.endswith(('.p12','.jks','.keystore')) for s in z.namelist())
+  assert len(set(z.namelist()))==len(z.namelist())
+--- a/verify348baseline.py
++++ b/verify348baseline.py
+@@ -18,5 +18,9 @@
+  a,b=group(ori),group(out)
+  print('Packaged resources and native libraries',len(a),len(b))
+- assert a.keys()==b.keys()
++ assert b.keys()-a.keys()=={'lib/x86_64/libonnxruntime.so','lib/x86_64/libonnxruntime4j_jni.so'} and not a.keys()-b.keys()
++ import zipfile
++ with zipfile.ZipFile('native/onnxruntime-android-1.22.0.aar') as aar:
++  for k in ['lib/x86_64/libonnxruntime.so','lib/x86_64/libonnxruntime4j_jni.so']:
++   assert out.read(k)==aar.read('jni/'+k[4:])
+  diff=[k for k in a if a[k]!=b[k]]
+  print('Byte differences in assets and lib',diff)
+--- a/verify348beta.py
++++ b/verify348beta.py
+@@ -35,9 +35,9 @@
+   if name.endswith('.so'):
+    data=z.read(name)
+-   assert data[:6]==b'\x7fELF\x02\x01' and struct.unpack_from('<H',data,18)[0]==183
++   assert data[:6]==b'\x7fELF\x02\x01' and struct.unpack_from('<H',data,18)[0]=={'arm64-v8a':183,'x86_64':62}[name.split('/')[1]]
+    ph=struct.unpack_from('<Q',data,32)[0];size,n=struct.unpack_from('<HH',data,54)
+    segs=[struct.unpack_from('<IIQQQQQQ',data,ph+size*i) for i in range(n)]
+    aligns=[seg[-1] for seg in segs if seg[0]==1]
+-   print(name,'AArch64 PT_LOAD alignment',aligns)
++   print(name,'PT_LOAD alignment',aligns)
+    assert aligns and min(aligns)>=16384
+  print('PASS permissions, independent package, content authorities and native library checks')
+--- a/verify348host.py
++++ b/verify348host.py
+@@ -3,5 +3,5 @@
+ import hashlib,json,sys,platform,zipfile
+ d=Path('tests/348')
+-p=Path('build/Guangyu-3.4.8-beta.3.apk')
++p=Path('build/Guangyu-3.4.8-beta.4.apk')
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+ def read(name):return (d/name).read_text()
+@@ -25,7 +25,7 @@
+ for fn,token in [('large','PASS full size editor source import 6528'),('largeMeter','42614784 有效'),('check348still','PASS isolated post-capture layers'),('check348output','PASS diagnostic metadata'),('check348gl','PASS 8x8 host EGL pixels'),('check348pixels.js','PASS 108 x 1024'),('check348optical','PASS synthetic 2x'),('check348recovery','PASS unreported white balance')]:
+  assert token in read(fn+'.log'),fn
+-sources=[Path(n) for n in 'assets/index.html assemble.py AndroidManifest.xml build.sh browser/prepare.py studio35.js verify348.sh verify348beta.py camera344.js camera350.js camera349.js camera348.css camera348.js glass345.js compose347.js session347.js tools347.js nodes69.js light47.js java/LightPreview.java java/LightCamera.java java/MainActivity.java'.split()]
++sources=[Path(n) for n in 'assets/index.html assemble.py AndroidManifest.xml build.sh browser/prepare.py studio35.js verify348.sh verify348beta.py camera344.js camera350.js camera351.js java/CameraMath351.java java/PreviewTiming351.java camera349.js camera348.css camera348.js glass345.js compose347.js session347.js tools347.js nodes69.js light47.js java/LightPreview.java java/LightCamera.java java/MainActivity.java'.split()]
+ aux=[d/n for n in 'before/export347.log baseline.log package.log isolation.log reuse.log adb.log signature-gate.log original-cert.txt status build.log input-audit.log tracking.csv reference/stages.txt'.split()]
+-record=dict(version='3.4.8-beta.3',package='studio.lut.guangyu.beta',date='2026-12-28',host=platform.platform(),candidate=sha(p),tests=len(items),sensor='NOT_RUN',xiaomi14Ultra='NOT_RUN',release='SIGNED_TEST_ONLY',upgrade='NOT_APPLICABLE_SEPARATE_ID',installation='NOT_RUN',signing='NEW_BETA_V3_VERIFIED',stage1='NOT_ACCEPTED',laterStages='NOT_STARTED',hashes={str(f):sha(f) for f in sources+logs+aux})
++record=dict(version='3.4.8-beta.4',package='studio.lut.guangyu.beta',date='2026-12-29',host=platform.platform(),candidate=sha(p),tests=len(items),sensor='NOT_RUN',xiaomi14Ultra='NOT_RUN',release='SIGNED_TEST_ONLY',upgrade='BETA3_TO_4_NOT_RUN',installation='SEE_AVD_LOGS',signing='NEW_BETA_V3_VERIFIED',stage1='NOT_ACCEPTED',laterStages='NOT_STARTED',hashes={str(f):sha(f) for f in sources+logs+aux})
+ (d/'host-evidence.json').write_text(json.dumps(record,ensure_ascii=False,indent=2)+'\n')
+ print('PASS',len(items),'host test groups only. Independent beta signed. Physical tests outstanding.',result('check75export.log'))
+--- a/verify351.py
++++ b/verify351.py
+@@ -0,0 +1,79 @@
++from pathlib import Path
++from hashlib import sha256
++import csv,re,json,zipfile,os,ast
++base=Path("tests/348");d=Path('tests/350'); ref=base/'reference'
++apk=Path('build/Guangyu-3.4.8-beta.4.apk')
++sha=lambda f:sha256(Path(f).read_bytes()).hexdigest()
++master=Path('tests/351/master.txt')
++assert sha(master)=='837898302579fa7020e6354ee6f6d42ba53f8a7a999567c752d87579434dc04a'
++assert (ref/'stages.txt').read_bytes() in master.read_bytes()
++lines=master.read_text(encoding='utf-8-sig').splitlines()
++assert len(lines)==1677
++ledger=[x.split('\t',2) for x in (d/'master.tsv').read_text().splitlines()]
++assert len(ledger)==len(lines) and all(len(row)==3 and int(row[0])==i and row[2]==lines[i-1] for i,row in enumerate(ledger,1))
++assert json.loads((base/'host-evidence.json').read_text())['candidate']==sha(apk)
++def check(path,phrase):
++ path=Path(path)
++ assert path.stat().st_mtime>=apk.stat().st_mtime,path
++ text=path.read_text()
++ assert phrase in text and 'Traceback' not in text,(path,phrase)
++ return text
++assert check(d/'p0final.log','source fixture intact').count('PASS T02/T17 JPEG decoded')==20
++assert check(d/'frames.log','checkcatalog PASS').count(' PASS')==5
++for name,phrase in [('framepixel','PASS zero bypass pixel parity'),('pin','changed files'),('profinal','PASS AF'),('switch-final','PASS single camera switch'),('state','PASS shutter drag-out'),('editor','PASS front asymmetric JPEG'),('after','[800, 1000]')]:
++ check(d/(name+'.log'),phrase)
++with zipfile.ZipFile(apk) as z,zipfile.ZipFile('build/Guangyu-3.4.8-beta.3.apk') as prev:
++ assert z.testzip() is None
++ assert z.read('assets/index.html')==Path('assets/index.html').read_bytes()
++ assert all(z.read(n)==prev.read(n) for n in prev.namelist() if n.startswith(('assets/','lib/')) and n!='assets/index.html')
++ for n in ['camera351.js','camera350.js','camera348.js','session347.js','compose347.js','camera348.css']:
++  assert Path(n).read_bytes().strip() in z.read('assets/index.html'),n
++C={
++1:('camera344.js stage.onpointerdown/up, fire · camera350.js shutterButton350, focus350','state p0final','单、双、左右、画中画指针事件与手动模式，主机接口调用计数'),
++2:('camera350.js mirrors350, mirrorsPanel350 · compose347.js compose347','p0final editor state','前摄四组合与双路交换，JPEG 回读及编辑 PNG'),
++3:('camera348.js top348, section348 · camera350.js rationals350, pins350','348/check348details 348/check348ui','5 窗口布局、旧控件及截图，未完成真机逐屏比对'),
++4:('camera350.js wheel350, fallback350 · session347.js verifyLens347','profinal switch-final 348/check348optical','拨盘取消、松手、切镜、失败回退，物理镜头未确认'),
++5:('camera350.js focus350, focusReport350, mirrorBox350 · java/LightCamera.java options','p0final profinal 348/test345.sh 351/pro-final 351/math','触焦及硬件眼位反馈已接，AF 与算法仅测夹具，设备眼位可用性待测'),
++6:('camera344.js hardware · camera350.js tune350, hardware350 · java/LightCamera.java options','profinal switch-final 348/check348details','手动 ISO、快门与抗频闪请求，未测实际曝光'),
++7:('camera344.js hardware, creative, schedule · java/LightCamera.java options','348/check348details 348/check348pixels.js 351/pro-final 351/math','色温和色偏绑定、RGB8 回归，已接入单点灰卡流程，未在真机实测校准'),
++8:('camera350.js assists350 · java/LightPreview.java draw · tools347.js diagnosticTools347','profinal 348/check348gl 348/test345.sh','开关状态、主机 EGL 警示颜色和计数，无手机传感器'),
++9:('camera344.js fire, send · compose347.js saved347','p0final 348/check348recovery','只做静态快门，动态门禁未通过'),
++10:('session347.js plan347, restore347, stop347 · camera344.js remember, choose','state switch-final 348/check348recovery','前后切镜记忆、暂停、重启事件和会话过期'),
++11:('camera350.js pins350, post350, stamp350 · camera344.js fillCards','profinal after','主机双帧回调间隔，仅作记录，无法评估真机触感与交互延迟'),
++12:('compose347.js compose347, return347 · java/LightCamera.java Group.persist','348/large 348/largeMeter editor 348/check75export','大图合成与回读，存储耗尽、原厂同场景待实测'),
++13:('camera344.js boxes347, geo · java/LightCamera.java Rig.open','348/check348more 348/check348flow state','双路及四路桥接与保存恢复，没有实拍同步证据'),
++14:('java/LightCamera.java grant, stop, Rig.shot · session347.js stop347','348/check348recovery','暂停和失效恢复，温升、锁屏、权限、低电、真实异常未验收'),
++15:('camera349.js showMount349 · compose347.js compose347 · camera344.js commit','frames framepixel','仅回归已有片边，未新增相纸，未实测纸张与真实镜头'),
++16:('build.sh · verify348.sh · verify348host.py · verify351.py','pin 348/package 348/isolation','签名、包名、对齐、资源完整性，真机未安装'),
++17:('camera350.js crop350, rational350 · camera344.js geo, outputSize · compose347.js snapshot347','p0final editor switch-final 348/unit.js','20 次非对称 JPEG 解码、19 项计算、前后切镜及回导；动态门禁未通过')}
++req=[(3,11),(17,),(17,8),(13,),(2,12),(12,),(4,13),(10,),(4,),(4,),(6,7,12),(7,),(8,)]
++pan=[(1,3),(4,),(13,),(9,),(12,),(6,),(6,),(5,),(6,),(7,),(8,),(17,),(2,17),(13,),(13,),(7,),(7,),(7,),(12,),(12,15),(10,14)]
++rows=[]
++def add(i,s,k,t='HOST_PARTIAL'):
++ keys=sorted(set(k));loc=' | '.join(C[n][0] for n in keys);comments=' | '.join(C[n][2] for n in keys)
++ files=sorted(set('tests/'+(a if '/' in a else '350/'+a)+'.log' for n in keys for a in C[n][1].split()))
++ for f in files:assert Path(f).is_file(),f
++ rows.append([i,s,','.join('C%02d'%v for v in keys),loc,comments,' | '.join(files),t,'NOT_RUN'])
++for n,k in enumerate([(3,11),(4,),(5,6,7,8),(1,),(2,),(17,),(9,10,13),(11,12,14,15,16)],1):add('M%02d'%n,lines[4+2*n],k)
++for n,k in enumerate([1587,1592,1597,1601,1605,1609,1613,1617,1621,1625,1629,1633,1637,1641,1645,1649,1663],1):
++ end=[1592,1597,1601,1605,1609,1613,1617,1621,1625,1629,1633,1637,1641,1645,1649,1663,1678][n-1]
++ for j in range(k,end):
++  v=lines[j-1]
++  if not v.strip():continue
++  code='T' if 'T%02d：'%n in v or n==17 and 1672<=j<=1676 else 'C'
++  add('%s%02d-L%d'%(code,n,j),v,[n])
++for j in range(1479,1581):
++ if lines[j-1].strip():add('G4-L'+str(j),lines[j-1],[],'DEFERRED_STAGE1')
++def readcsv(f):
++ with f.open(encoding='utf-8-sig') as fp:return list(csv.reader(fp))[1:]
++for j,x in enumerate(readcsv(base/'tracking.csv')):add(x[0],' | '.join(x[:7]),req[j])
++for x in readcsv(next(ref.glob('*全部*.csv'))):add(x[0],' | '.join(x[:7]),pan[int(x[0][1:3])-1])
++for i,x in enumerate(readcsv(next(ref.glob('*117*.csv'))),1):
++ keys=[v for m in re.findall(r'D(\d\d)',x[3]) for v in pan[int(m)-1]]
++ add('CTRL%03d'%i,' | '.join(x[:6]),keys or [3])
++for x in json.load(open('looks344.json')):add(x['id'],json.dumps(x,ensure_ascii=False),[7],'RESOURCE_UNCHANGED')
++with (d/'trace.csv').open('w',newline='',encoding='utf-8-sig') as f:
++ csv.writer(f).writerows([['ID','要求或输入与预期','关联','相关源码','主机覆盖及限制','测试记录','本地范围','小米14 Ultra'],*rows])
++files=[apk,master,d/'trace.csv',d/'master.tsv',base/'host-evidence.json',*d.glob('*.log'),*Path('tests/frames').glob('check*.signed.log'),*d.glob('*.png'),*Path('.').glob('check350*.py'),*Path('java').glob('Light*.java'),Path('camera350.js'),Path('camera351.js'),Path('verify351.py'),Path('tests/pending/web-workbench.txt')]
++(d/'frozen.sha256').write_text(''.join(sha(p)+'  '+str(p)+'\n' for p in files))
++print('Verified archive and host logs, trace rows:',len(rows),'device NOT_RUN; stage 1 OPEN; G4 & browser not started')

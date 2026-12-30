@@ -1,0 +1,13 @@
+dimension 33 rounds 19
+opacity [51.9, 18.3, 6.9, 9.3, 29.4] 18.3 {'skip': 5, 'mix': 1, 'compiled': 0, 'hits': 6, 'uploads': 0, 'downloads': 0, 'active': 6, 'bytes': 12074832}
+grade [50, 24.1, 24.6, 205.7, 74.2] 50 {'skip': 5, 'mix': 1, 'compiled': 1, 'hits': 5, 'uploads': 1, 'downloads': 1, 'active': 6, 'bytes': 18543492}
+undo [379.3] 379.3 {'skip': 5, 'mix': 1, 'compiled': 1, 'hits': 5, 'uploads': 1, 'downloads': 1, 'active': 6, 'bytes': 19837224}
+redo [209.7] 209.7 {'skip': 5, 'mix': 1, 'compiled': 1, 'hits': 5, 'uploads': 1, 'downloads': 1, 'active': 6, 'bytes': 21130956}
+mid [87.9] 87.9 {'skip': 3, 'mix': 3, 'compiled': 1, 'hits': 5, 'uploads': 1, 'downloads': 1, 'active': 6, 'bytes': 22855932}
+blend [108.2] 108.2 {'skip': 3, 'mix': 3, 'compiled': 0, 'hits': 6, 'uploads': 0, 'downloads': 0, 'active': 6, 'bytes': 22855932}
+reorder [294.9] 294.9 {'skip': 3, 'mix': 3, 'compiled': 0, 'hits': 6, 'uploads': 0, 'downloads': 0, 'active': 6, 'bytes': 22855932}
+hide [50.2] 50.2 {'skip': 0, 'mix': 5, 'compiled': 0, 'hits': 5, 'uploads': 0, 'downloads': 0, 'active': 5, 'bytes': 22855932}
+show [17.6] 17.6 {'skip': 6, 'mix': 0, 'compiled': 0, 'hits': 6, 'uploads': 0, 'downloads': 1, 'active': 6, 'bytes': 22855932}
+copy [157.9] 157.9 {'skip': 5, 'mix': 2, 'compiled': 1, 'hits': 6, 'uploads': 1, 'downloads': 1, 'active': 7, 'bytes': 23287176}
+delete [96] 96 {'skip': 6, 'mix': 0, 'compiled': 0, 'hits': 6, 'uploads': 0, 'downloads': 0, 'active': 6, 'bytes': 23287176}
+PASS full recomputation matched, sibling parameters preserved

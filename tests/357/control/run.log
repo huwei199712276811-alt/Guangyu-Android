@@ -1,0 +1,11 @@
+Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+    versionCode=34806 minSdk=28 targetSdk=35
+    versionName=3.4.8-beta.6
+Performing Streamed Install
+Success
+    versionCode=34806 minSdk=28 targetSdk=35
+    versionName=3.4.8-beta.6
+Success
+Performing Streamed Install
+Success
+Starting: Intent { cmp=example.wvcontrol/.Probe }

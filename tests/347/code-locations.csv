@@ -1,0 +1,118 @@
+﻿序号,原控件,设计组,匹配字样或分支,当前源码定位（静态匹配）,是否真机验收
+1,返回,D01 D21,返回,camera344.js#50 | camera344.js#454 | session347.js#17 | session347.js#94,NOT_RUN
+2,记录,D01 D21,记录,camera344.js#56 | camera344.js#154 | camera344.js#380 | camera344.js#469 | camera344.js#477 | camera344.js#673 | camera344.js#678 | camera344.js#681,NOT_RUN
+3,重新连接,D01 D21,重新连接,camera344.js#56,NOT_RUN
+4,镜头 · 双摄,D01 D21,镜头 · 双摄,camera344.js#473,NOT_RUN
+5,专业,D01 D21,专业,camera344.js#463 | camera344.js#471 | camera344.js#474,NOT_RUN
+6,画幅,D01 D21,画幅,camera344.js#400 | camera344.js#460 | camera344.js#471 | camera344.js#472 | camera344.js#474 | camera344.js#478 | camera344.js#536 | camera344.js#552,NOT_RUN
+7,风格,D01 D21,风格,camera344.js#118 | camera344.js#151 | camera344.js#251 | camera344.js#281 | camera344.js#295 | camera344.js#433 | camera344.js#437 | camera344.js#471,NOT_RUN
+8,拍照,D01 D21,拍照,camera344.js#477,NOT_RUN
+9,恢复,D01 D21,恢复,camera344.js#63 | camera344.js#281 | camera344.js#312 | camera344.js#457 | tools347.js#73 | java/LightCamera.java#138 | java/LightCamera.java#143 | java/LightCamera.java#176,NOT_RUN
+10,闪光关,D04,闪光关,camera344.js#458,NOT_RUN
+11,常亮,D04,常亮,camera344.js#458,NOT_RUN
+12,自动闪,D04,自动闪,camera344.js#458,NOT_RUN
+13,闪光开,D04,闪光开,camera344.js#458,NOT_RUN
+14,网格,D11,网格,camera344.js#408 | camera344.js#465,NOT_RUN
+15,仪表,D11,仪表,camera344.js#460,NOT_RUN
+16,斑马纹,D08,斑马纹,camera344.js#466,NOT_RUN
+17,峰值,D08,峰值,camera344.js#466,NOT_RUN
+18,辅助关,D08,辅助关,camera344.js#466,NOT_RUN
+19,定时,D04,定时,camera344.js#467,NOT_RUN
+20,连拍,D04,连拍,camera344.js#468,NOT_RUN
+21,恢复自动,D06 D07,恢复自动,camera344.js#312,NOT_RUN
+22,手动曝光,D06 D07,手动曝光,camera344.js#313,NOT_RUN
+23,自动曝光,D06 D07,自动曝光,camera344.js#313,NOT_RUN
+24,锁 AE,D06 D07,锁 AE,camera344.js#314,NOT_RUN
+25,锁 AF,D08,锁 AF,camera344.js#315,NOT_RUN
+26,手动对焦,D08,手动对焦,camera344.js#316,NOT_RUN
+27,ISO,D07,ISO,camera344.js#273 | camera344.js#318,NOT_RUN
+28,曝光 ms,D07,曝光 ms,camera344.js#319,NOT_RUN
+29,补偿步数,D06 D07,补偿步数,camera344.js#321,NOT_RUN
+30,焦点 D,D08,焦点 D,camera344.js#322,NOT_RUN
+31,变焦 ×,D02,变焦 ×,camera344.js#324 | camera344.js#348 | camera344.js#351 | camera344.js#353 | camera344.js#363,NOT_RUN
+32,传感器白平衡,D10,传感器白平衡,camera344.js#329,NOT_RUN
+33,镜头光圈,D09,镜头光圈,camera344.js#330,NOT_RUN
+34,光学防抖,D09,光学防抖,camera344.js#331,NOT_RUN
+35,RAW + JPEG,D05,RAW + JPEG,camera344.js#377,NOT_RUN
+36,深度图,D05,深度图,camera344.js#378 | camera344.js#379,NOT_RUN
+37,色温 K,D10,色温 K,camera344.js#332,NOT_RUN
+38,色偏,D10,色偏,camera344.js#332 | camera344.js#445,NOT_RUN
+39,原始,D12,原始,camera344.js#383 | camera344.js#388 | camera344.js#391 | java/LightCamera.java#685,NOT_RUN
+40,1:1,D12,1:1,camera344.js#386 | camera344.js#388 | camera344.js#417,NOT_RUN
+41,3:4,D12,3:4,camera344.js#388,NOT_RUN
+42,4:3,D12,4:3,camera344.js#388,NOT_RUN
+43,4:5,D12,4:5,camera344.js#388,NOT_RUN
+44,5:4,D12,5:4,camera344.js#388,NOT_RUN
+45,2:3,D12,2:3,camera344.js#388,NOT_RUN
+46,3:2,D12,3:2,camera344.js#388 | java/LightPreview.java#47,NOT_RUN
+47,9:6,D12,9:6,camera344.js#388,NOT_RUN
+48,9:16,D12,9:16,camera344.js#388,NOT_RUN
+49,16:9,D12,16:9,camera344.js#388,NOT_RUN
+50,21:9,D12,21:9,camera344.js#388,NOT_RUN
+51,3:9,D12,3:9,camera344.js#388,NOT_RUN
+52,1:3,D12,1:3,camera344.js#388 | camera344.js#417,NOT_RUN
+53,应用,D12,应用,camera344.js#399 | camera344.js#673 | java/LightCamera.java#316,NOT_RUN
+54,互换,D12,互换,camera344.js#399,NOT_RUN
+55,存模板,D12,存模板,camera344.js#400,NOT_RUN
+56,读取模板,D12,读取模板,camera344.js#400,NOT_RUN
+57,完整留边,D13,完整留边,camera344.js#401,NOT_RUN
+58,裁满画框,D13,裁满画框,camera344.js#401,NOT_RUN
+59,镜像,D13,镜像,camera344.js#402,NOT_RUN
+60,居中,D13,居中,camera344.js#402,NOT_RUN
+61,上下,D14,上下,camera344.js#408 | java/LightPreview.java#53,NOT_RUN
+62,左右,D14,左右,camera344.js#408,NOT_RUN
+63,画中画,D14,画中画,camera344.js#408,NOT_RUN
+64,独立双图,D14,独立双图,camera344.js#408,NOT_RUN
+65,主副交换,D14,主副交换,camera344.js#409,NOT_RUN
+66,缩放,D15,缩放,camera344.js#411 | compose347.js#23,NOT_RUN
+67,宽高比,D15,宽高比,camera344.js#411,NOT_RUN
+68,横向,D15,横向,camera344.js#411,NOT_RUN
+69,纵向,D15,纵向,camera344.js#411,NOT_RUN
+70,不透明度,D15,不透明度,camera344.js#411,NOT_RUN
+71,圆角,D15,圆角,camera344.js#411,NOT_RUN
+72,边线,D15,边线,camera344.js#411,NOT_RUN
+73,分隔线,D14,分隔线,camera344.js#418 | camera344.js#421,NOT_RUN
+74,光屿中性,D16,光屿中性,camera344.js#27 | camera344.js#433,NOT_RUN
+75,摄影风格,D16,摄影风格,camera344.js#433,NOT_RUN
+76,收藏风格,D16,fav.includes,camera344.js#433 | camera344.js#434,NOT_RUN
+77,联动,D16,联动,camera344.js#435,NOT_RUN
+78,自动去灰,D17,"['auto','自动']",camera344.js#438,NOT_RUN
+79,锁定去灰,D17,"['lock','锁定']",camera344.js#438,NOT_RUN
+80,关闭去灰,D17,"['off','关闭']",camera344.js#438,NOT_RUN
+81,手动去灰,D17,"['manual','手动']",camera344.js#438,NOT_RUN
+82,保存配方,D17,保存配方,camera344.js#440,NOT_RUN
+83,读取配方,D17,读取配方,camera344.js#441,NOT_RUN
+84,导出 CUBE,D17,导出 CUBE,camera344.js#442,NOT_RUN
+85,附加色表,D17,附加色表,camera344.js#443,NOT_RUN
+86,冲洗近似,D18,冲洗近似,camera344.js#447,NOT_RUN
+87,相纸近似,D18,相纸近似,camera344.js#447,NOT_RUN
+88,风格浓度,D16,风格浓度,camera344.js#437,NOT_RUN
+89,去灰量,D17,去灰量,camera344.js#439,NOT_RUN
+90,色表浓度,D17,色表浓度,camera344.js#444,NOT_RUN
+91,创意曝光,D18,创意曝光,camera344.js#445,NOT_RUN
+92,反差,D18,反差,camera344.js#445,NOT_RUN
+93,阴影,D18,阴影,camera344.js#329 | camera344.js#445,NOT_RUN
+94,高光,D18,高光,camera344.js#445 | camera344.js#849 | tools347.js#38 | tools347.js#58 | tools347.js#70 | tools347.js#73,NOT_RUN
+95,中间调,D18,中间调,camera344.js#445,NOT_RUN
+96,黑位,D18,黑位,camera344.js#445,NOT_RUN
+97,白位,D18,白位,camera344.js#445 | camera344.js#761,NOT_RUN
+98,暖色,D18,暖色,camera344.js#445,NOT_RUN
+99,色偏,D18,色偏,camera344.js#332 | camera344.js#445,NOT_RUN
+100,饱和度,D18,饱和度,camera344.js#445,NOT_RUN
+101,自然饱和,D18,自然饱和,camera344.js#445,NOT_RUN
+102,肤色保护,D18,肤色保护,camera344.js#445,NOT_RUN
+103,红相,D18,红相,camera344.js#445,NOT_RUN
+104,绿相,D18,绿相,camera344.js#445,NOT_RUN
+105,蓝相,D18,蓝相,camera344.js#445,NOT_RUN
+106,红彩度,D18,红彩度,camera344.js#445,NOT_RUN
+107,绿彩度,D18,绿彩度,camera344.js#445,NOT_RUN
+108,蓝彩度,D18,蓝彩度,camera344.js#445,NOT_RUN
+109,阴影暖,D18,阴影暖,camera344.js#445,NOT_RUN
+110,阴影偏,D18,阴影偏,camera344.js#445,NOT_RUN
+111,中调暖,D18,中调暖,camera344.js#445,NOT_RUN
+112,中调偏,D18,中调偏,camera344.js#445,NOT_RUN
+113,高光暖,D18,高光暖,camera344.js#445,NOT_RUN
+114,高光偏,D18,高光偏,camera344.js#445,NOT_RUN
+115,颗粒,D18,颗粒,camera344.js#445 | camera344.js#448,NOT_RUN
+116,晕光,D18,晕光,camera344.js#445 | camera344.js#448,NOT_RUN
+117,质感,D18,质感,camera344.js#445 | camera344.js#448,NOT_RUN

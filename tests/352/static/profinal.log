@@ -1,0 +1,2 @@
+PASS dial release/cancel, one control call
+PASS AF, 50Hz, ISO step and reset, controls, loupe, pinning, collapse, fallback. Host bridge only

@@ -1,0 +1,54 @@
+body #tray40 #panel40{width:min(310px,95%)}
+body #tray40 .row40 .slot43{flex:none;padding:0;height:44px;min-width:44px;font-size:10px;color:#c2d0dd;flex-direction:column;gap:0}
+body #tray40 .slot43 span{font-size:16px;line-height:19px;border-radius:6px;border:1px dashed #97a3b2;width:22px}
+body #tray40 .slot43 canvas{width:34px;height:34px;border:1px solid #ffffff77}
+body #tray40 .active40 .slot43{color:var(--accent40)}
+body #tray40 .active40 .slot43 canvas{border-color:var(--accent40)}
+body #tray40 .off43{opacity:.45;text-decoration:line-through}
+body #panel43{display:none}
+body.brushMode43 #maskPanel29>:not(#panel43){display:none!important}
+body.brushMode43 #panel43{display:grid;gap:5px;width:100%;color:white}
+body.brushMode43.editing:not(.fullview23) main .right{flex-basis:min(204px,41dvh)!important;overflow:auto}
+body.brushMode43 #floater32 :is(#direct38,#detailBtn34,#action34,#pick32){display:none!important}
+body.brushMode43 #floater32 #compare32{margin-left:auto}
+body.brushMode43 #maskPanel29{margin:0;padding:0}
+body #maskPanel29 #backTo43{color:#c7fa58;margin:0 0 5px}
+body dialog.sheet43{padding:18px 16px max(20px,env(safe-area-inset-bottom));position:fixed;width:min(100%,436px);margin:auto auto 0;max-height:88dvh;background:#171c22f7;color:white;border-radius:24px 24px 0 0;border:1px solid #ffffff24;backdrop-filter:blur(24px);overflow:auto;box-shadow:0 0 45px #0004}
+body dialog.sheet43::backdrop{background:#05070b77}
+body dialog.sheet43[open]{animation:pop43 .17s ease-out}
+@keyframes pop43{from{opacity:.55;transform:translateY(15px)}}
+body :is(.sheet43,#panel43) .bar43{display:flex;align-items:center;gap:8px;height:41px}
+.bar43 strong{font-size:15px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+body #panel43 .bar43 strong{font-size:14px}
+body #maskPanel29 #panel43 button,body dialog.sheet43 button{border:0;min-width:0;background:#ffffff0c;color:#e8ebef;font-size:13px;padding:4px 11px;min-height:38px;white-space:nowrap;border-radius:13px}
+body #maskPanel29 #panel43 #done43,body dialog.sheet43 #ok43{color:#172000;background:#c6fb58;font-weight:650;min-width:54px}
+body #maskPanel29 #panel43 #view43{color:#dbe4ed;font-size:12px}
+body #maskPanel29 #tools43{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+body #maskPanel29 #tools43 button{display:flex;gap:4px;align-items:center;justify-content:center;flex-direction:column;padding:4px 0;font-size:12px;height:53px}
+body #maskPanel29 #tools43 button[aria-pressed=true]{color:#c5fc59;background:#c5fc591c;box-shadow:inset 0 0 0 1px #c5fc5922}
+#tools43 svg{stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none;width:21px;height:21px}
+body :is(#panel43,.sheet43) label.slider43{display:grid;align-items:center;grid-template-columns:47px 1fr 56px;gap:8px;padding:0 3px;height:40px;color:#f1f1f3;font-size:13px}
+body .sheet43 label.slider43{grid-template-columns:68px 1fr 52px;height:45px}
+body .slider43 output{text-align:right;color:#cbfc69;font-size:13px;font-variant-numeric:tabular-nums}
+body :is(#panel43,.sheet43) .slider43 input{width:100%;min-width:0;touch-action:none;accent-color:#c5fb58;background:none;padding:0;margin:0;height:38px;appearance:none}
+.slider43 input::-webkit-slider-runnable-track{height:4px;border-radius:3px;background:linear-gradient(to right,#c6fb58 var(--pct,0%),#444851 var(--pct,0%))}
+.slider43 input::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;margin-top:-7px}
+.sheet43 .caption43{font-size:12px;color:#a7b4c1;line-height:1.6;margin:6px 0 12px;overflow-wrap:anywhere}
+body .sheet43 button.option43{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px;margin-top:11px;font-size:15px}
+.option43 small{display:block;color:#b5c0c9;font-size:12px;margin-top:6px;white-space:normal}
+.option43 i{border:1px solid #ffffff40;width:40px;height:40px;border-radius:10px;background:black;flex:none}
+#white43 i{background:white}
+#presets43,#ops43{display:flex;gap:5px;margin:10px 0}
+body .sheet43 :is(#presets43,#ops43) button{flex:1;padding:0 4px;font-size:12px}
+body .sheet43 button:active{background:#c6fb5822}
+body .sheet43 #delete43{color:#ffabab}
+body .sheet43 #all43{width:100%;color:#c6fb58}
+.press43{display:flex;align-items:center;gap:9px;font-size:13px;min-height:38px}
+.press43 input{width:18px;height:18px;accent-color:#c6fb58}
+@media(orientation:landscape) and (max-height:580px){body.brushMode43.editing:not(.fullview23) main .right{flex-basis:44%!important}}
+@media(prefers-reduced-motion:reduce){body dialog.sheet43[open]{animation:none}}
+#count43{display:none}
+body.brushMode43 #floater32 #count43{display:block;flex:1;color:#c2cdd9;text-align:center;font-size:12px;white-space:nowrap}
+body dialog.sheet43 label.slider43{grid-template-columns:64px minmax(0,1fr) 48px;white-space:nowrap}
+body dialog.sheet43 button:disabled{opacity:.35}
+body.brushMode43 #floater32{justify-content:space-evenly}

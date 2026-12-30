@@ -1,0 +1,7 @@
+warning [.WebGL-0x275c003ae600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x275c003ae600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x275c003ae600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x275c003ae600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[{'textureUploads75': 0, 'textureHits75': 0, 'dirtyTiles75': 0, 'worker': {'skip': 2, 'mix': 5, 'compiled': 0, 'hits': 7, 'uploads': 0, 'downloads': 0, 'active': 7, 'bytes': 6899904}, 'retries': 0, 'fallback': 0, 'dirtySkipped': 0, 'dirtyFrames': 0, 'gpuSkipped': 0, 'gpuBuilds': 0, 'cpuSkipped': 0, 'cpuBuilds': 0}, 7]
+[{'textureUploads75': 7, 'textureHits75': 15, 'dirtyTiles75': 0, 'worker': {'skip': 2, 'mix': 5, 'compiled': 0, 'hits': 7, 'uploads': 0, 'downloads': 0, 'active': 7, 'bytes': 6899904}, 'retries': 0, 'fallback': 0, 'dirtySkipped': 0, 'dirtyFrames': 0, 'gpuSkipped': 18, 'gpuBuilds': 2, 'cpuSkipped': 0, 'cpuBuilds': 0, 'textureBytes75': 5965344, 'targetBytes75': 19261440}, 3, {'skinFrames': 0, 'gpuFrames': 4, 'partialFrames': 0, 'pixels': 0, 'fullFrames': 4, 'error': ''}]
+PASS 5760×3840 7 layers and 3 strokes

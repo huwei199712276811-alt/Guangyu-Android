@@ -1,0 +1,12 @@
+warning [.WebGL-0x3c44003b2400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x3c44003b2400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x3c44003b2400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x3c44003b2400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+warning Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#conc
+initial [255, 255]
+guarded [224, 255] {'size': 1000, 'hardness': 65, 'flow': 100, 'opacity': 12, 'spacing': 12, 'round30': 100, 'angle30': 0, 'smooth30': 15, 'gray': 0, 'points': [[625, 450]], 'after43': True, 'sample43': '#23c323', 'tol43': 30}
+direct [0, 0]
+invert [255, 255]
+inverted erase [0, 255]
+blur [36, 255] {'feather': 30, 'black': 0, 'white': 255, 'gamma': 1, 'contrast': 0}
+PASS protected erase, explicit full erase, inverted editing and feather history

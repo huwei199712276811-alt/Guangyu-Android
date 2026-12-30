@@ -1,0 +1,2 @@
+tests/352/mux/sound.mp4 PCM sample count 124928 duration s 2.6026666666666665 timeline s 6.287979333333334 max gap ms 256.021 gaps > 2x AAC frame 52
+tests/352/mux/retry/sound.mp4 PCM sample count 117760 duration s 2.453333333333333 timeline s 5.3998333333333335 max gap ms 239.687 gaps > 2x AAC frame 46

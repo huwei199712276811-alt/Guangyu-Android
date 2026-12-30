@@ -1,0 +1,2 @@
+warning Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#conc
+DNG width height and gray ramp [320, 240, 75, 249]

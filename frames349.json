@@ -1,0 +1,1197 @@
+{
+ "version": "2026-12-28.1",
+ "document": "6872e0a68cf3b91e57a82413ef3e4f17341b59111d66046ef629e446175c6335",
+ "refs": [
+  "https://www.kodak.com/content/products-brochures/Film/kodak-essential-reference-guide-for-filmmakers.pdf#page=98",
+  "https://www.kodak.com/en/motion/page/glossary-of-motion-picture-terms/",
+  "https://www.kodak.com/en/consumer/product/cameras/film/h35-film-camera/",
+  "https://www.ilfordphoto.com/shooting-sprockets/",
+  "https://www.ilfordphoto.com/beginners-guide-processing-film/",
+  "https://www.ilfordphoto.com/making-a-photobook-from-darkroom-prints/",
+  "https://www.kodak.com/content/products-brochures/Consumer/KODAK-REELS-Film-Digitizer-user-manual-EN.pdf#page=9",
+  "https://www.kodak.com/en/motion/product/super-8/super-8-camera/",
+  "https://support.polaroid.com/hc/en-us/articles/115012363647-What-are-Polaroid-photo-dimensions",
+  "https://www.polaroid.com/en_us/products/color-600-instant-film-round-frame",
+  "https://www.polaroid.com/en_us/products/color-itype-instant-film-black-frame",
+  "https://www.polaroid.com/en_us/products/color-itype-instant-film-golden-moments",
+  "https://www.fujifilm.com/ie/en/consumer/instax/films",
+  "https://asset.fujifilm.com/www/us/files/2020-05/bde06ec3df635538c958b06055f84747/instax_mini_sellsheet_SM.pdf#page=1",
+  "https://www.fujifilm.com/us/en/consumer/instax/film/square-film",
+  "https://www.instax.com/square2/en/spec/",
+  "https://asset.fujifilm.com/www/ca/files/2020-12/1008a588df16e2c2e91ad1393c498bb2/instax_300_catalogue.pdf#page=2",
+  "https://asset.fujifilm.com/www/us/files/2020-03/85d928f44b0df3b2a95913e46608881d/ProfessionalFilmDataGuide.pdf#page=35",
+  "https://apps.apple.com/cn/app/dazz%E7%9B%B8%E6%9C%BA-%E5%A4%8D%E5%8F%A4%E8%83%B6%E7%89%87%E5%92%8Cccd%E6%95%88%E6%9E%9C/id1422471180",
+  "https://henryjpg.substack.com/p/dazzcam-a-complete-guide",
+  "https://www.fujifilm.com/au/en/consumer/instax/films"
+ ],
+ "items": [
+  {
+   "id": "F01",
+   "name": "135 全格",
+   "spec": "135全格双齿孔，35mm胶带，24×36mm画面基准（源03/04，A-几何部分）；单边可裁剪展示为局部扫描，而非真实135单排齿孔。",
+   "applies": [
+    "日常旅行",
+    "街拍纪实"
+   ],
+   "sources": [
+    3,
+    4
+   ],
+   "mm": null,
+   "perforation": null,
+   "outline": "rectangle",
+   "window": [
+    36,
+    24
+   ],
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F02",
+   "name": "半格",
+   "spec": "135半格单幅，名义18×24mm窗口（具体机身窗口复核），保留原双齿孔，单幅比例3:4；源03，B。",
+   "applies": [
+    "日常旅行"
+   ],
+   "sources": [
+    3
+   ],
+   "mm": null,
+   "perforation": null,
+   "outline": "rectangle",
+   "window": [
+    18,
+    24
+   ],
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F03",
+   "name": "半格双幅",
+   "spec": "135半格双幅连片，两个真实独立输入并置，不采用同图伪装第二帧；源03/20，B。",
+   "applies": [
+    "日常旅行"
+   ],
+   "sources": [
+    3,
+    20
+   ],
+   "mm": null,
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F04",
+   "name": "全宽曝光",
+   "spec": "135全宽齿孔曝光扫描，露出原胶带边缘；和普通全格图区分，源04，B。",
+   "applies": [
+    "街拍纪实"
+   ],
+   "sources": [
+    4
+   ],
+   "mm": null,
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F05",
+   "name": "35 BH 4孔",
+   "spec": "35mm BH电影负片4-perf，按真实负片齿孔；源01，A-齿孔。",
+   "applies": [
+    "电影叙事"
+   ],
+   "sources": [
+    1
+   ],
+   "mm": null,
+   "perforation": [
+    2.794,
+    1.854,
+    0,
+    4.74,
+    4.75,
+    4,
+    2
+   ],
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": true,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F06",
+   "name": "35 KS 4孔",
+   "spec": "35mm KS电影正片4-perf，真实正片齿孔和边编号独立；源01，A-齿孔。",
+   "applies": [
+    "电影叙事"
+   ],
+   "sources": [
+    1
+   ],
+   "mm": null,
+   "perforation": [
+    2.794,
+    1.981,
+    0.51,
+    4.74,
+    4.75,
+    4,
+    2
+   ],
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": true,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F07",
+   "name": "35 三孔",
+   "spec": "35mm 3-perf拍摄窗，孔距不变，每帧孔位为3，画门实际规格需复核；源01/02，B。",
+   "applies": [
+    "电影叙事"
+   ],
+   "sources": [
+    1,
+    2
+   ],
+   "mm": null,
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F08",
+   "name": "35 两孔",
+   "spec": "35mm 2-perf Techniscope，孔距不变，每帧2孔，宽幅构图，不把2.35:1当实际整个负片尺寸；源02，B。",
+   "applies": [
+    "电影叙事"
+   ],
+   "sources": [
+    2
+   ],
+   "mm": null,
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F09",
+   "name": "16 单排",
+   "spec": "16mm单排1R负片，源01，A-齿孔。",
+   "applies": [
+    "电影叙事"
+   ],
+   "sources": [
+    1
+   ],
+   "mm": null,
+   "perforation": [
+    1.829,
+    1.27,
+    0.25,
+    7.605,
+    7.62,
+    1,
+    1
+   ],
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": true,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F10",
+   "name": "16 双排",
+   "spec": "16mm双排2R负片，源01，A-齿孔。Super16与16mm双孔不能混用。",
+   "applies": [
+    "电影叙事"
+   ],
+   "sources": [
+    1
+   ],
+   "mm": null,
+   "perforation": [
+    1.829,
+    1.27,
+    0.25,
+    7.605,
+    7.62,
+    1,
+    2
+   ],
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": true,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F11",
+   "name": "Super 16",
+   "spec": "Super16单排，较宽窗口及单边布局按具体标准；源01，B。",
+   "applies": [
+    "电影叙事"
+   ],
+   "sources": [
+    1
+   ],
+   "mm": null,
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F12",
+   "name": "标准 8",
+   "spec": "标准8mm，源07的传统窗口4.5×3.3mm，齿孔另测，A-窗口。",
+   "applies": [
+    "电影叙事"
+   ],
+   "sources": [
+    7
+   ],
+   "mm": null,
+   "perforation": null,
+   "outline": "rectangle",
+   "window": [
+    4.5,
+    3.3
+   ],
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F13",
+   "name": "Super 8",
+   "spec": "传统Super8，源07窗口5.79×4.01mm；不要用现代扩宽机型窗口代替，源08另列，A-窗口。",
+   "applies": [
+    "电影叙事"
+   ],
+   "sources": [
+    7,
+    8
+   ],
+   "mm": null,
+   "perforation": null,
+   "outline": "rectangle",
+   "window": [
+    5.79,
+    4.01
+   ],
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F14",
+   "name": "65 / 70",
+   "spec": "65mm电影胶片/70mm发行印片分别参数化，源01说明两种宽度及15-perf横向IMAX格式，先按实物/规格复核边距和孔位，B。",
+   "applies": [
+    "电影叙事"
+   ],
+   "sources": [
+    1
+   ],
+   "mm": null,
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F15",
+   "name": "120 · 645",
+   "spec": "120 6×4.5，名义4:3（真实相机窗口不是精确的厘米乘法）、无135式齿孔，B。",
+   "applies": [],
+   "sources": [
+    4,
+    6
+   ],
+   "mm": null,
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F16",
+   "name": "120 · 66",
+   "spec": "120 6×6方形，无齿孔，源04/06，B。",
+   "applies": [
+    "街拍纪实"
+   ],
+   "sources": [
+    4,
+    6
+   ],
+   "mm": null,
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F17",
+   "name": "120 · 67",
+   "spec": "120 6×7，无齿孔，源06，B。",
+   "applies": [],
+   "sources": [
+    6
+   ],
+   "mm": null,
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F18",
+   "name": "120 · 69",
+   "spec": "120 6×9，无齿孔，源06及实物相机规格，B。",
+   "applies": [],
+   "sources": [
+    6
+   ],
+   "mm": null,
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F19",
+   "name": "页片",
+   "spec": "4×5页片边，按实际片盒扫描窗口、缺口/夹持边位置，源06，B。",
+   "applies": [
+    "展览档案"
+   ],
+   "sources": [
+    6
+   ],
+   "mm": null,
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F20",
+   "name": "接触印样",
+   "spec": "真实接触印样边（多张底片按连续顺序排列），源05/06，B。",
+   "applies": [
+    "街拍纪实",
+    "展览档案"
+   ],
+   "sources": [
+    5,
+    6
+   ],
+   "mm": null,
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F21",
+   "name": "暗房黑边",
+   "spec": "全底片暗房黑边：从未遮挡的完整底片边显影/印放参考，夹持面积及边缘样本校准；源05/06，B。",
+   "applies": [
+    "街拍纪实",
+    "展览档案"
+   ],
+   "sources": [
+    5,
+    6
+   ],
+   "mm": null,
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F22",
+   "name": "幻灯卡框",
+   "spec": "实物幻灯片卡框：真实透明正片加实体卡框，窗口、厚度与边缘阴影按实物测量，参考D Slide；B/C。",
+   "applies": [
+    "电影叙事",
+    "展览档案"
+   ],
+   "sources": [
+    19,
+    20
+   ],
+   "mm": null,
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F23",
+   "name": "经典白",
+   "spec": "SX-70/600/i-Type 经典白框：几何为同族，外框W88.47×H107.52mm、有效窗口W76.80×H78.94mm，源09，A；仅不同胶片色彩不另外假造边框。",
+   "applies": [
+    "婚纱人像",
+    "经典拍立得"
+   ],
+   "sources": [
+    9
+   ],
+   "mm": [
+    88.47,
+    107.52,
+    76.8,
+    78.94
+   ],
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": true,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F24",
+   "name": "经典黑",
+   "spec": "i-Type 哑光黑框，同经典几何，源11，A-几何/B-表面。",
+   "applies": [
+    "婚纱人像",
+    "经典拍立得"
+   ],
+   "sources": [
+    9,
+    11
+   ],
+   "mm": [
+    88.47,
+    107.52,
+    76.8,
+    78.94
+   ],
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": true,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F25",
+   "name": "600 圆窗",
+   "spec": "600 白框圆形窗口，圆直径76.81mm，源09/10，A-几何。",
+   "applies": [
+    "经典拍立得"
+   ],
+   "sources": [
+    9,
+    10
+   ],
+   "mm": [
+    88.47,
+    107.52,
+    76.81,
+    76.81
+   ],
+   "perforation": null,
+   "outline": "circle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": true,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F26",
+   "name": "金边",
+   "spec": "i-Type Golden Moments金属金边，源12，有真实产品，图像窗口同族，反射质感待实拍颜色校准，A/B。",
+   "applies": [
+    "婚纱人像",
+    "经典拍立得"
+   ],
+   "sources": [
+    9,
+    12
+   ],
+   "mm": [
+    88.47,
+    107.52,
+    76.8,
+    78.94
+   ],
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F27",
+   "name": "Go",
+   "spec": "Polaroid Go迷你白框，外框W53.9×H66.6mm，画面W46×H47mm，源09，A。",
+   "applies": [
+    "日常旅行",
+    "经典拍立得"
+   ],
+   "sources": [
+    9
+   ],
+   "mm": [
+    53.9,
+    66.6,
+    46,
+    47
+   ],
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": true,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F28",
+   "name": "FP-100C",
+   "spec": "Fuji FP-100C撕拉式相片，85×108mm外尺寸方向，源18，窗口需真实测量，B。",
+   "applies": [
+    "经典拍立得"
+   ],
+   "sources": [
+    18
+   ],
+   "mm": null,
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": [
+    85,
+    108
+   ],
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F29",
+   "name": "Silk",
+   "spec": "Fuji FP-100C Silk撕拉式丝绸面，独立表面测量，源18，B。",
+   "applies": [
+    "经典拍立得"
+   ],
+   "sources": [
+    18
+   ],
+   "mm": null,
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": [
+    85,
+    108
+   ],
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F30",
+   "name": "FP-3000B",
+   "spec": "Fuji FP-3000B撕拉式，源18，实际边框按扫描模板，勿把黑白成像强行写入片边，B。",
+   "applies": [
+    "经典拍立得"
+   ],
+   "sources": [
+    18
+   ],
+   "mm": null,
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": [
+    85,
+    108
+   ],
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F31",
+   "name": "FP 4×5",
+   "spec": "Fuji FP-100C 4×5撕拉式，102×131mm相片尺寸，源18，内窗口实测，B。",
+   "applies": [
+    "经典拍立得"
+   ],
+   "sources": [
+    18
+   ],
+   "mm": null,
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": [
+    102,
+    131
+   ],
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F32",
+   "name": "Mini 白",
+   "spec": "Instax Mini 白框，外W54×H86、窗W46×H62mm；源13/14，A。",
+   "applies": [
+    "婚纱人像",
+    "日常旅行",
+    "经典拍立得"
+   ],
+   "sources": [
+    13,
+    14
+   ],
+   "mm": [
+    54,
+    86,
+    46,
+    62
+   ],
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": true,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F33",
+   "name": "Mini 黑",
+   "spec": "Mini Black黑框，同Mini几何；源13，A/B。",
+   "applies": [
+    "经典拍立得"
+   ],
+   "sources": [
+    13,
+    14
+   ],
+   "mm": [
+    54,
+    86,
+    46,
+    62
+   ],
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": true,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F34",
+   "name": "石灰",
+   "spec": "Mini Stone Gray石灰边，同Mini几何；源13，A/B；色值按实物。",
+   "applies": [
+    "日常旅行",
+    "经典拍立得"
+   ],
+   "sources": [
+    13,
+    14
+   ],
+   "mm": [
+    54,
+    86,
+    46,
+    62
+   ],
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F35",
+   "name": "彩虹",
+   "spec": "Mini Rainbow彩虹边，真实产品方向，源13/21；仅按授权样本测色，不能任意编造花色，A/B。",
+   "applies": [
+    "经典拍立得"
+   ],
+   "sources": [
+    13,
+    14,
+    21
+   ],
+   "mm": [
+    54,
+    86,
+    46,
+    62
+   ],
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F36",
+   "name": "印样",
+   "spec": "Mini Contact Sheet接触印样风格边，源13/21；同Mini窗口而非多张真正接触印样，A/B。",
+   "applies": [
+    "日常旅行",
+    "经典拍立得"
+   ],
+   "sources": [
+    13,
+    14,
+    21
+   ],
+   "mm": [
+    54,
+    86,
+    46,
+    62
+   ],
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F37",
+   "name": "幻灯",
+   "spec": "Mini Photo Slide幻灯片外观参考，具体地区款式核对实物样本；B。",
+   "applies": [
+    "经典拍立得"
+   ],
+   "sources": [
+    13,
+    14
+   ],
+   "mm": [
+    54,
+    86,
+    46,
+    62
+   ],
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F38",
+   "name": "Square 白",
+   "spec": "Square白框，外W72×H86、窗62×62mm（注意官方目录有横竖书写差异，依据实物正向厚底排列）；源13/15/16，A。",
+   "applies": [
+    "婚纱人像",
+    "经典拍立得"
+   ],
+   "sources": [
+    13,
+    15,
+    16
+   ],
+   "mm": [
+    72,
+    86,
+    62,
+    62
+   ],
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": true,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F39",
+   "name": "Square 黑",
+   "spec": "Square Black黑框，同几何，源15，A/B。",
+   "applies": [
+    "经典拍立得"
+   ],
+   "sources": [
+    13,
+    15,
+    16
+   ],
+   "mm": [
+    72,
+    86,
+    62,
+    62
+   ],
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": true,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F40",
+   "name": "方形彩虹",
+   "spec": "Square Rainbow，同几何，源13/15，A/B。",
+   "applies": [
+    "经典拍立得"
+   ],
+   "sources": [
+    13,
+    15,
+    16
+   ],
+   "mm": [
+    72,
+    86,
+    62,
+    62
+   ],
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F41",
+   "name": "大理石",
+   "spec": "Square White Marble白大理石纹方向，同几何，源13/21，A/B，禁止提取专有贴图。",
+   "applies": [
+    "经典拍立得"
+   ],
+   "sources": [
+    13,
+    15,
+    16,
+    21
+   ],
+   "mm": [
+    72,
+    86,
+    62,
+    62
+   ],
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F42",
+   "name": "Wide 白",
+   "spec": "Wide白框，外W108×H86、窗W99×H62，源17，A。",
+   "applies": [
+    "婚纱人像",
+    "经典拍立得"
+   ],
+   "sources": [
+    17
+   ],
+   "mm": [
+    108,
+    86,
+    99,
+    62
+   ],
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": null,
+   "available": true,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  },
+  {
+   "id": "F43",
+   "name": "Wide 单色",
+   "spec": "Wide Monochrome外框参考，源13/17；边框属于同一模板，不把成片强行变黑白，A/B。若实物边框与标准白框相同则合并，不造重复款。",
+   "applies": [
+    "经典拍立得"
+   ],
+   "sources": [
+    13,
+    17
+   ],
+   "mm": [
+    108,
+    86,
+    99,
+    62
+   ],
+   "perforation": null,
+   "outline": "rectangle",
+   "window": null,
+   "outer": null,
+   "offset": null,
+   "measurement": null,
+   "texture": null,
+   "alias": "F42",
+   "available": false,
+   "status": "参考 · 窗位和表面未实测",
+   "rights": "仅参数与独立向量，无专有图像授权"
+  }
+ ]
+}

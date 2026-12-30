@@ -1,0 +1,16 @@
+9a8896d0742217df49c1f37cf24185ed8c1b45e83bc21631e396cd51302e27ee  ../out/LUT-Studio-3.2.6.apk
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Signer #1 certificate SHA-256 digest: 93b9ded8b8bbce190e6b27d3cf86bd6d2dbbbea035c41eaf4943bbd68b364ac2
+package: name='studio.lut.testlab323' versionCode='32600' versionName='3.2.6' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+sdkVersion:'28'
+application-label:'光屿调色·326'
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86' 'x86_64'
+zipalign PASS
+Signer #1 certificate SHA-256 digest: 93b9ded8b8bbce190e6b27d3cf86bd6d2dbbbea035c41eaf4943bbd68b364ac2
+26 source assets matched. ONNX uncompressed. Test and delivery packages identical in content except launcher label in manifest and signature metadata.

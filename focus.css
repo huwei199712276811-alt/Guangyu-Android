@@ -1,0 +1,186 @@
+/* neutral canvas and action-focused controls */
+body{--accent:#c1fa4f;--teal:#c1fa4f;--line:#303134;--rim:#353637;--muted:#999;--text:#f7f7f7;--bg:#0a0a0a;background:#101011;color:#f2f2f2;-webkit-text-size-adjust:100%}
+body .right .card,#sheet32,body #job32{background:#1b1b1e;box-shadow:none;border-color:#333338;border-radius:17px}
+body button{color:#f0f0f0}
+body button.primary,body .layer28 button.primary,body header #quickExport{background:#c1fa4f!important;color:#14170a!important;box-shadow:none;border:none}
+body button.selected,body #edit .toolbar23 button.selected,body #layerPanel28 button.selected{background:#262a1e!important;color:var(--accent);border-color:#abc978}
+body input[type=range]{accent-color:var(--accent)}
+body input[type=range]::-webkit-slider-thumb{background:white!important}
+body :is(input:not([type=checkbox],[type=file],[type=range],[type=radio]),select,textarea){background:#111114;border-color:#3b3c40;color:#f1f1f1}
+body #dock32{background:#090909;box-shadow:none;border:0;border-radius:0;margin:0 auto;padding:0 6px max(2px,env(safe-area-inset-bottom));width:100%;gap:0}
+body #dock32 button{font-size:12px;height:54px;color:#b7b7b7;border-radius:0;box-shadow:none;background:none}
+body #dock32 button.on32{color:var(--accent)}
+body #dock32 button .v32{height:19px;width:19px}
+body[data-tab23=home]{background:#f6f7f5;color:#141518}
+body[data-tab23=home] header{height:58px;flex-basis:58px}
+body[data-tab23=home] header button,body[data-tab23=home] #brand32{color:#141518}
+body[data-tab23=home] #brand32 small{color:#747879}
+body[data-tab23=home] #brand32 svg path{fill:#151617}
+body[data-tab23=home] #brand32 svg path:nth-child(2){fill:#98ca22}
+body[data-tab23=home] #dock32{background:#fff;border-top:1px solid #e7e9e5}
+body[data-tab23=home] #dock32 button{color:#747678}
+body[data-tab23=home] #dock32 button.on32{color:#121312;font-weight:bold}
+body[data-tab23=home] #dock32 .on32 svg{fill:#c1fa4f}
+body #home #import32{grid-template-columns:1.45fr 1fr;gap:10px;margin:11px 0 0}
+body #home #import32 button{border-radius:14px;height:62px;border:none;color:white!important;background:#141517!important;font-size:15px}
+body #home #import32 button#batch34{background:#c1fa4f!important;color:#11160b!important}
+#home #homePhoto svg{color:#c1fa4f}
+#home #formats33{margin:3px 0 8px;justify-content:space-around;border-bottom:1px solid #e4e4e4;padding:0 0 4px}
+#home #formats33 button{display:flex;align-items:center;justify-content:center;gap:6px;background:none;border:none;font-size:12px;color:#525650;padding:0;min-height:42px;flex:1}
+#home #hero32 .line32{margin:13px 2px 10px}
+#home #hero32 .line32 svg{color:#141715}
+#home #heroTag32{color:#515650;font-size:12px}
+#home #frame32{box-shadow:none;border-radius:17px;height:clamp(178px,28vh,320px)}
+#home .filmLegend32,#home .turn32 button{color:white}
+#home #shortcuts32 button{color:#292b29;background:#fff;border:1px solid #e7e9e6}
+#home #shortcuts32 svg,#home #text32 svg{color:#505550}
+#home #text32{background:#fff;color:#1b1d1b;border:1px solid #e8e9e6;border-radius:17px;box-shadow:none;padding:14px 16px 6px}
+#home #text32 :is(input,textarea){background:none;color:#242824;border:0}
+#home #text32 #name32{margin-top:6px;font-size:15px}
+#home #text32 :is(input,textarea)::placeholder{color:#777c78}
+#home #text32 small,#home details.credits31,#home details.credits31 summary{color:#696e68}
+#home .memofoot32{border-color:#eff0ee}
+#home #text32 button{color:#2d5320}
+#album34{width:min(100%,620px);max-width:none;height:100dvh;max-height:100dvh;border:none;margin:auto;padding:0 0 env(safe-area-inset-bottom);background:#f7f8f6;color:#101114}
+#album34[open]{display:flex;flex-direction:column}
+#album34::backdrop{background:#0009}
+#atop34,#afoot34{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:12px}
+#atop34 strong{font-size:17px}
+#atop34 small{min-width:44px;text-align:center;color:#565a58}
+#album34 #closeA34{background:none;border:0;width:44px;height:44px;color:#1c1d1c}
+#adesc34{white-space:pre-line;font-size:12px;line-height:1.7;color:#5e605e;padding:0 15px 12px;overflow-wrap:anywhere}
+#agrid34{overflow:auto;min-height:0;flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:2px;padding:0 2px}
+#agrid34 button{position:relative;display:block;aspect-ratio:1;padding:0;border:none;background:#e2e5e1;border-radius:2px;overflow:hidden}
+#agrid34 img{display:block;width:100%;height:100%;object-fit:cover}
+#agrid34 span{position:absolute;top:7px;right:7px;border-radius:30px;padding:3px 6px;min-width:22px;background:#0008;color:#fff;font-size:11px}
+#agrid34 button[aria-pressed=true]{outline:3px solid #bcfa39;outline-offset:-3px}
+#agrid34 [aria-pressed=true] span{color:#101113;background:#c1fa4f}
+#afoot34 button{display:flex;gap:8px;align-items:center;justify-content:center;flex:1;height:48px;color:#fff;background:#151515;border:none}
+#afoot34 button:last-child{color:#161616;background:#c1fa4f}
+#solo34,#compactHead34,body:not(.editing) #sizeBtn34,body.editing header .brand,body.editing #gohome{display:none!important}
+body.editing header{height:50px;flex:0 0 50px;padding:0 6px;background:#181819;gap:2px}
+body.editing #compactHead34{display:flex!important;align-items:center;gap:1px;flex:1}
+body.editing header button:not(#quickExport){border-radius:6px;min-width:38px;min-height:43px;gap:2px;color:#f7f7f7;padding:0}
+body.editing header #quickExport{height:32px;border-radius:7px;font-size:13px;padding:0 13px;font-weight:700;margin:0 2px}
+body.editing header #sizeBtn34{font-size:12px;flex-direction:row-reverse;gap:0;min-width:58px}
+#sizeBtn34 svg{width:14px;transform:rotate(90deg)}
+#albumBtn34 small{font-size:10px}
+body.editing #zoom32{font-size:11px;min-width:46px}
+#zoom32 svg{display:none}
+body.editing .stagecard>.row.spread{display:none!important}
+body.editing{background:#090909;--drawer:clamp(205px,32dvh,302px)}
+body.editing.single34{--drawer:121px}
+body.editing[data-tool32=film]{--drawer:240px}
+body.editing[data-tool32=layers]{--drawer:224px}
+body.editing main{margin:0 auto;background:#19191a}
+body.editing:not(.fullview23) main .left{flex:1 1 0!important;padding:0!important;min-height:0!important}
+body.editing:not(.fullview23) main .stagecard>#stage{border-radius:0!important;box-shadow:none;background:#19191a}
+body.editing:not(.fullview23) main .right{flex:0 0 min(var(--drawer),41dvh)!important;padding:0 12px!important;background:#090909!important}
+body.editing #edit>.card{padding:0!important;gap:4px!important;background:none;border:0!important;border-radius:0;box-shadow:none;overflow:visible}
+body.editing #edit #data32,body.editing.single34 #edit .editTop23,body.editing.single34 #edit .simplePane .param,body.editing.single34 #edit .simplePane details{display:none!important}
+body.editing #edit #editTabs{padding:0;gap:8px;height:46px;align-items:center}
+body.editing #edit #editTabs button{flex:0 0 auto;min-width:46px;height:34px;min-height:34px;padding:0 11px;font-size:12px;color:#bcbcbc;border-radius:25px}
+body.editing #edit #editTabs button.selected{background:#28282a!important;color:#fff;border:0}
+body.editing #edit #editTabs button span{display:none}
+body.editing #edit .toolbar23{gap:7px;margin:0;min-height:65px;padding:0}
+body.editing #edit .toolbar23 button{min-width:56px;flex:1 0 16%;min-height:62px;gap:7px;color:#e3e3e3;font-size:11.5px;font-weight:400}
+body.editing #edit .toolbar23 button.selected{background:none!important;color:#c1fa4f}
+body.editing #edit .toolbar23 button svg{width:22px;height:22px}
+body.editing #edit .simplePane{margin:0!important;padding:0!important}
+body.editing #dock32{padding:0 10px 3px;border-top:1px solid #ffffff0d}
+body.editing #dock32 button{height:47px;font-size:13px;position:relative;color:#d1d1d1}
+body.editing #dock32 button.on32{color:#c1fa4f}
+body.editing #dock32 button.on32:after{position:absolute;bottom:1px;background:currentColor;border-radius:2px;height:3px;width:18px;content:""}
+body.editing #dock32 button svg{display:none}
+body[data-view34=b] #labelB{display:none!important}
+body #floater32{width:100%;max-width:none;padding:0 10px;min-height:50px;height:50px;border:0;border-radius:0;box-shadow:none;margin:0;background:#19191a;backdrop-filter:none;gap:3px;color:#fff}
+body #floater32 button{min-width:40px;color:#eee;min-height:44px;flex-shrink:0;padding:0}
+body #floater32 button:disabled{opacity:.31}
+#floater32 #holdBefore{touch-action:none;-webkit-user-select:none;user-select:none}
+#floater32 #holdBefore:active{color:#c1fa4f}
+#floater32 #detailBtn34{margin:auto;display:flex;gap:6px;font-size:12px}
+body.single34 #floater32 :is(#pick32,#detailBtn34){display:none!important}
+body:not(.single34) #action34{display:none}
+#action34{flex:1 1 0;min-width:0;display:flex;gap:6px;align-items:center}
+#rail34{position:relative;flex:1 1 0;min-width:0}
+body #floater32 #val34{font:500 12px system-ui;font-variant-numeric:tabular-nums;min-width:36px;color:#d4f98d}
+body #fine34{width:100%;height:42px;margin:0;display:block;-webkit-appearance:none;appearance:none;background:transparent;touch-action:none;padding:0}
+#fine34::-webkit-slider-runnable-track{height:3px;border-radius:4px;background:linear-gradient(90deg,#eaeaea var(--pos),#606062 var(--pos))}
+#fine34::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border:none;border-radius:50%;margin-top:-7.5px;box-shadow:0 1px 4px #0007}
+#float34{position:absolute;z-index:24;top:-25px;transform:translateX(-50%);padding:4px 10px;color:#161616;border-radius:20px;background:#fff;font:600 13px system-ui;pointer-events:none}
+body.fullview23 main .left{padding:0!important;flex:1!important}
+body.fullview23 #floater32{display:none!important}
+body.fullview23 header{display:flex!important}
+body.fullview23 #stage{height:100%!important;border-radius:0}
+body #sheet32{background:#202022;color:white;max-height:85dvh;overflow:auto}
+#sheet32 .menuGrid32 button{color:#eee;font-size:13px}
+#sheet32 .menuGrid32 svg{color:#c1fa4f}
+#sheet32 .menuGrid32 button:active{background:#ffffff22}
+body #toast{bottom:66px!important}
+body #edit #layerPanel28 #stackBody28>.extra34,body #layerStatus28,body #stackBody28>p.note,body #solidUI30 p.note,body #fp31>.note{display:none!important}
+#newLayers34{display:flex;align-items:center;gap:12px;padding:5px 0}
+#nlayer34{margin-right:auto;font-size:14px;white-space:nowrap}
+#layerPanel28 #newLayers34 button{display:flex;align-items:center;justify-content:center;gap:4px;border:0;font-size:12px;background:none;color:#e7e7e7;padding:0 3px;min-height:42px}
+#layerPanel28 #newLayers34 svg{width:17px}
+#layerPanel28 #newLayers34 #add34{color:#c1fa4f}
+body[data-tool32=mask] #stackBody28>:not(#maskPanel29),body[data-tool32=layers] #maskPanel29{display:none!important}
+body #edit #stackBody28:not([hidden]){display:flex;flex-direction:column;gap:3px}
+body #opacityRow34{margin:0!important;gap:9px!important;flex-wrap:nowrap!important}
+body #opacityRow34 select{width:85px;height:39px;color:#fff;min-width:0}
+body #opacityRow34 input{min-width:40px;flex:1;margin:0}
+#opacityRow34 label,#opacityRow34 output{font-size:11px;color:#ccc;flex:none}
+body #edit #layerList28{max-height:110px;margin:0;overflow:auto;padding:0;border:0}
+body #edit #layerList28 .layerRow28{display:flex;align-items:center;gap:6px;border:none;padding:0 6px;background:#19191b;min-height:46px;border-radius:10px;flex-wrap:nowrap}
+body #edit #layerList28 .layerRow28.on{background:#292d22;box-shadow:inset 3px 0 #c1fa4f}
+body #layerList28 .layerRow28 button{border:none;background:transparent;color:#f0f0f0}
+body #layerList28 .layerRow28 .layerName28{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;text-align:left;display:block;min-width:0;flex:1;padding:0}
+.layerName28 span{margin-right:8px;color:#bfc5be}
+body .layerBase28{font-size:12px;padding:8px 10px;color:#999}
+#maskTitle29{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body #layerPanel28 #maskPanel29{margin-top:0;padding-top:0;border:none}
+body #maskPanel29 button,body #layerPanel28 button{background:#1c1c1e;color:#e6e6e6;border-color:#333}
+body #maskPanel29 .note{color:#aaa}
+body #layerPanel28 #fp31{padding-top:6px;margin-top:0}
+body #strip32 button{height:74px;width:81px}
+body #strip32 button.selected{border-color:#c1fa4f!important}
+#fp31 select{height:36px}
+#fp31 .row{margin:3px 0}
+#fp31 .printgrid31 label{font-size:11px;color:#ccc}
+body #choices33 [aria-pressed=true]{border-color:#c1fa4f;background:#25291f;color:#e3ffad}
+body #choices33 [aria-pressed=true] small,#image33 #resolution33,#image33 .line32 svg{color:#c1fa4f}
+body #choices33 button,body #records .record,body .right .filebox{background:#131315;color:#eee;border-color:#39393a}
+@media(max-width:369px){
+ body.editing #compactHead34 button:not(#zoom32),body.editing header #more32{min-width:34px}
+ body.editing header #quickExport{padding:0 9px}
+ body #floater32{padding:0 6px;gap:1px}
+ body #floater32 button{min-width:36px}
+ #newLayers34{gap:6px}
+}
+@media(orientation:landscape) and (max-height:600px) and (min-width:600px){
+ body.editing:not(.fullview23) main{flex-direction:row}
+ body.editing:not(.fullview23) main .left{flex:1 1 55%!important}
+ body.editing:not(.fullview23) main .right{flex:0 0 43%!important;padding:0 8px!important}
+ body.editing header{height:44px;flex-basis:44px}
+ body.editing #dock32 button{height:40px}
+ #agrid34{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+body #dock32 button.on32{background:none!important;box-shadow:none!important}
+body.editing #edit #editTabs{gap:2px;justify-content:space-between}
+body.editing #edit #editTabs button{padding:0 6px;min-width:0;flex:1 0 auto}
+body.editing #edit .toolbar23{gap:0}
+body.editing #edit .toolbar23 button{flex:0 0 calc(100% / 6);min-width:0;padding:0 1px;white-space:nowrap}
+body.editing.single34 #edit .simplePane{height:66px!important;min-height:0!important;overflow:visible!important}
+body.editing.single34 #edit .simplePane>div:not(.toolbar23){display:none!important}
+body.editing:not(.single34)[data-tool32=edit] #edit #data32{display:block!important}
+@media(max-width:376px){
+ body.editing #edit .toolbar23 button{flex-basis:20%}
+ body.editing #edit #editTabs{gap:0}
+ body.editing #edit #editTabs button{padding:0 4px}
+}
+body.editing #zoom32{border-radius:7px;color:#e0e0e0;font-variant-numeric:tabular-nums;gap:4px}
+body.editing #zoom32:after{content:"";border:solid #ccc;border-width:0 1px 1px 0;padding:2px;transform:translateY(-1px) rotate(45deg)}
+body.editing #albumBtn34 small:empty{display:none}
+body.editing #albumBtn34 small{color:#c1c1c1}
+body.editing #headUndo:active,body.editing #headRedo:active{color:var(--accent)}
+body #edit #layerList28{max-height:102px}
+#opacityRow34 label{white-space:nowrap}

@@ -1,0 +1,14 @@
+warning [.WebGL-0x1154003be400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x1154003be400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x1154003c2000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[{'skinFrames': 0, 'gpuFrames': 1, 'partialFrames': 0, 'pixels': 0, 'fullFrames': 1, 'error': ''}, 'WebGL2 · 局部调色', True, 360, 418]
+bounds [[10, 350], [57, 275.703125], [57, 275.703125], [227.984375, 292]]
+36 moves with settle 1.661
+[{'skinFrames': 0, 'gpuFrames': 1, 'partialFrames': 36, 'pixels': 92664, 'fullFrames': 1, 'error': ''}, 'WebGL2 · 局部调色', True, 360, 418]
+full redraws during moves 0
+warning [.WebGL-0x1154003c2000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+drag/committed diff 1 0.008767499556973242 0
+ink 3808
+cache {'worker': {'skip': 0, 'mix': 2, 'compiled': 2, 'hits': 0, 'uploads': 2, 'downloads': 2, 'active': 2, 'bytes': 2587464}, 'retries': 0, 'fallback': 0, 'dirtySkipped': 102, 'dirtyFrames': 36, 'gpuSkipped': 1, 'gpuBuilds': 1, 'cpuSkipped': 0, 'cpuBuilds': 0}
+stats {'skinFrames': 0, 'gpuFrames': 2, 'partialFrames': 36, 'pixels': 92664, 'fullFrames': 2, 'error': ''}
+PASS

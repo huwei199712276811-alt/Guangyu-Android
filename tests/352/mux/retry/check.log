@@ -1,0 +1,6 @@
+tests/352/mux/retry/silent.mp4 bbe86cf6b09b1616731f1c9e9b02f30d02296acc510c63214380b4031a7ffd2a
+h264 320 240 None 20 0.000000 3.726733 PTS increasing
+tests/352/mux/retry/sound.mp4 8d6ef0a122e67191ef557ead486a6a8f41cc956cb11477f6e938af673baeda0f
+aac None None 48000 115 0.000000 5.399833 PTS increasing
+hevc 320 240 None 20 0.000000 5.381922 PTS increasing
+A-V delta at end 0.017910999999999788

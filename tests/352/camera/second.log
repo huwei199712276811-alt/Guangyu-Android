@@ -1,0 +1,49 @@
+Performing Streamed Install
+Success
+Success
+Starting: Intent { cmp=example.secondcam352/studio.lut.printlab.Probe }
+--------- beginning of main
+12-29 14:09:10.935  3354  3354 I RealCam352: matrix {"api":35,"model":"Android SDK built for x86_64","camera":[{"id":"0","parent":"0","optics":[{"eqEstimate":35.69495626028117,"horizontalDeg":51.732714908523015,"verticalDeg":39.96621503801579}],"noiseM
+12-29 14:09:13.525  3354  3354 I RealCam352: ready {"lanes":[{"id":"0","pid":"","turn":90,"preview":"320x240","size":"640x480","raw":false}],"session":2,"ack347":true,"shared":false,"rotation":0}
+12-29 14:09:16.291  3354  3354 I RealCam352: applied {"session":2,"rev":3}
+12-29 14:09:46.154  3354  3354 I RealCam352: record352 {"session":2,"id":"54924397-4f99-404b-81d8-dfb8990cd02f","state":"recording","text":"240×320 · 取景 0.1 fps","timeMs":0,"freeMb":5400}
+12-29 14:09:53.111  3354  3354 I RealCam352: record352 {"session":2,"id":"54924397-4f99-404b-81d8-dfb8990cd02f","state":"saving","text":"正在封装视频","timeMs":0,"freeMb":5400}
+12-29 14:09:54.607  3354  3354 I RealCam352: record352 {"session":2,"id":"54924397-4f99-404b-81d8-dfb8990cd02f","state":"idle","text":"未收到新帧，停止录制","timeMs":0,"freeMb":0}
+12-29 14:09:54.674  3354  3354 I RealCam352: DONE {"session":2,"id":"54924397-4f99-404b-81d8-dfb8990cd02f","state":"idle","text":"未收到新帧，停止录制","timeMs":0,"freeMb":0}
+12-29 14:10:02.090  3354  3354 I RealCam352: pause {"text":"已释放相机，请恢复取景"}
+12-29 14:11:23.574  3608  3608 I RealCam352: matrix {"api":35,"model":"Android SDK built for x86_64","camera":[{"id":"0","parent":"0","optics":[{"eqEstimate":35.69495626028117,"horizontalDeg":51.732714908523015,"verticalDeg":39.96621503801579}],"noiseM
+12-29 14:11:25.425  3608  3608 I RealCam352: ready {"lanes":[{"id":"0","pid":"","turn":90,"preview":"160x120","size":"640x480","raw":false}],"session":2,"ack347":true,"shared":false,"rotation":0}
+12-29 14:11:27.698  3608  3608 I RealCam352: applied {"session":2,"rev":3}
+12-29 14:12:02.615  3608  3608 I RealCam352: record352 {"session":2,"id":"2473c99f-e915-40af-97d0-24aad4102648","state":"recording","text":"120×160 · 取景 0.1 fps","timeMs":0,"freeMb":5399}
+12-29 14:12:03.323  3608  3608 I RealCam352: record352 {"session":2,"id":"2473c99f-e915-40af-97d0-24aad4102648","state":"recording","text":"120×160 · 取景 0.1 fps","timeMs":1690,"freeMb":5399}
+12-29 14:12:04.014  3608  3608 I RealCam352: record352 {"session":2,"id":"2473c99f-e915-40af-97d0-24aad4102648","state":"recording","text":"已标记帧，录制结束后提取","timeMs":2259,"freeMb":5399}
+12-29 14:12:07.136  3608  3608 I RealCam352: record352 {"session":2,"id":"2473c99f-e915-40af-97d0-24aad4102648","state":"recording","text":"120×160 · 取景 0.2 fps","timeMs":5696,"freeMb":5399}
+12-29 14:12:07.187  3608  3608 I RealCam352: record352 {"session":2,"id":"2473c99f-e915-40af-97d0-24aad4102648","state":"recording","text":"120×160 · 取景 0.2 fps","timeMs":5696,"freeMb":5399}
+12-29 14:12:08.270  3608  3608 I RealCam352: record352 {"session":2,"id":"2473c99f-e915-40af-97d0-24aad4102648","state":"recording","text":"120×160 · 取景 0.3 fps","timeMs":6402,"freeMb":5399}
+12-29 14:12:08.458  3608  3608 I RealCam352: record352 {"session":2,"id":"2473c99f-e915-40af-97d0-24aad4102648","state":"recording","text":"120×160 · 取景 0.3 fps","timeMs":7478,"freeMb":5399}
+12-29 14:12:09.047  3608  3608 I RealCam352: record352 {"session":2,"id":"2473c99f-e915-40af-97d0-24aad4102648","state":"recording","text":"120×160 · 取景 0.3 fps","timeMs":7478,"freeMb":5399}
+12-29 14:12:09.560  3608  3608 I RealCam352: record352 {"session":2,"id":"2473c99f-e915-40af-97d0-24aad4102648","state":"recording","text":"120×160 · 取景 0.3 fps","timeMs":8179,"freeMb":5399}
+12-29 14:12:09.735  3608  3608 I RealCam352: record352 {"session":2,"id":"2473c99f-e915-40af-97d0-24aad4102648","state":"recording","text":"120×160 · 取景 0.3 fps","timeMs":8179,"freeMb":5399}
+12-29 14:12:10.102  3608  3608 I RealCam352: record352 {"session":2,"id":"2473c99f-e915-40af-97d0-24aad4102648","state":"saving","text":"正在封装视频","timeMs":8179,"freeMb":5399}
+12-29 14:12:24.066  3608  3608 I RealCam352: warn {"text":"未取得 JPEG，请改用视频截帧"}
+12-29 14:12:25.598  3608  3608 I RealCam352: error {"text":"本组未完整收到，已保存成功的一路，请重新开启取景"}
+12-29 14:12:25.712  3608  3608 I RealCam352: record352 {"session":2,"id":"2473c99f-e915-40af-97d0-24aad4102648","state":"idle","text":"已保存两路文件 · 录像记录中可导出","timeMs":8179,"freeMb":5399}
+12-29 14:12:25.776  3608  3608 I RealCam352: DONE {"session":2,"id":"2473c99f-e915-40af-97d0-24aad4102648","state":"idle","text":"已保存两路文件 · 录像记录中可导出","timeMs":8179,"freeMb":5399}
+12-29 14:12:26.282  3608  3608 I RealCam352: pause {"text":"已释放相机，请恢复取景"}
+files:
+capture344
+
+files/capture344:
+2473c99f-e915-40af-97d0-24aad4102648
+a3791519-fbb3-41a1-b1b9-c63bebb9e535
+
+files/capture344/2473c99f-e915-40af-97d0-24aad4102648:
+A.mp4
+movie.json
+render.mp4
+request.json
+source0.jpg
+still0.jpg
+
+files/capture344/a3791519-fbb3-41a1-b1b9-c63bebb9e535:
+meta.json

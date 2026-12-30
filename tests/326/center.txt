@@ -1,0 +1,79 @@
+notice INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+notice INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+notice INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+notice INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+notice INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+notice INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+notice INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+notice INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+本次打开实际推理 51 次 · 15.22 秒
+全图语义 1　人脸定位 4　发区寻脸 1　面部复检 2　明暗复检 2　发丝局部 4　人物分离 2　场景分区 1　相对深度 1　局部语义 4　遮挡局部 A 4　遮挡局部 B 12　独立遮挡物点选 12　场景语义 1
+定位 2 人 · 全图 512 × 341 · 有效发丝局部 4 片
+遮挡复检 16 块 · 独立物体提示 12 次 / 接受 5 个 · 锁定 95506 工作像素 · 基础模型路径；非人物不是纯后景。
+原图细结构复检 1 块（纹理仅用于调度）
+冲突局部补检 1 块 · 锚点冲突 0 · 软修正 0 工作像素
+内部遮挡加强 99291 · 减弱误扣 8220 工作像素
+原生分析 修正 152603 工作像素，其中深度支持 0
+场景模型 已参与 · 物体修正 0 · 人物保护 0 工作像素
+耗时只计模型调用。切换人物复用结果，百分比为全图选中占比。
+preview 0 256
+preview 1 256
+preview 2 9
+preview 3 256
+preview 4 238
+notice INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+notice INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+notice INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+本次打开实际推理 64 次 · 20.28 秒
+全图语义 1　人脸定位 4　发区寻脸 1　面部复检 2　明暗复检 2　发丝局部 4　人物分离 2　场景分区 1　相对深度 1　局部语义 4　遮挡局部 A 8　遮挡局部 B 16　独立遮挡物点选 16　场景语义 2
+定位 2 人 · 全图 512 × 341 · 有效发丝局部 4 片
+遮挡复检 8 块 · 独立物体提示 4 次 / 接受 1 个 · 锁定 5041 工作像素 · 基础模型路径；非人物不是纯后景。
+原图细结构复检 0 块（纹理仅用于调度）
+冲突局部补检 0 块 · 锚点冲突 0 · 软修正 0 工作像素
+原生分析 未使用语义修正
+场景模型 已参与 · 物体修正 0 · 人物保护 0 工作像素
+耗时只计模型调用。切换人物复用结果，百分比为全图选中占比。
+本次打开实际推理 64 次 · 20.28 秒 · 复用部分缓存
+全图语义 1　人脸定位 4　发区寻脸 1　面部复检 2　明暗复检 2　发丝局部 4　人物分离 2　场景分区 1　相对深度 1　局部语义 4　遮挡局部 A 8　遮挡局部 B 16　独立遮挡物点选 16　场景语义 2
+定位 2 人 · 全图 512 × 341 · 有效发丝局部 4 片
+遮挡复检 16 块 · 独立物体提示 12 次 / 接受 5 个 · 锁定 95506 工作像素 · 基础模型路径；非人物不是纯后景。
+原图细结构复检 1 块（纹理仅用于调度）
+冲突局部补检 1 块 · 锚点冲突 0 · 软修正 0 工作像素
+内部遮挡加强 99291 · 减弱误扣 8220 工作像素
+原生分析 修正 152603 工作像素，其中深度支持 0
+场景模型 已参与 · 物体修正 0 · 人物保护 0 工作像素
+耗时只计模型调用。切换人物复用结果，百分比为全图选中占比。
+本地样本 1 张 · 仅确认标签参与训练
+本地样本 0 张 · 仅确认标签参与训练
+本地样本 1 张 · 仅确认标签参与训练
+Scene56 SHA256通过
+Hair42 SHA256通过
+ImageSegmenter SHA256通过
+FaceLandmarker SHA256通过
+InteractiveSegmenter SHA256通过
+SegFormer SHA256通过
+Depth Anything SHA256通过
+本地样本 2 张 · 仅确认标签参与训练
+已保存 292 个采样标签，已清除旧训练结果
+本地样本 3 张 · 仅确认标签参与训练
+已保存 292 个采样标签，已清除旧训练结果
+本地样本 4 张 · 仅确认标签参与训练
+已保存 292 个采样标签，已清除旧训练结果
+留出拍摄组 group2
+训练像素 584 · 验证 292
+人物召回 100.0% · 非人物召回 100.0%
+达到初步门槛，可手动启用。仅标签采样指标，不代表全图精度。
+已启用实验适配器；完成后自动刷新。
+notice INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+notice INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+本次打开实际推理 88 次 · 30.10 秒 · 复用部分缓存
+全图语义 1　人脸定位 4　发区寻脸 1　面部复检 2　明暗复检 2　发丝局部 4　人物分离 2　场景分区 1　相对深度 1　局部语义 4　遮挡局部 A 12　遮挡局部 B 28　独立遮挡物点选 24　场景语义 2
+定位 2 人 · 全图 512 × 341 · 有效发丝局部 4 片
+遮挡复检 16 块 · 独立物体提示 8 次 / 接受 3 个 · 锁定 95446 工作像素 · 个人训练适配器参与复检；非人物不是纯后景。
+原图细结构复检 1 块（纹理仅用于调度）
+冲突局部补检 1 块 · 锚点冲突 0 · 软修正 0 工作像素
+内部遮挡加强 99243 · 减弱误扣 8227 工作像素
+原生分析 修正 152608 工作像素，其中深度支持 0
+场景模型 已关闭
+耗时只计模型调用。切换人物复用结果，百分比为全图选中占比。
+PASS APK real photo + five channel views and quick/detail switching + manual annotation + 88 features + adapter recalculation + UI widths
