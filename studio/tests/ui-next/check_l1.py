@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""L1 static checks for the UI-NEXT presentation layer. No device, no APK."""
+"""L1 static checks for the full-app UI-NEXT motion layer. No device, no APK."""
 from pathlib import Path
 import re, subprocess, sys
 
@@ -59,25 +59,32 @@ def main():
     if "UI-NEXT presentation layer" not in assemble:
         fail("assemble.py missing UI-NEXT ownership comment")
 
-    if 'id="uiNext"' not in html and "id='uiNext'" not in html:
+    if 'id="uiNext"' not in html:
         fail("assembled index.html missing style#uiNext")
-    if "uiNext.prefs" not in html:
-        fail("assembled index.html missing ui-next.js payload")
     glass_pos = html.rfind('id="glass345"')
     next_pos = html.rfind('id="uiNext"')
     if glass_pos < 0 or next_pos < 0 or next_pos < glass_pos:
         fail("assembled CSS order is not glass345 then uiNext")
 
-    if "启用新版 UI 动效与玻璃面板" not in js:
-        fail("master toggle label missing")
-    if "体验实验室" not in js:
-        fail("lab section missing")
-    if "uiNext.prefs" not in js:
-        fail("independent storage key missing")
-    if "localStorage['ui345." in js or 'localStorage["ui345.' in js:
-        fail("ui-next.js must not write ui345 settings")
+    banned_ui = ["体验实验室", "启用新版 UI 动效与玻璃面板", "labNext", "uiNext.prefs", "data-next="]
+    for token in banned_ui:
+        if token in js or token in css or token in html:
+            fail("added settings/control leaked: " + token)
+    if "localStorage" in js:
+        fail("ui-next.js must not persist new preferences")
     if re.search(r"localStorage\.(ui345|layout75|motion37|safe75)", js):
         fail("ui-next.js must not reuse existing preference keys")
+
+    needed = [
+        "#dock32", "#editTabs", "#tabs37", "#categories347", "#hint345",
+        "#divider", "#split348", "#job32", "#toast", "#dial350", "#more348",
+        "#focus344", "#list344", "#swatches35", "#hero32", "uiNext-motion",
+        "uiNext-blur", "prefers-reduced-motion",
+    ]
+    blob = css + "\n" + js
+    for token in needed:
+        if token not in blob:
+            fail("full-app motion coverage missing: " + token)
 
     pairs = [
         ("#F5F7F8", "#14202A", "dark primary"),
@@ -134,24 +141,15 @@ def main():
     ids = [
         "dock32", "job32", "settings345", "hint345", "divider", "split",
         "stage344", "panel40", "lab37", "rail75", "looks35", "swatches35",
-        "panel43", "env345", "done345",
+        "panel43", "env345", "done345", "toast",
     ]
     for i in ids:
-        if f'id="{i}"' not in html and f"id:'{i}'" not in html and f'id:{i}' not in html and f"'{i}'" not in html:
-            # assembled HTML may create some nodes from JS strings
-            if i not in html:
-                fail("missing DOM id " + i)
+        if i not in html:
+            fail("missing DOM id " + i)
     if "materials71" not in html:
         fail("missing materials71 contract")
 
-    bridges = [
-        "Environment345",
-        "window.layerState28",
-        "window.forecast345",
-        "Camera344",
-        "photo344",
-    ]
-    for name in bridges:
+    for name in ["Environment345", "window.layerState28", "window.forecast345", "Camera344", "photo344"]:
         if name not in html:
             fail("missing bridge/contract " + name)
 
@@ -161,18 +159,15 @@ def main():
         fail("legacy look option missing")
     if "function groupName348" not in html:
         fail("groupName348 missing")
+    if "holdTimeout350" not in html and "480" not in html:
+        fail("existing long-press contracts missing")
 
     size = CSS.stat().st_size + JS.stat().st_size
     print("ui-next bytes", size)
     if size > 100 * 1024:
         fail("ui-next.css+js exceed 100 KB")
 
-    for banned in [
-        "LightCamera.java",
-        "MovieSession352.java",
-        "MovieFile352.java",
-        "Live354.java",
-    ]:
+    for banned in ["LightCamera.java", "MovieSession352.java", "MovieFile352.java", "Live354.java"]:
         text = read(STUDIO / "java" / banned)
         if "uiNext" in text or "ui-next" in text:
             fail(banned + " was modified by UI track")

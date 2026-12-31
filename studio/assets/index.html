@@ -1843,276 +1843,153 @@ html body #deck344.camera348.camera348.camera348 #fire344.video352.stop352:after
 #deck344 #movieRoute352{max-height:4.8em;overflow:auto;overflow-wrap:anywhere;order:3;flex:1 0 100%;text-align:center;white-space:normal;font-size:12px}
 #deck344 #movieRoute352:empty{display:none}
 #deck344 #movieList352 small{overflow-wrap:anywhere;white-space:normal}
-</style><style id="uiNext">/* UI-NEXT L1 · liquid-glass tokens + editor micro-interactions.
-   Presentation only. No weather system. No photo/canvas/LUT pixel filters.
-   Loaded last by assemble.py. Master class: html.uiNext */
+</style><style id="uiNext">/* UI-NEXT · full-app presentation and motion. No new controls. No weather.
+   Loaded last by assemble.py. Master class: html.uiNext (tied to existing g345). */
 
 html.uiNext{
- --ui-panel:#14202A;
- --ui-ink:#F5F7F8;
- --ui-soft:#C0CBD4;
- --ui-pill:#BFFF62;
- --ui-pill-ink:#13240E;
- --ui-line:rgb(245 247 248 / .18);
- --ui-opacity:.9;
- --ui-blur:10px;
- --ui-spec:.28;
- --ui-radius:20px;
- --ui-inset:14px;
- --ui-capsule:28px;
- --ui-fade:240ms;
- --ui-press:.97;
- --ui-slide:12px;
- --ui-ease:cubic-bezier(.2,.75,.25,1);
- --ui-spring:cubic-bezier(.2,.75,.25,1);
- --ink:var(--ui-ink);
- --soft:var(--ui-soft);
- --key:var(--ui-pill);
- --panel:rgb(20 32 42 / var(--ui-opacity));
- --surface:rgb(20 32 42 / var(--ui-opacity));
- --line:var(--ui-line);
+ --ui-panel:#14202A;--ui-ink:#F5F7F8;--ui-soft:#C0CBD4;--ui-pill:#BFFF62;--ui-pill-ink:#13240E;
+ --ui-line:rgb(245 247 248 / .18);--ui-opacity:.9;--ui-blur:10px;--ui-spec:.28;
+ --ui-radius:20px;--ui-inset:14px;--ui-capsule:28px;--ui-fade:240ms;--ui-press:.97;--ui-slide:12px;
+ --ui-ease:cubic-bezier(.2,.75,.25,1);--ui-spring:cubic-bezier(.2,.75,.25,1);
+ --ink:var(--ui-ink);--soft:var(--ui-soft);--key:var(--ui-pill);
+ --panel:rgb(20 32 42 / var(--ui-opacity));--surface:rgb(20 32 42 / var(--ui-opacity));--line:var(--ui-line);
 }
 @supports (transition-timing-function:linear(0,1)){
  html.uiNext{--ui-spring:linear(0,.12,.28,.46,.62,.75,.85,.92,.97,1)}
 }
-html.uiNext body .milk345,
-html.uiNext #dock32.milk345,
-html.uiNext #settings345.milk345,
-html.uiNext #hint345.milk345{
- --ui-panel:#F4F7FA;
- --ui-ink:#14232E;
- --ui-soft:#3B5062;
- --ui-pill:#285B13;
- --ui-pill-ink:#FFFFFF;
- --ui-line:rgb(20 35 46 / .16);
- --ink:var(--ui-ink);
- --soft:var(--ui-soft);
- --key:var(--ui-pill);
- --panel:rgb(244 247 250 / var(--ui-opacity));
- --surface:rgb(244 247 250 / var(--ui-opacity));
- --line:var(--ui-line);
+html.uiNext body .milk345,html.uiNext #dock32.milk345,html.uiNext #settings345.milk345,html.uiNext #hint345.milk345{
+ --ui-panel:#F4F7FA;--ui-ink:#14232E;--ui-soft:#3B5062;--ui-pill:#285B13;--ui-pill-ink:#FFFFFF;
+ --ui-line:rgb(20 35 46 / .16);--ink:var(--ui-ink);--soft:var(--ui-soft);--key:var(--ui-pill);
+ --panel:rgb(244 247 250 / var(--ui-opacity));--surface:rgb(244 247 250 / var(--ui-opacity));--line:var(--ui-line);
 }
 
-/* Hairline glass chrome. Photos, canvases, LUT pixels and histograms stay clean. */
-html.uiNext body.editing[data-tab23=edit] :is(main .right,#panel40,#lab37,#rail75,#looks35,#materials71,#panel43,dialog[open],#job32,#settings345,#hint345){
- color:#F5F7F8!important;
+/* Tokens on chrome only. Photos, canvases, LUT pixels, histograms stay clean. */
+html.uiNext :is(#home #hero32,#home #import32,#shortcuts32,#settings345,dialog[open],#job32,#toast,#hint345,#rail75,#panel40,#lab37,#panel43,#looks35,#materials71,main .right,#deck344 #tray344,#deck344 #more348,#deck344 .pickerPanel348,#dial350,#list344>div,#movieList352 details){
+ color:var(--ui-ink);
+}
+html.uiNext body[data-tab23] :is(#home #hero32,#shortcuts32 button,#settings345,dialog[open],#job32,#toast,#rail75,#panel40,#lab37,#looks35,#materials71,#deck344 #more348,#dial350){
  background:rgb(20 32 42 / var(--ui-opacity))!important;
- border:.5px solid rgb(245 247 248 / .18)!important;
+ border:.5px solid var(--ui-line)!important;
  border-radius:var(--ui-radius)!important;
- box-shadow:inset 0 1px rgb(255 255 255 / var(--ui-spec)),0 8px 22px rgb(0 0 0 / .18)!important;
+ box-shadow:inset 0 1px rgb(255 255 255 / var(--ui-spec)),0 8px 22px rgb(0 0 0 / .16)!important;
 }
-html.uiNext body .milk345:is(main .right,#panel40,#lab37,#rail75,#looks35,#materials71,#panel43,dialog[open],#job32,#settings345,#hint345),
-html.uiNext body.editing[data-tab23=edit] .milk345 :is(#panel40,#rail75,#looks35),
-html.uiNext #settings345.milk345,
-html.uiNext #hint345.milk345{
- background:rgb(244 247 250 / var(--ui-opacity))!important;
- color:#14232E!important;
- border-color:rgb(20 35 46 / .16)!important;
+html.uiNext .milk345:is(#home #hero32,#settings345,dialog[open],#job32,#toast,#rail75,#panel40,#lab37,#looks35,#hint345){
+ background:rgb(244 247 250 / var(--ui-opacity))!important;color:#14232E!important;border-color:rgb(20 35 46 / .16)!important;
 }
-html.uiNext body.editing[data-tab23=edit] :is(main .right .card,#panel40 .bar40,#lab37 .bar37,#lookTop35,#mixLine35,#panel43){
- border-radius:var(--ui-inset)!important;
-}
-html.uiNext body.editing[data-tab23=edit] :is(#looks35,#swatches35,#materials71,#list40,#rows75,#rail75){
- font-variant-numeric:tabular-nums;
-}
-html.uiNext body :is(output,#pct35,#val34,#val38,#hint345,#info37,#dimensions){
- font-variant-numeric:tabular-nums;
+html.uiNext :is(output,#pct35,#val34,#val38,#hint345,#info37,#info344,#dimensions){font-variant-numeric:tabular-nums}
+html.uiNext :is(#stage,#stage344,#picture,#after,#before,#afterLayer,#beforeLayer,canvas,#proofLab37,#hist344,.plot345,#swatches35 canvas,#swatches35 img,#looks35 img,#frame344,#list344 img){
+ filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
 }
 
-/* Keep image surfaces free of glass overlays and filters. */
-html.uiNext :is(#stage,#stage344,#picture,#after,#before,#afterLayer,#beforeLayer,canvas,#proofLab37,#hist344,.plot345,#swatches35 canvas,#swatches35 img,#looks35 img,#frame344){
- filter:none!important;
- backdrop-filter:none!important;
- -webkit-backdrop-filter:none!important;
-}
-
-/* No per-card blur on scrollable lists. */
-html.uiNext :is(#swatches35,#looks35,#list40,#rows75,#materials71,#rail75,#deck344 #list344,#movieList352,#album34) :is(button,.card,article,li,.row40,.row75,img,canvas){
- backdrop-filter:none!important;
- -webkit-backdrop-filter:none!important;
-}
-
-/* Idle editor: at most two fixed containers may blur, capped at 12px. */
-html.uiNext body *{
- backdrop-filter:none!important;
- -webkit-backdrop-filter:none!important;
+/* 120Hz: no per-card blur; at most two idle editor blurs. */
+html.uiNext body *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.uiNext :is(#swatches35,#looks35,#list40,#rows75,#materials71,#rail75,#list344,#movieList352,#album34,#more348,.pickerList348) :is(button,.card,article,li,img,canvas,details){
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
 }
 html.uiNext.uiNext-blur:not(.busy345):not(.solid345):not(.still345):not(.cam344) body.editing[data-tab23=edit]:not(.working) #dock32::before,
-html.uiNext.uiNext-blur:not(.busy345):not(.solid345):not(.still345):not(.cam344) body.editing[data-tab23=edit]:not(.working) #settings345[open]{
- backdrop-filter:blur(var(--ui-blur))!important;
- -webkit-backdrop-filter:blur(var(--ui-blur))!important;
+html.uiNext.uiNext-blur:not(.busy345):not(.solid345):not(.still345):not(.cam344) body[data-tab23=home]:not(.working) #home #hero32{
+ backdrop-filter:blur(var(--ui-blur))!important;-webkit-backdrop-filter:blur(var(--ui-blur))!important;
 }
 
-/* Floating editor dock capsule. Layout height stays --dock61; no extra children. */
+/* Home */
+html.uiNext body[data-tab23=home] :is(#hero32,#import32,#shortcuts32,#formats33){transition:opacity var(--ui-fade) var(--ui-ease),transform var(--ui-fade) var(--ui-spring)}
+html.uiNext.uiNext-motion body[data-tab23=home] :is(#hero32,#import32,#shortcuts32){animation:uiNextIn var(--ui-fade) var(--ui-spring) both}
+html.uiNext body[data-tab23=home] :is(#import32 button,#shortcuts32 button,#hero32){border-radius:var(--ui-radius)}
+
+/* Editor dock capsule. Keep --dock61 height; no extra children. */
 html.uiNext body.editing[data-tab23=edit]:not(.old75) #dock32{
- position:relative;
- height:calc(var(--dock61) + env(safe-area-inset-bottom))!important;
- margin:0!important;
- background:transparent!important;
- border:0!important;
- box-shadow:none!important;
- border-radius:0!important;
+ position:relative;height:calc(var(--dock61) + env(safe-area-inset-bottom))!important;margin:0!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;
 }
 html.uiNext body.editing[data-tab23=edit]:not(.old75) #dock32::before{
- content:'';
- position:absolute;
- left:10px;right:10px;top:4px;
- bottom:calc(4px + env(safe-area-inset-bottom));
- border-radius:var(--ui-capsule);
- background:rgb(20 32 42 / var(--ui-opacity));
- border:.5px solid var(--ui-line);
- box-shadow:inset 0 1px rgb(255 255 255 / var(--ui-spec)),0 6px 18px rgb(0 0 0 / .22);
- pointer-events:none;
- z-index:0;
+ content:'';position:absolute;left:10px;right:10px;top:4px;bottom:calc(4px + env(safe-area-inset-bottom));
+ border-radius:var(--ui-capsule);background:rgb(20 32 42 / var(--ui-opacity));border:.5px solid var(--ui-line);
+ box-shadow:inset 0 1px rgb(255 255 255 / var(--ui-spec)),0 6px 18px rgb(0 0 0 / .22);pointer-events:none;z-index:0;
 }
-html.uiNext body.editing[data-tab23=edit]:not(.old75) #dock32.milk345::before{
- background:rgb(244 247 250 / var(--ui-opacity));
+html.uiNext body.editing[data-tab23=edit]:not(.old75) #dock32.milk345::before{background:rgb(244 247 250 / var(--ui-opacity))}
+html.uiNext body.editing[data-tab23=edit]:not(.old75) #dock32 button{position:relative;z-index:1;min-width:48px;min-height:48px}
+
+/* Sliding capsule indicators via ::after + CSS vars. Never insert children. */
+html.uiNext :is(#dock32,#editTabs,#tabs37,#categories347){position:relative}
+html.uiNext :is(#dock32,#editTabs,#tabs37,#categories347)::after{
+ content:'';position:absolute;left:0;top:0;width:var(--ui-cap-w,0);height:var(--ui-cap-h,0);
+ transform:translate(var(--ui-cap-x,0),var(--ui-cap-y,0));opacity:var(--ui-cap-o,0);
+ border-radius:var(--ui-capsule);background:var(--ui-pill);pointer-events:none;z-index:0;
 }
-html.uiNext body.editing[data-tab23=edit]:not(.old75) #dock32 button{
- position:relative;
- z-index:1;
- min-width:48px;
- min-height:48px;
+html.uiNext.uiNext-motion :is(#dock32,#editTabs,#tabs37,#categories347)::after{
+ transition:transform var(--ui-fade) var(--ui-spring),width var(--ui-fade) var(--ui-spring),height var(--ui-fade) var(--ui-spring),opacity 180ms var(--ui-ease);
 }
-html.uiNext body.editing[data-tab23=edit] #dock32 button:is(.here75,.on32,[aria-expanded=true],[aria-selected=true],[aria-pressed=true]){
- background:var(--ui-pill)!important;
- color:var(--ui-pill-ink)!important;
- border-radius:var(--ui-capsule)!important;
- box-shadow:none!important;
+html.uiNext :is(#dock32,#editTabs,#tabs37,#categories347) button{position:relative;z-index:1}
+html.uiNext :is(#dock32,#editTabs,#tabs37,#categories347) button:is(.here75,.on32,.selected,.on37,.on344,[aria-expanded=true],[aria-pressed=true],[aria-selected=true]){
+ background:transparent!important;color:var(--ui-pill-ink)!important;box-shadow:none!important;
 }
 
-/* Selected pills elsewhere in editor chrome. */
-html.uiNext body.editing[data-tab23=edit] :is(#editTabs,.toolbar23,#lookTop35,#rail75,#panel40) button:is(.selected,.here75,.on32,.active,.active40,[aria-selected=true],[aria-pressed=true]){
- background:var(--ui-pill)!important;
- color:var(--ui-pill-ink)!important;
+/* Panels, darkroom, layers, masks, materials, dialogs */
+html.uiNext.uiNext-motion :is(#rail75:not([hidden]),#panel40:not([hidden]),#lab37[open],#panel43,main .right,dialog[open],#more348,.pickerPanel348,#dial350){
+ animation:uiNextIn var(--ui-fade) var(--ui-spring) both;
 }
+html.uiNext #tabs37{display:flex;gap:4px;overflow-x:auto}
+html.uiNext body.editing[data-tab23=edit] :is(main .right .card,#panel40 .bar40,#lab37 .bar37,#lookTop35,#panel43){border-radius:var(--ui-inset)!important}
 
-/* Primary touch targets: expand hit area without shifting layout bounds. */
-html.uiNext body.editing[data-tab23=edit] :is(#dock32 button,#rail75 button,#panel40 button,#lookTop35 button,header button){
- position:relative;
-}
-html.uiNext body.editing[data-tab23=edit] header #compactHead34 button::after{
- content:'';
- position:absolute;
- left:50%;top:50%;
- width:48px;height:48px;
- transform:translate(-50%,-50%);
-}
+/* Status pills: transform/opacity only. Original text stays. */
+html.uiNext :is(#job32,#toast,#note344,#info344){border-radius:var(--ui-capsule)!important}
+html.uiNext.uiNext-motion :is(#job32,#toast,#status,#note344,#info344).uiNext-morph,
+html.uiNext.uiNext-motion body.working #job32{animation:uiNextPill var(--ui-fade) var(--ui-spring) both}
 
-/* Job / status pill. Original text and cancel stay intact. */
-html.uiNext body.working #job32{
- left:16px;right:16px;
- border-radius:var(--ui-capsule)!important;
- padding:10px 14px;
+/* Press, specular tap, sliders. Scale never exceeds 1. */
+html.uiNext.uiNext-motion body button:active:enabled{transform:scale(var(--ui-press));transition:transform 80ms var(--ui-ease),opacity var(--ui-fade) var(--ui-ease)}
+html.uiNext.uiNext-motion body button:active:enabled{background-image:radial-gradient(circle 42px at 50% 40%,rgb(255 255 255 / .22),transparent 70%)}
+html.uiNext.uiNext-motion input[type=range]:active::-webkit-slider-thumb{transform:scale(1);box-shadow:0 0 0 4px rgb(191 255 98 / .28)}
+html.uiNext input[type=range].uiNext-min::-webkit-slider-thumb,html.uiNext input[type=range].uiNext-max::-webkit-slider-thumb{
+ box-shadow:0 0 0 3px rgb(191 255 98 / .34),0 0 10px rgb(191 255 98 / .22);
 }
-html.uiNext.uiNext-pills:not(.still345) body.working #job32{
- animation:uiNextPill var(--ui-fade) var(--ui-spring) both;
-}
-@keyframes uiNextPill{
- from{opacity:0;transform:translateY(var(--ui-slide)) scale(.98)}
- to{opacity:1;transform:none}
-}
+html.uiNext #hint345{border-radius:var(--ui-inset)!important;font-variant-numeric:tabular-nums}
+html.uiNext.uiNext-motion #hint345{transform:scale(.96);opacity:0;transition:opacity var(--ui-fade) var(--ui-ease),transform var(--ui-fade) var(--ui-spring)}
+html.uiNext.uiNext-motion #hint345.show345{transform:scale(1);opacity:1}
 
-/* Press and slider micro-interactions. Scale never exceeds 1. */
-html.uiNext.uiNext-press:not(.still345) body.editing button:active:enabled{
- transform:scale(var(--ui-press));
- transition:transform 80ms var(--ui-ease),opacity var(--ui-fade) var(--ui-ease);
+/* Dividers: visual 50% cue only. */
+html.uiNext #divider::after{
+ content:'';position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;
+ transform:translate(-50%,-50%);background:rgb(245 247 248 / .55);pointer-events:none;
 }
-html.uiNext.uiNext-press:not(.still345) body.editing input[type=range]:active::-webkit-slider-thumb{
- transform:scale(1);
- box-shadow:0 0 0 4px rgb(191 255 98 / .28),0 0 10px rgb(191 255 98 / .22);
+html.uiNext #divider.uiNext-mid::after{background:var(--ui-pill);animation:uiNextPulse 240ms var(--ui-ease)}
+html.uiNext #picture{position:relative}
+html.uiNext body.editing #picture::after{
+ content:'';position:absolute;left:50%;top:0;bottom:0;border-left:.5px dashed rgb(245 247 248 / .28);pointer-events:none;z-index:2;
 }
-html.uiNext body.editing .milk345 input[type=range]:active::-webkit-slider-thumb{
- box-shadow:0 0 0 4px rgb(40 91 19 / .22),0 0 10px rgb(40 91 19 / .16);
-}
-html.uiNext #hint345{
- border-radius:var(--ui-inset)!important;
- font-variant-numeric:tabular-nums;
- letter-spacing:.01em;
- box-shadow:inset 0 1px rgb(255 255 255 / var(--ui-spec)),0 6px 16px rgb(0 0 0 / .2)!important;
-}
-html.uiNext.uiNext-press #hint345.show345{
- transition:opacity var(--ui-fade) var(--ui-ease),transform var(--ui-fade) var(--ui-spring)!important;
-}
+html.uiNext #split348.uiNext-mid{box-shadow:0 0 0 2px rgb(191 255 98 / .45)}
 
-/* Divider / split handle: visual 50% cue only. Never snaps values. */
-html.uiNext.uiNext-divider body.editing #divider::after{
- content:'';
- position:absolute;
- left:50%;top:50%;
- width:8px;height:8px;
- border-radius:50%;
- transform:translate(-50%,-50%);
- background:rgb(245 247 248 / .55);
- box-shadow:0 0 0 1px rgb(20 32 42 / .35);
- pointer-events:none;
+/* Camera presentation only. Do not change #stage344 bounds. */
+html.uiNext #focus344::after{
+ content:'';position:absolute;inset:-7px;border:1.5px solid rgb(255 224 121 / .0);border-radius:14px;pointer-events:none;
 }
-html.uiNext.uiNext-divider body.editing #divider.uiNext-mid::after{
- background:var(--ui-pill);
- box-shadow:0 0 0 2px rgb(19 36 14 / .35);
-}
-html.uiNext.uiNext-divider body.editing #picture::after{
- content:'';
- position:absolute;
- left:50%;top:0;bottom:0;
- width:0;
- border-left:.5px dashed rgb(245 247 248 / .28);
- pointer-events:none;
- z-index:2;
-}
+html.uiNext.uiNext-motion #focus344:not([hidden])::after{animation:uiNextFocus 240ms var(--ui-ease) both}
+html.uiNext.uiNext-motion #dial350{animation:uiNextIn var(--ui-fade) var(--ui-spring) both}
+html.uiNext #dial350 button.on344{box-shadow:0 0 0 2px rgb(191 255 98 / .55),inset 0 1px rgb(255 255 255 / .28)}
+html.uiNext.uiNext-motion :is(#more348,.pickerList348) button{animation:uiNextIn 240ms var(--ui-spring) both}
+html.uiNext.uiNext-motion :is(#more348,.pickerList348) button:nth-child(2){animation-delay:30ms}
+html.uiNext.uiNext-motion :is(#more348,.pickerList348) button:nth-child(3){animation-delay:60ms}
+html.uiNext.uiNext-motion :is(#more348,.pickerList348) button:nth-child(4){animation-delay:90ms}
+html.uiNext.uiNext-motion :is(#more348,.pickerList348) button:nth-child(n+5){animation-delay:120ms}
 
-/* 体验实验室 inside #settings345. Existing controls stay untouched. */
-#labNext{
- margin:12px 0 8px;
- border-top:.5px solid var(--line,#ffffff31);
- padding-top:8px;
-}
-#labNext summary{
- min-height:48px;
- display:flex;
- align-items:center;
- font-weight:650;
- cursor:pointer;
-}
-#labNext label{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:8px;
- min-height:48px;
- font-size:14px;
-}
-#labNext input[type=range]{width:55%;accent-color:#91c646}
-#labNext input[type=checkbox]{width:22px;height:22px;accent-color:#91c646}
-#labNext small{display:block;font-size:12px;line-height:1.55;margin:4px 0 8px;color:var(--soft,#C0CBD4)}
-#labNext output{font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+/* Album / clips: press and open only. Keep tap-export and 480ms Live hold. */
+html.uiNext.uiNext-motion :is(#list344>div,#movieList352 details,.strip345 button){transition:transform 80ms var(--ui-ease),opacity var(--ui-fade) var(--ui-ease)}
+html.uiNext.uiNext-motion :is(#list344 img,#list344 button,.strip345 button):active{transform:scale(var(--ui-press))}
 
-/* Reduced motion, legacy look, camera, heavy jobs. */
-html.uiNext.still345 body :is(button,dialog,#job32,#rail75,#hint345,#dock32,#divider),
-html.still345.uiNext body :is(button,#job32,#hint345){
- animation:none!important;
- transition:none!important;
-}
-html:not(.g345) #labNext,
-html.uiNext:not(.g345) body.editing #dock32::before{
- /* 恢复原版外观 removes g345; ui-next JS also drops html.uiNext. */
-}
+@keyframes uiNextIn{from{opacity:0;transform:translateY(var(--ui-slide))}to{opacity:1;transform:none}}
+@keyframes uiNextPill{from{opacity:0;transform:translateY(var(--ui-slide)) scale(.98)}to{opacity:1;transform:none}}
+@keyframes uiNextPulse{from{transform:translate(-50%,-50%) scale(.86);opacity:.4}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@keyframes uiNextFocus{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:scale(1)}}
+
+/* Existing degradation switches. */
+html.uiNext.still345 body :is(button,dialog,#job32,#rail75,#hint345,#dock32,#divider,#toast,#dial350,#more348),
+html.still345.uiNext body :is(button,#job32,#hint345,#toast){animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){
- html.uiNext body :is(button,dialog,#job32,#rail75,#hint345,#dock32){
-  animation:none!important;
-  transition:none!important;
- }
- html.uiNext body *{
-  backdrop-filter:none!important;
-  -webkit-backdrop-filter:none!important;
- }
+ html.uiNext body :is(button,dialog,#job32,#rail75,#hint345,#dock32,#toast,#dial350,#more348,#focus344){animation:none!important;transition:none!important}
+ html.uiNext body *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 }
-html.uiNext.solid345 body *,
-html.uiNext.busy345 body *,
-html.uiNext.cam344 body *,
-html.uiNext body.working *{
- backdrop-filter:none!important;
- -webkit-backdrop-filter:none!important;
+html.uiNext.solid345 body *,html.uiNext.busy345 body *,html.uiNext.cam344 body *,html.uiNext body.working *{
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
 }
 </style></head><body><header><div class="brand"><h1>LUT Studio <span style="color:var(--accent)">Pro</span></h1><small>移动版 3.4.8-beta.6 · 胶片冲印与多选区</small></div><div class="headerActions"><button id="headUndo" aria-label="撤销">↶</button><button id="headRedo" aria-label="重做">↷</button><span class="pill" id="engine">初始化</span><button id="quickExport" class="primary">导出</button></div></header><main><div class="left"><div class="card stagecard"><div class="row spread" style="margin-bottom:6px"><div><b id="pairLabel">尚未导入原图</b><div class="muted" id="dimensions">原始尺寸保留</div></div><div class="row"><button id="prev" aria-label="上一组">‹</button><button id="next" aria-label="下一组">›</button></div></div><div class="stage" id="stage"><div id="empty">上传原图以开始<br><small>支持原图 / 效果图 / CUBE 文件</small></div><div class="picture" id="picture"><div class="imageLayer" id="afterLayer"><canvas id="after"></canvas></div><div id="beforeClip"><div class="imageLayer" id="beforeLayer"><canvas id="before"></canvas></div></div><div class="divider" id="divider"><span>‹ ›</span></div><span class="stage-label" id="labelA">原图 A</span><span class="stage-label b" id="labelB">当前 B</span><input type="range" id="split" min="0" max="100" value="50" aria-label="A/B 对比位置"></div></div><div class="zoomControls25" id="zoomControls25"><div class="zoomQuick25"><button id="zoomFit25" class="selected">适应</button><button id="zoom10025">100%</button><button id="zoom20025">200%</button><button id="zoom40025">400%</button><button id="zoom80025">800%</button><button id="zoom160025">1600%</button></div><div class="zoomFine25"><input id="zoomSlider25" type="range" min="0" max="100" step="0.1" value="0" aria-label="图片缩放倍率"><output id="zoomValue25">适应</output><span id="zoomQuality25">高清预览</span></div></div><div class="modes"><button data-mode="ab" class="selected">原图 / 当前</button><button data-mode="lb">基础 LUT / 当前</button><button data-mode="tb">目标 / 当前</button><button data-mode="b">仅当前</button></div><div class="stageTools23"><button id="holdBefore">按住原图</button><button id="pickColor23">取色</button><button id="fullView23">全屏 ⛶</button></div><div class="metrics"><div class="metric"><small>RGB MAE</small><b id="mae">—</b></div><div class="metric"><small>ΔE00 均值</small><b id="de">—</b></div><div class="metric"><small>ΔE00 P95</small><b id="p95">—</b></div><div class="metric"><small>网格</small><b id="grid">33³</b></div></div></div><div class="card statuscard"><div class="row spread"><h2>计算状态</h2><button id="cancel" class="hidden">取消</button></div><progress id="progress" max="100" value="0"></progress><div id="status">等待素材。全部处理在本机浏览器内进行。</div><div id="error" role="alert"></div></div></div><div class="right"><div id="home" class="panel"><h1 class="homeTitle23">LUT Studio <span>Pro</span></h1><p class="note">移动端专业 CUBE 色彩映射工作台</p><div class="homeGrid23"><button id="homePhoto" class="primary">导入照片<small>原始尺寸 · 本机处理</small></button><button id="homeCube">导入 CUBE<small>编辑滤镜内部颜色映射</small></button><button data-tab="fit">滤镜反推<small>原图与效果图拟合</small></button><button data-tab="records">历史项目<small>本机记录及备份</small></button></div><p class="note">导入照片后可直接进入调色，或进入滤镜库选择 LUT。</p><button data-tab="edit" class="full">继续当前调色</button></div><div id="filters" class="panel"><div class="card"><div class="row spread"><h2>我的 CUBE</h2><button id="libraryImport">＋ 导入</button></div><div class="filterControls"><button id="saveBase23">收藏基础 LUT</button><button id="saveCurrent23">保存当前 LUT</button><button id="favorite23">仅收藏</button></div><p id="libraryStatus" class="note">缩略图使用实际 LUT 计算。</p><div id="libraryGrid" class="filterGrid"></div></div></div><div id="assets" class="panel active"><div class="card"><h2>素材导入</h2><label class="filebox">原图（支持多选，原文件保存）<input id="srcFiles" type="file" multiple accept="image/*"></label><label class="filebox">参考效果图（支持多选）<input id="dstFiles" type="file" multiple accept="image/*"></label><label class="filebox">现有 CUBE（支持 1D / 3D / 组合）<input id="cubeFile" type="file" accept=".cube,text/plain"></label><label class="note"><input type="checkbox" id="autoExtract" checked> 导入后自动估算基础调色参数（保留原颜色映射）</label><div class="row"><button id="orderPair">按顺序补配</button><button id="clear" class="danger">清空素材</button></div><p class="note">同名（不含扩展名）自动配对；不同名可手动选择或按自然排序补配。请确保两图是同尺寸、同构图的同一照片。</p><div id="pairs"></div></div><div class="card"><h2>标准全色域采样</h2><p class="note">生成标准 Identity HALD（64³ / 512×512 PNG），在目标软件套 LUT 后无损保存，再导回这里。浏览器 PNG 为 8-bit sRGB，无法恢复超出该精度的值。</p><button id="haldMake">生成 Identity HALD</button><label class="filebox">导入已调色 HALD（64³）<input type="file" id="haldFile" accept="image/png,image/*"></label></div></div><div id="fit" class="panel"><div class="card"><h2>自动反推 / 校正</h2><div class="row"><label>最大拟合网格</label><select id="fitSize" class="fill"><option>17</option><option selected>33</option></select></div><div class="row" style="margin-top:8px"><label>平滑强度</label><select id="smooth" class="fill"><option value=".015">低</option><option value=".06" selected>中</option><option value=".2">高</option></select></div><div class="row" style="margin:10px 0"><label><input id="prior" type="checkbox"> 使用当前输出作先验（残差校正）</label></div><button id="fitBtn" class="primary full">分析并拟合 LUT</button><p class="note">原尺寸同位置抽样；颜色分箱降权、仿射先验、9→17→33³ 残差共轭梯度求解、验证集选择最佳密度。新拟合会将当前参数重置，避免重复套色。</p><div id="fitReport" class="note">尚未拟合。</div></div><div class="card"><h2>提取等效可编辑参数</h2><button id="extract" class="full">解析当前 LUT 为等效参数</button><p class="note">从当前输出拟合基础调色参数，保留三维残差；提取完成时颜色映射不变。之后调节滑块相对于提取参考值更新映射，而非恢复原作者的操作历史。</p></div></div><div id="edit" class="panel"><div class="card"><div class="editTop23"><span class="title23" id="compactName23">当前 LUT</span><button id="togglePro23">全部参数</button><button id="resetOne23">恢复本项</button></div><div class="edithead"><div><h2>编辑 LUT</h2><span class="pill" id="paramMode">后置调整</span></div><div class="row"><button id="undo" aria-label="撤销" title="撤销">↶</button><button id="redo" aria-label="重做" title="重做">↷</button><button id="resetParams" title="恢复 CUBE 参数；保留独立调色层和精确节点">重置 CUBE 参数</button></div></div><div class="lutstrip"><div><strong id="lutName">未导入 LUT</strong><small id="lutInfo">可从中性映射开始调色</small></div><div class="row"><button id="cubeLayerEye27" class="visibility-eye26" type="button" aria-label="显示当前 CUBE 层" title="关闭当前 CUBE 层效果"></button><button id="editExtract">解析参数</button></div></div><div id="cubeParseReport27" class="cubeParseReport27">等待导入 CUBE。导入后先确认，再解析文件结构和等效参数。</div><div class="visibility-note26"><b>参数小眼睛：</b>关闭时仅旁路该参数对当前图片 / Working LUT 的影响，原数值保留；再次点击恢复。不会删除参数，也不会修改原始 CUBE。</div><section class="lutMonitor26" id="lutMonitor26" aria-live="polite"><div><b>原始 LUT</b><span id="monitorOriginal26">等待导入</span></div><div><b>Working LUT</b><span id="monitorWorking26">等待编译</span></div><div><b>映射差异</b><span id="monitorDiff26">—</span></div><div><b>节点覆盖</b><span id="monitorNodes26">0</span></div></section><details class="advanced"><summary>引擎与插值设置</summary><div class="row" style="margin:6px 0"><label for="editEngine">编辑引擎</label><select id="editEngine" class="fill"><option value="increment">原 LUT 增量编辑</option><option value="residual">等效参数 + 残差</option></select></div><div class="row" style="margin:6px 0"><label for="interpolation">插值</label><select id="interpolation" class="fill"><option value="linear">三线性</option><option value="tetra">四面体</option></select></div><p class="note">基准为等效估算值；两种引擎的修改结果可能不同。重置恢复原始映射。插值设置不写入 CUBE 标准。</p></details><div id="liveState" aria-live="polite" class="liveState">就绪</div><div class="tabbar" id="editTabs"><button data-edit="basic" class="selected"><span>☼</span>光线</button><button data-edit="color"><span>◉</span>颜色</button><button data-edit="curve"><span>⌁</span>曲线</button><button data-edit="hsl"><span>◌</span>混色器</button><button data-edit="wheel"><span>◍</span>分级</button><button data-edit="node"><span>▦</span>节点</button><button data-edit="gradeLayer27"><span>▣</span>调色层</button></div><div id="basic" class="editpane simplePane"><div id="strengthParams"></div><h3 class="panelTitle">光线</h3><div id="params"></div></div><div id="color" class="editpane simplePane hidden"><h3 class="panelTitle">颜色 / 白平衡等效调整</h3><div id="colorParams"></div><details><summary>独立通道 Gamma</summary><div id="gammaParams"></div></details></div><div id="curve" class="editpane hidden"><section id="free24"><div class="row spread"><strong>自由曲线</strong><div class="row"><button id="freeEye26" class="visibility-eye26" type="button" aria-label="旁路当前曲线" title="旁路当前曲线"></button><button id="freeReset24">恢复本曲线</button></div></div><div class="row wrap" id="freeTabs24"></div><canvas id="freeCanvas24" class="chart" width="480" height="270" aria-label="自由曲线编辑图"></canvas><div class="row"><label>输入 <input id="fx24" type="number" min="0" max="100" step="0.1"></label><label>输出 <input id="fy24" type="number" step="0.1"></label><button id="deletePoint24">删除点</button></div><p class="note" id="curveHint24">点击新增点，拖动调整。坐标以百分比显示。</p></section>
 <details class="legacy24"><summary>导入等效曲线（原五点模型）</summary><div class="row"><div id="curveChips" class="colorChips channels"></div><select id="channel" class="hidden"><option value="0">RGB 主曲线</option><option value="1">R 红</option><option value="2">G 绿</option><option value="3">B 蓝</option></select><button id="curveReset">重置曲线</button></div><canvas class="chart" id="curveCanvas" width="480" height="300"></canvas><div id="curveParams"></div><p class="note">在图上拖动五个控制点，或输入精确数值；采用保形三次插值。</p></details></div><div id="hsl" class="editpane hidden"><select id="sector" class="hidden" aria-label="颜色选择"></select><div id="colorChips" class="colorChips"></div><div id="hslParams"></div><p class="note">连续色相邻域权重，避免硬切分边界。</p></div><div id="wheel" class="editpane hidden"><section id="grade24"><div class="row spread"><strong>专业颜色分级</strong><button id="gradeReset24">恢复分级</button></div><div id="gradeTabs24"></div><canvas id="gradeCanvas24" width="260" height="260" aria-label="颜色分级色轮"></canvas><div id="gradeParams24"></div><p class="note">独立四轮增量编辑；混合与平衡控制三个亮度区域，整体色轮不受区域权重影响。</p></section><details class="legacy24"><summary>导入等效分级（原三轮模型）</summary><div id="wheelChips" class="wheelChips"></div><select id="wheelSelect" class="hidden"><option value="0">阴影</option><option value="1">中间调</option><option value="2">高光</option></select><canvas id="wheelCanvas" class="chart" width="260" height="260" style="max-width:220px;margin:10px auto"></canvas><div id="wheelParams"></div></details></div><div id="node" class="editpane hidden"><section id="region24"><div class="row spread"><strong>三维色域区域</strong><button id="addRegion24">＋ 区域</button></div><canvas id="regionCube24" width="360" height="215" aria-label="旋转三维颜色网格"></canvas><p class="note">拖动旋转网格（9³采样）；下方切片点选输入颜色。原 LUT 不会被覆盖。</p><div class="visibility-inline26"><select id="regionList24" aria-label="编辑区域" class="fill"></select><button id="regionEye26" class="visibility-eye26" type="button" aria-label="旁路当前区域" title="旁路当前区域"></button></div><div class="row"><button id="delRegion24">删除区域</button><button id="resetRegion24">清空区域</button></div><canvas id="regionSlice24" width="300" height="220" aria-label="输入色域切片"></canvas><div id="regionParams24"></div><div class="row spread"><label class="row"><input type="checkbox" id="grayProtect24" checked> 保护输入灰轴</label><button id="regionProtectEye26" class="visibility-eye26" type="button" aria-label="旁路区域灰轴保护" title="旁路区域灰轴保护"></button></div><p class="note" id="regionHint24">添加区域后设置 RGB 位移、作用范围和羽化。</p></section>
@@ -18372,28 +18249,9 @@ setInterval(()=>{if(!D.hidden&&window.Environment345&&Environment345.flags()!==f
 
 ;(()=>{
 const D=document,B=D.body,H=D.documentElement,$=id=>D.getElementById(id);
-const KEY='uiNext.prefs';
-const clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
-const defaults={on:true,opacity:90,blur:10,spec:28,radius:20,pills:true,press:true,divider:true};
-function load(){
- try{
-  const v=JSON.parse(localStorage[KEY]||'null');
-  if(!v||typeof v!=='object')return {...defaults};
-  return {
-   on:v.on!==false,
-   opacity:clamp(+v.opacity||90,90,100),
-   blur:clamp(+v.blur||0,0,12),
-   spec:clamp(+v.spec||0,0,45),
-   radius:clamp(+v.radius||20,14,28),
-   pills:v.pills!==false,
-   press:v.press!==false,
-   divider:v.divider!==false
-  };
- }catch{return {...defaults}}
-}
-function save(p){try{localStorage[KEY]=JSON.stringify(p)}catch{}}
-let pref=load(),applying=false;
-function setFlag(el,name,on){on=!!on;if(el.classList.contains(name)!==on)el.classList.toggle(name,on)}
+const last=new WeakMap();
+let applying=false,srcRect=null,pillTimer=0;
+function setFlag(el,name,on){if(!el)return;on=!!on;if(el.classList.contains(name)!==on)el.classList.toggle(name,on)}
 function reduced(){
  return matchMedia('(prefers-reduced-motion: reduce)').matches||H.classList.contains('still345')||B.classList.contains('still37');
 }
@@ -18405,102 +18263,115 @@ function apply(){
  if(applying)return;
  applying=true;
  try{
-  const on=!!pref.on&&H.classList.contains('g345');
+  const on=H.classList.contains('g345');
   setFlag(H,'uiNext',on);
-  setFlag(H,'uiNext-pills',on&&pref.pills&&!reduced());
-  setFlag(H,'uiNext-press',on&&pref.press&&!reduced());
-  setFlag(H,'uiNext-divider',on&&pref.divider);
-  setFlag(H,'uiNext-blur',on&&!heavy()&&pref.blur>0);
-  H.style.setProperty('--ui-opacity',(pref.opacity/100).toFixed(2));
-  H.style.setProperty('--ui-blur',pref.blur+'px');
-  H.style.setProperty('--ui-spec',(pref.spec/100).toFixed(2));
-  H.style.setProperty('--ui-radius',pref.radius+'px');
-  H.style.setProperty('--ui-capsule',Math.max(pref.radius,28)+'px');
+  setFlag(H,'uiNext-motion',on&&!reduced());
+  setFlag(H,'uiNext-blur',on&&!heavy());
  }finally{applying=false}
 }
-function bindLab(root){
- const fields={
-  on:root.querySelector('[data-next=on]'),
-  opacity:root.querySelector('[data-next=opacity]'),
-  blur:root.querySelector('[data-next=blur]'),
-  spec:root.querySelector('[data-next=spec]'),
-  radius:root.querySelector('[data-next=radius]'),
-  pills:root.querySelector('[data-next=pills]'),
-  press:root.querySelector('[data-next=press]'),
-  divider:root.querySelector('[data-next=divider]')
- };
- function paint(){
-  fields.on.checked=pref.on;
-  fields.opacity.value=pref.opacity;fields.blur.value=pref.blur;fields.spec.value=pref.spec;fields.radius.value=pref.radius;
-  fields.pills.checked=pref.pills;fields.press.checked=pref.press;fields.divider.checked=pref.divider;
-  root.querySelector('[data-out=opacity]').textContent=pref.opacity+'%';
-  root.querySelector('[data-out=blur]').textContent=pref.blur+'px';
-  root.querySelector('[data-out=spec]').textContent=pref.spec+'%';
-  root.querySelector('[data-out=radius]').textContent=pref.radius+'px';
- }
- function read(){
-  pref={
-   on:fields.on.checked,
-   opacity:clamp(+fields.opacity.value,90,100),
-   blur:clamp(+fields.blur.value,0,12),
-   spec:clamp(+fields.spec.value,0,45),
-   radius:clamp(+fields.radius.value,14,28),
-   pills:fields.pills.checked,
-   press:fields.press.checked,
-   divider:fields.divider.checked
-  };
-  save(pref);paint();apply();
- }
- for(const el of Object.values(fields))el.addEventListener('input',read);
- paint();
+function slide(box,sel){
+ if(!box||!H.classList.contains('uiNext'))return;
+ const btn=box.querySelector(sel);
+ if(!btn){box.style.setProperty('--ui-cap-o','0');last.delete(box);return}
+ const cr=box.getBoundingClientRect(),br=btn.getBoundingClientRect();
+ const x=(br.left-cr.left+box.scrollLeft).toFixed(1),y=(br.top-cr.top+box.scrollTop).toFixed(1);
+ const w=br.width.toFixed(1),h=br.height.toFixed(1),sig=[x,y,w,h,btn.className,btn.id].join();
+ if(last.get(box)===sig)return;
+ last.set(box,sig);
+ box.style.setProperty('--ui-cap-x',x+'px');
+ box.style.setProperty('--ui-cap-y',y+'px');
+ box.style.setProperty('--ui-cap-w',w+'px');
+ box.style.setProperty('--ui-cap-h',h+'px');
+ box.style.setProperty('--ui-cap-o','1');
 }
-function mountLab(){
- const dlg=$('settings345');
- if(!dlg||$('labNext'))return;
- const box=D.createElement('details');
- box.id='labNext';
- box.innerHTML='<summary>体验实验室</summary>'+
-  '<small>仅保存在本机界面偏好，不写入工程、配方或 LUT。关闭总开关可对照当前基线外观。</small>'+
-  '<label>启用新版 UI 动效与玻璃面板<input data-next="on" type="checkbox"></label>'+
-  '<label>表面不透明度<input data-next="opacity" type="range" min="90" max="100" step="1"><output data-out="opacity"></output></label>'+
-  '<label>模糊<input data-next="blur" type="range" min="0" max="12" step="1"><output data-out="blur"></output></label>'+
-  '<label>高光强度<input data-next="spec" type="range" min="0" max="45" step="1"><output data-out="spec"></output></label>'+
-  '<label>圆角<input data-next="radius" type="range" min="14" max="28" step="1"><output data-out="radius"></output></label>'+
-  '<label>胶囊过渡<input data-next="pills" type="checkbox"></label>'+
-  '<label>按压与滑杆微交互<input data-next="press" type="checkbox"></label>'+
-  '<label>分隔线中点提示<input data-next="divider" type="checkbox"></label>';
- const done=$('done345');
- if(done)done.before(box);else dlg.append(box);
- bindLab(box);
+function slides(){
+ slide($('dock32'),'button.here75,button[aria-expanded=true],button.on32');
+ slide($('editTabs'),'button.selected');
+ slide($('tabs37'),'button.on37,button.selected');
+ slide($('categories347'),'button.on344');
 }
 function cueDivider(){
  const split=$('split'),div=$('divider');
- if(!split||!div)return;
- const mid=Math.abs((+split.value||0)-50)<.51;
- setFlag(div,'uiNext-mid',!!pref.divider&&H.classList.contains('uiNext')&&mid);
+ if(split&&div){
+  const mid=Math.abs((+split.value||0)-50)<.51;
+  setFlag(div,'uiNext-mid',H.classList.contains('uiNext')&&mid);
+ }
+ const mark=$('split348');
+ if(mark)setFlag(mark,'uiNext-mid',H.classList.contains('uiNext')&&mark.dataset.split==='50%');
+}
+function ends(t){
+ if(!t||t.type!=='range')return;
+ const min=+t.min||0,max=t.max===''?100:+t.max,v=+t.value;
+ setFlag(t,'uiNext-min',v<=min);
+ setFlag(t,'uiNext-max',v>=max);
+}
+function pulse(el){
+ if(!el||!H.classList.contains('uiNext-motion'))return;
+ el.classList.remove('uiNext-morph');
+ void el.offsetWidth;
+ el.classList.add('uiNext-morph');
+ clearTimeout(pillTimer);
+ pillTimer=setTimeout(()=>el.classList.remove('uiNext-morph'),280);
 }
 function tamePress(e){
- if(!H.classList.contains('uiNext-press'))return;
+ if(!H.classList.contains('uiNext-motion'))return;
  const b=e.target.closest?.('button');
  if(!b)return;
  requestAnimationFrame(()=>{
   for(const a of b.getAnimations?.()||[]){
    try{
     const frames=a.effect?.getKeyframes?.()||[];
-    if(frames.some(f=>String(f.transform||'').includes('scale(1.0')||/scale\(1\.[1-9]/.test(String(f.transform||''))))a.cancel();
+    if(frames.some(f=>/scale\(1\.[0-9]/.test(String(f.transform||''))))a.cancel();
    }catch{}
   }
  });
 }
-try{mountLab();apply();cueDivider()}catch(e){console.warn('uiNext',e)}
+function remember(e){
+ const card=e.target.closest?.('#swatches35 button,#list344 img,#list344 button,.strip345 button');
+ if(card)srcRect=card.getBoundingClientRect();
+}
+function shareOpen(node){
+ if(!node||!srcRect||!H.classList.contains('uiNext-motion')||!node.animate)return;
+ const r=node.getBoundingClientRect();
+ if(!r.width||!r.height)return;
+ const dx=srcRect.left+srcRect.width/2-(r.left+r.width/2);
+ const dy=srcRect.top+srcRect.height/2-(r.top+r.height/2);
+ const sx=Math.max(.86,Math.min(1,srcRect.width/r.width));
+ const sy=Math.max(.86,Math.min(1,srcRect.height/r.height));
+ node.animate([
+  {opacity:.35,transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')'},
+  {opacity:1,transform:'none'}
+ ],{duration:240,easing:'cubic-bezier(.2,.75,.25,1)'});
+ srcRect=null;
+}
+function sync(){apply();slides();cueDivider()}
+try{sync()}catch(e){console.warn('uiNext',e)}
 $('split')?.addEventListener('input',cueDivider);
+D.addEventListener('pointerdown',remember,true);
 D.addEventListener('click',tamePress,true);
-new MutationObserver(()=>{apply();cueDivider()}).observe(H,{attributes:true,attributeFilter:['class']});
-new MutationObserver(()=>{apply();cueDivider()}).observe(B,{attributes:true,attributeFilter:['class','data-tab23']});
-matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',apply);
+D.addEventListener('input',e=>{if(e.target.matches?.('input[type=range]'))ends(e.target)},true);
+D.addEventListener('scroll',()=>{if(H.classList.contains('uiNext'))slides()},true);
+new MutationObserver(sync).observe(H,{attributes:true,attributeFilter:['class']});
+new MutationObserver(sync).observe(B,{attributes:true,attributeFilter:['class','data-tab23','data-drawer61']});
+const watch=new MutationObserver(rows=>{
+ sync();
+ for(const a of rows){
+  if(a.target.id==='toast'||a.target.id==='status'||a.target.id==='job32'||a.target.id==='info344'||a.target.id==='note344')pulse(a.target.id==='job32'?$('job32'):a.target);
+  for(const n of a.addedNodes){
+   if(n.nodeType!==1)continue;
+   if(n.matches?.('dialog[open],#rail75,#panel40,#lab37,#more348,.pickerPanel348,#dial350'))shareOpen(n.matches('dialog')?n:n);
+   if(n.id==='dial350'||n.id==='more348'||n.classList?.contains('pickerPanel348'))setFlag(n,'uiNext-in',true);
+  }
+  if(a.target.id==='panel40'||a.target.id==='rail75'||a.target.id==='lab37'){
+   if(!a.target.hidden&&a.target.open!==false)shareOpen(a.target);
+  }
+ }
+});
+watch.observe(B,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','open','class','data-split']});
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',sync);
 const prev=window.theme345;
-if(typeof prev==='function')window.theme345=function(){const r=prev.apply(this,arguments);apply();return r};
-window.uiNext={key:KEY,prefs:()=>({...pref}),apply};
+if(typeof prev==='function')window.theme345=function(){const r=prev.apply(this,arguments);sync();return r};
+window.uiNext={apply:sync};
 })();
 
 window.layerState28=()=>({layers:stack28?(stash28(),stack28.map(copy28)):null,selected:selected28,revision:rev28,ready:readyRev28});paint28();window.init31=true;requestCompile();
