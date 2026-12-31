@@ -88,4 +88,5 @@
 
 ## 提交
 
-- 以本轮推送后的 `git rev-parse HEAD` 为准。
+- L1 全界面修订提交：`d27015db623b68b07e028777e088f734ee47989f`
+- 若随后仅补记哈希，以 `git rev-parse HEAD` 为准。
