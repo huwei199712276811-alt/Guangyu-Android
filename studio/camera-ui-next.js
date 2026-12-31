@@ -48,9 +48,11 @@ function slideCats(){
  box.style.setProperty('--ui-cap-w',br.width.toFixed(1)+'px');
  box.style.setProperty('--ui-cap-h',br.height.toFixed(1)+'px');
  box.style.setProperty('--ui-cap-o','1');
- if(key===lastCat)setFlag(box,'uiNext-snap',true);
+  if(key===lastCat)setFlag(box,'uiNext-snap',true);
  else{setFlag(box,'uiNext-snap',false);lastCat=key}
 }
+function haptic(kind){try{window.FeedbackUI?.play?.(kind)}catch{}}
+let lastFocus='';
 function midSliders(){
  for(const t of D.querySelectorAll('#tray344 input[type=range],#deck344 input[type=range]')){
   const min=+t.min||0,max=t.max===''?100:+t.max,mid=(min+max)/2;
@@ -71,6 +73,11 @@ function decorate(){
   if(more)setFlag(more,'uiNext-in',true);
   const pick=D.querySelector('.pickerPanel348');
   if(pick)setFlag(pick,'uiNext-in',true);
+  const focus=$('focus344');
+  const state=focus&&!focus.hidden?focus.dataset.state||'':'';
+  if(state==='ok'&&lastFocus!=='ok')haptic('confirm');
+  if(state==='fail'&&lastFocus!=='fail')haptic('warn');
+  lastFocus=state;
  }finally{applying=false}
 }
 function onPage(){
@@ -91,6 +98,7 @@ const watch=new MutationObserver(rows=>{
  decorate();
  for(const a of rows){
   if(a.target.id==='deck344'&&a.attributeName==='data-page348')onPage();
+  if(a.target.id==='focus344')decorate();
   for(const n of a.addedNodes){
    if(n.nodeType!==1)continue;
    if(n.id==='dial350'||n.id==='more348'||n.classList?.contains('pickerPanel348')||n.classList?.contains('group348'))fade(n);

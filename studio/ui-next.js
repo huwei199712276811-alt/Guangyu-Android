@@ -1,10 +1,31 @@
 ;(()=>{
 const D=document,B=D.body,H=D.documentElement,$=id=>D.getElementById(id);
 const last=new WeakMap();
-let applying=false,srcRect=null,pillTimer=0;
+let applying=false,srcRect=null,pillTimer=0,lastTick=0,lastMid=false,warned=false,degraded=false,recoverAt=0,recoverTimer=0;
 function setFlag(el,name,on){if(!el)return;on=!!on;if(el.classList.contains(name)!==on)el.classList.toggle(name,on)}
 function reduced(){
- return matchMedia('(prefers-reduced-motion: reduce)').matches||H.classList.contains('still345')||B.classList.contains('still37');
+ return matchMedia('(prefers-reduced-motion: reduce)').matches||H.classList.contains('still345')||B.classList.contains('still37')||degraded;
+}
+function haptic(kind){
+ try{window.FeedbackUI?.play?.(kind)}catch{}
+}
+function envBad(s){
+ if(!s||typeof s!=='object')return false;
+ return (s.thermal|0)>=2||!!s.powerSave||!!s.lowMemory||!!s.animatorsOff||!!((s.flags|0)&2)||!!((s.flags|0)&4);
+}
+function applyEnv(s){
+ const bad=envBad(s);
+ if(bad){degraded=true;recoverAt=0;clearTimeout(recoverTimer);sync();return}
+ if(!degraded)return;
+ if(!recoverAt)recoverAt=Date.now()+3000;
+ const wait=Math.max(0,recoverAt-Date.now());
+ clearTimeout(recoverTimer);
+ recoverTimer=setTimeout(()=>{
+  recoverAt=0;
+  let snap=s;
+  try{if(window.Environment345?.snapshotUI)snap=JSON.parse(Environment345.snapshotUI())}catch{}
+  if(!envBad(snap)){degraded=false;sync()}
+ },wait||3000);
 }
 function heavy(){
  const flags=window.Environment345?.flags?.()||0;
@@ -18,6 +39,7 @@ function apply(){
   setFlag(H,'uiNext',on);
   setFlag(H,'uiNext-motion',on&&!reduced());
   setFlag(H,'uiNext-blur',on&&!heavy());
+  setFlag(H,'uiNext-degraded',degraded);
  }finally{applying=false}
 }
 function slide(box,sel){
@@ -45,6 +67,11 @@ function cueDivider(){
  if(split&&div){
   const mid=Math.abs((+split.value||0)-50)<.51;
   setFlag(div,'uiNext-mid',H.classList.contains('uiNext')&&mid);
+  if(mid&&!lastMid&&!H.classList.contains('cam344')){
+   const now=Date.now();
+   if(now-lastTick>=50){lastTick=now;haptic('tick')}
+  }
+  lastMid=mid;
  }
  const mark=$('split348');
  if(mark)setFlag(mark,'uiNext-mid',H.classList.contains('uiNext')&&mark.dataset.split==='50%');
@@ -62,6 +89,12 @@ function pulse(el){
  el.classList.add('uiNext-morph');
  clearTimeout(pillTimer);
  pillTimer=setTimeout(()=>el.classList.remove('uiNext-morph'),280);
+}
+function onTap(e){
+ if(H.classList.contains('cam344'))return;
+ const b=e.target.closest?.('button');
+ if(!b||b.disabled)return;
+ if(b.closest('#dock32,#editTabs,#tabs37,#home,#shortcuts32,#lookTop35,#rail75'))haptic('tap');
 }
 function tamePress(e){
  if(!H.classList.contains('uiNext-motion'))return;
@@ -109,15 +142,29 @@ function sync(){apply();slides();cueDivider()}
 try{sync()}catch(e){console.warn('uiNext',e)}
 $('split')?.addEventListener('input',cueDivider);
 D.addEventListener('pointerdown',remember,true);
-D.addEventListener('click',tamePress,true);
-D.addEventListener('input',e=>{if(e.target.matches?.('input[type=range]'))ends(e.target)},true);
+D.addEventListener('click',e=>{onTap(e);tamePress(e)},true);
+D.addEventListener('input',e=>{
+ if(!e.target.matches?.('input[type=range]'))return;
+ ends(e.target);
+ if(H.classList.contains('cam344'))return;
+ const t=e.target,min=+t.min||0,max=t.max===''?100:+t.max,step=Math.max(1,(max-min)/10);
+ if(Math.abs((+t.value-min)%step)<1e-6||+t.value===min||+t.value===max){
+  const now=Date.now();
+  if(now-lastTick>=50){lastTick=now;haptic('tick')}
+ }
+},true);
 D.addEventListener('scroll',()=>{if(H.classList.contains('uiNext'))slides()},true);
 new MutationObserver(sync).observe(H,{attributes:true,attributeFilter:['class']});
 new MutationObserver(sync).observe(B,{attributes:true,attributeFilter:['class','data-tab23','data-drawer61']});
 const watch=new MutationObserver(rows=>{
  sync();
  for(const a of rows){
-  if(a.target.id==='toast'||a.target.id==='status'||a.target.id==='job32'||a.target.id==='info344'||a.target.id==='note344')pulse(a.target.id==='job32'?$('job32'):a.target);
+  if(a.target.id==='toast'||a.target.id==='status'||a.target.id==='job32'||a.target.id==='info344'||a.target.id==='note344'){
+   pulse(a.target.id==='job32'?$('job32'):a.target);
+   const text=(a.target.textContent||'')+'';
+   if(/保存完成|已保存|导出完成/.test(text))haptic('confirm');
+   if(!warned&&/失败|出错|不可用|未授权|无法|错误/.test(text)){warned=true;haptic('warn')}
+  }
   for(const n of a.addedNodes){
    if(n.nodeType!==1)continue;
    if(n.matches?.('dialog[open],#rail75,#panel40,#lab37,#more348,.pickerPanel348,#dial350'))shareOpen(n.matches('dialog')?n:n);
@@ -132,5 +179,7 @@ watch.observe(B,{subtree:true,childList:true,attributes:true,attributeFilter:['h
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',sync);
 const prev=window.theme345;
 if(typeof prev==='function')window.theme345=function(){const r=prev.apply(this,arguments);sync();return r};
+window.uiNextEnv=applyEnv;
+try{if(window.Environment345?.snapshotUI)applyEnv(JSON.parse(Environment345.snapshotUI()))}catch{}
 window.uiNext={apply:sync};
 })();

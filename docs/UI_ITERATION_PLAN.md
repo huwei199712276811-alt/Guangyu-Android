@@ -54,10 +54,13 @@
 - `#dial350` 自焦段条上方淡入，活动项高光环；`pickerMenu348()` / `#more348` 错落入场；`#focus344` 外环；`#categories347` 仅在用户切换时滑动；`#split348` 与滑杆 50% 中点提示；`#tray344 .group348` 内嵌卡片；相册与 `showClips352()` 按压/展开。
 - 列表仍禁止逐卡模糊。
 
-### L3 · 原生分层反馈（再下一步）
+### L3 · 原生分层反馈（当前）
 
-- 原生分层 `FeedbackUI` 触觉、可选音效、空闲陀螺仪边缘高光、热/电量立即降级。
-- 仍保持零功能变化，且不新增应用内设置面板；降级继续走既有系统标志。
+- 新增 `studio/java/FeedbackUI.java`，在 `MainActivity` 注册为 `FeedbackUI`。只接受 `tap` / `tick` / `confirm` / `warn`，经 UI 线程 `performHapticFeedback`，不新增 `VIBRATE` 权限。
+- `Environment345.flags()` 名称、签名和 bit `1/2/4/8` 保持不变。新增只读 `snapshotUI()`，并通过 `window.uiNextEnv` 推送热状态、省电、内存压力。
+- 前端在热状态 ≥ MODERATE、省电、内存压力或降低动效时立即关闭装饰动效；恢复后约 3 秒滞回再开，避免闪烁。
+- 相机模式不与既有 `tick350()` / `pulse350()` 叠加重触觉。
+- 本轮按任务范围不做可选音效和空闲陀螺仪边缘；二者仍属后续真机项，且不得新增权限或设置面板。
 
 ## 4. 设计令牌
 
@@ -78,7 +81,7 @@
 
 ## 6. 文件所有权
 
-UI 轨可改：`docs/UI_ITERATION_PLAN.md`、`docs/UI_PROGRESS.md`、`studio/ui-next.css`、`studio/ui-next.js`、`studio/camera-ui-next.js`、`studio/assemble.py`（仅末尾注入）、`studio/assets/index.html`（仅 assemble 生成）、`studio/tests/ui-next/**`。
+UI 轨可改：`docs/UI_ITERATION_PLAN.md`、`docs/UI_PROGRESS.md`、`studio/ui-next.css`、`studio/ui-next.js`、`studio/camera-ui-next.js`、`studio/assemble.py`（仅末尾注入）、`studio/assets/index.html`（仅 assemble 生成）、`studio/tests/ui-next/**`、`studio/java/FeedbackUI.java`、`studio/java/Environment345.java`（仅新增 snapshot/push，不改 `flags()`）、`studio/java/MainActivity.java`（仅注册与生命周期）。
 
 UI 轨不可改：Codex 进度文档、Stage 1 AV 源文件、`#stage344` 尺寸、既有按钮文案与 JS-bridge 名称、`#settings345` 既有设置。
 
@@ -88,6 +91,7 @@ UI 轨不可改：Codex 进度文档、Stage 1 AV 源文件、`#stage344` 尺寸
 python3 studio/assemble.py
 python3 studio/tests/ui-next/check_l1.py
 python3 studio/tests/ui-next/check_l2.py
+python3 studio/tests/ui-next/check_l3.py
 bash tools/test.sh host
 ```
 
