@@ -1,0 +1,271 @@
+/* UI-NEXT L1 · liquid-glass tokens + editor micro-interactions.
+   Presentation only. No weather system. No photo/canvas/LUT pixel filters.
+   Loaded last by assemble.py. Master class: html.uiNext */
+
+html.uiNext{
+ --ui-panel:#14202A;
+ --ui-ink:#F5F7F8;
+ --ui-soft:#C0CBD4;
+ --ui-pill:#BFFF62;
+ --ui-pill-ink:#13240E;
+ --ui-line:rgb(245 247 248 / .18);
+ --ui-opacity:.9;
+ --ui-blur:10px;
+ --ui-spec:.28;
+ --ui-radius:20px;
+ --ui-inset:14px;
+ --ui-capsule:28px;
+ --ui-fade:240ms;
+ --ui-press:.97;
+ --ui-slide:12px;
+ --ui-ease:cubic-bezier(.2,.75,.25,1);
+ --ui-spring:cubic-bezier(.2,.75,.25,1);
+ --ink:var(--ui-ink);
+ --soft:var(--ui-soft);
+ --key:var(--ui-pill);
+ --panel:rgb(20 32 42 / var(--ui-opacity));
+ --surface:rgb(20 32 42 / var(--ui-opacity));
+ --line:var(--ui-line);
+}
+@supports (transition-timing-function:linear(0,1)){
+ html.uiNext{--ui-spring:linear(0,.12,.28,.46,.62,.75,.85,.92,.97,1)}
+}
+html.uiNext body .milk345,
+html.uiNext #dock32.milk345,
+html.uiNext #settings345.milk345,
+html.uiNext #hint345.milk345{
+ --ui-panel:#F4F7FA;
+ --ui-ink:#14232E;
+ --ui-soft:#3B5062;
+ --ui-pill:#285B13;
+ --ui-pill-ink:#FFFFFF;
+ --ui-line:rgb(20 35 46 / .16);
+ --ink:var(--ui-ink);
+ --soft:var(--ui-soft);
+ --key:var(--ui-pill);
+ --panel:rgb(244 247 250 / var(--ui-opacity));
+ --surface:rgb(244 247 250 / var(--ui-opacity));
+ --line:var(--ui-line);
+}
+
+/* Hairline glass chrome. Photos, canvases, LUT pixels and histograms stay clean. */
+html.uiNext body.editing[data-tab23=edit] :is(main .right,#panel40,#lab37,#rail75,#looks35,#materials71,#panel43,dialog[open],#job32,#settings345,#hint345){
+ color:#F5F7F8!important;
+ background:rgb(20 32 42 / var(--ui-opacity))!important;
+ border:.5px solid rgb(245 247 248 / .18)!important;
+ border-radius:var(--ui-radius)!important;
+ box-shadow:inset 0 1px rgb(255 255 255 / var(--ui-spec)),0 8px 22px rgb(0 0 0 / .18)!important;
+}
+html.uiNext body .milk345:is(main .right,#panel40,#lab37,#rail75,#looks35,#materials71,#panel43,dialog[open],#job32,#settings345,#hint345),
+html.uiNext body.editing[data-tab23=edit] .milk345 :is(#panel40,#rail75,#looks35),
+html.uiNext #settings345.milk345,
+html.uiNext #hint345.milk345{
+ background:rgb(244 247 250 / var(--ui-opacity))!important;
+ color:#14232E!important;
+ border-color:rgb(20 35 46 / .16)!important;
+}
+html.uiNext body.editing[data-tab23=edit] :is(main .right .card,#panel40 .bar40,#lab37 .bar37,#lookTop35,#mixLine35,#panel43){
+ border-radius:var(--ui-inset)!important;
+}
+html.uiNext body.editing[data-tab23=edit] :is(#looks35,#swatches35,#materials71,#list40,#rows75,#rail75){
+ font-variant-numeric:tabular-nums;
+}
+html.uiNext body :is(output,#pct35,#val34,#val38,#hint345,#info37,#dimensions){
+ font-variant-numeric:tabular-nums;
+}
+
+/* Keep image surfaces free of glass overlays and filters. */
+html.uiNext :is(#stage,#stage344,#picture,#after,#before,#afterLayer,#beforeLayer,canvas,#proofLab37,#hist344,.plot345,#swatches35 canvas,#swatches35 img,#looks35 img,#frame344){
+ filter:none!important;
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+}
+
+/* No per-card blur on scrollable lists. */
+html.uiNext :is(#swatches35,#looks35,#list40,#rows75,#materials71,#rail75,#deck344 #list344,#movieList352,#album34) :is(button,.card,article,li,.row40,.row75,img,canvas){
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+}
+
+/* Idle editor: at most two fixed containers may blur, capped at 12px. */
+html.uiNext body *{
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+}
+html.uiNext.uiNext-blur:not(.busy345):not(.solid345):not(.still345):not(.cam344) body.editing[data-tab23=edit]:not(.working) #dock32::before,
+html.uiNext.uiNext-blur:not(.busy345):not(.solid345):not(.still345):not(.cam344) body.editing[data-tab23=edit]:not(.working) #settings345[open]{
+ backdrop-filter:blur(var(--ui-blur))!important;
+ -webkit-backdrop-filter:blur(var(--ui-blur))!important;
+}
+
+/* Floating editor dock capsule. Layout height stays --dock61; no extra children. */
+html.uiNext body.editing[data-tab23=edit]:not(.old75) #dock32{
+ position:relative;
+ height:calc(var(--dock61) + env(safe-area-inset-bottom))!important;
+ margin:0!important;
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+ border-radius:0!important;
+}
+html.uiNext body.editing[data-tab23=edit]:not(.old75) #dock32::before{
+ content:'';
+ position:absolute;
+ left:10px;right:10px;top:4px;
+ bottom:calc(4px + env(safe-area-inset-bottom));
+ border-radius:var(--ui-capsule);
+ background:rgb(20 32 42 / var(--ui-opacity));
+ border:.5px solid var(--ui-line);
+ box-shadow:inset 0 1px rgb(255 255 255 / var(--ui-spec)),0 6px 18px rgb(0 0 0 / .22);
+ pointer-events:none;
+ z-index:0;
+}
+html.uiNext body.editing[data-tab23=edit]:not(.old75) #dock32.milk345::before{
+ background:rgb(244 247 250 / var(--ui-opacity));
+}
+html.uiNext body.editing[data-tab23=edit]:not(.old75) #dock32 button{
+ position:relative;
+ z-index:1;
+ min-width:48px;
+ min-height:48px;
+}
+html.uiNext body.editing[data-tab23=edit] #dock32 button:is(.here75,.on32,[aria-expanded=true],[aria-selected=true],[aria-pressed=true]){
+ background:var(--ui-pill)!important;
+ color:var(--ui-pill-ink)!important;
+ border-radius:var(--ui-capsule)!important;
+ box-shadow:none!important;
+}
+
+/* Selected pills elsewhere in editor chrome. */
+html.uiNext body.editing[data-tab23=edit] :is(#editTabs,.toolbar23,#lookTop35,#rail75,#panel40) button:is(.selected,.here75,.on32,.active,.active40,[aria-selected=true],[aria-pressed=true]){
+ background:var(--ui-pill)!important;
+ color:var(--ui-pill-ink)!important;
+}
+
+/* Primary touch targets: expand hit area without shifting layout bounds. */
+html.uiNext body.editing[data-tab23=edit] :is(#dock32 button,#rail75 button,#panel40 button,#lookTop35 button,header button){
+ position:relative;
+}
+html.uiNext body.editing[data-tab23=edit] header #compactHead34 button::after{
+ content:'';
+ position:absolute;
+ left:50%;top:50%;
+ width:48px;height:48px;
+ transform:translate(-50%,-50%);
+}
+
+/* Job / status pill. Original text and cancel stay intact. */
+html.uiNext body.working #job32{
+ left:16px;right:16px;
+ border-radius:var(--ui-capsule)!important;
+ padding:10px 14px;
+}
+html.uiNext.uiNext-pills:not(.still345) body.working #job32{
+ animation:uiNextPill var(--ui-fade) var(--ui-spring) both;
+}
+@keyframes uiNextPill{
+ from{opacity:0;transform:translateY(var(--ui-slide)) scale(.98)}
+ to{opacity:1;transform:none}
+}
+
+/* Press and slider micro-interactions. Scale never exceeds 1. */
+html.uiNext.uiNext-press:not(.still345) body.editing button:active:enabled{
+ transform:scale(var(--ui-press));
+ transition:transform 80ms var(--ui-ease),opacity var(--ui-fade) var(--ui-ease);
+}
+html.uiNext.uiNext-press:not(.still345) body.editing input[type=range]:active::-webkit-slider-thumb{
+ transform:scale(1);
+ box-shadow:0 0 0 4px rgb(191 255 98 / .28),0 0 10px rgb(191 255 98 / .22);
+}
+html.uiNext body.editing .milk345 input[type=range]:active::-webkit-slider-thumb{
+ box-shadow:0 0 0 4px rgb(40 91 19 / .22),0 0 10px rgb(40 91 19 / .16);
+}
+html.uiNext #hint345{
+ border-radius:var(--ui-inset)!important;
+ font-variant-numeric:tabular-nums;
+ letter-spacing:.01em;
+ box-shadow:inset 0 1px rgb(255 255 255 / var(--ui-spec)),0 6px 16px rgb(0 0 0 / .2)!important;
+}
+html.uiNext.uiNext-press #hint345.show345{
+ transition:opacity var(--ui-fade) var(--ui-ease),transform var(--ui-fade) var(--ui-spring)!important;
+}
+
+/* Divider / split handle: visual 50% cue only. Never snaps values. */
+html.uiNext.uiNext-divider body.editing #divider::after{
+ content:'';
+ position:absolute;
+ left:50%;top:50%;
+ width:8px;height:8px;
+ border-radius:50%;
+ transform:translate(-50%,-50%);
+ background:rgb(245 247 248 / .55);
+ box-shadow:0 0 0 1px rgb(20 32 42 / .35);
+ pointer-events:none;
+}
+html.uiNext.uiNext-divider body.editing #divider.uiNext-mid::after{
+ background:var(--ui-pill);
+ box-shadow:0 0 0 2px rgb(19 36 14 / .35);
+}
+html.uiNext.uiNext-divider body.editing #picture::after{
+ content:'';
+ position:absolute;
+ left:50%;top:0;bottom:0;
+ width:0;
+ border-left:.5px dashed rgb(245 247 248 / .28);
+ pointer-events:none;
+ z-index:2;
+}
+
+/* 体验实验室 inside #settings345. Existing controls stay untouched. */
+#labNext{
+ margin:12px 0 8px;
+ border-top:.5px solid var(--line,#ffffff31);
+ padding-top:8px;
+}
+#labNext summary{
+ min-height:48px;
+ display:flex;
+ align-items:center;
+ font-weight:650;
+ cursor:pointer;
+}
+#labNext label{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ min-height:48px;
+ font-size:14px;
+}
+#labNext input[type=range]{width:55%;accent-color:#91c646}
+#labNext input[type=checkbox]{width:22px;height:22px;accent-color:#91c646}
+#labNext small{display:block;font-size:12px;line-height:1.55;margin:4px 0 8px;color:var(--soft,#C0CBD4)}
+#labNext output{font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+
+/* Reduced motion, legacy look, camera, heavy jobs. */
+html.uiNext.still345 body :is(button,dialog,#job32,#rail75,#hint345,#dock32,#divider),
+html.still345.uiNext body :is(button,#job32,#hint345){
+ animation:none!important;
+ transition:none!important;
+}
+html:not(.g345) #labNext,
+html.uiNext:not(.g345) body.editing #dock32::before{
+ /* 恢复原版外观 removes g345; ui-next JS also drops html.uiNext. */
+}
+@media (prefers-reduced-motion:reduce){
+ html.uiNext body :is(button,dialog,#job32,#rail75,#hint345,#dock32){
+  animation:none!important;
+  transition:none!important;
+ }
+ html.uiNext body *{
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+ }
+}
+html.uiNext.solid345 body *,
+html.uiNext.busy345 body *,
+html.uiNext.cam344 body *,
+html.uiNext body.working *{
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+}
