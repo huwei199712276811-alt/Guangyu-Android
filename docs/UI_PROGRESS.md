@@ -91,4 +91,5 @@
 
 ## 提交
 
-- 以本轮推送后的 `git rev-parse HEAD` 为准。
+- L3 实现提交：`73708716a05d9132369f6ffd1be3b956f5293fa5`
+- 若随后仅补记哈希，以 `git rev-parse HEAD` 为准。
