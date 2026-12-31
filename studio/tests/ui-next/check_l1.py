@@ -162,10 +162,11 @@ def main():
     if "holdTimeout350" not in html and "480" not in html:
         fail("existing long-press contracts missing")
 
-    size = CSS.stat().st_size + JS.stat().st_size
+    cam = STUDIO / "camera-ui-next.js"
+    size = CSS.stat().st_size + JS.stat().st_size + (cam.stat().st_size if cam.is_file() else 0)
     print("ui-next bytes", size)
     if size > 100 * 1024:
-        fail("ui-next.css+js exceed 100 KB")
+        fail("ui-next.css+js+camera-ui-next exceed 100 KB")
 
     for banned in ["LightCamera.java", "MovieSession352.java", "MovieFile352.java", "Live354.java"]:
         text = read(STUDIO / "java" / banned)

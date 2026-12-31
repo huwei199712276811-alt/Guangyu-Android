@@ -45,9 +45,14 @@
 - 相机 / 相册 / 录像：`#categories347` 滑动胶囊（重复 `render()` 不重播）；`#dial350`、`pickerMenu348()`、`#more348`；`#info344` / `#note344`；`#focus344` 外环；`#split348` 中点提示；`#list344` 与 `showClips352()` 卡片按压/开合。
 - 120Hz 红线见第 5 节。
 
-### L2 · 呈现层打磨（下一步）
+### L2 · 共享元素与相机/相册呈现加深（当前）
 
-在 L1 全应用动效之上，只继续打磨观感与真机 120Hz，不新增控件，不改 `place()` / `#stage344` / 拍摄缓冲 / 按钮文案。
+在 L1 之上继续只做呈现与动效，不新增控件：
+
+- 共享元素：相册 `#list344` → `review()`、LUT `#swatches35`、编辑对话框、首页进入编辑/相机。使用已加载缩略图做 GPU `transform`/`opacity` 过渡；找不到来源卡片时回退 240ms 淡入。不延迟数据或图片加载。不改变点按导出与 480ms Live 长按。
+- 相机观察层：`studio/camera-ui-next.js` 由 `assemble.py` 在 `ui-next.js` 之后注入。只读观察，不改 `place()`、`#stage344`、`shutterButton350()`、`holdTimeout350()`、`track351()`。
+- `#dial350` 自焦段条上方淡入，活动项高光环；`pickerMenu348()` / `#more348` 错落入场；`#focus344` 外环；`#categories347` 仅在用户切换时滑动；`#split348` 与滑杆 50% 中点提示；`#tray344 .group348` 内嵌卡片；相册与 `showClips352()` 按压/展开。
+- 列表仍禁止逐卡模糊。
 
 ### L3 · 原生分层反馈（再下一步）
 
@@ -68,12 +73,12 @@
 - 空闲时最多 1–2 个固定容器、模糊 ≤12px。相机预览、录像、Live Photo、重任务、`working`、`busy345`、`solid345`、节能/低内存时关闭实时模糊。
 - 只动画 `transform` 与 `opacity`。
 - 禁止 32ms 连续循环或全树触摸轨迹。
-- `ui-next.css` + `ui-next.js` ≤ 100 KB。
+- `ui-next.css` + `ui-next.js` + `camera-ui-next.js` ≤ 100 KB。
 - 照片、画布、LUT 缩略图像素、直方图不加玻璃滤镜。
 
 ## 6. 文件所有权
 
-UI 轨可改：`docs/UI_ITERATION_PLAN.md`、`docs/UI_PROGRESS.md`、`studio/ui-next.css`、`studio/ui-next.js`、`studio/assemble.py`（仅末尾注入）、`studio/assets/index.html`（仅 assemble 生成）、`studio/tests/ui-next/**`。
+UI 轨可改：`docs/UI_ITERATION_PLAN.md`、`docs/UI_PROGRESS.md`、`studio/ui-next.css`、`studio/ui-next.js`、`studio/camera-ui-next.js`、`studio/assemble.py`（仅末尾注入）、`studio/assets/index.html`（仅 assemble 生成）、`studio/tests/ui-next/**`。
 
 UI 轨不可改：Codex 进度文档、Stage 1 AV 源文件、`#stage344` 尺寸、既有按钮文案与 JS-bridge 名称、`#settings345` 既有设置。
 
@@ -82,6 +87,7 @@ UI 轨不可改：Codex 进度文档、Stage 1 AV 源文件、`#stage344` 尺寸
 ```bash
 python3 studio/assemble.py
 python3 studio/tests/ui-next/check_l1.py
+python3 studio/tests/ui-next/check_l2.py
 bash tools/test.sh host
 ```
 

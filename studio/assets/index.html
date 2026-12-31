@@ -1911,6 +1911,7 @@ html.uiNext body.editing[data-tab23=edit]:not(.old75) #dock32 button{position:re
 
 /* Sliding capsule indicators via ::after + CSS vars. Never insert children. */
 html.uiNext :is(#dock32,#editTabs,#tabs37,#categories347){position:relative}
+html.uiNext #categories347.uiNext-snap::after{transition:none!important}
 html.uiNext :is(#dock32,#editTabs,#tabs37,#categories347)::after{
  content:'';position:absolute;left:0;top:0;width:var(--ui-cap-w,0);height:var(--ui-cap-h,0);
  transform:translate(var(--ui-cap-x,0),var(--ui-cap-y,0));opacity:var(--ui-cap-o,0);
@@ -1964,22 +1965,39 @@ html.uiNext #focus344::after{
  content:'';position:absolute;inset:-7px;border:1.5px solid rgb(255 224 121 / .0);border-radius:14px;pointer-events:none;
 }
 html.uiNext.uiNext-motion #focus344:not([hidden])::after{animation:uiNextFocus 240ms var(--ui-ease) both}
-html.uiNext.uiNext-motion #dial350{animation:uiNextIn var(--ui-fade) var(--ui-spring) both}
+html.uiNext.uiNext-motion #dial350{animation:uiNextDial var(--ui-fade) var(--ui-spring) both}
 html.uiNext #dial350 button.on344{box-shadow:0 0 0 2px rgb(191 255 98 / .55),inset 0 1px rgb(255 255 255 / .28)}
+html.uiNext :is(#more348,.pickerPanel348){
+ background:rgb(20 32 42 / var(--ui-opacity))!important;border:.5px solid var(--ui-line)!important;
+}
 html.uiNext.uiNext-motion :is(#more348,.pickerList348) button{animation:uiNextIn 240ms var(--ui-spring) both}
 html.uiNext.uiNext-motion :is(#more348,.pickerList348) button:nth-child(2){animation-delay:30ms}
 html.uiNext.uiNext-motion :is(#more348,.pickerList348) button:nth-child(3){animation-delay:60ms}
 html.uiNext.uiNext-motion :is(#more348,.pickerList348) button:nth-child(4){animation-delay:90ms}
 html.uiNext.uiNext-motion :is(#more348,.pickerList348) button:nth-child(n+5){animation-delay:120ms}
+html.uiNext #tray344 .group348{
+ border:.5px solid var(--ui-line);border-radius:var(--ui-inset);
+ background:rgb(20 32 42 / .55);padding:8px 8px 6px;margin:6px 0;
+}
+html.uiNext #tray344 input[type=range].uiNext-mid::-webkit-slider-thumb{
+ box-shadow:0 0 0 3px rgb(191 255 98 / .4);
+}
 
 /* Album / clips: press and open only. Keep tap-export and 480ms Live hold. */
 html.uiNext.uiNext-motion :is(#list344>div,#movieList352 details,.strip345 button){transition:transform 80ms var(--ui-ease),opacity var(--ui-fade) var(--ui-ease)}
 html.uiNext.uiNext-motion :is(#list344 img,#list344 button,.strip345 button):active{transform:scale(var(--ui-press))}
+html.uiNext.uiNext-motion #movieList352 details[open]{animation:uiNextIn var(--ui-fade) var(--ui-spring) both}
+html.uiNext .uiNextGhost{
+ position:fixed;z-index:2147483645;pointer-events:none;overflow:hidden;border-radius:14px;
+ box-shadow:0 8px 22px rgb(0 0 0 / .28);
+}
+html.uiNext .uiNextGhost img{width:100%;height:100%;object-fit:cover;display:block}
 
 @keyframes uiNextIn{from{opacity:0;transform:translateY(var(--ui-slide))}to{opacity:1;transform:none}}
 @keyframes uiNextPill{from{opacity:0;transform:translateY(var(--ui-slide)) scale(.98)}to{opacity:1;transform:none}}
 @keyframes uiNextPulse{from{transform:translate(-50%,-50%) scale(.86);opacity:.4}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
 @keyframes uiNextFocus{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:scale(1)}}
+@keyframes uiNextDial{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
 
 /* Existing degradation switches. */
 html.uiNext.still345 body :is(button,dialog,#job32,#rail75,#hint345,#dock32,#divider,#toast,#dial350,#more348),
@@ -18288,7 +18306,6 @@ function slides(){
  slide($('dock32'),'button.here75,button[aria-expanded=true],button.on32');
  slide($('editTabs'),'button.selected');
  slide($('tabs37'),'button.on37,button.selected');
- slide($('categories347'),'button.on344');
 }
 function cueDivider(){
  const split=$('split'),div=$('divider');
@@ -18331,9 +18348,20 @@ function remember(e){
  if(card)srcRect=card.getBoundingClientRect();
 }
 function shareOpen(node){
- if(!node||!srcRect||!H.classList.contains('uiNext-motion')||!node.animate)return;
+ if(!node||!H.classList.contains('uiNext-motion')||!node.animate)return;
+ if(node.id==='stage344'||node.id==='deck344'||node.closest?.('#stage344')){
+  node.animate([{opacity:.4},{opacity:1}],{duration:240,easing:'cubic-bezier(.2,.75,.25,1)'});
+  srcRect=null;return;
+ }
+ if(!srcRect){
+  node.animate([{opacity:.35},{opacity:1}],{duration:240,easing:'cubic-bezier(.2,.75,.25,1)'});
+  return;
+ }
  const r=node.getBoundingClientRect();
- if(!r.width||!r.height)return;
+ if(!r.width||!r.height){
+  node.animate([{opacity:.35},{opacity:1}],{duration:240,easing:'cubic-bezier(.2,.75,.25,1)'});
+  srcRect=null;return;
+ }
  const dx=srcRect.left+srcRect.width/2-(r.left+r.width/2);
  const dy=srcRect.top+srcRect.height/2-(r.top+r.height/2);
  const sx=Math.max(.86,Math.min(1,srcRect.width/r.width));
@@ -18372,6 +18400,110 @@ matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',sync)
 const prev=window.theme345;
 if(typeof prev==='function')window.theme345=function(){const r=prev.apply(this,arguments);sync();return r};
 window.uiNext={apply:sync};
+})();
+
+;(()=>{
+const D=document,B=D.body,H=D.documentElement,$=id=>D.getElementById(id);
+let origin=null,lastCat='',ghost=null,applying=false;
+function motion(){
+ return H.classList.contains('uiNext')&&H.classList.contains('uiNext-motion');
+}
+function setFlag(el,name,on){if(!el)return;on=!!on;if(el.classList.contains(name)!==on)el.classList.toggle(name,on)}
+function fade(node){
+ if(!node||!motion()||!node.animate)return;
+ node.animate([{opacity:.35},{opacity:1}],{duration:240,easing:'cubic-bezier(.2,.75,.25,1)'});
+}
+function clearGhost(){ghost?.remove();ghost=null}
+function fly(from,to,thumb){
+ if(!motion())return;
+ if(!from||!to){fade(to);return}
+ const dest=to.getBoundingClientRect();
+ if(!dest.width||!dest.height){fade(to);return}
+ clearGhost();
+ ghost=D.createElement('div');
+ ghost.className='uiNextGhost';
+ ghost.setAttribute('aria-hidden','true');
+ if(thumb){const img=D.createElement('img');img.src=thumb;img.alt='';ghost.append(img)}
+ Object.assign(ghost.style,{left:from.left+'px',top:from.top+'px',width:from.width+'px',height:from.height+'px'});
+ B.append(ghost);
+ const dx=dest.left-from.left,dy=dest.top-from.top;
+ const sx=dest.width/Math.max(1,from.width),sy=dest.height/Math.max(1,from.height);
+ const anim=ghost.animate([
+  {opacity:.92,transform:'translate(0,0) scale(1)'},
+  {opacity:0,transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')'}
+ ],{duration:240,easing:'cubic-bezier(.2,.75,.25,1)'});
+ anim.onfinish=clearGhost;
+ fade(to);
+}
+function remember(e){
+ const card=e.target.closest?.('#list344 img,#list344 button,.strip345 button,#hero345 img,#shot344,#homePhoto,#batch34,#swatches35 button');
+ if(!card)return;
+ origin={rect:card.getBoundingClientRect(),thumb:card.currentSrc||card.src||card.querySelector?.('img,canvas')?.src||''};
+}
+function slideCats(){
+ const box=$('categories347');
+ if(!box||!H.classList.contains('uiNext'))return;
+ const btn=box.querySelector('button.on344');
+ if(!btn){box.style.setProperty('--ui-cap-o','0');lastCat='';return}
+ const key=(btn.getAttribute('aria-label')||btn.textContent||'').trim();
+ const cr=box.getBoundingClientRect(),br=btn.getBoundingClientRect();
+ box.style.setProperty('--ui-cap-x',(br.left-cr.left+box.scrollLeft).toFixed(1)+'px');
+ box.style.setProperty('--ui-cap-y',(br.top-cr.top+box.scrollTop).toFixed(1)+'px');
+ box.style.setProperty('--ui-cap-w',br.width.toFixed(1)+'px');
+ box.style.setProperty('--ui-cap-h',br.height.toFixed(1)+'px');
+ box.style.setProperty('--ui-cap-o','1');
+ if(key===lastCat)setFlag(box,'uiNext-snap',true);
+ else{setFlag(box,'uiNext-snap',false);lastCat=key}
+}
+function midSliders(){
+ for(const t of D.querySelectorAll('#tray344 input[type=range],#deck344 input[type=range]')){
+  const min=+t.min||0,max=t.max===''?100:+t.max,mid=(min+max)/2;
+  setFlag(t,'uiNext-mid',Math.abs((+t.value)-mid)<=(max-min)*0.015);
+ }
+ const mark=$('split348');
+ if(mark)setFlag(mark,'uiNext-mid',mark.dataset.split==='50%');
+}
+function decorate(){
+ if(applying)return;
+ applying=true;
+ try{
+  slideCats();
+  midSliders();
+  const dial=$('dial350');
+  if(dial)setFlag(dial,'uiNext-dial',true);
+  const more=$('more348');
+  if(more)setFlag(more,'uiNext-in',true);
+  const pick=D.querySelector('.pickerPanel348');
+  if(pick)setFlag(pick,'uiNext-in',true);
+ }finally{applying=false}
+}
+function onPage(){
+ const deck=$('deck344');
+ if(!deck||deck.hidden)return;
+ const page=deck.dataset.page348;
+ if(page==='review'){
+  const dest=$('frame344')||$('stage344');
+  fly(origin?.rect,dest,origin?.thumb);
+  origin=null;
+ }else if(page==='live'||page==='album'){
+  fade(deck);
+ }
+}
+D.addEventListener('pointerdown',remember,true);
+D.addEventListener('input',e=>{if(e.target.matches?.('#tray344 input[type=range],#deck344 input[type=range]'))midSliders()},true);
+const watch=new MutationObserver(rows=>{
+ decorate();
+ for(const a of rows){
+  if(a.target.id==='deck344'&&a.attributeName==='data-page348')onPage();
+  for(const n of a.addedNodes){
+   if(n.nodeType!==1)continue;
+   if(n.id==='dial350'||n.id==='more348'||n.classList?.contains('pickerPanel348')||n.classList?.contains('group348'))fade(n);
+  }
+ }
+});
+watch.observe(B,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','data-page348','data-split']});
+decorate();
+window.cameraUiNext={apply:decorate};
 })();
 
 window.layerState28=()=>({layers:stack28?(stash28(),stack28.map(copy28)):null,selected:selected28,revision:rev28,ready:readyRev28});paint28();window.init31=true;requestCompile();

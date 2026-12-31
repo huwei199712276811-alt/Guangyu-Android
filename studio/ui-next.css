@@ -66,6 +66,7 @@ html.uiNext body.editing[data-tab23=edit]:not(.old75) #dock32 button{position:re
 
 /* Sliding capsule indicators via ::after + CSS vars. Never insert children. */
 html.uiNext :is(#dock32,#editTabs,#tabs37,#categories347){position:relative}
+html.uiNext #categories347.uiNext-snap::after{transition:none!important}
 html.uiNext :is(#dock32,#editTabs,#tabs37,#categories347)::after{
  content:'';position:absolute;left:0;top:0;width:var(--ui-cap-w,0);height:var(--ui-cap-h,0);
  transform:translate(var(--ui-cap-x,0),var(--ui-cap-y,0));opacity:var(--ui-cap-o,0);
@@ -119,22 +120,39 @@ html.uiNext #focus344::after{
  content:'';position:absolute;inset:-7px;border:1.5px solid rgb(255 224 121 / .0);border-radius:14px;pointer-events:none;
 }
 html.uiNext.uiNext-motion #focus344:not([hidden])::after{animation:uiNextFocus 240ms var(--ui-ease) both}
-html.uiNext.uiNext-motion #dial350{animation:uiNextIn var(--ui-fade) var(--ui-spring) both}
+html.uiNext.uiNext-motion #dial350{animation:uiNextDial var(--ui-fade) var(--ui-spring) both}
 html.uiNext #dial350 button.on344{box-shadow:0 0 0 2px rgb(191 255 98 / .55),inset 0 1px rgb(255 255 255 / .28)}
+html.uiNext :is(#more348,.pickerPanel348){
+ background:rgb(20 32 42 / var(--ui-opacity))!important;border:.5px solid var(--ui-line)!important;
+}
 html.uiNext.uiNext-motion :is(#more348,.pickerList348) button{animation:uiNextIn 240ms var(--ui-spring) both}
 html.uiNext.uiNext-motion :is(#more348,.pickerList348) button:nth-child(2){animation-delay:30ms}
 html.uiNext.uiNext-motion :is(#more348,.pickerList348) button:nth-child(3){animation-delay:60ms}
 html.uiNext.uiNext-motion :is(#more348,.pickerList348) button:nth-child(4){animation-delay:90ms}
 html.uiNext.uiNext-motion :is(#more348,.pickerList348) button:nth-child(n+5){animation-delay:120ms}
+html.uiNext #tray344 .group348{
+ border:.5px solid var(--ui-line);border-radius:var(--ui-inset);
+ background:rgb(20 32 42 / .55);padding:8px 8px 6px;margin:6px 0;
+}
+html.uiNext #tray344 input[type=range].uiNext-mid::-webkit-slider-thumb{
+ box-shadow:0 0 0 3px rgb(191 255 98 / .4);
+}
 
 /* Album / clips: press and open only. Keep tap-export and 480ms Live hold. */
 html.uiNext.uiNext-motion :is(#list344>div,#movieList352 details,.strip345 button){transition:transform 80ms var(--ui-ease),opacity var(--ui-fade) var(--ui-ease)}
 html.uiNext.uiNext-motion :is(#list344 img,#list344 button,.strip345 button):active{transform:scale(var(--ui-press))}
+html.uiNext.uiNext-motion #movieList352 details[open]{animation:uiNextIn var(--ui-fade) var(--ui-spring) both}
+html.uiNext .uiNextGhost{
+ position:fixed;z-index:2147483645;pointer-events:none;overflow:hidden;border-radius:14px;
+ box-shadow:0 8px 22px rgb(0 0 0 / .28);
+}
+html.uiNext .uiNextGhost img{width:100%;height:100%;object-fit:cover;display:block}
 
 @keyframes uiNextIn{from{opacity:0;transform:translateY(var(--ui-slide))}to{opacity:1;transform:none}}
 @keyframes uiNextPill{from{opacity:0;transform:translateY(var(--ui-slide)) scale(.98)}to{opacity:1;transform:none}}
 @keyframes uiNextPulse{from{transform:translate(-50%,-50%) scale(.86);opacity:.4}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
 @keyframes uiNextFocus{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:scale(1)}}
+@keyframes uiNextDial{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
 
 /* Existing degradation switches. */
 html.uiNext.still345 body :is(button,dialog,#job32,#rail75,#hint345,#dock32,#divider,#toast,#dial350,#more348),

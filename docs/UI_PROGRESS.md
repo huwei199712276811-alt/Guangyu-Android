@@ -9,7 +9,7 @@
 | 轨道 | UI 全应用呈现与微交互 |
 | 分支 | `cursor/ui-l1-glass-tokens-65d9` |
 | 基线 | `main` @ `7d30544c3f64bdfea8e6b7f63087dc3c4e4e8714` |
-| 当前阶段 | **L1 已按“零新增控件 + 全界面动效”修订，待 L2 打磨** |
+| 当前阶段 | **L2 已实现，待 L3** |
 | 计划 | [`docs/UI_ITERATION_PLAN.md`](UI_ITERATION_PLAN.md) |
 | PR | https://github.com/huwei199712276811-alt/Guangyu-Android/pull/1 |
 
@@ -17,19 +17,23 @@
 
 ### L1 · 全应用纯动效呈现层
 
-- [x] 新增 `studio/ui-next.css`、`studio/ui-next.js`，由 `assemble.py` 在 `glass345` 之后注入
-- [x] **不新增任何设置/控件**。已移除「体验实验室」、总开关、滑杆和 `uiNext.prefs`
-- [x] 自动降级只走既有机制：恢复原版外观、`old75`、`prefers-reduced-motion`、`Environment345.flags()`、`solid345`、`still345`、`busy345`、`working`
-- [x] 首页按压、入场位移、轻触高光
-- [x] 编辑 / 暗房 / 图层 / 蒙版 / 素材 / 片边 / 弹窗：滑动胶囊、面板过渡、状态胶囊、滑杆与分隔线中点提示
-- [x] 相机 / 相册 / 录像记录：呈现层动效；不改 `#stage344`、`place()`、快门长按、480ms Live 长按、`track351()`
-- [x] 120Hz 红线：列表无逐卡模糊；相机/重任务关闭实时模糊；CSS+JS ≤ 100 KB
-- [x] `studio/tests/ui-next/check_l1.py` 改为核验“无新增设置 + 全界面覆盖”
+- [x] `studio/ui-next.css`、`studio/ui-next.js`，无新增设置/控件
+- [x] 自动降级走既有机制
+- [x] 全界面基础动效与 120Hz 红线
 
-### L2 · 呈现层打磨
+### L2 · 共享元素与相机/相册呈现加深
 
-- [ ] 真机观感与 120Hz 复测
-- [ ] 继续禁止改 `place()`、`#stage344`、拍摄缓冲与按钮文案
+- [x] 共享元素过渡：相册 `review()`、LUT 卡片、对话框、首页进入编辑/相机；无来源时 240ms 淡入
+- [x] 不延迟加载；保留点按导出与 480ms Live 长按
+- [x] `studio/camera-ui-next.js` 只读观察层，由 `assemble.py` 注入
+- [x] `#dial350` 上浮淡入与活动高光环；不绑到快门
+- [x] `pickerMenu348()` / `#more348` 错落入场
+- [x] `#focus344` 外环，不改坐标与 900/2400ms，不延迟 `track351()`
+- [x] `#categories347` 仅用户切换时滑动，重复 `render()` 不重播
+- [x] `#split348` 与滑杆 50% 中点提示，不吸附数值
+- [x] `#tray344 .group348` 内嵌卡片，不改 `#stage344` / `place()`
+- [x] 相册与 `showClips352()` 按压/展开，无逐卡模糊
+- [x] `studio/tests/ui-next/check_l2.py`
 
 ### L3 · 原生分层反馈
 
@@ -44,49 +48,52 @@
 - `docs/UI_PROGRESS.md`
 - `studio/ui-next.css`
 - `studio/ui-next.js`
+- `studio/camera-ui-next.js`（新增）
+- `studio/assemble.py`（仅末尾注入）
 - `studio/tests/ui-next/check_l1.py`
-- `studio/assets/index.html`（仅由 `python3 studio/assemble.py` 生成）
+- `studio/tests/ui-next/check_l2.py`（新增）
+- `studio/assets/index.html`（仅 assemble 生成）
 
-未修改：`PROGRESS.md`、`TASK.md`、`AGENTS.md`、`evidence/requirements.csv`、Stage 1 AV Java、`#settings345` 既有设置。
+未修改：`PROGRESS.md`、`TASK.md`、`AGENTS.md`、`evidence/requirements.csv`、`camera344.js`、`camera350.js`、Stage 1 AV Java、`#settings345` 既有设置。
 
 ## 验证命令与结果
 
-环境说明：本机无 `python`，主机脚本通过临时垫片执行。UI / 相机测试在临时副本运行。本环境 `hardwareConcurrency=4`，既有 `low76` 会加上 `solid345` / `still345`，因此本机默认关闭实时模糊与部分动效。
+环境说明：本机无 `python`，主机脚本通过临时垫片执行。UI / 相机测试在临时副本运行。本环境 `hardwareConcurrency=4`，既有 `low76` 会加上 `solid345` / `still345`。
 
 | 命令 | 结果 |
 |---|---|
-| `python3 studio/assemble.py` | **PASS**。`studio/assets/index.html` SHA-256 `3eb55fa75f5e62f8c0b0aaff0651ad61877e7d79a01ce273ba1c1ca61a4921b0` |
-| `python3 studio/tests/ui-next/check_l1.py` | **PASS**。无体验实验室 / 无 `uiNext.prefs`；全界面选择器覆盖；对比度；列表模糊禁令；体积 16697 字节 |
+| `python3 studio/assemble.py` | **PASS**。`studio/assets/index.html` SHA-256 `e60771b843cd1119337254b33428a5e57d65c00420f6249bc366f74a718c1da6` |
+| `python3 studio/tests/ui-next/check_l1.py` | **PASS**（合计 22321 字节） |
+| `python3 studio/tests/ui-next/check_l2.py` | **PASS**（注入顺序、无新增控件、`place()`/`stage344`/快门/480ms 合同、无逐卡模糊、体积） |
 | `PATH=… bash tools/test.sh host` | **PASS**（`Host checks finished. Recorded failures still require review.`） |
-| `bash tools/test.sh ui` | **SKIP**。缺少 APK：`Need an absolute APK path for ui` |
-| 临时副本 `check345ui.py` | **PASS**（`menus 9 105`） |
+| `bash tools/test.sh ui` | **SKIP**。缺少 APK |
+| 临时副本 `check345ui.py` | **PASS** |
 | 临时副本 `check75bindings.py` | **PASS** |
-| 临时副本 `check348ui.py` | **PASS**（模拟相机；`#stage344` 边界由该脚本打印，双摄/画中画流程通过） |
-| 临时副本运行时抽检 | **PASS**。无 `#labNext`；`#settings345` 仍为 6 个原字段；恢复原版外观会去掉 `uiNext` |
+| 临时副本 `check348ui.py` | **PASS**。`#stage344` 在 390×844 下 live 为 `390×633`，专业面板打开后为 `390×329.17`，与 L1 记录一致 |
+| 临时副本 `check348gestures.py` | **PASS** |
+| 临时副本 `check350.py` / `check350editor.py` / `check350pro.py` / `check350state.py` / `check350switch.py` | **PASS**。含拨盘松手确认/取消、快门拖出不拍 |
+| 临时副本 `check351geometry.py` / `check351pro.py` / `check351restore.py` | **PASS**。含 eye-tracking 命令 |
+| 临时副本 `check352.py` / `check352state.py` | **PASS**。多视口下 `#stage344` / 快门几何保持稳定 |
 | `python3 tools/check.py --full` | **FAIL（预期）**。未改 Codex 基线哈希 |
-
-对比度（不透明令牌，均 ≥ 7）：深色 15.39 / 10.03 / 13.76；浅色 14.91 / 7.78 / 8.09。90% 表面叠极端底色仍 ≥ 4.5。
 
 未做：真机 120Hz、热降级、APK 打包、相机实况。
 
 ## 已知边界
 
-- 新版视觉只在既有 `html.g345` 下生效。
-- `body.old75` 保留原工具栏结构。
-- 滑动胶囊使用伪元素，不向 `#dock32` / `#editTabs` / `#tabs37` / `#categories347` 插入子节点。
+- 共享元素飞层是临时 `aria-hidden` 呈现节点，动画结束后移除，不是控件。
+- 不对 `#stage344` / `#deck344` 做 transform，避免 `place()` 读到变化后的边界。
 - 本轨不更新 `evidence/baseline.sha256`。
-- 若 Codex 修改 `studio/assemble.py`，必须保留末尾 `UI-NEXT` 注入。
+- 若 Codex 修改 `studio/assemble.py`，必须保留 `ui-next` 与 `camera-ui-next` 注入。
 
-## Next Resume Point (L2)
+## Next Resume Point (L3)
 
-1. 阅读 `docs/UI_ITERATION_PLAN.md` 的 L2 与硬约束。
-2. 不要重做 L1，不要把「体验实验室」加回来。
-3. 只打磨呈现与真机 120Hz，不新增控件。
-4. 禁止改 `place()`、`#stage344`、按钮文案、`groupName348()`、拍摄 / 录像 / Live Photo。
-5. 改 `studio/` 源文件后运行 `python3 studio/assemble.py` 与 `python3 studio/tests/ui-next/check_l1.py`。
-6. 更新本文件清单、测试结果和下一恢复点（L3）。不要改 Codex 的 `PROGRESS.md`。
+1. 阅读 `docs/UI_ITERATION_PLAN.md` 的 L3 与硬约束。
+2. 不要重做 L1/L2，不要加回任何设置面板。
+3. 只做原生分层反馈：触觉、可选音效、空闲陀螺仪边缘、热/电量立即降级。
+4. 禁止改 `place()`、`#stage344`、按钮文案、拍摄 / 录像 / Live Photo、JS-bridge。
+5. 改源文件后运行 assemble、`check_l1.py`、`check_l2.py`。
+6. 更新本文件。不要改 Codex 的 `PROGRESS.md`。
 
 ## 提交
 
-- L1 全界面修订提交：`d27015db623b68b07e028777e088f734ee47989f`
-- 若随后仅补记哈希，以 `git rev-parse HEAD` 为准。
+- 以本轮推送后的 `git rev-parse HEAD` 为准。

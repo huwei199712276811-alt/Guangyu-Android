@@ -283,5 +283,5 @@ patch("window.layerState28=()",read("glass345.js")+"\nwindow.layerState28=()")
 patch('</head>','<style id="glass345">'+read("glass345.css")+read("camera347.css")+read("camera348.css")+'</style></head>')
 # UI-NEXT presentation layer (UI track). Keep last. Do not reorder before glass345.
 patch('</head>','<style id="uiNext">'+read('ui-next.css')+'</style></head>')
-patch('window.layerState28=()',read('ui-next.js')+'\nwindow.layerState28=()')
+patch('window.layerState28=()',read('ui-next.js')+'\n'+read('camera-ui-next.js')+'\nwindow.layerState28=()')
 (root/'assets/index.html').write_text(s)

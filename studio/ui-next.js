@@ -39,7 +39,6 @@ function slides(){
  slide($('dock32'),'button.here75,button[aria-expanded=true],button.on32');
  slide($('editTabs'),'button.selected');
  slide($('tabs37'),'button.on37,button.selected');
- slide($('categories347'),'button.on344');
 }
 function cueDivider(){
  const split=$('split'),div=$('divider');
@@ -82,9 +81,20 @@ function remember(e){
  if(card)srcRect=card.getBoundingClientRect();
 }
 function shareOpen(node){
- if(!node||!srcRect||!H.classList.contains('uiNext-motion')||!node.animate)return;
+ if(!node||!H.classList.contains('uiNext-motion')||!node.animate)return;
+ if(node.id==='stage344'||node.id==='deck344'||node.closest?.('#stage344')){
+  node.animate([{opacity:.4},{opacity:1}],{duration:240,easing:'cubic-bezier(.2,.75,.25,1)'});
+  srcRect=null;return;
+ }
+ if(!srcRect){
+  node.animate([{opacity:.35},{opacity:1}],{duration:240,easing:'cubic-bezier(.2,.75,.25,1)'});
+  return;
+ }
  const r=node.getBoundingClientRect();
- if(!r.width||!r.height)return;
+ if(!r.width||!r.height){
+  node.animate([{opacity:.35},{opacity:1}],{duration:240,easing:'cubic-bezier(.2,.75,.25,1)'});
+  srcRect=null;return;
+ }
  const dx=srcRect.left+srcRect.width/2-(r.left+r.width/2);
  const dy=srcRect.top+srcRect.height/2-(r.top+r.height/2);
  const sx=Math.max(.86,Math.min(1,srcRect.width/r.width));
