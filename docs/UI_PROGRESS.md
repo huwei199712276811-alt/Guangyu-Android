@@ -112,4 +112,4 @@
 ## 提交
 
 - L1 实现提交：`d8deeffc9e0ea79772a24e50b903b6e8356731b0`
-- 当前分支 HEAD：以 `git rev-parse HEAD` 为准；进度补记提交为 `3ee0d1ff7aa6d0d340c80356cda12cf931862214`
+- 进度补记后的分支提交：`67fe2414f3f2888828907adb6ac66df91717cd11`（若其后仅再改本行哈希，以 `git rev-parse HEAD` 为准）
