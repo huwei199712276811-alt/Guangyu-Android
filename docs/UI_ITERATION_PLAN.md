@@ -115,5 +115,5 @@ bash tools/test.sh host
   3. 修复弹窗退出叠层透明底与入场中途坐标缓存偏差（入场后 260ms 复刷新 + 透明底回退计算色）；
   4. 修复 `camera-ui-next.js`：`#focus344` 监听 `data-state`/`style` 并重播外环脉冲、`#fire344` 长按/停录抬手防重复脉冲、相册 `review → album` 优先按 `img.src` 精准匹配来源卡；
   5. 修复原生 `Environment345.java`（回前台按 `MemoryInfo` 复核清零过期 `TRIM_MEMORY_UI_HIDDEN`、陀螺仪静止变化 `<0.005` 跳过桥接推送）与升级 `FeedbackUI.java`（新增 `detent` 磁吸档位触感 + `hasWindowFocus()` 焦点守卫）；前端 `#edit` 全滑杆接入零点/中点磁吸视觉与触感反馈。
-- **L6.2（下一阶段）**：LUT 胶片条（`#strip32`，参考 Pin 6 2px 选中框与自动滚入）、图层面板（`#layers`，L2 表面 + 松手后可见区 ≤12 项 180ms FLIP 重排）、蒙版涂抹工具芯片、裁切弹窗输入框（`12px` 圆角 + `tabular-nums`）与素材/片边界面统一。
+- **L6.2（本轮已落地）**：LUT 胶片条（`#strip32`，参考 Pin 6 2px 选中框与自动滚入，保留点击与 480ms 实况长按）、图层面板（`#layerList28`/`#list40`/`#rows75` L2 表面统一 + 松手/上移下移后可见区 ≤12 项 180ms FLIP 重排，拖拽命中不变）、蒙版涂抹工具芯片（`#panel43`/`#tools43` 12px 芯片 + 1.7px 描边）、裁切弹窗输入框（`dialog.values75` 12px 圆角 + `tabular-nums`）、素材（`#tray71`/`#strip71`，清理不存在的 `#materials71` 及 `#warpDlg71` 拼写）与片边（`.mount349`/`.frameDialog349`）深浅主题统一。
 - **L6.3（里程碑收官 + 覆盖安装 APK）**：暗房 `#tabs37` 可打断滑动胶囊与仅动画 `#options37`、相机模式拨盘/缩放刻度韵律（参考 Pin 3，严守 `#stage344` 390×633 与快门 70×70）、Toast 160ms 无交互副本淡出、全量回归与同签名可覆盖安装 `ui-test-l6` APK 发布。

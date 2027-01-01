@@ -9,7 +9,7 @@
 | 轨道 | UI 全应用呈现与微交互 |
 | 分支 | `cursor/ui-l1-glass-tokens-65d9` |
 | 基线 | `main` @ `7d30544c3f64bdfea8e6b7f63087dc3c4e4e8714` |
-| 当前阶段 | **L6.1 已完成全量回归与双主题截图核验并推送 PR #1（下一步 L6.2）** |
+| 当前阶段 | **L6.2 已完成全量回归与双主题截图核验并推送 PR #1（下一步 L6.3 + 覆盖安装 APK）** |
 | 计划 | [`docs/UI_ITERATION_PLAN.md`](UI_ITERATION_PLAN.md) |
 | PR | https://github.com/huwei199712276811-alt/Guangyu-Android/pull/1 |
 
@@ -373,3 +373,35 @@
 ### Next Resume Point (L6.2)
 
 - 下一步 **L6.2**：LUT 胶片条 (`#strip32`)、图层面板 (`#layers` + FLIP 重排)、蒙版工具芯片、裁切弹窗与素材/片边全界面统一与微交互升级。
+
+## L6.2 收尾（编辑工具面板统一与图层 FLIP 重排）
+
+### 修改的文件
+
+- `studio/ui-next.css`：
+  - LUT 胶片条 `#strip32`（及 `#swatches35`）按 Pinterest Pin 6 参考升级为 14px 圆角卡片、2px 主题高亮选中框与内嵌 10px 圆角缩略图；
+  - 统一图层面板 `#layerList28 .layerRow28`、浮动图层 `#tray40 .row40` 与图层管理 `#rows75 .row75` / `#ops75` 的 L2 表面、圆角、选中态与浅色主题对比度；
+  - 统一蒙版涂抹 `#panel43` / `#tools43` 工具芯片（12px 圆角、1.7px 图标描边、统一主题胶囊与 `tabular-nums` 读数）；
+  - 统一裁切精确参数弹窗 `dialog.values75` 输入框为 `12px` 圆角与 `tabular-nums` 等宽数字；
+  - 统一素材 `#tray71` / `#strip71`（移除不存在的 `#materials71` 并修正 `#warpDialog71` 拼写）与片边 `.mount349` / `.frameDialog349` 表面、芯片及浅色主题文字对比度。
+- `studio/ui-next.js`：
+  - 新增 `revealStrips()`（接入单 rAF `sync()`），自动将 `#strip32`、`#swatches35`、`#tools43`、`#strip71` 的当前选中项平滑滚入条内可视区，不拦截缩略图点击与 480ms 实况长按；
+  - 新增 `snapFlip()` / `runFlip()`，在 `#rows75` 拖拽松手（`pointerup` 捕获）及 `#up40`/`#down40`/`#upLayer28`/`#downLayer28` 点击后，仅对可视区最多 12 项执行 180ms `translate3d` FLIP 重排动画；拖拽过程中零位移动画、不改命中检测与图层顺序逻辑。
+- `studio/tests/ui-next/check_l6.py`：新增 L6.2 静态契约与 390×844 / 360×800 运行时验证。
+- `studio/assets/index.html`：仅由 `studio/assemble.py` 重新生成。
+
+未修改：`main`、`PROGRESS.md`、`TASK.md`、`AGENTS.md`、`evidence/*`、`AndroidManifest.xml`、`LightCamera.java`、`camera344.js`、`camera350.js`、`camera351.js`、`camera352.js`。
+
+### 验证
+
+| 命令 | 结果 |
+|---|---|
+| `python3 studio/assemble.py` | **PASS** |
+| `check_l1.py` – `check_l6.py`（含 390×844 & 360×800 运行时） | **PASS**（合并体积 **80,638 字节** ≤ 80 KiB / 81,920 字节：`ui-next.css` 42,716 + `ui-next.js` 29,058 + `camera-ui-next.js` 8,864） |
+| `bash tools/test.sh host` | **PASS** |
+| 14 项标准 Playwright 回归（临时副本含 `frame-ref`） | **14/14 PASS**（`check348ui` 中 `#stage344` 保持 `390×633`） |
+| 390×844 & 360×800 深/浅双主题截图核验 | **PASS**（已保存 `/workspace/l6.2-verify.png`） |
+
+### Next Resume Point
+
+- **L6.3（里程碑收官 + 覆盖安装 APK）**：暗房 `#tabs37` 可打断滑动胶囊与仅动画 `#options37`、相机模式拨盘/缩放刻度韵律（参考 Pin 3，严守 `#stage344` 390×633 与快门 70×70）、Toast 160ms 无交互副本淡出、全量回归与同签名可覆盖安装 `ui-test-l6` APK 发布。
