@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""L6.1 static & runtime checks: HSL param-eye26 single-row, uiNext-milk light theme, light76 dark preservation, dialog exit overlay, slider zero-detent, focus/shutter/album & native Environment345/FeedbackUI."""
+from pathlib import Path
+import os, re, subprocess, sys
+
+ROOT = Path(__file__).resolve().parents[3]
+STUDIO = ROOT / "studio"
+JAVA = STUDIO / "java"
+
+def fail(msg):
+    raise SystemExit("FAIL " + msg)
+
+def read(p):
+    if not p.is_file():
+        fail("missing " + str(p.relative_to(ROOT)))
+    return p.read_text(encoding="utf-8")
+
+def runtime():
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception:
+        print("SKIP L6.1 runtime checks: playwright unavailable"); return
+    chrome = os.getenv("CHROME", "/tmp/chromium")
+    if not Path(chrome).exists():
+        print("SKIP L6.1 runtime checks: chromium unavailable"); return
+
+    def asset(r):
+        f = r.request.url.split(".invalid/")[-1]
+        data = (STUDIO / "assets" / f).read_bytes()
+        ext = f.split(".")[-1]
+        ct = {"html": "text/html; charset=UTF-8", "mjs": "text/javascript", "js": "text/javascript", "wasm": "application/wasm", "tflite": "application/octet-stream", "task": "application/octet-stream", "bin": "application/octet-stream"}.get(ext, "application/octet-stream")
+        r.fulfill(body=data, content_type=ct)
+
+    results = []
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(executable_path=chrome, args=["--no-sandbox", "--disable-gpu"])
+        for W, Hh in [(390, 844), (360, 800)]:
+            p = b.new_page(viewport={"width": W, "height": Hh}, is_mobile=True, has_touch=True, device_scale_factor=2)
+            p.set_default_timeout(45000)
+            p.route("https://local.lut.invalid/**", asset)
+            p.goto("https://local.lut.invalid/index.html")
+            p.wait_for_function("window.init31 && !busy")
+
+            # Instrument FeedbackUI spy
+            p.evaluate("window._fbLog=[]; window.FeedbackUI={play:(k)=>window._fbLog.push(k), click:()=>window._fbLog.push('click')};")
+
+            with p.expect_file_chooser() as fc:
+                p.locator("#batch34").click()
+            fc.value.set_files([str(STUDIO / "sample.jpg")])
+            p.wait_for_function("sourceBitmap25 && !busy")
+            p.wait_for_timeout(600)
+            p.evaluate("document.getElementById('fold61')?.click()")
+            p.wait_for_timeout(350)
+
+            # 1. HSL single-row .param-eye26 check (no wrapping!)
+            p.evaluate("document.querySelector('#editTabs [data-edit=hsl]')?.click()")
+            p.wait_for_timeout(300)
+            hsl = p.evaluate("""() => {
+                return [...document.querySelectorAll('#hslParams .param')].map(r => {
+                    const l = r.querySelector('label').getBoundingClientRect();
+                    const e = r.querySelector('.param-eye26').getBoundingClientRect();
+                    const n = r.querySelector('input[type=number]').getBoundingClientRect();
+                    return {h: Math.round(r.getBoundingClientRect().height), dyEye: Math.round(Math.abs((l.top+l.bottom)/2 - (e.top+e.bottom)/2)), dyNum: Math.round(Math.abs((l.top+l.bottom)/2 - (n.top+n.bottom)/2))};
+                });
+            }""")
+            if not hsl or any(x["h"] > 48 or x["dyEye"] > 8 or x["dyNum"] > 8 for x in hsl):
+                fail(f"{W}: L6.1 HSL param-eye26 still wrapped/misaligned {hsl}")
+
+            # 2. Low-power body.light76 stays dark (not misclassified as light theme!)
+            lp = p.evaluate("""() => {
+                document.body.classList.add('light76');
+                window.uiNext?.apply?.();
+                const bg = getComputedStyle(document.querySelector('main .right')).backgroundColor;
+                const m = bg.match(/[0-9]+/g).map(Number);
+                document.body.classList.remove('light76');
+                window.uiNext?.apply?.();
+                return {bg, r: m[0], g: m[1], b: m[2]};
+            }""")
+            if lp["r"] > 80 or lp["g"] > 80 or lp["b"] > 80:
+                fail(f"{W}: L6.1 body.light76 turned light instead of staying dark {lp}")
+
+            # 3. Real light theme (#dock32.milk345 -> html.uiNext-milk) unifies drawer + Darkroom
+            lm = p.evaluate("""() => {
+                document.getElementById('dock32').classList.add('milk345');
+                window.uiNext?.apply?.();
+                const hasMilk = document.documentElement.classList.contains('uiNext-milk');
+                const rightBg = getComputedStyle(document.querySelector('main .right')).backgroundColor;
+                const rightInk = getComputedStyle(document.querySelector('main .right')).color;
+                const lab = document.getElementById('lab37');
+                lab.showModal();
+                const dismiss = document.getElementById('dismiss37');
+                const dismissInk = getComputedStyle(dismiss).color;
+                const tabsBg = getComputedStyle(document.getElementById('tabs37')).backgroundColor;
+                lab.close();
+                document.getElementById('dock32').classList.remove('milk345');
+                window.uiNext?.apply?.();
+                return {hasMilk, rightBg, rightInk, dismissInk, tabsBg};
+            }""")
+            if not lm["hasMilk"] or "244, 247, 250" not in lm["rightBg"] or "20, 35, 46" not in lm["dismissInk"]:
+                fail(f"{W}: L6.1 light theme (uiNext-milk) failed {lm}")
+
+            # 4. Slider zero-detent feedback on #basic
+            p.evaluate("document.querySelector('#editTabs [data-edit=basic]')?.click()")
+            p.wait_for_timeout(250)
+            det = p.evaluate("""() => {
+                window._fbLog = [];
+                const rng = [...document.querySelectorAll('#basic .param input[type=range]')].find(r => +r.min < 0 && +r.max > 0);
+                rng.value = String((+rng.max) * 0.5); rng.dispatchEvent(new Event('input', {bubbles:true}));
+                rng.value = '0'; rng.dispatchEvent(new Event('input', {bubbles:true}));
+                return {hasDetentClass: rng.closest('.param').classList.contains('uiNext-detent'), fb: window._fbLog.slice()};
+            }""")
+            if not det["hasDetentClass"] or "detent" not in det["fb"]:
+                fail(f"{W}: L6.1 slider zero-detent failed {det}")
+
+            # 5. Dialog exit overlay non-transparent & cleaned up
+            dlg = p.evaluate("""async () => {
+                const s = document.getElementById('settings345');
+                s.showModal();
+                await new Promise(r => setTimeout(r, 300));
+                s.close();
+                await new Promise(r => setTimeout(r, 20));
+                const el = document.querySelector('.uiNextDialogExit');
+                const bg = el ? getComputedStyle(el).backgroundColor : null;
+                await new Promise(r => setTimeout(r, 260));
+                return {bg, left: document.querySelectorAll('.uiNextDialogExit').length};
+            }""")
+            if not dlg["bg"] or dlg["bg"] == "rgba(0, 0, 0, 0)" or dlg["left"] != 0:
+                fail(f"{W}: L6.1 dialog exit overlay failed {dlg}")
+
+            results.append(f"{W}x{Hh}: HSL single-row h={hsl[0]['h']}px, light76 dark OK, uiNext-milk light OK, detent OK, dialog exit OK")
+            p.close()
+        b.close()
+    for line in results:
+        print("L6.1 runtime", line)
+
+def main():
+    css = read(STUDIO / "ui-next.css")
+    js = read(STUDIO / "ui-next.js")
+    cam = read(STUDIO / "camera-ui-next.js")
+    html = read(STUDIO / "assets" / "index.html")
+    env = read(JAVA / "Environment345.java")
+    fb = read(JAVA / "FeedbackUI.java")
+
+    size = sum((STUDIO / f).stat().st_size for f in ["ui-next.css", "ui-next.js", "camera-ui-next.js"])
+    print("L6 ui-next bundle bytes", size)
+    if size > 80 * 1024:
+        fail(f"L6 bundle {size} exceeds 80 KiB")
+
+    if "body.light76" in css:
+        fail("body.light76 must not be mapped to light theme tokens in ui-next.css")
+    for tok in [
+        "html.uiNext.uiNext-milk",
+        "html.uiNext #edit .param:has(.param-eye26)",
+        "html.uiNext #edit .param.uiNext-detent",
+        "html.uiNext #focus344[data-state=ok]",
+        "html.uiNext #focus344[data-state=fail]",
+    ]:
+        if tok not in css:
+            fail("missing L6.1 CSS token: " + tok)
+
+    for tok in ["uiNext-milk", "detentState", "uiNext-detent", "setTimeout(()=>cacheDialog(a.target),260)"]:
+        if tok not in js:
+            fail("missing L6.1 JS token: " + tok)
+
+    for tok in ["findAlbumTarget", "syncFocus", "fireDownAt", "'data-state','style'"]:
+        if tok not in cam:
+            fail("missing L6.1 camera-ui-next token: " + tok)
+
+    for tok in ["refreshMemory()", "getMemoryInfo", "lastSentX", "lastSentY"]:
+        if tok not in env:
+            fail("missing L6.1 Environment345 fix: " + tok)
+
+    for tok in ['"detent"', "SEGMENT_TICK", "hasWindowFocus()"]:
+        if tok not in fb:
+            fail("missing L6.1 FeedbackUI upgrade: " + tok)
+    if "Vibrator" in fb or "VIBRATE" in fb:
+        fail("FeedbackUI must not use Vibrator/VIBRATE")
+
+    if "uiNext-milk" not in html or "findAlbumTarget" not in html:
+        fail("assembled index.html missing L6.1 payload")
+
+    if "--no-runtime" not in sys.argv:
+        runtime()
+    print("PASS check_l6")
+
+if __name__ == "__main__":
+    main()

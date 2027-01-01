@@ -18,7 +18,7 @@ final class Environment345 {
  private volatile int memoryLevel;
  private volatile boolean tiltWanted,tiltOn;
  private SensorManager sensors;
- private float basePitch=Float.NaN,baseRoll=Float.NaN;
+ private float basePitch=Float.NaN,baseRoll=Float.NaN,lastSentX=Float.NaN,lastSentY=Float.NaN;
  private long lastTilt;
  private final float[] tiltMatrix=new float[9],tiltAngles=new float[3];
  private PowerManager.OnThermalStatusChangedListener thermal;
@@ -86,6 +86,8 @@ final class Environment345 {
     lastTilt=now;
     float x=deadzone(wrap(roll-baseRoll));
     float y=deadzone(wrap(pitch-basePitch));
+    if(!Float.isNaN(lastSentX)&&Math.abs(x-lastSentX)<0.005f&&Math.abs(y-lastSentY)<0.005f)return;
+    lastSentX=x;lastSentY=y;
     pushTilt(x,y);
    }catch(Exception ignored){}
   }
@@ -124,7 +126,7 @@ final class Environment345 {
    if(sensors==null)return;
    Sensor sensor=sensors.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR);
    if(sensor==null)return;
-   basePitch=Float.NaN;baseRoll=Float.NaN;lastTilt=0;
+   basePitch=Float.NaN;baseRoll=Float.NaN;lastSentX=Float.NaN;lastSentY=Float.NaN;lastTilt=0;
    // 55 ms period keeps delivery at or below about 18 Hz.
    tiltOn=sensors.registerListener(tiltListener,sensor,55000);
   }catch(Exception ignored){tiltOn=false;}
@@ -133,7 +135,7 @@ final class Environment345 {
   if(!tiltOn)return;
   tiltOn=false;
   try{if(sensors!=null)sensors.unregisterListener(tiltListener);}catch(Exception ignored){}
-  basePitch=Float.NaN;baseRoll=Float.NaN;
+  basePitch=Float.NaN;baseRoll=Float.NaN;lastSentX=Float.NaN;lastSentY=Float.NaN;
   pushTilt(0f,0f);
  }
  private void pushTilt(float x,float y){
@@ -143,10 +145,20 @@ final class Environment345 {
    try{if(!closed&&w!=null)w.evaluateJavascript(js,null);}catch(Exception ignored){}
   });
  }
+ private void refreshMemory(){
+  try{
+   ActivityManager am=a.getSystemService(ActivityManager.class);
+   if(am==null)return;
+   ActivityManager.MemoryInfo mi=new ActivityManager.MemoryInfo();
+   am.getMemoryInfo(mi);
+   if(!mi.lowMemory&&memoryLevel>=10)memoryLevel=0;
+  }catch(Exception ignored){}
+ }
  void noteMemory(int level){memoryLevel=level;push();syncTilt();}
  void start(){
   if(closed||watching)return;
   watching=true;
+  refreshMemory();
   try{
    if(Build.VERSION.SDK_INT>=29){
     PowerManager p=a.getSystemService(PowerManager.class);

@@ -1,7 +1,7 @@
 /* UI-NEXT */
 html.uiNext{--ui-panel:#14202A;--ui-ink:#F5F7F8;--ui-soft:#C0CBD4;--ui-pill:#BFFF62;--ui-pill-ink:#13240E;--ui-cap-bg:#bfff6226;--ui-cap-bd:#98cf569e;--ui-cap-hi:#ffffff2e;--ui-cap-glow:#bfff6257;--ui-cap-ink:#BFFF62;--ui-line:#f5f7f82e;--ui-bd:.5px solid var(--ui-line);--ui-opacity:.9;--ui-blur:10px;--ui-spec:.28;--ui-radius:20px;--ui-inset:14px;--ui-capsule:28px;--ui-sp-1:4px;--ui-sp-2:8px;--ui-sp-3:12px;--ui-sp-4:16px;--ui-r-cap:28px;--ui-r-panel:20px;--ui-r-ctrl:14px;--ui-r-chip:12px;--ui-fs-title:17px;--ui-fs-body:15px;--ui-fs-label:13px;--ui-fs-cap:11px;--ui-l0:#080B0F;--ui-l1:rgb(20 32 42/var(--ui-opacity));--ui-l2:rgb(26 40 52/.94);--ui-l2-sh:inset 0 1px rgb(255 255 255/var(--ui-spec)),0 8px 22px #00000038;--ui-trk:#f5f7f82e;--ui-tick:#f5f7f84d;--ui-tick-m:#f5f7f8c7;--ui-tick-f:#bfff6242;--ui-fade:240ms;--ui-press:.97;--ui-slide:12px;--ui-ease:cubic-bezier(.2,.75,.25,1);--ui-spring:cubic-bezier(.2,.75,.25,1);--ink:var(--ui-ink);--soft:var(--ui-soft);--key:var(--ui-pill);--panel:var(--ui-l1);--surface:var(--ui-l1);--line:var(--ui-line)}
 @supports (transition-timing-function:linear(0,1)){html.uiNext{--ui-spring:linear(0,.12,.28,.46,.62,.75,.85,.92,.97,1)}}
-html.uiNext :is(body.light76,body .milk345,#dock32.milk345,#settings345.milk345,#hint345.milk345){--ui-panel:#F4F7FA;--ui-ink:#14232E;--ui-soft:#3B5062;--ui-pill:#285B13;--ui-pill-ink:#FFFFFF;--ui-cap-bg:#285b1324;--ui-cap-bd:#285b137a;--ui-cap-hi:#ffffff80;--ui-cap-glow:#285b133d;--ui-cap-ink:#13240E;--ui-line:#14232e29;--ink:var(--ui-ink);--soft:var(--ui-soft);--key:var(--ui-pill);--panel:var(--ui-l1);--surface:var(--ui-l1);--line:var(--ui-line);--ui-l0:#E9EEF3;--ui-l1:rgb(244 247 250/var(--ui-opacity));--ui-l2:rgb(250 252 254/.96);--ui-l2-sh:inset 0 1px #ffffffb8,0 8px 22px #14232e24;--ui-trk:#14232e2e;--ui-tick:#14232e42;--ui-tick-m:#14232eb8;--ui-tick-f:#285b133d}
+html.uiNext.uiNext-milk,html.uiNext :is(body .milk345,#dock32.milk345,#settings345.milk345,#hint345.milk345){--ui-panel:#F4F7FA;--ui-ink:#14232E;--ui-soft:#3B5062;--ui-pill:#285B13;--ui-pill-ink:#FFFFFF;--ui-cap-bg:#285b1324;--ui-cap-bd:#285b137a;--ui-cap-hi:#ffffff80;--ui-cap-glow:#285b133d;--ui-cap-ink:#13240E;--ui-line:#14232e29;--ink:var(--ui-ink);--soft:var(--ui-soft);--key:var(--ui-pill);--panel:var(--ui-l1);--surface:var(--ui-l1);--line:var(--ui-line);--ui-l0:#E9EEF3;--ui-l1:rgb(244 247 250/var(--ui-opacity));--ui-l2:rgb(250 252 254/.96);--ui-l2-sh:inset 0 1px #ffffffb8,0 8px 22px #14232e24;--ui-trk:#14232e2e;--ui-tick:#14232e42;--ui-tick-m:#14232eb8;--ui-tick-f:#285b133d}
 html.uiNext :is(#home #hero32,#home #import32,#shortcuts32,#settings345,dialog[open],#job32,#toast,#hint345,#rail75,#panel40,#lab37,#panel43,#looks35,#materials71,main .right,#deck344 #tray344,#deck344 #more348,#deck344 .pickerPanel348,#dial350,#list344>div,#movieList352 details){color:var(--ui-ink)}
 html.uiNext body[data-tab23] :is(#home #hero32,#shortcuts32 button,#settings345,dialog[open],#job32,#toast,#rail75,#panel40,#lab37,#looks35,#materials71,#deck344 #more348,#dial350){background:var(--ui-l1)!important;border:var(--ui-bd)!important;border-radius:var(--ui-radius)!important;box-shadow:inset 0 1px rgb(255 255 255/var(--ui-spec)),0 8px 22px #00000029!important}
 html.uiNext .milk345:is(#hero32,#settings345,dialog[open],#job32,#toast,#rail75,#panel40,#lab37,#looks35,#hint345){background:var(--ui-l1)!important;color:#14232E!important;border-color:#14232e29!important}
@@ -199,3 +199,31 @@ html.uiNext #heroTag32{color:var(--ui-cap-ink);font-size:11px}
 html.uiNext #shortcuts32{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
 html.uiNext #shortcuts32 button{height:44px;padding:0 8px;font-weight:550;gap:5px}
 html.uiNext #labHome37{border-color:var(--ui-cap-bd)!important;color:var(--ui-cap-ink)!important}
+/* L6.1: param-eye26 single-row fix, uiNext-milk full light-theme unification, slider zero detent & focus states */
+html.uiNext #edit .param:has(.param-eye26){grid-template-columns:58px 24px minmax(0,1fr) 44px!important;gap:0 6px!important}
+html.uiNext #edit .param:has(.param-eye26) label{grid-area:1/1!important}
+html.uiNext #edit .param:has(.param-eye26) .param-eye26{grid-area:1/2!important;justify-self:center;align-self:center;margin:0!important}
+html.uiNext #edit .param:has(.param-eye26) .rangeWrap{grid-area:1/3!important}
+html.uiNext #edit .param:has(.param-eye26) input[type=number]{grid-area:1/4!important;width:44px!important}
+html.uiNext #edit .param.uiNext-detent .rangeWrap .zero{background:var(--ui-cap-ink)!important;height:14px!important;box-shadow:0 0 8px var(--ui-cap-glow)}
+html.uiNext #edit .param.uiNext-detent input[type=number]{color:var(--ui-cap-ink)!important}
+html.uiNext #focus344[data-state=ok]{border-color:#BFFF62!important;box-shadow:0 0 12px #bfff6266}
+html.uiNext #focus344[data-state=fail]{border-color:#FF9F43!important;box-shadow:0 0 12px #ff9f4366}
+html.uiNext.uiNext-milk :is(main .right,#rail75,#lab37,#node69,#warpDlg71,#settings345,dialog[open],#hero32,#panel40,#looks35,#hint345){background:var(--ui-l1)!important;color:#14232E!important;border-color:#14232e26!important}
+html.uiNext.uiNext-milk :is(#fx24,#fy24,#gradeTabs24){background:#14232e0d!important;color:#14232E!important}
+html.uiNext.uiNext-milk #edit details{background:#14232e08!important}
+html.uiNext.uiNext-milk #colorChips button{border-color:#f4f7fae6!important;box-shadow:0 0 0 1px #14232e2e!important}
+html.uiNext.uiNext-milk #lab37 :is(.bar37 button:not(.primary),.labInfo37 button,#options37 button,#options37 select,#tabs37 button:not(.on37)){background:#14232e0e!important;color:#14232E!important;border:.5px solid #14232e26!important}
+html.uiNext.uiNext-milk #lab37 #tabs37{background:#14232e0a!important;border:.5px solid #14232e20!important}
+html.uiNext.uiNext-milk #lab37 #tabs37 button.on37{background:var(--ui-cap-bg)!important;color:var(--ui-cap-ink)!important;border:.5px solid var(--ui-cap-bd)!important}
+html.uiNext.uiNext-milk :is(#node69,#warpDlg71,#settings345,dialog[open]) :is(button:not(.primary):not(.yes71):not([class*=on]):not(.selected),select,input[type=text],input[type=number]){background:#14232e0e!important;color:#14232E!important;border-color:#14232e26!important}
+html.uiNext.uiNext-milk :is(#node69,#warpDlg71) :is(small,.muted,label){color:#3B5062!important}
+html.uiNext.uiNext-milk #edit .param input[type=number]:focus{background:#14232e0f!important}
+html.uiNext.uiNext-milk,html.uiNext.uiNext-milk body{--bg61:var(--ui-l1);--panel:var(--ui-l1);--surface:var(--ui-l1);--text:#14232E;--muted:#3B5062;--line:#14232e26;--labline:#14232e22}
+html.uiNext.uiNext-milk body.editing[data-tab23=edit] :is(main .right,#floater32){background:var(--ui-l1)!important;color:#14232E!important}
+html.uiNext.uiNext-milk body.editing[data-tab23=edit] :is(#edit,#edit>.card,#editTabs,#basic,#color,#curve,#hsl,#grade,#region,#layers,#free24,#hslParams,#colorParams){background:transparent!important;color:#14232E!important}
+html.uiNext.uiNext-milk #lab37[open]{background:var(--ui-l1)!important;color:#14232E!important}
+html.uiNext.uiNext-milk #lab37 :is(.bar37,.labInfo37,#bottom37,#options37){background:transparent!important;color:#14232E!important}
+html.uiNext.uiNext-milk #lab37 :is(.bar37 b,#info37,#options37 p,#options37 label){color:#14232E!important}
+html.uiNext.uiNext-milk :is(#tray40 button,#tray40 #layers40,#floater32 button,#floater32 span,#floater32 output,#freeTabs24 button:not(.selected),#resetCurve24){color:#14232E!important}
+html.uiNext.uiNext-milk #freeTabs24 button.selected{color:var(--ui-cap-ink)!important}

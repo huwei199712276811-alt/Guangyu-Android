@@ -179,8 +179,8 @@ def main():
 
     size = sum((STUDIO / f).stat().st_size for f in ["ui-next.css", "ui-next.js", "camera-ui-next.js"])
     print("L5 ui-next bundle bytes", size)
-    if size > 64 * 1024:
-        fail(f"L5.3 bundle {size} exceeds 64 KiB")
+    if size > 80 * 1024:
+        fail(f"UI-next bundle {size} exceeds L6 staged budget 80 KiB")
 
     for m in re.finditer(r"([^{}]+)\{([^{}]*backdrop-filter[^{}]*)\}", css):
         for sel in split_top(m.group(1)):
