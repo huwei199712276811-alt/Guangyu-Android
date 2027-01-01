@@ -128,6 +128,45 @@ def runtime():
                 fail(f"{W}: L6.1 dialog exit overlay failed {dlg}")
 
             results.append(f"{W}x{Hh}: HSL single-row h={hsl[0]['h']}px, light76 dark OK, uiNext-milk light OK, detent OK, dialog exit OK")
+
+            # 6. L6.2 runtime checks: #strip32 2px border, #tools43 chips, .values75 12px + tabular-nums, #tray71/#strip71, #layerList28 surfaces
+            l62 = p.evaluate("""() => {
+                // a) #strip32 selected 2px border & radius (open #gofilm first to populate #strip32)
+                document.getElementById('gofilm')?.click();
+                const sbs = [...document.querySelectorAll('#strip32 button')];
+                let stripOk = false;
+                if (sbs.length) {
+                    const sb = sbs[sbs.length - 1];
+                    sb.click();
+                    window.uiNext?.apply?.();
+                    const cs = getComputedStyle(sb);
+                    stripOk = parseFloat(cs.borderTopWidth) >= 1.9 && parseFloat(cs.borderRadius) >= 12;
+                }
+                // b) #tools43 chip styling & 1.7px stroke
+                const tb = document.querySelector('#tools43 button');
+                const ts = document.querySelector('#tools43 svg');
+                const toolsOk = !!tb && parseFloat(getComputedStyle(tb).borderRadius) >= 11 && (!ts || Math.abs(parseFloat(getComputedStyle(ts).strokeWidth) - 1.7) < 0.15);
+                // c) Crop dialog .values75 inputs: 12px radius + tabular-nums
+                const dlg = document.createElement('dialog');
+                dlg.className = 'values75';
+                dlg.innerHTML = '<label>宽度<input type="number" value="800"></label>';
+                document.body.append(dlg);
+                dlg.showModal();
+                const inp = dlg.querySelector('input');
+                const ics = getComputedStyle(inp);
+                const cropOk = Math.abs(parseFloat(ics.borderRadius) - 12) < 1 && ics.fontVariantNumeric.includes('tabular-nums');
+                dlg.close(); dlg.remove();
+                // d) #layerList28 row unified surface radius
+                const lr = document.querySelector('#layerList28 .layerRow28');
+                const layerOk = !lr || parseFloat(getComputedStyle(lr).borderRadius) >= 12;
+                // e) #tray71 / #strip71 unified surface
+                const st71 = document.getElementById('strip71');
+                const matOk = !!st71 && parseFloat(getComputedStyle(st71).borderRadius) >= 12;
+                return {stripOk, toolsOk, cropOk, layerOk, matOk};
+            }""")
+            if not all(l62.values()):
+                fail(f"{W}: L6.2 runtime checks failed {l62}")
+
             p.close()
         b.close()
     for line in results:
@@ -178,6 +217,24 @@ def main():
 
     if "uiNext-milk" not in html or "findAlbumTarget" not in html:
         fail("assembled index.html missing L6.1 payload")
+
+
+    # L6.2 static checks
+    if "#materials71" in css:
+        fail("non-existent #materials71 selector should not remain in ui-next.css")
+    for tok in [
+        "html.uiNext #strip32 button.selected",
+        "html.uiNext #maskPanel29 #tools43 button[aria-pressed=true]",
+        "html.uiNext dialog.values75 label input",
+        "html.uiNext #strip71",
+        "html.uiNext .mount349",
+        "html.uiNext #rows75 .row75",
+    ]:
+        if tok not in css:
+            fail("missing L6.2 CSS token: " + tok)
+    for tok in ["revealStrips", "snapFlip", "runFlip", "duration:180", "rows75"]:
+        if tok not in js:
+            fail("missing L6.2 JS token: " + tok)
 
     if "--no-runtime" not in sys.argv:
         runtime()
