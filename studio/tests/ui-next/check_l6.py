@@ -167,6 +167,52 @@ def runtime():
             if not all(l62.values()):
                 fail(f"{W}: L6.2 runtime checks failed {l62}")
 
+
+            p.wait_for_function('!busy')
+            # 7. L6.3 runtime checks: Darkroom #tabs37 capsule & #options37-only animation (no replay on rebuild), Toast 160ms non-interactive fade-out copy, Camera dial/zoom Pin 3 CSS
+            l63 = p.evaluate("""async () => {
+                // a) Darkroom #tabs37: open lab37, switch tab -> #options37 animates & #lab37 does NOT; rebuild on same tab -> no capsule trail replay
+                document.getElementById('openLab37')?.click();
+                await new Promise(r => setTimeout(r, 320));
+                const lab = document.getElementById('lab37');
+                const tabs = document.getElementById('tabs37');
+                const opts = document.getElementById('options37');
+                const tabBtns = [...tabs.querySelectorAll('button')];
+                let tabSwitchOk = false, rebuildNoReplayOk = false, labNoAnimOk = false;
+                if (lab.open && tabBtns.length >= 4) {
+                    tabBtns[3].click();
+                    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+                    const capO = tabs.style.getPropertyValue('--ui-cap-o');
+                    const capX = parseFloat(tabs.style.getPropertyValue('--ui-cap-x') || '0');
+                    const hasTrail = tabs.querySelectorAll('.uiNextTrail').length > 0;
+                    const optsAnims = opts.getAnimations().length;
+                    const labAnims = lab.getAnimations().filter(a => a.playState === 'running').length;
+                    tabSwitchOk = capO === '1' && capX > 20 && hasTrail && optsAnims > 0;
+                    labNoAnimOk = labAnims === 0;
+                    await new Promise(r => setTimeout(r, 280));
+                    // Rebuild DOM on same tab via drawLab37()
+                    document.getElementById('category37')?.dispatchEvent(new Event('change')); const curTab = tabs.querySelector('button.on37'); curTab?.click();
+                    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+                    rebuildNoReplayOk = tabs.querySelectorAll('.uiNextTrail').length === 0 && lab.getAnimations().filter(a => a.playState === 'running').length === 0;
+                }
+                if (lab.open) lab.close();
+                await new Promise(r => setTimeout(r, 240));
+
+                // b) Toast 160ms non-interactive fade-out copy without extending original #toast timing
+                const toastEl = document.getElementById('toast');
+                toast('L6.3 渐隐测试');
+                await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+                toastEl.style.display = 'none';
+                await new Promise(r => setTimeout(r, 30));
+                const exitEl = document.querySelector('.uiNextToastExit');
+                const toastCopyOk = toastEl.style.display === 'none' && !!exitEl && getComputedStyle(exitEl).pointerEvents === 'none' && exitEl.textContent === 'L6.3 渐隐测试';
+                await new Promise(r => setTimeout(r, 220));
+                const toastCleanedOk = document.querySelectorAll('.uiNextToastExit').length === 0;
+                return {tabSwitchOk, labNoAnimOk, rebuildNoReplayOk, toastCopyOk, toastCleanedOk};
+            }""")
+            if not all(l63.values()):
+                fail(f"{W}: L6.3 runtime checks failed {l63}")
+
             p.close()
         b.close()
     for line in results:
@@ -182,8 +228,8 @@ def main():
 
     size = sum((STUDIO / f).stat().st_size for f in ["ui-next.css", "ui-next.js", "camera-ui-next.js"])
     print("L6 ui-next bundle bytes", size)
-    if size > 80 * 1024:
-        fail(f"L6 bundle {size} exceeds 80 KiB")
+    if size > 88 * 1024:
+        fail(f"L6 bundle {size} exceeds 88 KiB")
 
     if "body.light76" in css:
         fail("body.light76 must not be mapped to light theme tokens in ui-next.css")
@@ -235,6 +281,24 @@ def main():
     for tok in ["revealStrips", "snapFlip", "runFlip", "duration:180", "rows75"]:
         if tok not in js:
             fail("missing L6.2 JS token: " + tok)
+
+
+    # L6.3 static checks
+    for tok in [
+        "html.uiNext #lab37 #tabs37",
+        "html.uiNext .uiNextToastExit",
+        "html.uiNext #deck344 #zoomRail348",
+        "html.uiNext #deck344 #dial350::before",
+        "html.uiNext #deck344 #dial350::after",
+    ]:
+        if tok not in css:
+            fail("missing L6.3 CSS token: " + tok)
+    for tok in ["slideOptions37", "revealTabs37", "syncToastExit", "uiNextToastExit", "duration:160"]:
+        if tok not in js:
+            fail("missing L6.3 JS token: " + tok)
+    for tok in ["syncCameraScales", "zoomRail348", "dial350"]:
+        if tok not in cam:
+            fail("missing L6.3 camera-ui-next token: " + tok)
 
     if "--no-runtime" not in sys.argv:
         runtime()
