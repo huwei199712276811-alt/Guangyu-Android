@@ -305,7 +305,8 @@ html[u][l].g345 body[data-tab23] #layerList28 .layerBase28{color:#14232E!importa
 html[u] .uiNextPanel{font-variant-numeric:tabular-nums}
 html[u] .uiNextPanel :is(h2,h4,#image33 .line32>span,.line32>strong,.bar43>strong,.title69 strong,#title44,.head71>strong,.head36>strong,.bar37>b,.sheetHead348>b){font-size:17px!important;font-weight:650!important;line-height:1.3!important;letter-spacing:-.01em}
 html[u] :is(.uiNextPanel :is(.bar43,.title69,.head71,.head36,.bar37,.title44),.uiNextPanel>.line32){align-items:center;gap:8px;min-height:40px;border-bottom:var(--ui-bd);padding-bottom:8px;margin-bottom:8px}
-html[u].g345 body[data-tab23] :is(#filters,#records,#export) .card:not(#_){padding:16px!important;margin:8px 0 12px!important;background:var(--ui-l1)!important;border:var(--ui-bd)!important;border-radius:20px!important;gap:8px}
+html[u].g345 body[data-tab23] :is(#filters,#records,#export) .card:not(#_){padding:var(--ui-secondary-pad,16px)!important;margin:0 0 12px!important;background:var(--ui-l1)!important;border:var(--ui-bd)!important;border-radius:20px!important;gap:8px}
+@media(max-width:380px){html[u] :is(#filters,#records,#export){--ui-secondary-pad:12px}}
 html[u] .uiNextPanel :is(select:not(.nativeChoice348),textarea,input:is([type=text],[type=number],[type=search],[type=url],[type=email],[type=password],:not([type]))){box-sizing:border-box;max-width:100%;min-height:40px;padding:6px 10px!important;border:var(--ui-bd)!important;border-radius:12px!important;background-color:var(--ui-l2)!important;color:var(--ui-ink)!important;font-size:13px!important}
 html[u] .uiNextPanel :is(select,textarea,input):focus-visible{outline:2px solid var(--ui-pill);outline-offset:1px}
 html[u] .uiNextPanel :is(small,p.note,.caption43,#tip71,#msg71,#tip66,#dim69,#status69){font-size:11px!important;line-height:1.5!important}
@@ -395,3 +396,106 @@ html[u].g345 body #blurBox65{width:calc(100% - 16px)!important;max-width:none!im
 html[u].g345 body #warpDialog71{padding-left:12px;padding-right:12px}
 }
 html[u] :is(#tip71,#blurBox65>p)>.uiNextSentence{display:inline-block;max-width:100%;white-space:normal}
+/* L9.2: unified forms, cards, headings and disclosures on secondary screens. */
+html[u].g345 body[data-tab23] :is(#records,#filters,#export)>.card{box-sizing:border-box;box-shadow:none}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export):not(#_)>.card:first-child{margin-top:8px!important}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export)>.card>h2,html[u].g345 body[data-tab23] :is(#records,#filters,#export)>.card>.row.spread>h2,html[u].g345 body #export #image33>.line32{box-sizing:border-box;min-height:32px;margin-top:0!important;margin-bottom:12px!important;font-size:17px!important;font-weight:650!important;line-height:1.3!important;letter-spacing:-.01em;color:var(--ui-ink)!important}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export)>.card>.row.spread{align-items:center;gap:8px;min-height:44px;margin:0 0 8px}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export)>.card>.row.spread>h2{margin-bottom:0!important;line-height:32px!important}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export,#lab37) :is(select:not(.nativeChoice348),textarea,input:is([type=text],[type=number],[type=search],[type=url],[type=email],[type=password],:not([type]))){box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-height:44px!important;padding:8px 12px!important;border:1px solid var(--ui-line)!important;border-radius:12px!important;background-color:var(--ui-l2)!important;color:var(--ui-ink)!important;font-size:13px!important;line-height:20px;font-variant-numeric:tabular-nums;box-shadow:none}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export,#lab37) :is(input,textarea)::placeholder{color:var(--ui-soft);opacity:1}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export,#lab37) :is(select,textarea,input):focus-visible,html[u].g345 body[data-tab23] :is(#records,#filters,#export,#lab37) summary:focus-visible{outline:2px solid var(--ui-pill);outline-offset:1px}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export,#lab37) :is(select,textarea,input):disabled{opacity:.5}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export,#lab37) option{background:var(--ui-l0);color:var(--ui-ink)}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export,#lab37) input[type=file]{display:block;box-sizing:border-box;width:100%;max-width:100%;min-height:36px;margin:8px 0 0;padding:0;font-size:13px;line-height:36px;background:transparent!important;border:0!important;color:var(--ui-soft)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export,#lab37) input[type=file]::-webkit-file-upload-button{box-sizing:border-box;min-height:36px;margin:0 8px 0 0;padding:4px 12px;border:1px solid var(--ui-cap-bd);border-radius:12px;background:var(--ui-cap-bg);color:var(--ui-ink);font:inherit;font-size:13px;font-weight:600;line-height:20px;cursor:pointer}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export,#lab37) :is(input[type=checkbox],input[type=radio],input[type=range]){accent-color:var(--ui-pill)}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export,#lab37) :is(.record,.filebox,#libraryGrid .card36,#libraryGrid .empty36){box-sizing:border-box;padding:12px!important;background:var(--ui-l2)!important;border:1px solid var(--ui-line)!important;border-radius:14px!important;color:var(--ui-ink)}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export,#lab37) .record,html[u].g345 body[data-tab23] :is(#records,#filters,#export,#lab37) .filebox{margin:8px 0 0!important}
+html[u].g345 body[data-tab23] #records .filebox{font-size:13px;line-height:20px;font-weight:500;color:var(--ui-ink)!important}
+html[u].g345 body[data-tab23] #recordList{margin-top:12px;font-size:13px;color:var(--ui-ink)}
+html[u].g345 body[data-tab23] #records .record>strong,html[u].g345 body[data-tab23] #filters #libraryGrid .col36>b{font-size:15px!important;font-weight:600;line-height:20px;overflow-wrap:anywhere;color:var(--ui-ink)}
+html[u].g345 body[data-tab23] #records .record>.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+html[u].g345 body[data-tab23] #records .record>.row>button,html[u].g345 body[data-tab23] #filters :is(.filterControls button,#libraryImport){box-sizing:border-box;min-height:40px;padding:4px 8px!important;border:1px solid var(--ui-line)!important;border-radius:12px!important;font-size:13px;white-space:nowrap}
+html[u].g345 body[data-tab23] #filters .filterControls{gap:8px}
+html[u].g345 body[data-tab23] #filters #libraryGrid{gap:8px;margin-top:8px}
+html[u].g345 body[data-tab23] #filters #libraryGrid .card36{gap:12px}
+html[u].g345 body[data-tab23] #filters #libraryGrid .thumb36{border-radius:12px!important;overflow:hidden}
+html[u].g345 body[data-tab23] #filters #libraryGrid .thumb36 canvas{display:block;border-radius:12px}
+html[u].g345 body[data-tab23] #filters #libraryGrid .ops36{gap:4px;margin-top:4px}
+html[u].g345 body[data-tab23] #filters #libraryGrid .ops36 button{min-width:0;min-height:40px;padding:4px 0;border-radius:12px!important;font-size:13px;white-space:nowrap}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export)>.card>:is(button.full,#noteLink32,#backup32){display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;height:44px;min-height:44px;margin:8px 0 0!important;padding:8px 12px!important;border-radius:12px!important;font-size:15px!important;font-weight:500;line-height:20px;text-align:center}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export)>.card>:is(button.full:not(.primary),#noteLink32,#backup32){background:var(--ui-l2)!important;border:1px solid var(--ui-line)!important;color:var(--ui-ink)!important}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export,#lab37) :is(p.note,small,#file33,#resolution33,#input33),html[u].g345 body[data-tab23] #lab37 #options37 p{font-size:11px!important;line-height:16px!important;color:var(--ui-soft)!important;font-variant-numeric:tabular-nums}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export) .card>p.note{margin:8px 0!important;overflow-wrap:anywhere}
+html[u].g345 body #export #image33>.line32{align-items:center;gap:8px;padding-bottom:8px;border-bottom:var(--ui-bd)}
+html[u].g345 body #export #image33{gap:8px!important}
+html[u].g345 body #export #choices33{gap:8px!important;margin:4px 0 0!important}
+html[u].g345 body #export #choices33 button{box-sizing:border-box;min-height:64px;padding:8px 4px!important;gap:4px;border-radius:12px!important;background:var(--ui-l2);border:1px solid var(--ui-line)}
+html[u].g345 body #export #choices33 button strong{font-size:15px;font-weight:600;line-height:20px}
+html[u]:not([l]).g345 body #export #choices33 button[aria-pressed=true]{background:var(--ui-cap-bg)!important;border-color:var(--ui-cap-bd)!important}
+html[u].g345 body #export #choices33 button[aria-pressed=true] strong{color:var(--ui-pill)}
+html[u].g345 body #export .exportLine33,html[u].g345 body #export .card>.row{align-items:center;gap:8px;min-height:44px}
+html[u].g345 body #export .exportLine33>label,html[u].g345 body #export .card>.row>label{flex:none;font-size:13px;color:var(--ui-soft)!important}
+html[u].g345 body #export #size33{width:144px!important;flex:0 0 144px;margin-left:auto}
+html[u].g345 body #export #exportSize{flex:1 1 auto;width:auto!important}
+html[u].g345 body #export #quality{width:60px!important;flex:0 0 60px;padding:4px!important;text-align:center}
+html[u].g345 body #export #matte33{box-sizing:border-box;width:44px;height:44px;padding:4px;background:var(--ui-l2)!important;border:1px solid var(--ui-line)!important;border-radius:12px!important}
+html[u].g345 body #export #matte33::-webkit-color-swatch-wrapper{padding:0}
+html[u].g345 body #export #matte33::-webkit-color-swatch{border:0;border-radius:8px}
+html[u].g345 body #export #matteRow33 button{min-height:44px;padding:4px 8px!important;border:1px solid var(--ui-line)!important;border-radius:12px!important;font-size:13px}
+html[u].g345 body #export #resolution33{padding:8px 0 0!important;border-top:var(--ui-bd);color:var(--ui-soft)!important}
+html[u].g345 body #export #image33>button.full{margin:0!important}
+html[u].g345 body #lab37 .bar37{box-sizing:border-box;margin:0 12px 8px!important;padding:4px 0 4px!important;min-height:48px;align-items:center}
+html[u].g345 body #lab37 .labInfo37{box-sizing:border-box;min-height:44px;padding:4px 12px!important;gap:8px}
+html[u].g345 body #lab37 #info37{font-size:11px;color:var(--ui-soft)!important}
+html[u].g345 body #lab37 #bottom37{box-sizing:border-box;margin:0 12px 12px!important;padding:8px 12px!important;border:var(--ui-bd);background:var(--ui-l2)!important}
+@media(orientation:portrait) and (min-height:650px){
+html[u].g345 body #lab37 #bottom37{height:clamp(280px,42vh,380px)!important;flex:none}
+}
+@supports (height:1dvh){@media(orientation:portrait) and (min-height:650px){
+html[u].g345 body #lab37 #bottom37{height:clamp(280px,42dvh,380px)!important}
+}}
+html[u].g345 body #lab37 #options37{padding-top:8px;padding-left:2px;padding-right:2px}
+html[u].g345 body #lab37 #options37 .sel37{box-sizing:border-box;grid-template-columns:72px minmax(0,1fr);gap:8px;min-height:44px;margin:0 0 8px;color:var(--ui-ink)!important;font-size:13px}
+html[u].g345 body #lab37 #options37 .sel37 select{grid-column:2;justify-self:stretch;width:100%!important;max-width:100%!important;margin:0!important}
+html[u].g345 body #lab37 #options37 :is(.range37,.preset37){box-sizing:border-box;align-items:center;gap:8px;min-height:44px;margin:0 0 4px}
+html[u].g345 body #lab37 #options37 .range37 label{flex:0 0 80px;width:80px;white-space:normal;color:var(--ui-ink)!important;font-size:13px;line-height:16px}
+html[u].g345 body #lab37 #options37 .range37 input{flex:1 1 0;min-width:0}
+html[u].g345 body #lab37 #options37 .preset37 input{flex:1 1 auto;width:auto!important}
+html[u].g345 body #lab37 #options37 :is(.preset37 button,.proofKeys68 button,.strip68 button){box-sizing:border-box;min-height:40px!important;padding:4px 8px!important;border-radius:12px!important;font-size:13px;white-space:nowrap}
+html[u].g345 body #lab37 #options37 :is(.proofKeys68,.strip68){gap:8px;padding:2px 0;margin:0 0 8px;scroll-padding-left:8px;scroll-padding-right:8px}
+html[u].g345 body #lab37 #options37 p{margin:8px 0!important;overflow-wrap:anywhere}
+html[u].g345 body #lab37 #options37 :is(.proofKeys68,.strip68) button.on37{background:var(--ui-cap-bg)!important;color:var(--ui-ink)!important;box-shadow:inset 0 0 0 1px var(--ui-cap-bd)!important}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export,#lab37) details{box-sizing:border-box;margin:8px 0!important;padding:0!important;border:1px solid var(--ui-line)!important;border-radius:14px!important;background:var(--ui-l1)!important;overflow:hidden}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export,#lab37) details>summary{box-sizing:border-box;display:flex!important;align-items:center;justify-content:space-between;min-height:44px;margin:0;padding:8px 12px!important;font-size:13px!important;font-weight:600!important;line-height:20px;color:var(--ui-ink)!important;cursor:pointer}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export,#lab37) details[open]>summary{margin-bottom:8px;border-bottom:var(--ui-bd)}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export,#lab37) details[open]>:not(summary){box-sizing:border-box;max-width:calc(100% - 24px);margin-left:12px!important;margin-right:12px!important}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export,#lab37) details[open]>:last-child{margin-bottom:12px!important}
+@media(max-width:380px){
+html[u].g345 body #export #size33{width:132px!important;flex-basis:132px}
+html[u].g345 body[data-tab23] #filters #libraryGrid .card36{grid-template-columns:64px minmax(0,1fr);gap:8px;padding:8px!important}
+}
+/* L9.2: compact curve spacing so the input row clears the dock on narrow portrait screens. */
+@media(orientation:portrait) and (max-width:480px){
+html[u].g345 body.editing[data-tab23=edit] main .right[data-uih~=c] #edit>.card{gap:0!important}
+html[u].g345 body.editing[data-tab23=edit] main .right[data-uih~=c] #edit .editTop23{box-sizing:border-box;min-height:28px;padding:0!important;margin:0!important}
+html[u].g345 body.editing[data-tab23=edit] main .right[data-uih~=c] #edit #togglePro23{min-height:28px;height:28px;padding:0 6px!important}
+html[u].g345 body.editing[data-tab23=edit] main .right[data-uih~=c] #edit #free24>.row.spread{min-height:32px!important;margin:0!important}
+html[u].g345 body.editing[data-tab23=edit] main .right[data-uih~=c] #edit #free24>.row.spread button{min-height:32px!important;height:32px!important}
+html[u].g345 body.editing[data-tab23=edit] main .right[data-uih~=c] #free24 #freeTabs24{margin:4px 0 0!important}
+html[u].g345 body.editing[data-tab23=edit] main .right[data-uih~=c] #freeCanvas24{margin:4px auto!important}
+html[u].g345 body.editing[data-tab23=edit] main .right[data-uih~=c] #free24>.row[data-uih~=a]:not(#_){min-height:36px!important}
+}
+/* L9.2: camera style subtabs retain dark colors and fade scrolling content at both edges. */
+html[u].g345 body #deck344#deck344[data-panel348='风格'] #tray344 .sectionIndex348{box-sizing:border-box;width:calc(100% + 24px);margin:0 -12px 4px!important;padding:4px 12px 8px!important;border-radius:12px;scroll-padding-left:12px;scroll-padding-right:12px;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%)}
+html[u].g345 body #deck344#deck344[data-panel348='风格'] #tray344 .sectionIndex348::-webkit-scrollbar{display:none}
+html[u].g345 body #deck344#deck344[data-panel348='风格'] #tray344 .sectionIndex348 button:focus-visible{outline:2px solid #BFFF62;outline-offset:-2px}
+html[u].g345 body #lab37 #options37 :is(select,textarea,input[type=text],input:not([type]),input[type=number]){height:40px!important;min-height:40px!important;padding:4px 12px!important}
+html[u].g345 body[data-tab23] #lab37 #options37 .preset37 button{color:var(--ui-pill)!important}
+html[u].g345 body[data-tab23] #records .record .danger{color:#ffb4a2!important}
+html[u][l].g345 body[data-tab23] #records .record .danger{color:#a33424!important}
+html[u].g345 body #lab37 #options37>input:not([type=range]){display:block;margin:8px 0}
+html[u].g345 body[data-tab23] :is(#records,#filters,#export,#lab37) input[type=file]::file-selector-button{box-sizing:border-box;min-height:36px;margin:0 8px 0 0;padding:4px 12px;border:1px solid var(--ui-cap-bd);border-radius:12px;background:var(--ui-cap-bg);color:var(--ui-ink);font:inherit;font-size:13px;font-weight:600;line-height:20px;cursor:pointer}
+html[u].g345 body[data-tab23] #lab37 #options37 .range37 button{text-align:center}
+html[u].g345 body[data-tab23] #records#records#records>.card>button.primary,html[u].g345 body[data-tab23] #filters#filters#filters>.card>button.primary,html[u].g345 body[data-tab23] #export#export#export>.card>button.primary{border-radius:12px!important}
