@@ -9,7 +9,7 @@
 | 轨道 | UI 全应用呈现与微交互 |
 | 分支 | `cursor/ui-l1-glass-tokens-65d9` |
 | 基线 | `main` @ `7d30544c3f64bdfea8e6b7f63087dc3c4e4e8714` |
-| 当前阶段 | **L1 / L2 / L3（含剩余两项：编辑态点击音、空闲编辑态陀螺仪边缘高光）代码已落地，Java 已实际编译，待真机验收** |
+| 当前阶段 | **L1 / L2 / L3 + L4.1 / L4.2 代码已落地（实现提交 `63e28de`），待真机验收；下一步 L4.3** |
 | 计划 | [`docs/UI_ITERATION_PLAN.md`](UI_ITERATION_PLAN.md) |
 | PR | https://github.com/huwei199712276811-alt/Guangyu-Android/pull/1 |
 
@@ -130,4 +130,53 @@
 - L3 实现提交：`73708716a05d9132369f6ffd1be3b956f5293fa5`
 - 若随后仅补记哈希，以 `git rev-parse HEAD` 为准。
 - L3 收尾实现提交：`6c01662404a93828cd99c8591b34344beed02256`
+- 若随后仅补记哈希，以 `git rev-parse HEAD` 为准。
+
+## L4.1 + L4.2（本轮）
+
+严格零功能变更、零新增控件/设置、零新增权限、无天气背景。只改 `studio/ui-next.css`、`studio/ui-next.js`、`studio/camera-ui-next.js`，`studio/assets/index.html` 仅由 `assemble.py` 重新生成；新增 `studio/tests/ui-next/check_l4.py`。
+
+### L4.1 · 修复 4 处缺陷 + 120Hz 零回流底座
+
+- `#picture::after`：删除 `body.editing` 下常驻的 50% 白色虚线；改为仅在按住分割线拖动并跨过 50% 时给 `#picture` 加 `uiNext-beam`，显示 200ms 细亮光柱后自动移除。分割线拖动不派发 `input`，因此按住期间用 `pointermove` 读取 `#split` 值判断跨中点（只读，不改数值、不吸附）。
+- `#focus344::after`：边框由透明 `rgb(255 224 121 / .0)` 改为 `rgb(255 224 121 / .65)`，`uiNextFocus` 由 `scale(1.14) opacity(.9)` 收束到 `scale(1) opacity(0)`，240ms；不改 `#focus344` 坐标与原有时长。
+- `button:active`：删除会覆盖图标/色卡 `background-image` 的 `radial-gradient` 背景，改用内阴影高光（排除 `#fire344`）。
+- 警告触感：`warned` 永久锁改为 `lastWarnText` + `lastWarnAt`，同文案 3 秒内去重，不同文案或 3 秒后再次报错仍会 `warn`。浏览器实测：连续两次“保存失败”只震 1 次，随后“导出错误”震 1 次，3.1 秒后再次“导出错误”再震 1 次。
+- 观察器合并：`ui-next.js` 的 `scheduleSync()` / 子树记录合并，`camera-ui-next.js` 的 `scheduleDecorate()`，MutationObserver 与 scroll 每帧最多执行一次“读后写”；`pulse()` 的 `pulsing` + `queueMicrotask` 延迟复位保留，未重新引入重入循环。
+- 陀螺仪边缘：`#dock32` 矩形由 `cacheRim()` 在 sync / resize / ResizeObserver / 标签切换时缓存，`placeRim()` 与 `window.uiNextTilt()` 不再调用 `getBoundingClientRect()`，倾斜时只写 `rim.style.transform`。浏览器实测 `uiNextTilt` 调用期间 `getBoundingClientRect` 次数为 0。
+- `pulse()` 去掉 `void el.offsetWidth`，改用 WAAPI `el.animate()`。
+- `html.uiNext body *` 全树通配（含减弱动态与降级规则）改为定向 chrome/list/card 选择器。替换后用 Playwright 对比 `5ed56b0` 基线与本轮在首页、编辑、9 个 dock 分类、14 个 dialog 打开状态下所有元素及 `::before/::after` 的计算 `backdrop-filter`，26 个状态 **0 差异**。
+
+### L4.2 · 旗舰手感微交互
+
+- 果冻胶囊：`#dock32`、`#editTabs`、`#tabs37`、`#categories347` 的 `::after` 固定 100px 盒，用 `translate3d + scale` 定位和定尺寸，不再过渡 `width/height`；圆角按缩放反向补偿保持 28px 视觉圆角。切换时 WAAPI 在 `::after` 上做 1.04–1.06 的瞬时横向拉伸（按跨越距离），终点精确落在目标宽度，不越过 1.00。`#categories347` 仍只在用户切换分类时播放，重复 `render()` 同一分类不重播（`uiNext-snap`）。
+- 90ms 短按保底：启用按钮 `pointerdown` 加 `uiNext-press`，至少保持 90ms；排除 `#fire344` 快门、canvas 与 input。高光 alpha ≤ .35，缩放 .97。
+- 方向感切换：记录 `#dock32`、`#editTabs`、`#tabs37` 当前按钮索引，左右切换时对应面板（`#rail75` / `#lab37` / `main .right`）做 220ms、±8px 的方向微滑 + 淡入（WAAPI，仅 transform/opacity，减弱动态时跳过，不作用于 `#stage344`/`#deck344`）。
+- 滑杆：接近零点/中点时滑块加轻微光圈类 `uiNext-zero` / `uiNext-mid`，不改值与 step；拖动时 `#hint345` 按速度倾斜 `clamp(vx*0.12,-4°,4°)`，松手/change 后 180ms 回到 0°。实测拖动中 `--ui-tilt` 为 `-1.45deg`，松手后 `0deg`。
+- 50% 光柱：编辑分割线见上；`#split348` 在按住期间跨到 `50%` 时加 `uiNext-beam` 200ms 光晕动画，不改 `::after` 百分比标签，不吸附。
+
+### 验证
+
+| 命令 | 结果 |
+|---|---|
+| `python3 studio/assemble.py` | **PASS** |
+| `check_l1.py` / `check_l2.py` / `check_l3.py` / `check_l4.py` | 全部 **PASS** |
+| `bash tools/test.sh host` | **PASS**（脚本仍提示历史记录失败需复核） |
+| 临时副本 14 项 Playwright 回归（`check345ui`、`check75bindings`、`check348ui`、`check348gestures`、`check350`、`check350editor`、`check350pro`、`check350state`、`check350switch`、`check351geometry`、`check351pro`、`check351restore`、`check352`、`check352state`，均加 `timeout -k 5 120`） | 全部 **PASS** |
+| `check348ui.py` `#stage344` 390×844 | `390×633`，与此前一致 |
+| 体积 | `ui-next.css` 16340 + `ui-next.js` 15915 + `camera-ui-next.js` 6258 = **38513 字节**（≤ 40 KB） |
+| `tools/test.sh ui` / 真机 | **SKIP / 待验收**：无签名 APK；小米 14 Ultra 120Hz 手感待实测 |
+
+未修改：`PROGRESS.md`、`TASK.md`、`AGENTS.md`、`evidence/requirements.csv`、`evidence/baseline.sha256`、`AndroidManifest.xml`、`LightCamera.java`、`MainActivity.java`、`Environment345.java`、`FeedbackUI.java`、`camera344.js`、`camera350.js`。
+
+### Next Resume Point (L4.3)
+
+- 双向等比共享元素转场：`review() → #list344` 与弹窗关闭时按来源卡片反向缩回；`fly()` 改为等比缩放 + 裁切，避免缩略图压扁；LUT `<canvas>` 卡片轻量过渡。
+- 快门内部装饰：仅动画 `#fire344` 内部装饰层（按下微缩、释放微脉动），录像启停时内部圆 ↔ 圆角方变形；外框、命中区与长按拍摄不变。
+- 首页卡片 0/35/70ms 错落入场；弹窗关闭 180ms 收缩淡出。
+- 之后打独立包名隔离测试 APK，在小米 14 Ultra 上验收 120Hz、触感与温控降级。
+
+### 提交
+
+- L4.1 + L4.2 实现提交：`63e28de`
 - 若随后仅补记哈希，以 `git rev-parse HEAD` 为准。
