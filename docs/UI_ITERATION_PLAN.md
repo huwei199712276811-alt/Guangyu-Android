@@ -105,3 +105,15 @@ bash tools/test.sh host
 ```
 
 `bash tools/test.sh ui` 需要已签名 APK。没有 APK 时应记为 SKIP。真机 120Hz 与热降级不在本轮宣称通过。
+
+## L6 · 全界面统一、深浅主题一致性与实时触感精修（基于 L5.3b 实测审计 + 苹果规范 + Pinterest 参考）
+
+- **预算**：分阶段合并包上限提高至 **80 KiB**（`ui-next.css` + `ui-next.js` + `camera-ui-next.js`），总上限仍严格 ≤ 100 KB。
+- **L6.1（本轮已落地）**：
+  1. 修复 `#edit .param:has(.param-eye26)` 眼标换行错位（HSL/调色行高由 61px 收回 40px 单行对齐）；
+  2. 纠正 `body.light76`（低功耗暗色模式）误套浅色 Token 的 Bug，并通过 `html.uiNext-milk`（同步自 `#dock32.milk345`）统一浅色主题下的编辑抽屉 `main .right`、`#floater32`、`#tray40`、暗房 `#lab37`、框选/素材 `#node69`、设置弹窗及曲线/HSL 控件对比度；
+  3. 修复弹窗退出叠层透明底与入场中途坐标缓存偏差（入场后 260ms 复刷新 + 透明底回退计算色）；
+  4. 修复 `camera-ui-next.js`：`#focus344` 监听 `data-state`/`style` 并重播外环脉冲、`#fire344` 长按/停录抬手防重复脉冲、相册 `review → album` 优先按 `img.src` 精准匹配来源卡；
+  5. 修复原生 `Environment345.java`（回前台按 `MemoryInfo` 复核清零过期 `TRIM_MEMORY_UI_HIDDEN`、陀螺仪静止变化 `<0.005` 跳过桥接推送）与升级 `FeedbackUI.java`（新增 `detent` 磁吸档位触感 + `hasWindowFocus()` 焦点守卫）；前端 `#edit` 全滑杆接入零点/中点磁吸视觉与触感反馈。
+- **L6.2（下一阶段）**：LUT 胶片条（`#strip32`，参考 Pin 6 2px 选中框与自动滚入）、图层面板（`#layers`，L2 表面 + 松手后可见区 ≤12 项 180ms FLIP 重排）、蒙版涂抹工具芯片、裁切弹窗输入框（`12px` 圆角 + `tabular-nums`）与素材/片边界面统一。
+- **L6.3（里程碑收官 + 覆盖安装 APK）**：暗房 `#tabs37` 可打断滑动胶囊与仅动画 `#options37`、相机模式拨盘/缩放刻度韵律（参考 Pin 3，严守 `#stage344` 390×633 与快门 70×70）、Toast 160ms 无交互副本淡出、全量回归与同签名可覆盖安装 `ui-test-l6` APK 发布。

@@ -9,7 +9,7 @@
 | 轨道 | UI 全应用呈现与微交互 |
 | 分支 | `cursor/ui-l1-glass-tokens-65d9` |
 | 基线 | `main` @ `7d30544c3f64bdfea8e6b7f63087dc3c4e4e8714` |
-| 当前阶段 | **L1–L4.3 + L5.1 代码已落地并完成 390×844 Playwright 视觉/几何/拖尾/音效全检，已推送 PR #1 与隔离测试包 `ui-test-l5.1`** |
+| 当前阶段 | **L6.1 已完成全量回归与双主题截图核验并推送 PR #1（下一步 L6.2）** |
 | 计划 | [`docs/UI_ITERATION_PLAN.md`](UI_ITERATION_PLAN.md) |
 | PR | https://github.com/huwei199712276811-alt/Guangyu-Android/pull/1 |
 
@@ -358,3 +358,18 @@
 | 体积 | `ui-next.css` 32,351 + `ui-next.js` 25,507 + `camera-ui-next.js` 7,668 = **65,526 字节**（≤ 64 KiB / 65,536 字节） |
 | `git diff --name-only main...HEAD` | 未触及任何 Codex 所属文件 |
 | 隔离测试 APK（`ui-test-l5.3`） | `/workspace/Guangyu-UI-L5.3-uitest.apk`（`97,229,981` 字节，SHA-256 `a3ebefbd14fc08c2354865645388414c08b83b7f4be2ee2d0548a8c85dc2ef90`）；包名 `studio.lut.guangyu.uitest` / `光屿调色 UI测试` / Provider `studio.lut.guangyu.uitest.crop`；`apksigner verify`（v3）与 `zipalign -c -P 16 4` 全部 **PASS**，签名指纹与 `ui-test-l5.1` 完全一致（`abc4431a...`），支持直接覆盖安装 |
+
+## L6.1 · 全界面 Bug 根治、浅色主题统一与相机/原生触感升级
+
+### 实测审计发现与本轮落地
+
+1. **修复 `.param-eye26` 眼标换行错位**：`#edit .param:has(.param-eye26)` 改为 4 列单行网格（`58px 24px minmax(0,1fr) 44px`），HSL 等参数行由 61px 折行错位收回 40px 单基线对齐。
+2. **修复 `body.light76` 误套浅色 Token + 全界面浅色主题 (`html.uiNext-milk`) 统一**：移除 `ui-next.css` 中对低功耗暗色类 `body.light76` 的浅色映射；在 `ui-next.js` `apply()` 中同步 `#dock32.milk345` 为 `html.uiNext-milk`，统一浅色模式下编辑抽屉 `main .right`、`#floater32`、`#tray40`、暗房 `#lab37`（修复 `取消` 白字隐身、`#tabs37`/`<select>` 黑底）、框选/素材 `#node69` 与设置弹窗的高对比度表面与文字。
+3. **修复弹窗退出叠层**：入场 260ms 后复刷新 `cacheDialog`，透明背景自动回退到当前主题表面色，彻底消除空白/偏移退出层。
+4. **相机对焦环、快门与相册转场精修（`camera-ui-next.js`）**：监听 `#focus344` 的 `data-state`/`style` 并重播 200ms GPU 外环脉冲（成功绿/失败橙 + `confirm`/`warn` 触感）；`#fire344` 记录按下时长与停录状态，长按 ≥320ms 或刚停录抬手不误播单击脉冲；相册 `review → album` 优先按 `img.currentSrc || img.src` 精准找回来源卡。
+5. **原生 `Environment345.java` 与 `FeedbackUI.java` 升级**：`Environment345.start()` 回前台通过 `ActivityManager.MemoryInfo` 复核并清零过期 `TRIM_MEMORY_UI_HIDDEN`，消除后台回前台永久锁死降级；陀螺仪缓存 `lastSentX`/`lastSentY`，静止无变化零桥接推送；`FeedbackUI` 新增 `detent` 触感档位（API34+ `SEGMENT_TICK` / `KEYBOARD_TAP` 回退）与 `hasWindowFocus()` 焦点守卫；前端 `#edit` 滑杆全量接入零点/中点磁吸视觉与 `detent` 触感。
+6. **验证与预算**：新增 `studio/tests/ui-next/check_l6.py`，分阶段预算调整为 80 KiB（总上限仍 ≤ 100 KB）；核验汇总图 `/workspace/l6.1-verify.png`。
+
+### Next Resume Point (L6.2)
+
+- 下一步 **L6.2**：LUT 胶片条 (`#strip32`)、图层面板 (`#layers` + FLIP 重排)、蒙版工具芯片、裁切弹窗与素材/片边全界面统一与微交互升级。
