@@ -271,3 +271,34 @@
 
 - 曲线面板精修：`#freeTabs24` 单行不换行芯片、自适应画布高度、低对比网格与控点光晕、44px 标题/输入行。
 - 之后 L5.3a 统一设计 Token 与调色 6 大子面板，L5.3b 统一图标体系与首页层级，最后打同签名可覆盖安装测试 APK。
+
+## 2027-01-02 · L5.2b 曲线面板精修：单行芯片、44px 标题/输入行、自适应画布与触控光晕
+
+严格零功能变更、零新增控件/设置、零新增权限、无天气背景。只改 `studio/ui-next.css`、`studio/ui-next.js`，`studio/assets/index.html` 仅由 `assemble.py` 重新生成；`check_l5.py` 增加 L5.2b 静态契约与 Playwright 运行时断言。曲线数学、`graphPos24` 命中映射、按钮文案与宿主画布绘制逻辑均未改动。
+
+1. **`#freeTabs24` 单行不换行芯片**：`html.uiNext` 下改为 `flex-wrap:nowrap; overflow-x:auto; gap:4px; scrollbar-width:none`（隐藏滚动条），每个芯片 `flex:0 0 auto; white-space:nowrap; height:34px; padding:0 12px; border-radius:12px`。`色相→色相 / 色相→饱和 / 色相→明度` 在 390×844 与 360×800 均为单行 34px 高（修复前 360 宽时折成两行、高 61.5px）。选中芯片为半透明青柠玻璃填充 + 1px 青柠细边 + 亮绿字，160ms 过渡。新增 `revealFreeChip()`：仅当选中芯片变化且被裁切时，对 `#freeTabs24` 自身做最小 `scrollBy`，不滚动祖先容器，也不抢用户手动横滑。
+2. **44px 标题行与输入行**：「自由曲线 + 眼睛 + 恢复本曲线」统一为 44px 高、垂直居中，标题 16px/650，`恢复本曲线` 14px 圆角；「输入 / 输出 / 删除点」统一为 44px 单行，数值框 36px 高、12px 圆角、`tabular-nums`、内凹 L1 表面 + 0.5px 细边；提示语 `#curveHint24` 为单行 11px 说明字（超长省略）。
+3. **自适应画布高度与触控光晕**：
+   - 宿主 `#freeCanvas24` 本身已绘制 25% 网格、虚线对角线、曲线与控点，且画布底色不透明，因此不叠加 CSS 网格，避免双重网格。
+   - 实测：曲线面板首次打开时，画布顶部距抽屉顶部约 180px，而抽屉（≤34dvh）底部到画布顶部只剩约 79px（390）/ 76px（360），若只压缩画布会把它压成 70–84px 高的扁条。为此仅在曲线子面板可见时（`main .right:has(#curve:not(.hidden))`）把抽屉高度调为 `41dvh`，离开曲线面板立即恢复原高度；实测预览图完整位于顶栏下方（390 图顶 51.7px、360 图顶 50px，顶栏底 49px），其他面板抽屉高度不变。
+   - `fitCurve()` 挂在既有单一 `scheduleSync` 循环中，按「抽屉/底栏可见底边 − 画布内容顶部 − 6px」计算可用高度，写入 `--ui-curve-h = min(42vw, 28dvh, 画布宽×270/480, 可用高度)`，`width:100%`。结果：390×844 画布 370×160（底 780 ≤ 底栏顶 786），360×800 画布 340×142（底 736 ≤ 742），首次打开无需滚动即完整露出。相对原始 16:9 高度分别压缩约 23% / 26%，换取整张画布可见且保持全宽。画布容器 14px 圆角 + 0.5px 细边。
+   - 新增 `pointer-events:none; aria-hidden="true"` 的 20px 青柠触控光晕 `.uiNextCurveHalo`，固定定位、纯 `transform/opacity`，跟随 `#freeCanvas24` 上的指针拖动；pointerup/cancel 后 160ms 淡出并移除；`clearAllAnims()`（降级、切后台、关闭动效）立即清除。不写入画布像素，也不拦截指针事件。光晕状态变量在脚本顶部声明，避免初始化阶段触发 `sync()` 时的暂时性死区。
+4. **与 L5.2a 底部让位协同**：`#rail75` 打开并滚到底时，390×844 与 360×800 深/浅色下「输入 / 输出 / 删除点」、提示语、「导入等效曲线（原五点模型）」「映射详情与计算状态」全部位于 rail 上方，重叠命中为空。
+
+### L5.2b 验证
+
+| 命令 / 项 | 结果 |
+|---|---|
+| `python3 studio/assemble.py` | **PASS** |
+| `check_l1.py` / `check_l2.py` / `check_l3.py` / `check_l4.py` / `check_l5.py`（含 L5.2b 运行时断言：0 个换行芯片、首次打开画布底边高于底栏、拖动曲线点得到 输入 60 / 输出 70、光晕 pointerup 后为 0、rail 无重叠） | 全部 **PASS** |
+| `bash tools/test.sh host` | **PASS**（退出码 0） |
+| 临时副本 14 项 Playwright 回归（`check345ui`、`check75bindings`、`check348ui`、`check348gestures`、`check350`、`check350editor`、`check350pro`、`check350state`、`check350switch`、`check351geometry`、`check351pro`、`check351restore`、`check352`、`check352state`） | 全部 **PASS**（14/14）；`#stage344` 为 `390×633` |
+| 曲线拖动对比 | 同一相对手势（中点按下，横移 +10% 宽、上移 20% 高）在关闭 uiNext 的基线与 L5.2b 下均得到 输入 `60` / 输出 `70` |
+| 390×844、360×800 × 深/浅色截图（首次打开、拖动光晕、末尾芯片、rail 滚到底） | **PASS**，汇总图 `/workspace/l5.2b-verify.png` |
+| 体积 | `ui-next.css` 20,375 + `ui-next.js` 25,507 + `camera-ui-next.js` 7,668 = **53,550 字节**（≤ 56 KiB / 57,344 字节） |
+| `git diff --name-only main...HEAD` | 未触及任何 Codex 所属文件 |
+
+### Next Resume Point (L5.3a)
+
+- 下一步 **L5.3a**：统一设计 Token 与调色 6 大子面板（光线 / 颜色 / 混色器 / 分级 / 节点 / 调色层）排版精修。
+- 之后 L5.3b 统一图标体系与首页层级，最后打同签名可覆盖安装测试 APK。
