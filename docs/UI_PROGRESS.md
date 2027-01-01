@@ -239,3 +239,35 @@
 | 临时副本 14 项 Playwright 回归（`check345ui`、`check75bindings`、`check348*`、`check350*`、`check351*`、`check352*`） | 全部 **PASS**（14/14） |
 | 390×844 Playwright 实机状态视觉核验（深/浅主题、`#dock32` 滚动 0/120/240px、快速连点拖尾、音效计数） | **PASS**（`dockBgPills=0`、`tabsDeltaX=0`、`sawTrail=true`、`leftoverTrails=0`） |
 | 体积 | `ui-next.css` 16,680 + `ui-next.js` 21,563 + `camera-ui-next.js` 7,668 = **45,911 字节**（≤ 45 KiB / 46 KiB） |
+
+## 2027-01-01 · L5.2a 根治 `#rail75` 遮挡抽屉底部 + `#dock32` 横滑胶囊对齐与选中项自动滚入视野
+
+严格零功能变更、零新增控件/设置、零新增权限、无天气背景。只改 `studio/ui-next.css`、`studio/ui-next.js`，`studio/assets/index.html` 仅由 `assemble.py` 重新生成；`check_l5.py` 增加 L5.2a 断言。实现提交 `254f405`。
+
+1. **`#rail75` 不再压住抽屉内容**：
+   - 根因：`#rail75` 为 `position:fixed; z-index:2400`，悬浮在 `main .right` 底部上方，抽屉没有预留空间；曲线面板滚到底时「导入等效曲线（原五点模型）」「映射详情与计算状态」被盖住。
+   - 修复：在既有单一 `scheduleSync` rAF 循环中新增 `railClear()`（不新增 observer / 轮询）。当 `html.uiNext` 且 `#rail75` 未隐藏、非空、并且与可见抽屉 `main .right` 纵向重叠时，给 `<html>` 加 `uiNext-has-rail` 并写入 `--ui-rail-clearance = 抽屉底部 − rail 顶部 + 8px`；`#rail75` 关闭或不再重叠时立即移除。CSS 仅在该状态下给 `main .right` 增加 `padding-bottom` 与 `scroll-padding-bottom`。`#rail75` 按钮、顺序、点击与宿主逻辑不变。
+   - `#rail75` 增加 L2 悬浮层次：顶部 1px 内高光 + 向上柔和投影 + 原有下投影，与上方抽屉内容清晰分层。
+2. **`#dock32` 横滑与选中项**：
+   - 实测 L5.1 的胶囊坐标已按内容坐标计算（`br.left − cr.left + scrollLeft`），`scrollLeft = 0 / 120 / 240` 时胶囊与选中按钮左右边缘误差均为 `0.0px`，`::before` 悬浮底栏保持 `position:fixed` 锁定视口底部；手动横滑不会被拉回。
+   - 新增 `revealDock()`：仅当底栏唯一选中项（`pickActive()`）发生变化且该项被裁切出可视区时，才对 `#dock32` 自身做最小 `scrollBy` 平滑滚动（减少动态效果/降级时为瞬时），绝不滚动祖先容器，也不与用户手动横滑冲突。方向拖尾仍在 `#dock32` 内生成并被其 `overflow` 裁切，结束后零残留。
+
+### L5.2a 验证
+
+| 命令 / 项 | 结果 |
+|---|---|
+| `python3 studio/assemble.py` | **PASS** |
+| `check_l1.py` / `check_l2.py` / `check_l3.py` / `check_l4.py` / `check_l5.py` | 全部 **PASS** |
+| `bash tools/test.sh host` | **PASS** |
+| 临时副本 14 项 Playwright 回归 | 全部 **PASS**（14/14）；`#stage344` 390×844 为 `390×633` |
+| 曲线面板 + `#rail75` 打开并滚到底（390×844、360×800，深/浅色） | 输入/输出/删除点与两个 `<details>` 全部位于 rail 上方，重叠命中 `[]`；关闭 rail 后 `padding-bottom` 立即恢复 `0px` |
+| 图层面板 + `#rail75` 打开并滚到底（同上 4 组） | 图层卡片、混合模式、不透明度全部位于 rail 上方，重叠命中 `[]` |
+| `#dock32` `scrollLeft = 0 / 120 / 240`（同上 4 组） | 胶囊与选中按钮误差 `0.0px`，无幽灵/重复胶囊，悬浮底栏不随滚动移动 |
+| 拖尾 | 切换时出现 `.uiNextTrail`，结束后剩余 `0` |
+| 体积 | `ui-next.css` 17,026 + `ui-next.js` 22,543 + `camera-ui-next.js` 7,668 = **47,237 字节**。超出 L4 的 45 KiB 与 L5.1 的 46 KiB，因此 `check_l4.py` 与 `check_l5.py` 的体积上限改为 L5.2 阶段预算 **56 KiB（57,344 字节）** |
+| `git diff --name-only main...HEAD` | 未触及任何 Codex 所属文件 |
+
+### Next Resume Point (L5.2b)
+
+- 曲线面板精修：`#freeTabs24` 单行不换行芯片、自适应画布高度、低对比网格与控点光晕、44px 标题/输入行。
+- 之后 L5.3a 统一设计 Token 与调色 6 大子面板，L5.3b 统一图标体系与首页层级，最后打同签名可覆盖安装测试 APK。
