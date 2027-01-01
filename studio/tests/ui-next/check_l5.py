@@ -48,6 +48,16 @@ def runtime():
             p.set_default_timeout(45000)
             p.route("https://local.lut.invalid/**", asset)
             p.goto("https://local.lut.invalid/index.html"); p.wait_for_function("window.init31&&!busy")
+            # L5.3b: Home screen zero overflow & unified 1.7px SVG icons
+            hm = p.evaluate("""()=>{
+              const ov = document.documentElement.scrollWidth - window.innerWidth;
+              const sws = [...document.querySelectorAll('#home svg.v32')].map(s=>getComputedStyle(s).strokeWidth);
+              const ids = ['homePhoto','batch34','shot344','resume62','forget62','homeCube','pickFiles33','labHome37'];
+              const missing = ids.filter(id=>{const el=$(id); if(!el) return true; const r=el.getBoundingClientRect(); return r.width<=0||r.height<=0;});
+              return {ov, sws: [...new Set(sws)], missing};
+            }""")
+            if hm["ov"] > 0 or hm["missing"] or hm["sws"] != ["1.7px"]:
+                fail(f"{W}: L5.3b home check failed {hm}")
             with p.expect_file_chooser() as fc:
                 p.locator("#batch34").click()
             fc.value.set_files([str(STUDIO / "sample.jpg")]); p.wait_for_function("sourceBitmap25&&!busy"); p.wait_for_timeout(1500)
@@ -143,7 +153,19 @@ def runtime():
             if gl["n"] != 6 or len(set(gl["hs"])) != 1 or gl["bdiff"] > 1 or gl["overflow"] > 2:
                 fail(f"{W}: L5.3a gradeLayer27 failed {gl}")
 
-            results.append(f"{W}x{Hh}: chips wrapped=0, canvas bottom {m['canvasBottom']:.1f} <= dock {m['dockTop']:.1f}, drag {vals}, halo cleaned, rail clear, L5.3a 6 panels PASS")
+            # L5.3b: Editor unified 1.7px SVG icons, header filter:none, role sizes & active opacity
+            ic = ev("""()=>{
+              const g = (sel)=>{const el=document.querySelector(sel); if(!el) return null; const c=getComputedStyle(el); return {sw:c.strokeWidth,filt:c.filter,w:c.width,op:c.opacity};};
+              return {hdr:g('header button svg'),dock:g('#dock32 button:not(.uiNext-cap-on) svg'),dockOn:g('#dock32 button.uiNext-cap-on svg'),eye:g('.visibility-eye26 svg, #freeEye26 svg')};
+            }""")
+            if not ic["hdr"] or ic["hdr"]["sw"] != "1.7px" or ic["hdr"]["filt"] != "none" or ic["hdr"]["w"] != "20px":
+                fail(f"{W}: L5.3b header icon check failed {ic}")
+            if not ic["dock"] or ic["dock"]["sw"] != "1.7px" or ic["dock"]["w"] != "22px" or not ic["dockOn"] or ic["dockOn"]["op"] != "1":
+                fail(f"{W}: L5.3b dock icon check failed {ic}")
+            if not ic["eye"] or ic["eye"]["sw"] != "1.7px" or ic["eye"]["w"] != "17px":
+                fail(f"{W}: L5.3b eye icon check failed {ic}")
+
+            results.append(f"{W}x{Hh}: chips wrapped=0, canvas bottom {m['canvasBottom']:.1f} <= dock {m['dockTop']:.1f}, drag {vals}, halo cleaned, rail clear, L5.3a 6 panels + L5.3b icons/home PASS")
             p.close()
         b.close()
     for line in results:
@@ -263,6 +285,22 @@ def main():
             fail("missing L5.3a CSS contract: " + tok)
     if "--ui-sp-1:4px" not in html or "repeating-linear-gradient(90deg,var(--ui-tick)" not in html:
         fail("assembled index.html missing L5.3a payload")
+
+    # L5.3b: unified 1.7px SVG icon system + home hierarchy static contract
+    for tok in [
+        "stroke-width:1.7!important;stroke-linecap:round;stroke-linejoin:round",
+        "filter:none!important",
+        "width:20px!important;height:20px!important",
+        "width:22px!important;height:22px!important",
+        "width:17px!important;height:17px!important",
+        "@keyframes uiNextIconSettle",
+        "transform:scale(.94)",
+        "html.uiNext body[data-tab23=home] #home{padding:0 16px 24px!important",
+    ]:
+        if tok not in css:
+            fail("missing L5.3b CSS contract: " + tok)
+    if "stroke-width:1.7!important" not in html or "uiNextIconSettle" not in html:
+        fail("assembled index.html missing L5.3b payload")
 
     if 'id="uiNext"' not in html or "uiNextTrail" not in html:
         fail("assembled index.html missing L5.1 payload")
