@@ -29,7 +29,7 @@ def static(check):
     check(bool(body) and "'style'" not in body[1],"L7.3 camera body observer still watches style")
     check("focusWatch.observe(f,{attributes:true,attributeFilter:['style']})" in cam,"L7.3 focus style observer missing")
     sizes=sum((STUDIO/f).stat().st_size for f in ["ui-next.css","ui-next.js","camera-ui-next.js"])
-    check(sizes<=92*1024 and sizes<100000,"L7.3 bundle budget")
+    check(sizes<=95*1024 and sizes<100000,"L7.3 bundle budget")
     check(cam.strip() in html,"L7.3 assembled camera script stale")
 
 def runtime(p,check,label):

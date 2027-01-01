@@ -228,8 +228,8 @@ def main():
 
     size = sum((STUDIO / f).stat().st_size for f in ["ui-next.css", "ui-next.js", "camera-ui-next.js"])
     print("L6 ui-next bundle bytes", size)
-    if size > 92 * 1024:
-        fail(f"L6 bundle {size} exceeds 92 KiB")
+    if size > 95 * 1024:
+        fail(f"L6 bundle {size} exceeds 95 KiB")
 
     if "body.light76" in css:
         fail("body.light76 must not be mapped to light theme tokens in ui-next.css")

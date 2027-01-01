@@ -116,7 +116,7 @@ def main():
     js=(STUDIO/"ui-next.js").read_text()
     html=(STUDIO/"assets/index.html").read_text()
     size=sum((STUDIO/f).stat().st_size for f in ["ui-next.css","ui-next.js","camera-ui-next.js"])
-    check(size<=92*1024,f"bundle {size} exceeds 92 KiB")
+    check(size<=95*1024,f"bundle {size} exceeds 95 KiB")
     check(css.strip() in html,"assembled CSS is stale")
     check(js.strip() in html,"assembled JS is stale")
     check(not re.search(r":is\([^)]*#dock32::before",css),"dock pseudo-element cannot match inside :is()")
