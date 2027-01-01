@@ -244,7 +244,7 @@ def main():
         "isOwnClassMutation",
         "lastConfirmAt",
         "lastClickSfx",
-        "an.oncancel=done",
+        "finishDecor(el,an,220,done)",
     ]:
         if tok not in js:
             fail("missing L5.1 JS contract: " + tok)
