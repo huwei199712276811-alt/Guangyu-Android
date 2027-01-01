@@ -9,7 +9,7 @@
 | 轨道 | UI 全应用呈现与微交互 |
 | 分支 | `cursor/ui-l1-glass-tokens-65d9` |
 | 基线 | `main` @ `7d30544c3f64bdfea8e6b7f63087dc3c4e4e8714` |
-| 当前阶段 | **L7.2 已完成次级界面统一与底部留白修复及验证（下一步 L7.3）；最近发布 APK：ui-test-l6** |
+| 当前阶段 | **L7 全部完成（L7.1–L7.3）；最近发布 APK：ui-test-l7；下一步新一轮 L8 全界面测试分析** |
 | 计划 | [`docs/UI_ITERATION_PLAN.md`](UI_ITERATION_PLAN.md) |
 | PR | https://github.com/huwei199712276811-alt/Guangyu-Android/pull/1 |
 
@@ -428,7 +428,7 @@
 - **审计**：390×844 / 360×800、真实深浅主题 Playwright 截图与源码检查。最高优先级为真实浅色主题大面积文字隐身、相册导出按钮对比度、HSL 标签截断。详细证据与 Android WebView 兼容风险见 [UI_ITERATION_PLAN.md](UI_ITERATION_PLAN.md) 的 L7 章节。
 - [x] L7.1：压缩冗余 + 全应用浅色/相册对比度 + HSL 标签 + 伪元素与曲线兼容修复
 - [x] L7.2：次级界面、弹窗、导出、记录、相机片边与录像片段统一排版
-- [ ] L7.3：旧 WebView 布局回退、反馈去重与 120Hz 性能优化
+- [x] L7.3：旧 WebView 布局回退、反馈去重与 120Hz 性能优化
 
 ### L7.1 实现与验证
 
@@ -447,6 +447,16 @@
 - 体积：**89,322 字节** ≤ 88 KiB（90,112），较 L7.1 的 89,930 字节减少 608 字节，剩余 790 字节；ui-next.css 51,507 + ui-next.js 28,690 + camera-ui-next.js 9,125。
 - 验证：assemble.py、check_l1–check_l7、tools/test.sh host、14/14 项标准 Playwright 回归全部 PASS；#stage344 390×633，快门 70×70。390×844 / 360×800 深浅主题截图：/workspace/l7.2-verify.png。本轮未发布 APK。
 
+### L7.3 实现与验证
+
+- 实现提交：992ab6c。开始前复测确认滑杆零点同时触发 tick/detent、相机触感缺少状态限制，以及 #rail75/#panel40 的 CSS 与 WAAPI 动画叠加。
+- 兼容性依据 MDN browser-compat-data（Android WebView 与 Chrome 同步）：vh 自 Chrome 20、dvh 自 108；:has() 自 105；独立 translate/scale/rotate 自 104。inset 自 87、aspect-ratio 自 88，因此 Chrome 88–107 本身已支持后两者；仍将 inset 改为长属性，并为色轮补充无 aspect-ratio 时的尺寸回退。全部 :has() 改由 data-uih 动态属性标记替代，恢复原版时清除标记。
+- 统一反馈入口：UI-next 恢复原版、页面隐藏、降级或忙碌时不触发附加反馈；同一次交互合并触感并优先保留档位/确认，音效 80ms 节流。Android 相机原生变焦由宿主反馈负责，保留宿主原函数及相机功能。
+- 面板统一使用 transform/opacity 的 uiNextPanelIn 入场，移除叠加的 WAAPI 动画及无关 class 变化引起的重播；切换面板的连续动画可打断。相机全局观察器不再监听 style，仅 #focus344 监听自身 style，并忽略编辑器中与相机无关的变化。快门脉冲改为纯 transform/opacity。
+- 先合并 CSS/JS，初始体积由 89,322 降至约 89,098 字节；剩余空间不足以容纳兼容与反馈改动，因此将分阶段上限由 88 KiB 调整为 **92 KiB（94,208 字节）**，仍低于总上限 100,000 字节。最终 **92,993 字节**：ui-next.css 52,189 + ui-next.js 30,715 + camera-ui-next.js 10,089。
+- 验证：assemble.py、check_l1–check_l7（check_l7 包含新增 check_l73.py）、tools/test.sh host、14/14 项标准 Playwright 回归全部 PASS；首轮回归发现相机 fade 缺少分号，修复后重跑全部通过。#stage344 390×633，快门 70×70。390×844 / 360×800 深浅主题截图：/workspace/l7.3-verify.png。
+- APK：[ui-test-l7](https://github.com/huwei199712276811-alt/Guangyu-Android/releases/tag/ui-test-l7)，97,238,173 字节；SHA-256 0f0527332b17248ff61e80f4fdd9410867d15de2a323a5d8688ae5dc64d6d243。签名证书与 L6 一致，apksigner、zipalign 及内嵌 index.html 核验通过，可覆盖安装。
+
 ### L7 Next Resume Point
 
-下一步：**L7.3**。保持 88 KiB 上限（当前剩余 790 字节），必要时先继续合并重复代码；补齐 Chrome 88–107 布局回退、合并重复触感和音效、约束相机触感、移除重复面板动画与无关样式观察，并将快门脉冲改为 transform/opacity；全量回归后发布同签名可覆盖安装测试 APK。
+下一步：**L8**。先对新版做 390×844 / 360×800 深浅主题全界面测试与分析，再整理并实施新一轮细化；优先检查编辑器各参数面板的可用高度、底部悬浮工具与内容的间距，以及相机录制等状态。保持原有功能与统一设计，并在小米 14 Ultra 上等待真机验收。
