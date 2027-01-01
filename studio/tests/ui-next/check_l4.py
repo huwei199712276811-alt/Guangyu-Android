@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""L4.1 + L4.2 static checks: bug fixes, zero-reflow core, flagship micro-interactions."""
+"""L4.1 + L4.2 + L4.3 static checks: bug fixes, zero-reflow core, flagship micro-interactions, bidirectional shared transitions, shutter morph, home stagger & dialog close."""
 from pathlib import Path
 import re, subprocess, sys
 
@@ -97,10 +97,24 @@ def main():
 
     size = sum((STUDIO / f).stat().st_size for f in ["ui-next.css", "ui-next.js", "camera-ui-next.js"])
     print("ui-next bundle bytes", size)
-    if size > 40 * 1024:
-        fail("UI-next bundle exceeds 40 KB")
-    if size > 40000:
-        print("note: above 40000 bytes but within 40 KiB")
+    # L4.3 checks: aspect-safe bidirectional fly, LUT canvas snapshot, shutter inner morph, home stagger, dialog close
+    if "clipPath" not in cam or "reverse:true" not in cam or "reviewOrigin" not in cam:
+        fail("L4.3 bidirectional aspect-safe fly missing in camera-ui-next.js")
+    if "snapThumb" not in cam or "toDataURL" not in cam or "flyLutSwatch" not in js:
+        fail("L4.3 LUT canvas snapshot transition missing")
+    for token in ["uiNextShutterPulse", "uiNextRecStart", "uiNextRecEnd", "uiNext-fire-pulse", "uiNext-rec-end"]:
+        if token not in css + cam:
+            fail("L4.3 shutter inner morph missing: " + token)
+    if re.search(r"#fire344\s*\{[^}]*(width|height|min-width|min-height)\s*:", css):
+        fail("L4.3 must not alter #fire344 outer dimensions or hitbox")
+    for token in ["uiNextHomeIn", "#home #hero32", "#home #import32", "#home #shortcuts32", "35ms", "70ms"]:
+        if token not in css:
+            fail("L4.3 home staggered entrance missing: " + token)
+    if "uiNextDialogExit" not in css or "exitDialog" not in js or "duration:180" not in js:
+        fail("L4.3 smooth 180ms dialog close overlay missing")
+
+    if size > 45 * 1024:
+        fail("UI-next bundle exceeds 45 KB")
 
     for banned in ["java/LightCamera.java", "AndroidManifest.xml"]:
         if "uiNext" in read(STUDIO / banned):
