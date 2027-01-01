@@ -9,7 +9,7 @@
 | 轨道 | UI 全应用呈现与微交互 |
 | 分支 | `cursor/ui-l1-glass-tokens-65d9` |
 | 基线 | `main` @ `7d30544c3f64bdfea8e6b7f63087dc3c4e4e8714` |
-| 当前阶段 | **L7.1 已完成全应用审计、计划与 L7.1 实现及验证（下一步 L7.2）；最近发布 APK：ui-test-l6** |
+| 当前阶段 | **L7.2 已完成次级界面统一与底部留白修复及验证（下一步 L7.3）；最近发布 APK：ui-test-l6** |
 | 计划 | [`docs/UI_ITERATION_PLAN.md`](UI_ITERATION_PLAN.md) |
 | PR | https://github.com/huwei199712276811-alt/Guangyu-Android/pull/1 |
 
@@ -427,7 +427,7 @@
 - **基线**：a960453，L6.3 无需重做。
 - **审计**：390×844 / 360×800、真实深浅主题 Playwright 截图与源码检查。最高优先级为真实浅色主题大面积文字隐身、相册导出按钮对比度、HSL 标签截断。详细证据与 Android WebView 兼容风险见 [UI_ITERATION_PLAN.md](UI_ITERATION_PLAN.md) 的 L7 章节。
 - [x] L7.1：压缩冗余 + 全应用浅色/相册对比度 + HSL 标签 + 伪元素与曲线兼容修复
-- [ ] L7.2：次级界面、弹窗、导出、记录、相机片边与录像片段统一排版
+- [x] L7.2：次级界面、弹窗、导出、记录、相机片边与录像片段统一排版
 - [ ] L7.3：旧 WebView 布局回退、反馈去重与 120Hz 性能优化
 
 ### L7.1 实现与验证
@@ -438,6 +438,15 @@
 - 体积：**89,930 字节** ≤ 88 KiB（90,112），ui-next.css 49,405 + ui-next.js 30,794 + camera-ui-next.js 9,731。
 - 验证：assemble.py、check_l1–check_l7、tools/test.sh host、14/14 项标准 Playwright 回归全部 PASS；#stage344 390×633，快门 70×70。截图：/workspace/l7.1-verify.png。本轮未发布 APK。
 
+### L7.2 实现与验证
+
+- 合并重复 CSS 声明、圆角/阴影/刻度值及共享 JS：底栏与暗房选中项自动滚动、图层 FLIP 可见行遍历、装饰层创建和定位、相机触感助手统一复用。保留原有功能与恢复原版的作用域。
+- 工作台菜单、滤镜库、项目记录、导出、蒙版/纠错/人物抠图/网页节点/素材/变换弹窗、暗房、相机片边、拍摄记录和录像片段统一为 17px 标题、20px 页面卡片、14px 内嵌卡片、40px 高/12px 圆角表单、20px 图标和 44px 折叠标题；修正浅色主题下人物抠图底部卡片的深色背景。
+- 抽屉在 #rail75 显示时保留动态让位，隐藏时保留 16px 底部内边距；次级弹窗与暗房 #options37 补齐 16px 及安全区底部留白。相机专业、片边、录像面板与 #categories347 之间保留 8px 间距，内部底部留白 24px；拍摄记录底部留白 24px。
+- 更新 check_l3、check_l5、check_l6 以验证合并后的等效行为；check_l7 新增 L7.2 次级界面、悬浮工具条和相机面板运行检查。
+- 体积：**89,322 字节** ≤ 88 KiB（90,112），较 L7.1 的 89,930 字节减少 608 字节，剩余 790 字节；ui-next.css 51,507 + ui-next.js 28,690 + camera-ui-next.js 9,125。
+- 验证：assemble.py、check_l1–check_l7、tools/test.sh host、14/14 项标准 Playwright 回归全部 PASS；#stage344 390×633，快门 70×70。390×844 / 360×800 深浅主题截图：/workspace/l7.2-verify.png。本轮未发布 APK。
+
 ### L7 Next Resume Point
 
-下一步：**L7.2**。先合并冗余 CSS/JS 释放空间（当前预算 88 KiB，仅余 182 字节），再统一次级界面、弹窗、导出、记录、暗房、相机片边与录像片段的排版。
+下一步：**L7.3**。保持 88 KiB 上限（当前剩余 790 字节），必要时先继续合并重复代码；补齐 Chrome 88–107 布局回退、合并重复触感和音效、约束相机触感、移除重复面板动画与无关样式观察，并将快门脉冲改为 transform/opacity；全量回归后发布同签名可覆盖安装测试 APK。
