@@ -14,6 +14,7 @@ def static(check):
     for old,new in [
         ("--ui-curve28:28vh","--ui-curve28:28dvh"),
         ("--ui-curve41:41vh","--ui-curve41:41dvh"),
+        ("--ui-edit8:48vh","--ui-edit8:48dvh"),
     ]:
         check(old in css and new in css and css.index(old)<css.index(new),"L7.3 viewport fallback "+old)
     for sel in ["html.uiNext #focus344::after","html.uiNext.uiNext-motion #deck344 #fire344::before"]:
@@ -89,20 +90,20 @@ def runtime(p,check,label):
             out.curveVisible=!curve.classList.contains('hidden');
             out.curveMarked=(right.getAttribute('data-uih')||'').includes('c');
             out.curveHeight=parseFloat(getComputedStyle(right).maxHeight);
-            out.expectedCurveHeight=innerHeight*.41;
+            out.expectedCurveHeight=innerHeight*.48;
             const sheet=document.getElementById('uiNext').sheet;
             out.fallbackRules=[];
             // Emulate a browser that ignores dvh support blocks.
             const supports=[...sheet.cssRules].filter(r=>r.conditionText==='(height:1dvh)'||r.conditionText==='(height: 1dvh)');
             out.supportCount=supports.length;
-            H.style.setProperty('--ui-curve41','41vh');
+            H.style.setProperty('--ui-edit8','48vh');
             out.legacyCurveHeight=parseFloat(getComputedStyle(right).maxHeight);
-            H.style.removeProperty('--ui-curve41');
+            H.style.removeProperty('--ui-edit8');
             const cv=$('freeCanvas24'),savedHeight=H.style.getPropertyValue('--ui-curve-h');
             H.style.removeProperty('--ui-curve-h');
             H.style.setProperty('--ui-curve28','28vh');
             out.legacyCanvas=parseFloat(getComputedStyle(cv).height);
-            out.expectedCanvas=Math.min(innerWidth*.42,innerHeight*.28);
+            out.expectedCanvas=Math.min(innerWidth*.5625,innerHeight*.28);
             if(savedHeight)H.style.setProperty('--ui-curve-h',savedHeight);
             H.style.removeProperty('--ui-curve28');
 
