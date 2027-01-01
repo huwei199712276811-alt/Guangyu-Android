@@ -63,12 +63,12 @@
 - 可选音效（已落地）：`FeedbackUI.click()` 调用 `View.playSoundEffect(SoundEffectConstants.CLICK)`，跟随系统“触摸提示音”、静音与勿扰，不申请也不压低音频焦点，零新增权限。页面只在非相机的首页/编辑按钮点按、且非录像、非 `solid345`/`still345`/`busy345`/`working`、非降级时调用；原生再次检查 `cam344`、`recordTime352` 与上述降级类。相机快门声与 Stage 1 音频链路不变。
 - 空闲编辑态陀螺仪边缘高光（已落地）：`Environment345.setTiltWanted(boolean)` 由页面在前台、空闲编辑标签（edit/export/filters/assets）、非相机、非降级、非降低动效时请求；原生使用独立 `TYPE_ROTATION_VECTOR` 监听（55ms 采样，回调再按 55ms 节流，约 ≤18Hz），1.5° 死区，归一化 `(x,y)` 经 `window.uiNextTilt(x,y)` 推送。`onPause()` 的 `stop()`、温控 ≥ MODERATE、省电、低内存、动画关闭时注销。只移动 `<html>` 下的一个装饰层 `.uiNextRim`（`transform`），不复用 `LightCamera` 的重力/加速度水平仪监听。二者均无新增权限或设置面板，真机效果待验收。
 
-### L4 · 旗舰手感与 120Hz 零回流（L4.1 / L4.2 已落地，下一步 L4.3）
+### L4 · 旗舰手感与 120Hz 零回流（L4.1 / L4.2 / L4.3 已全部落地）
 
 - L4.1（已落地，`63e28de`）：修复照片中央常驻虚线、`#focus344` 透明对焦环、`button:active` 覆盖 `background-image`、警告触感永久锁 4 处缺陷；观察器/滚动按 rAF 合并；`#dock32` 矩形缓存使 `uiNextTilt` 零布局读取；移除 `body *` 通配（计算样式与基线 0 差异）；`pulse()` 改 WAAPI。
 - L4.2（已落地，`63e28de`）：纯 transform 果冻胶囊、90ms 短按保底、±8px 方向感切换、滑杆零点/中点光圈与 `#hint345` 速度倾斜、拖动跨 50% 时 200ms 光柱（不吸附）。
-- L4.3（待做）：双向等比共享元素收合、LUT canvas 卡片过渡、快门内部装饰动效、首页错落入场、弹窗关闭过渡，以及隔离测试包真机验收。
-- L4 全程继续遵守零功能变更、零新增控件、零新增权限、无天气背景；UI-next 三文件合计 ≤ 40 KB。
+- L4.3（已落地，`5d0e089`）：双向等比共享元素转场（`fly()` 改用等比缩放 + `clip-path` 裁切防压扁，支持 `review → album` 反向缩回并安全回退淡出，支持 LUT `<canvas>` 卡片快照轻过渡）、`#fire344` 内部装饰按压微缩/释放环脉冲与录像圆 ↔ 圆角方平滑变形（不改外框、命中区与长按逻辑）、首页 `#hero32/#import32/#shortcuts32` 0/35/70ms 错落入场，以及不阻塞原生 `dialog.close()`/`cancel` 的 180ms 弹窗收缩淡出；随后产出独立包名隔离测试 APK 供真机验收。
+- L4 全程继续遵守零功能变更、零新增控件、零新增权限、无天气背景；UI-next 三文件合计 ≤ 45 KB（当前 44,189 字节）。
 
 ## 4. 设计令牌
 

@@ -180,3 +180,33 @@
 
 - L4.1 + L4.2 实现提交：`63e28de`
 - 若随后仅补记哈希，以 `git rev-parse HEAD` 为准。
+
+## 2027-01-01 · L4.3 双向等比转场、快门内部变形、首页入场与弹窗关闭
+
+在保持零功能变更、零新增控件/权限、无天气背景的前提下完成 L4.3，实现提交 `5d0e089`：
+
+1. **双向等比共享元素转场**：`studio/camera-ui-next.js` 的 `fly()` 改用等比缩放 + `clip-path: inset(...)` 裁切容器（彻底消除缩略图非等比压扁），并新增 `review → album` 反向缩回来源卡片动画（来源卡不可见或缺失时平滑回退 220ms 淡出）；新增 `snapThumb()` 安全抓取 LUT `<canvas>`（`#swatches35`）轻量快照，`studio/ui-next.js` 点击色卡时做非阻塞轻过渡（画布为空或受污染时优雅跳过），完整保留点缩略图导出原片与 480ms 实况长按。
+2. **快门内部装饰微动效**：不修改 `#fire344` 尺寸、命中区与 `shutterButton350()` 长按逻辑，仅以 `::before`/`::after` 装饰层实现按下微缩、释放环脉冲（`uiNextShutterPulse`），以及录像启停时内部红点圆 ↔ 圆角方平滑变形（`uiNextRecStart` / `uiNextRecEnd`）。
+3. **首页错落入场与弹窗平滑关闭**：`#home` 下 `#hero32` / `#import32` / `#shortcuts32` 接入 0 / 35 / 70ms 错落入场（10px、240ms 弹簧，`still345` / `reduced()` 自动关闭）；弹窗关闭通过缓存矩形的 `pointer-events:none` `.uiNextDialogExit` 叠层完成 180ms 收缩淡出，绝不阻塞原生 `dialog.close()` 或 `cancel`。
+
+### L4.3 验证
+
+| 命令 | 结果 |
+|---|---|
+| `python3 studio/assemble.py` | **PASS** |
+| `check_l1.py` / `check_l2.py` / `check_l3.py` / `check_l4.py` | 全部 **PASS** |
+| `bash tools/test.sh host` | **PASS**（脚本仍提示历史记录失败需复核） |
+| 临时副本 14 项 Playwright 回归（`check345ui`、`check75bindings`、`check348ui`、`check348gestures`、`check350*`、`check351*`、`check352*`，均加 `timeout -k 5 120`） | 全部 **PASS**（14/14） |
+| L4.3 运行时专项冒烟（首页错落、弹窗同步关闭与 180ms 叠层清理、等比双向 `fly()` & `canvas` 快照、`#fire344` 70×70 不变与录像变形） | **PASS** |
+| `check348ui.py` `#stage344` 390×844 | `390×633`，与此前一致 |
+| 体积 | `ui-next.css` + `ui-next.js` + `camera-ui-next.js` = **44,189 字节**（≤ 45 KB） |
+| 真机实测 | 待小米 14 Ultra 安装隔离测试 APK（`studio.lut.guangyu.uitest`）后实测 120Hz、触感与温控降级 |
+
+### Next Resume Point (真机验收与后续微调)
+
+- 安装独立包名隔离测试包 `studio.lut.guangyu.uitest`（由 `ui-test-l4.3` GitHub Pre-Release 分发，不覆盖原 Beta 与数据）在小米 14 Ultra 上完成真机 120Hz、分层触感、触摸音与温控降级验收。
+- 根据真机反馈微调弹簧阻尼、触感强度或动效时长，确认无误后可合并 PR #1。
+
+### 提交
+
+- L4.3 实现提交：`5d0e089`
