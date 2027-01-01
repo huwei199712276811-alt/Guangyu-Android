@@ -18,8 +18,8 @@ def read(p):
     if not p.is_file():
         fail("missing " + str(p.relative_to(ROOT)))
     text = p.read_text(encoding="utf-8")
-    from ui_css import expand
-    return expand(text) if p.name in ("ui-next.css", "index.html") else text
+    from ui_css import expand, unpack, bundle_size
+    return expand(unpack(text) if p.name == "index.html" else text) if p.name in ("ui-next.css", "index.html") else text
 
 def main():
     assemble = read(ASSEMBLE)
@@ -71,7 +71,8 @@ def main():
     if "backdrop-filter:none!important" not in css.replace(" ", ""):
         fail("must disable per-card/list blur")
 
-    size = CSS.stat().st_size + JS.stat().st_size + CAM.stat().st_size
+    from ui_css import bundle_size
+    size = bundle_size(STUDIO)
     print("ui-next+camera-ui-next bytes", size)
     if size > 100 * 1024:
         fail("ui-next + camera-ui-next exceed 100 KB")

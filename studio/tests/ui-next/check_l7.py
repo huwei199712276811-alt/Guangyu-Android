@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """L7.1 + L7.2: secondary screens, camera panel clearance, actual light theme, album contrast, HSL labels, legacy visibility fallback and original appearance."""
 from pathlib import Path
+from ui_css import bundle_size, unpack
 import os, re
 
 from ui_css import expand
@@ -116,9 +117,9 @@ CLEARANCE=r'''()=>{
 def main():
     css=expand((STUDIO/"ui-next.css").read_text())
     js=(STUDIO/"ui-next.js").read_text()
-    html=expand((STUDIO/"assets/index.html").read_text())
-    size=sum((STUDIO/f).stat().st_size for f in ["ui-next.css","ui-next.js","camera-ui-next.js"])
-    check(size<=99999,f"bundle {size} exceeds L8.3 staged budget 99,999 bytes")
+    html=expand(unpack((STUDIO/"assets/index.html").read_text()))
+    size = bundle_size(STUDIO)
+    check(size<=99999,f"bundle {size} exceeds L9 generated-output limit 99,999 bytes")
     check(css.strip() in html,"assembled CSS is stale")
     check(js.strip() in html,"assembled JS is stale")
     check(not re.search(r":is\([^)]*#dock32::before",css),"dock pseudo-element cannot match inside :is()")

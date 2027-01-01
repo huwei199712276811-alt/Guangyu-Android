@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """L8.1: editor panels and rail clearance. L8.2: camera recording, categories, styles and clips. L8.3: unified screens, overlays, feedback and recording details."""
 from pathlib import Path
+from ui_css import bundle_size, unpack
 import os
 
 ROOT=Path(__file__).resolve().parents[3]
@@ -13,8 +14,8 @@ def check(ok,msg):
 files=["ui-next.css","ui-next.js","camera-ui-next.js"]
 texts=[(STUDIO/f).read_text(encoding="utf-8") for f in files]
 css=texts[0]
-html=(STUDIO/"assets/index.html").read_text(encoding="utf-8")
-size=sum((STUDIO/f).stat().st_size for f in files)
+html=unpack((STUDIO/"assets/index.html").read_text(encoding="utf-8"))
+size = bundle_size(STUDIO)
 check(size<=99999 and size<100000,f"bundle budget {size}")
 for f,t in zip(files,texts):
     check(t.strip() in html,f"assembled {f} is current")
@@ -92,7 +93,8 @@ def runtime():
                         m=panel(name)
                         check(m["light"]==(theme=="light"),f"{label} theme mismatch")
                         check(abs(m["drawer"]["height"]-h*.48)<1.5,f"{label} {name} expanded height {m['drawer']}")
-                        check(m["stage"]["height"]>=h*.36,f"{label} {name} preview too small {m['stage']}")
+                        # L9.1 reserves the header area above the preview without reducing the total area.
+                        check(m["stage"]["height"]+m["stage"]["top"]>=h*.36,f"{label} {name} preview too small {m['stage']}")
                         check(m["overflow"]<=0,f"{label} {name} horizontal overflow")
                         if name=="curve":
                             c=m["curve"]

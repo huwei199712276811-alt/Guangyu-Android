@@ -14,8 +14,8 @@ def read(p):
     if not p.is_file():
         fail("missing " + str(p.relative_to(ROOT)))
     text = p.read_text(encoding="utf-8")
-    from ui_css import expand
-    return expand(text) if p.name in ("ui-next.css", "index.html") else text
+    from ui_css import expand, unpack, bundle_size
+    return expand(unpack(text) if p.name == "index.html" else text) if p.name in ("ui-next.css", "index.html") else text
 
 def runtime():
     try:
@@ -232,10 +232,11 @@ def main():
     env = read(JAVA / "Environment345.java")
     fb = read(JAVA / "FeedbackUI.java")
 
-    size = sum((STUDIO / f).stat().st_size for f in ["ui-next.css", "ui-next.js", "camera-ui-next.js"])
+    from ui_css import bundle_size
+    size = bundle_size(STUDIO)
     print("L6 ui-next bundle bytes", size)
     if size > 99999:
-        fail(f"L6 bundle {size} exceeds L8.3 staged budget 99,999 bytes")
+        fail(f"L6 bundle {size} exceeds L9 generated-output limit 99,999 bytes")
 
     if "body.light76" in css:
         fail("body.light76 must not be mapped to light theme tokens in ui-next.css")

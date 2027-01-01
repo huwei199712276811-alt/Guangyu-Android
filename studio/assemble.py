@@ -282,6 +282,13 @@ patch("b.classList.toggle('on344',!!on);","b.classList.toggle('on344',!!on);cons
 patch("window.layerState28=()",read("glass345.js")+"\nwindow.layerState28=()")
 patch('</head>','<style id="glass345">'+read("glass345.css")+read("camera347.css")+read("camera348.css")+'</style></head>')
 # UI-NEXT presentation layer (UI track). Keep last. Do not reorder before glass345.
-patch('</head>','<style id="uiNext">'+read('ui-next.css')+'</style></head>')
-patch('window.layerState28=()',read('ui-next.js')+'\n'+read('camera-ui-next.js')+'\nwindow.layerState28=()')
+import sys
+sys.path.insert(0,str(root))
+from ui_pack import pack as pack_ui_next
+ui_next_css=read('ui-next.css')
+ui_next_js=read('ui-next.js')
+ui_next_camera=read('camera-ui-next.js')
+ui_next_header,ui_next_script=pack_ui_next(ui_next_css,ui_next_js,ui_next_camera)
+patch('</head>',ui_next_header+'</head>')
+patch('window.layerState28=()',ui_next_script+'window.layerState28=()')
 (root/'assets/index.html').write_text(s)

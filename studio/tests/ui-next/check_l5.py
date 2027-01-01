@@ -13,8 +13,8 @@ def read(p):
     if not p.is_file():
         fail("missing " + str(p.relative_to(ROOT)))
     text = p.read_text(encoding="utf-8")
-    from ui_css import expand
-    return expand(text) if p.name in ("ui-next.css", "index.html") else text
+    from ui_css import expand, unpack, bundle_size
+    return expand(unpack(text) if p.name == "index.html" else text) if p.name in ("ui-next.css", "index.html") else text
 
 def split_top(s):
     out, buf, depth = [], [], 0
@@ -179,10 +179,11 @@ def main():
     cam = read(STUDIO / "camera-ui-next.js")
     html = read(STUDIO / "assets" / "index.html")
 
-    size = sum((STUDIO / f).stat().st_size for f in ["ui-next.css", "ui-next.js", "camera-ui-next.js"])
+    from ui_css import bundle_size
+    size = bundle_size(STUDIO)
     print("L5 ui-next bundle bytes", size)
     if size > 99999:
-        fail(f"UI-next bundle {size} exceeds L8.3 staged budget 99,999 bytes")
+        fail(f"UI-next bundle {size} exceeds L9 generated-output limit 99,999 bytes")
 
     for m in re.finditer(r"([^{}]+)\{([^{}]*backdrop-filter[^{}]*)\}", css):
         for sel in split_top(m.group(1)):

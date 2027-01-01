@@ -360,7 +360,7 @@ html[u] #choose43 .option43>span{flex:1;min-width:0}
 html[u] :is(#choose43,#opts43,#blurBox65,#cloud65,#review44,#panel40) :is(.caption43,small,p){line-height:1.5!important;overflow-wrap:anywhere}
 html[u].g345 body :is(#presets43,#modes66,#routes66,.choices65){display:flex;gap:4px}
 html[u].g345 body :is(#presets43,#modes66,#routes66,.choices65)>button{flex:1 1 0;min-width:0;min-height:40px;padding:4px!important;border-radius:12px!important;font-size:13px}
-html[u].g345 body #warpDialog71 #tip71,html[u].g345 body #blurBox65>p,html[u].g345 body dialog.values75 form>div[role=status]{grid-column:1/-1;display:block;align-self:stretch;box-sizing:border-box;width:100%;min-width:0;margin:0;padding:0;font-size:13px!important;line-height:20px!important;white-space:normal;overflow-wrap:normal;text-align:left}
+html[u].g345 body #warpDialog71 #tip71,html[u].g345 body #blurBox65>p,html[u].g345 body dialog.values75 form>div[role=status]{grid-column:1/-1;display:block;align-self:stretch;box-sizing:border-box;width:100%;min-width:0;margin:0;padding:0;font-size:13px!important;line-height:20px!important;white-space:normal;overflow-wrap:normal;word-break:normal;text-align:left;text-wrap:balance}
 html[u].g345 body dialog.values75 form>div[role=status]:empty,html[u] #adesc34:empty{display:none}
 html[u].g345 body #album34 :is(#atop34,#afoot34){padding:8px 16px!important;gap:8px!important}
 html[u].g345 body #album34 #adesc34{margin:12px 16px 8px;padding:8px 12px!important;background:var(--ui-l2);border:var(--ui-bd);border-radius:14px;font-size:13px;line-height:20px}
@@ -376,8 +376,22 @@ html[u][t] body.editing.editing #tray40 :is(#top62 button,#layers40){padding:0 4
 html[u][t] body.editing.editing #tray40 #layers40{right:8px;left:auto;width:44px;box-sizing:border-box}
 html[u][t][w] body.editing.editing #tray40 #top62{left:auto;right:8px}
 html[u][t][w] body.editing.editing #tray40 #layers40{left:8px;right:auto}
-html[u][t] body.editing.editing #floater32{padding-left:112px!important;padding-right:64px!important;gap:0!important}
-html[u][t][w] body.editing.editing #floater32{padding-left:64px!important;padding-right:112px!important}
+html[u][t] body.editing.editing #floater32{padding-left:104px!important;padding-right:60px!important;gap:0!important}
+html[u][t][w] body.editing.editing #floater32{padding-left:60px!important;padding-right:104px!important}
 html[u] body #deck344#deck344.uiNext-recording #zoomRail348{bottom:64px}
 }
 html[u] body #deck344#deck344 #tray344 .sheetHead348{position:sticky;top:0;z-index:5;box-sizing:border-box;width:calc(100% + 24px);margin:0 -12px 0!important;padding:5px 15px 0;border-bottom:0!important;border-radius:0;background:#192b36!important;box-shadow:0 -4px 0 #192b36,0 4px 0 #192b36!important}
+
+@media(orientation:portrait){
+html[u][t] body.editing.editing main .left .stagecard>#stage{margin-top:var(--top61,49px)!important}
+html[u][t] body.editing.editing>header{background:#101419!important;box-shadow:inset 0 -1px #ffffff1f!important;border-radius:0!important}
+html[u][t][l] body.editing.editing>header{background:#F4F7FA!important;box-shadow:inset 0 -1px #14232e26!important}
+html[u][t] body.editing.editing #tray40 #panel40{top:calc(100% + 52px)!important;width:min(420px,calc(100% - 24px))!important;bottom:auto!important;box-sizing:border-box;max-height:calc(48vh - 16px)!important;max-height:calc(48dvh - 16px)!important;overflow:auto!important;overscroll-behavior:contain;background:#14202A!important}
+html[u][t][l] body.editing.editing #tray40 #panel40{background:#F4F7FA!important}
+html[u][t] body.editing.editing #floater32 #detailBtn34{min-width:0!important;flex:1 1 auto!important;white-space:nowrap;gap:4px!important;justify-content:center}
+}
+@media(max-width:480px){
+html[u].g345 body #blurBox65{width:calc(100% - 16px)!important;max-width:none!important;padding-left:12px!important;padding-right:12px!important}
+html[u].g345 body #warpDialog71{padding-left:12px;padding-right:12px}
+}
+html[u] :is(#tip71,#blurBox65>p)>.uiNextSentence{display:inline-block;max-width:100%;white-space:normal}

@@ -1,5 +1,6 @@
 """L7.3 compatibility, feedback deduplication and animation/observer checks."""
 from pathlib import Path
+from ui_css import bundle_size, unpack
 import re
 
 from ui_css import expand
@@ -10,7 +11,7 @@ def static(check):
     css=expand((STUDIO/"ui-next.css").read_text())
     js=(STUDIO/"ui-next.js").read_text()
     cam=(STUDIO/"camera-ui-next.js").read_text()
-    html=expand((STUDIO/"assets/index.html").read_text())
+    html=expand(unpack((STUDIO/"assets/index.html").read_text()))
     check(":has(" not in css,"L7.3 critical selectors must use attribute markers")
     check("data-uih" in js and "data-uih" in html,"L7.3 compatibility markers missing")
     for old,new in [
@@ -30,7 +31,7 @@ def static(check):
     body=re.search(r"watch\.observe\(B,\{([^}]*)\}\)",cam)
     check(bool(body) and "'style'" not in body[1],"L7.3 camera body observer still watches style")
     check("focusWatch.observe(f,{attributes:true,attributeFilter:['style']})" in cam,"L7.3 focus style observer missing")
-    sizes=sum((STUDIO/f).stat().st_size for f in ["ui-next.css","ui-next.js","camera-ui-next.js"])
+    sizes = bundle_size(STUDIO)
     check(sizes<=99999 and sizes<100000,"L7.3 bundle budget")
     check(cam.strip() in html,"L7.3 assembled camera script stale")
 

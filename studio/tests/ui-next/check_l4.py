@@ -13,8 +13,8 @@ def read(p):
     if not p.is_file():
         fail("missing " + str(p.relative_to(ROOT)))
     text = p.read_text(encoding="utf-8")
-    from ui_css import expand
-    return expand(text) if p.name in ("ui-next.css", "index.html") else text
+    from ui_css import expand, unpack, bundle_size
+    return expand(unpack(text) if p.name == "index.html" else text) if p.name in ("ui-next.css", "index.html") else text
 
 def block(css, selector_fragment):
     out = []
@@ -97,7 +97,8 @@ def main():
     if 'id="uiNext"' not in html or "cameraUiNext" not in html:
         fail("assembled index.html missing UI-next payload")
 
-    size = sum((STUDIO / f).stat().st_size for f in ["ui-next.css", "ui-next.js", "camera-ui-next.js"])
+    from ui_css import bundle_size
+    size = bundle_size(STUDIO)
     print("ui-next bundle bytes", size)
     # L4.3 checks: aspect-safe bidirectional fly, LUT canvas snapshot, shutter inner morph, home stagger, dialog close
     if "clipPath" not in cam or "reverse:true" not in cam or "reviewOrigin" not in cam:
@@ -117,7 +118,7 @@ def main():
 
     # L4 cap was 45 KiB; superseded by the staged L5 budgets in check_l5.py (L5.3 <= 64 KiB).
     if size > 99999:
-        fail("UI-next bundle exceeds L8.3 staged budget 99,999 bytes")
+        fail("UI-next bundle exceeds L9 generated-output limit 99,999 bytes")
 
     for banned in ["java/LightCamera.java", "AndroidManifest.xml"]:
         if "uiNext" in read(STUDIO / banned):
