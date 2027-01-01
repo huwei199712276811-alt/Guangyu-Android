@@ -334,3 +334,27 @@
 ### Next Resume Point (L5.3b)
 
 - **L5.3b**：全套 UI 图标体系（描边、尺寸、光学居中与按压微动效统一）+ 首页视觉层级精修 + 全量回归验证与同签名可覆盖安装最新测试 APK（并适度压紧 CSS 留足 64 KiB 预算余量）。
+
+## 2027-01-02 · L5.3b 全套 1.7px UI 图标体系 + 首页视觉层级精修 + 覆盖安装测试 APK
+
+严格零功能变更、零新增控件/设置、零新增权限、无天气背景、零新增 `backdrop-filter` 模糊、零重绘 SVG 路径。只改 `studio/ui-next.css`、`studio/tests/ui-next/check_l5.py`，`studio/assets/index.html` 仅由 `assemble.py` 重新生成。实现提交 `ecedbc1`。
+
+1. **统一 1.7px SVG 图标体系（`html.uiNext`）**：
+   - 描边与端点统一：通过作用域内高优先级规则将顶栏、浮层、底栏、工具条、图层与所有眼睛开关 SVG 统一为 `stroke-width: 1.7` + 圆角端点/拐角（覆盖原 `1.85 / 1.65 / 1.6 / 1.8 / 1.5` 冲突）。
+   - 分角色尺寸与去投影：顶栏与工具条统一 `20px`、底栏 `#dock32` 统一 `22px`、眼睛开关统一 `17px`；清除顶栏与底栏图标多余 `drop-shadow`。
+   - 统一三态与纯 `transform` 微动效：未激活 `72%` 透明、激活态 `100%` + `var(--ui-cap-ink)` 强调色、禁用态 `38%`；按压时 `80ms` 微缩至 `0.94` 并弹簧回弹，激活项播放 `1.04` 轻落位脉冲（`still345` / `prefers-reduced-motion` 自动跳过）。
+2. **首页（`#home`）视觉层级与间距精修**：
+   - 在 4/8/12/16px 栅格与三级表面（L1/L2）上重建清晰权重：主操作 `#homePhoto` 突出高对比强调底色与柔和投影；次级操作 `#batch34` 与 `#shot344` 采用 L2 抬升表面（相机配细强调描边）；本机草稿 `#drafts62` 与辅助导入 `#formats33` 统一为 L1 12px 圆角控件；英雄卡 `#hero32`、3 张快捷入口卡 `#shortcuts32`（`#labHome37` 细强调描边）与备忘卡 `#note61` 统一间距与 `tabular-nums` 元数据，深/浅双主题与 390×844 / 360×800 零横向溢出。
+
+### L5.3b 验证与隔离测试 APK
+
+| 命令 / 项 | 结果 |
+|---|---|
+| `python3 studio/assemble.py` | **PASS** |
+| `check_l1.py` – `check_l5.py`（含 L5.3b 静态 + 390×844 / 360×800 运行时图标与首页断言） | 全部 **PASS** |
+| `bash tools/test.sh host` | **PASS**（退出码 0） |
+| 临时副本现代 Playwright 回归（`check348*` / `check349eye` / `check350*` / `check351*` / `check352*` / `check345ui` / `check345sky`） | 全部 **PASS**；`#stage344` 维持 `390×633` |
+| 390×844 与 360×800 × 深/浅主题截图核验 | **PASS**，汇总图 `/workspace/l5.3b-verify.png` |
+| 体积 | `ui-next.css` 32,351 + `ui-next.js` 25,507 + `camera-ui-next.js` 7,668 = **65,526 字节**（≤ 64 KiB / 65,536 字节） |
+| `git diff --name-only main...HEAD` | 未触及任何 Codex 所属文件 |
+| 隔离测试 APK（`ui-test-l5.3`） | `/workspace/Guangyu-UI-L5.3-uitest.apk`（`97,229,981` 字节，SHA-256 `a3ebefbd14fc08c2354865645388414c08b83b7f4be2ee2d0548a8c85dc2ef90`）；包名 `studio.lut.guangyu.uitest` / `光屿调色 UI测试` / Provider `studio.lut.guangyu.uitest.crop`；`apksigner verify`（v3）与 `zipalign -c -P 16 4` 全部 **PASS**，签名指纹与 `ui-test-l5.1` 完全一致（`abc4431a...`），支持直接覆盖安装 |
