@@ -302,3 +302,35 @@
 
 - 下一步 **L5.3a**：统一设计 Token 与调色 6 大子面板（光线 / 颜色 / 混色器 / 分级 / 节点 / 调色层）排版精修。
 - 之后 L5.3b 统一图标体系与首页层级，最后打同签名可覆盖安装测试 APK。
+## 2027-01-02 · L5.3a 统一设计 Token 与调色 6 大子面板精修
+
+严格零功能变更、零新增控件/设置、零新增权限、无天气背景、零新增 `backdrop-filter` 模糊。只改 `studio/ui-next.css`、`studio/ui-next.js`（修复 `freeSeen` 初始化前读取的 TDZ 警告，零字节增量）、`studio/tests/ui-next/check_l4.py`、`studio/tests/ui-next/check_l5.py`，`studio/assets/index.html` 仅由 `assemble.py` 重新生成。实现提交 `1f97aed`。
+
+1. **统一设计 Token（`html.uiNext` + `.milk345` 浅色主题）**：
+   - 间距栅格：`--ui-sp-1: 4px` / `--ui-sp-2: 8px` / `--ui-sp-3: 12px` / `--ui-sp-4: 16px`。
+   - 圆角阶梯：`--ui-r-cap: 28px` / `--ui-r-panel: 20px` / `--ui-r-ctrl: 14px` / `--ui-r-chip: 12px`。
+   - 字号阶梯与等宽数字：`17px / 15px / 13px / 11px`；全部数值输出（滑杆读数、曲线输入/输出、缩放、不透明度、节点索引、首页元数据）强制 `font-variant-numeric: tabular-nums`。
+   - 三级表面层次：L0 画布、L1 抽屉/卡片（0.5px 细边 + 20px 圆角）、L2 悬浮条/弹层（顶部内高光 + 柔和投影），零新增模糊；切面板保留 L5.1 胶囊与方向拖尾并补齐 200ms 8px 轻移淡入（`still345` / `prefers-reduced-motion` 自动关闭）。
+2. **调色 6 大子面板逐一精修**：
+   - **光线（`#basic`）**：单基线 3 列栅格（74px 左标签 + 4px 细轨道含中性零点刻度 + 16px 圆点按住 1.3× 放大 + 48px 右对齐等宽读数）；已修改项高对比度高亮，保留双击标签归零与单滑杆紧凑模式兼容。
+   - **颜色（`#color`）**：恢复并统一冷暖偏移、色调、饱和度、全局色相 4 条渐变轨道（修复 `glass345.css` 将 `linear-gradient` 嵌套进 `linear-gradient` 导致轨道失效的问题），统一 4px 轨高与 16px 圆点；`独立通道 Gamma` 折叠头统一为 44px 高与旋转 `›` 箭头。
+   - **混色器（`#hsl`）**：8 色圆点统一为 30px 等大单行不换行（`flex-wrap: nowrap`），修复 `focus.css` 覆盖选中色块底色的问题，保留各自真实色值并配 2px 青柠外环；色相/饱和度/明度滑杆采用纯 CSS `repeating-linear-gradient` 刻度尺视觉轨道 + 加粗中点零刻度（底层数值与步进不变）。
+   - **分级（`#wheel`）**：`#gradeTabs24`（阴影 / 中间调 / 高光 / 全局）统一为 4 列等高分段栏；`#gradeCanvas24` 居中配细外环与柔和投影，下方参数行复用统一单基线滑杆。
+   - **节点（`#node`）**：`#regionCube24` 与 `#regionSlice24` 统一 14px 圆角、0.5px 细边与 8px 居中留白；区域选择、眼睛开关与删除/清空对齐为统一 38px 行高。
+   - **调色层（`#gradeLayer27`）**：标题、说明与圆形眼睛收束为清晰头部，不透明度读数启用 `tabular-nums`；6 个 `<details>` 统一 44px 折叠头与 8px 间距；底部双操作按钮等高 40px 对齐。
+
+### L5.3a 验证
+
+| 命令 / 项 | 结果 |
+|---|---|
+| `python3 studio/assemble.py` | **PASS** |
+| `check_l1.py` / `check_l2.py` / `check_l3.py` / `check_l4.py` / `check_l5.py`（含 L5.3a 静态 + 390×844 / 360×800 运行时断言） | 全部 **PASS** |
+| `bash tools/test.sh host` | **PASS**（退出码 0） |
+| 临时副本 14 项 Playwright 回归 | 全部 **PASS**（14/14）；`#stage344` 为 `390×633` |
+| 390×844 与 360×800 × 深/浅双主题 6 面板截图核验 | **PASS**，汇总图 `/workspace/l5.3a-verify.png`（已核验 HSL 选中红点保色、4 条颜色渐变轨道恢复、刻度尺轨道、分段栏与零横向溢出） |
+| 体积 | `ui-next.css` 31,341 + `ui-next.js` 25,507 + `camera-ui-next.js` 7,668 = **64,516 字节**（≤ L5.3 阶段预算 64 KiB / 65,536 字节） |
+| `git diff --name-only main...HEAD` | 未触及任何 Codex 所属文件 |
+
+### Next Resume Point (L5.3b)
+
+- **L5.3b**：全套 UI 图标体系（描边、尺寸、光学居中与按压微动效统一）+ 首页视觉层级精修 + 全量回归验证与同签名可覆盖安装最新测试 APK（并适度压紧 CSS 留足 64 KiB 预算余量）。
