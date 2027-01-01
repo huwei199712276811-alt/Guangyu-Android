@@ -17,7 +17,9 @@ def fail(msg):
 def read(p):
     if not p.is_file():
         fail("missing " + str(p.relative_to(ROOT)))
-    return p.read_text(encoding="utf-8")
+    text = p.read_text(encoding="utf-8")
+    from ui_css import expand
+    return expand(text) if p.name in ("ui-next.css", "index.html") else text
 
 def lin(c):
     c = c / 255

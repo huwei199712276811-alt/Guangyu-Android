@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""L8.1: editor panels and rail clearance. L8.2: camera recording, categories, styles and clips."""
+"""L8.1: editor panels and rail clearance. L8.2: camera recording, categories, styles and clips. L8.3: unified screens, overlays, feedback and recording details."""
 from pathlib import Path
 import os
 
@@ -15,7 +15,7 @@ texts=[(STUDIO/f).read_text(encoding="utf-8") for f in files]
 css=texts[0]
 html=(STUDIO/"assets/index.html").read_text(encoding="utf-8")
 size=sum((STUDIO/f).stat().st_size for f in files)
-check(size<=95*1024 and size<100000,f"bundle budget {size}")
+check(size<=99999 and size<100000,f"bundle budget {size}")
 for f,t in zip(files,texts):
     check(t.strip() in html,f"assembled {f} is current")
 for a,b in [("--ui-edit8:48vh","--ui-edit8:48dvh"),("--ui-curve41:41vh","--ui-curve41:41dvh")]:
@@ -150,6 +150,67 @@ def runtime():
                     check(abs(land["drawer"]["height"]-360*.41)<1.5,f"{label} landscape curve layout {land['drawer']}")
                     p.set_viewport_size({"width":w,"height":h});p.wait_for_timeout(500)
 
+                    # L8.3: expanded editor controls move into the existing toolbar.
+                    panel("hsl")
+                    p.wait_for_timeout(300)
+                    overlay=r"""()=>{
+                     const q=s=>document.querySelector(s),R=e=>{const r=e.getBoundingClientRect();return{x:r.x,y:r.y,right:r.right,bottom:r.bottom,w:r.width,h:r.height}};
+                     const hit=(a,b)=>Math.min(a.right,b.right)-Math.max(a.x,b.x)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.y,b.y)>1;
+                     const top=R(q('#top62')),layers=R(q('#layers40')),bar=R(q('#floater32')),stage=R(q('#stage'));
+                     const middle=[...q('#floater32').children].map(e=>({id:e.id,...R(e)})).filter(e=>e.w>0&&e.h>0);
+                     const H=document.documentElement;
+                     return{top,layers,bar,stage,collisions:middle.filter(e=>hit(e,top)||hit(e,layers)),inside:[top,layers].every(e=>e.y>=bar.y-1&&e.bottom<=bar.bottom+1&&e.x>=0&&e.right<=innerWidth),
+                     aliases:Object.entries({u:'uiNext',m:'uiNext-motion',l:'uiNext-milk',t:'uiNext-tools',w:'uiNext-west'}).every(([a,c])=>H.hasAttribute(a)===H.classList.contains(c)),
+                     tools:H.classList.contains('uiNext-tools')};
+                    }"""
+                    for west in [False,True]:
+                        was=p.evaluate("document.querySelector('#tray40').classList.contains('west40')")
+                        p.evaluate("v=>{document.querySelector('#tray40').classList.toggle('west40',v);uiNext.apply()}",west)
+                        p.wait_for_timeout(250)
+                        o=p.evaluate(overlay)
+                        check(o["tools"] and o["inside"] and not o["collisions"] and o["aliases"],f"{label} L8.3 overlay west={west}: {o}")
+                        check(o["top"]["x"]<o["layers"]["x"] if not west else o["top"]["x"]>o["layers"]["x"],f"{label} L8.3 overlay side {o}")
+                        p.evaluate("v=>{document.querySelector('#tray40').classList.toggle('west40',v);uiNext.apply()}",was)
+
+                    p.wait_for_timeout(250)
+                    click("#layers40",400)
+                    lp=p.evaluate("""()=>{const a=document.querySelector('#panel40').getBoundingClientRect(),b=document.querySelector('#floater32').getBoundingClientRect();return{hidden:document.querySelector('#panel40').hidden,top:a.top,bottom:a.bottom,bar:b.top}}""")
+                    check(not lp["hidden"] and lp["top"]>=0 and lp["bottom"]<=h,f"{label} L8.3 layer popup outside viewport {lp}")
+                    click("#layers40",300)
+
+                    click("#fold61",350)
+                    o=p.evaluate(overlay)
+                    check(not o["tools"] and o["top"]["y"]<100,f"{label} L8.3 folded controls not restored {o}")
+                    click("#fold61",350)
+                    p.set_viewport_size({"width":780,"height":360});p.wait_for_timeout(400)
+                    o=p.evaluate(overlay)
+                    check(o["top"]["y"]<100 and o["aliases"],f"{label} L8.3 landscape controls moved {o}")
+                    p.set_viewport_size({"width":w,"height":h});p.wait_for_timeout(400)
+
+                    click("#cat75_0");click("#cmd75_0_1",350)
+                    tip=p.evaluate("""()=>{const d=document.querySelector('#warpDialog71'),e=document.querySelector('#tip71');return{open:d.open,w:e.getBoundingClientRect().width,dw:d.getBoundingClientRect().width,size:getComputedStyle(e).fontSize}}""")
+                    check(tip["open"] and tip["w"]>=tip["dw"]-60 and tip["size"]=="13px",f"{label} L8.3 transform description {tip}")
+                    p.evaluate("document.querySelectorAll('dialog[open]').forEach(d=>d.close())")
+
+                    click("#albumBtn34",450)
+                    al=p.evaluate("""()=>{const g=document.querySelector('#agrid34'),b=g.querySelector('button'),c=getComputedStyle(g);return{open:document.querySelector('#album34').open,cols:c.gridTemplateColumns.split(' ').length,radius:b&&getComputedStyle(b).borderRadius,overflow:document.documentElement.scrollWidth-innerWidth}}""")
+                    check(al["open"] and al["cols"]==2 and al["radius"]=="14px" and al["overflow"]<=0,f"{label} L8.3 album {al}")
+
+                    cleanup=p.evaluate("""async()=>{
+                     const b=document.querySelector('#closeA34'),d=document.querySelector('#album34');
+                     const tr=getComputedStyle(b).transitionProperty;
+                     b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,isPrimary:true,pointerType:'touch'}));
+                     const pressed=b.classList.contains('uiNext-press');
+                     window.uiNextEnv({powerSave:true});
+                     await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+                     const H=document.documentElement;
+                     return{tr,pressed,remaining:document.querySelectorAll('.uiNext-press,.uiNextTrail,.uiNextGhost,.uiNextToastExit,.uiNextDialogExit').length,
+                     motion:H.classList.contains('uiNext-motion'),alias:H.hasAttribute('m'),after:getComputedStyle(b).transitionProperty};
+                    }""")
+                    check(not any(x in cleanup["tr"].split(", ") for x in ["all","border","border-color"]),f"{label} L8.3 border transition {cleanup}")
+                    check(cleanup["pressed"] and cleanup["remaining"]==0 and not cleanup["motion"] and not cleanup["alias"],f"{label} L8.3 degradation cleanup {cleanup}")
+                    check(cleanup["after"] in ("none",),f"{label} L8.3 degraded transitions {cleanup}")
+                    p.evaluate("document.querySelectorAll('dialog[open]').forEach(d=>d.close())")
                     p.evaluate("document.documentElement.classList.remove('g345');uiNext.apply()")
                     p.wait_for_timeout(400)
                     original=p.evaluate(MEASURE)
@@ -281,9 +342,15 @@ def camera_runtime():
                             check(st["x"]>=mm["nav"]["x"] and st["right"]<=mm["nav"]["right"],f"{label} {state} status overflow")
                             rt=mm["route"]
                             if rt["text"]:
-                                check(rt["white"]=="nowrap" and rt["size"]=="11px" and rt["line"]=="16px"
-                                      and rt["padding"]=="0px" and abs(rt["h"]-16)<1,
+                                check(rt["white"]=="normal" and rt["size"]=="11px" and rt["line"]=="16px"
+                                      and rt["h"]>=16 and rt["scrollHeight"]<=rt["clientHeight"]+1,
                                       f"{label} {state} route typography {rt}")
+                                check(rt["x"]>=0 and rt["right"]<=w and rt["bottom"]<=st["y"]+1,
+                                      f"{label} {state} route overlaps recording time {rt} {st}")
+                                head=ev("""()=>{const e=document.querySelector('#movieRoute352'),r=document.createRange();r.selectNodeContents(e);
+                                  const b=e.getBoundingClientRect();return{pointer:getComputedStyle(e).pointerEvents,
+                                  clipped:[...r.getClientRects()].some(x=>x.left<b.left-1||x.right>b.right+1||x.top<b.top-1||x.bottom>b.bottom+1)}}""")
+                                check(not head["clipped"] and head["pointer"]=="none",f"{label} {state} clipped recording details {head}")
 
                     ev("calls82.length=0")
                     hit("开始录像");p.wait_for_timeout(350)
@@ -330,6 +397,15 @@ def camera_runtime():
                     ev("document.querySelector('#tray344 .sectionIndex348').scrollLeft=10000")
                     check(ev("""()=>{const e=document.querySelector('#tray344 .sectionIndex348');return e.lastElementChild.getBoundingClientRect().right<=e.getBoundingClientRect().right+1}"""),label+" last style tab unreachable")
 
+                    # L8.3: sticky recording header covers the full scrolling panel width.
+                    close()
+                    cat("录像");p.wait_for_timeout(350)
+                    for y in [60,150,300,450]:
+                        sh=ev("""y=>{const t=document.querySelector('#tray344'),e=t.querySelector('.sheetHead348');t.scrollTop=y;
+                          const a=t.getBoundingClientRect(),b=e.getBoundingClientRect(),c=getComputedStyle(e);
+                          return{left:b.left-a.left,right:(a.right-b.right),position:c.position,bg:c.backgroundColor,border:c.borderBottomWidth,z:c.zIndex,display:getComputedStyle(t).display}}""",y)
+                        check(sh["position"]=="sticky" and abs(sh["left"])<=2 and abs(sh["right"])<=2
+                              and sh["bg"]=="rgb(25, 43, 54)" and sh["border"]=="0px",f"{label} L8.3 sticky header {y}: {sh}")
                     close();cat("录像");p.wait_for_timeout(250)
                     hit("录像记录")
                     ev("""()=>{photo344.event('clips352',[{id:'abc82',at:13480000,tracks:[

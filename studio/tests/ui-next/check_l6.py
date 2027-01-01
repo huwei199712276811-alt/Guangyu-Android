@@ -13,7 +13,9 @@ def fail(msg):
 def read(p):
     if not p.is_file():
         fail("missing " + str(p.relative_to(ROOT)))
-    return p.read_text(encoding="utf-8")
+    text = p.read_text(encoding="utf-8")
+    from ui_css import expand
+    return expand(text) if p.name in ("ui-next.css", "index.html") else text
 
 def runtime():
     try:
@@ -38,6 +40,10 @@ def runtime():
             p = b.new_page(viewport={"width": W, "height": Hh}, is_mobile=True, has_touch=True, device_scale_factor=2)
             p.set_default_timeout(45000)
             p.route("https://local.lut.invalid/**", asset)
+            # Start in the dark time-of-day theme regardless of the host clock.
+            p.add_init_script("""(()=>{const O=Date,t=new O(2027,0,2,23,0,0).getTime(),s=O.now();
+              class D extends O{constructor(...a){if(a.length)super(...a);else super(t+O.now()-s)}static now(){return t+O.now()-s}}
+              window.Date=D;})()""")
             p.goto("https://local.lut.invalid/index.html")
             p.wait_for_function("window.init31 && !busy")
 
@@ -228,8 +234,8 @@ def main():
 
     size = sum((STUDIO / f).stat().st_size for f in ["ui-next.css", "ui-next.js", "camera-ui-next.js"])
     print("L6 ui-next bundle bytes", size)
-    if size > 95 * 1024:
-        fail(f"L6 bundle {size} exceeds 95 KiB")
+    if size > 99999:
+        fail(f"L6 bundle {size} exceeds L8.3 staged budget 99,999 bytes")
 
     if "body.light76" in css:
         fail("body.light76 must not be mapped to light theme tokens in ui-next.css")
