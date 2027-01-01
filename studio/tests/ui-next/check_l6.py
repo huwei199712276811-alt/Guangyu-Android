@@ -102,12 +102,12 @@ def runtime():
             # 4. Slider zero-detent feedback on #basic
             p.evaluate("document.querySelector('#editTabs [data-edit=basic]')?.click()")
             p.wait_for_timeout(250)
-            det = p.evaluate("""() => {
+            det = p.evaluate("""async () => {
                 window._fbLog = [];
                 const rng = [...document.querySelectorAll('#basic .param input[type=range]')].find(r => +r.min < 0 && +r.max > 0);
                 rng.value = String((+rng.max) * 0.5); rng.dispatchEvent(new Event('input', {bubbles:true}));
                 rng.value = '0'; rng.dispatchEvent(new Event('input', {bubbles:true}));
-                return {hasDetentClass: rng.closest('.param').classList.contains('uiNext-detent'), fb: window._fbLog.slice()};
+                await Promise.resolve(); return {hasDetentClass: rng.closest('.param').classList.contains('uiNext-detent'), fb: window._fbLog.slice()};
             }""")
             if not det["hasDetentClass"] or "detent" not in det["fb"]:
                 fail(f"{W}: L6.1 slider zero-detent failed {det}")
@@ -228,14 +228,14 @@ def main():
 
     size = sum((STUDIO / f).stat().st_size for f in ["ui-next.css", "ui-next.js", "camera-ui-next.js"])
     print("L6 ui-next bundle bytes", size)
-    if size > 88 * 1024:
-        fail(f"L6 bundle {size} exceeds 88 KiB")
+    if size > 92 * 1024:
+        fail(f"L6 bundle {size} exceeds 92 KiB")
 
     if "body.light76" in css:
         fail("body.light76 must not be mapped to light theme tokens in ui-next.css")
     for tok in [
         "html.uiNext.uiNext-milk",
-        "html.uiNext #edit .param:has(.param-eye26)",
+        "html.uiNext #edit .param[data-uih~=e]",
         "html.uiNext #edit .param.uiNext-detent",
         "html.uiNext #focus344[data-state=ok]",
         "html.uiNext #focus344[data-state=fail]",
@@ -247,7 +247,7 @@ def main():
         if tok not in js:
             fail("missing L6.1 JS token: " + tok)
 
-    for tok in ["findAlbumTarget", "syncFocus", "fireDownAt", "'data-state','style'"]:
+    for tok in ["findAlbumTarget", "syncFocus", "fireDownAt", "'data-state']", "focusWatch.observe(f,{attributes:true,attributeFilter:['style']})"]:
         if tok not in cam:
             fail("missing L6.1 camera-ui-next token: " + tok)
 

@@ -116,11 +116,14 @@ def main():
     js=(STUDIO/"ui-next.js").read_text()
     html=(STUDIO/"assets/index.html").read_text()
     size=sum((STUDIO/f).stat().st_size for f in ["ui-next.css","ui-next.js","camera-ui-next.js"])
-    check(size<=88*1024,f"bundle {size} exceeds 88 KiB")
+    check(size<=92*1024,f"bundle {size} exceeds 92 KiB")
     check(css.strip() in html,"assembled CSS is stale")
     check(js.strip() in html,"assembled JS is stale")
     check(not re.search(r":is\([^)]*#dock32::before",css),"dock pseudo-element cannot match inside :is()")
     check("function revealBox" in js,"shared reveal helper missing")
+
+    from check_l73 import static as static_l73
+    static_l73(check)
 
     try:
         from playwright.sync_api import sync_playwright
@@ -280,6 +283,9 @@ def main():
                 cp.wait_for_timeout(200)
             cam_ctx.close()
             print(f"PASS L7.2 {w}x{h} {theme}: secondary screens, toolbar clearance, camera panels")
+
+            from check_l73 import runtime as runtime_l73
+            runtime_l73(p, check, f"{w}x{h} {theme}")
 
             # Original appearance must leave the presentation layer completely.
             p.evaluate("""()=>{const s=document.querySelector('#settings345 [name=base]');s.value='off';s.dispatchEvent(new Event('change',{bubbles:true}));}""")

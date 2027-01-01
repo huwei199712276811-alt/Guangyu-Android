@@ -94,8 +94,8 @@ def main():
         fail("ui-next.js must skip camera-mode duplicate haptics")
     exports = js.split("window.uiNext={", 1)[-1].split("}", 1)[0].split(",")
     imports = cam.split("}=window.uiNext", 1)[0].rsplit("const {", 1)[-1].split(",")
-    shared_haptic = "haptic" in exports and "haptic" in imports
-    if "FeedbackUI" not in cam and not (shared_haptic and "window.FeedbackUI?.play?.(kind)" in js):
+    shared_haptic = "haptic" in exports and ("haptic" in imports or "haptic:uiHaptic" in imports)
+    if "FeedbackUI" not in cam and not (shared_haptic and "window.FeedbackUI?.play?.(k)" in js):
         fail("camera-ui-next.js must call FeedbackUI for confirm/warn")
     if "haptic('confirm')" not in cam or "haptic('warn')" not in cam:
         fail("camera-ui-next.js must send confirm/warn haptics")
@@ -125,6 +125,8 @@ def main():
     if "FeedbackUI?.click" not in js:
         fail("ui-next.js must call FeedbackUI.click")
     click_fn = js[js.find("function clickSound"):js.find("let rim")]
+    if "feedbackOK()" in click_fn:
+        click_fn += js[js.find("function feedbackOK"):js.find("function haptic")]
     for token in ["cam344", "degraded", "heavy()", "recordTime352", "#deck344"]:
         if token not in click_fn:
             fail("clickSound guard missing " + token)

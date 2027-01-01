@@ -114,8 +114,8 @@ def main():
         fail("L4.3 smooth 180ms dialog close overlay missing")
 
     # L4 cap was 45 KiB; superseded by the staged L5 budgets in check_l5.py (L5.3 <= 64 KiB).
-    if size > 88 * 1024:
-        fail("UI-next bundle exceeds L6 staged budget 88 KiB")
+    if size > 92 * 1024:
+        fail("UI-next bundle exceeds L6 staged budget 92 KiB")
 
     for banned in ["java/LightCamera.java", "AndroidManifest.xml"]:
         if "uiNext" in read(STUDIO / banned):

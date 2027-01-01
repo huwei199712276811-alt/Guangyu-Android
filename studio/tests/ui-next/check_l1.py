@@ -99,7 +99,12 @@ def main():
         print(f"contrast {name}: {ratio:.2f}")
         if ratio < 7:
             fail(f"{name} contrast {ratio:.2f} < 7 (AA+)")
-        if fg not in css or bg not in css:
+        def present(color):
+            if color in css:
+                return True
+            rgb = " ".join(str(int(color[i:i + 2], 16)) for i in (1, 3, 5))
+            return ("rgb(" + rgb + "/") in css
+        if not present(fg) or not present(bg):
             fail("token missing from ui-next.css: " + name)
 
     for fg, panel, back, name in [
