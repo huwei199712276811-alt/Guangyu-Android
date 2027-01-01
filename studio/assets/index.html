@@ -2009,6 +2009,22 @@ html.still345.uiNext body :is(button,#job32,#hint345,#toast){animation:none!impo
 html.uiNext.solid345 body *,html.uiNext.busy345 body *,html.uiNext.cam344 body *,html.uiNext body.working *{
  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
 }
+
+/* Idle editor specular rim. One decorative layer on <html>, GPU transform only. */
+html.uiNext .uiNextRim{
+ position:fixed;left:0;top:0;pointer-events:none;z-index:4;opacity:0;
+ border-radius:var(--ui-capsule);padding:1.5px;box-sizing:border-box;
+ background:linear-gradient(115deg,rgb(255 255 255 / 0) 28%,rgb(255 255 255 / .42) 50%,rgb(255 255 255 / 0) 70%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;
+ will-change:transform;
+}
+html.uiNext:not(.uiNext-motion) .uiNextRim,
+html.uiNext.cam344 .uiNextRim,
+html.uiNext.solid345 .uiNextRim,
+html.uiNext.still345 .uiNextRim,
+html.uiNext.busy345 .uiNextRim,
+html.uiNext body.working ~ .uiNextRim{opacity:0!important}
 </style></head><body><header><div class="brand"><h1>LUT Studio <span style="color:var(--accent)">Pro</span></h1><small>移动版 3.4.8-beta.6 · 胶片冲印与多选区</small></div><div class="headerActions"><button id="headUndo" aria-label="撤销">↶</button><button id="headRedo" aria-label="重做">↷</button><span class="pill" id="engine">初始化</span><button id="quickExport" class="primary">导出</button></div></header><main><div class="left"><div class="card stagecard"><div class="row spread" style="margin-bottom:6px"><div><b id="pairLabel">尚未导入原图</b><div class="muted" id="dimensions">原始尺寸保留</div></div><div class="row"><button id="prev" aria-label="上一组">‹</button><button id="next" aria-label="下一组">›</button></div></div><div class="stage" id="stage"><div id="empty">上传原图以开始<br><small>支持原图 / 效果图 / CUBE 文件</small></div><div class="picture" id="picture"><div class="imageLayer" id="afterLayer"><canvas id="after"></canvas></div><div id="beforeClip"><div class="imageLayer" id="beforeLayer"><canvas id="before"></canvas></div></div><div class="divider" id="divider"><span>‹ ›</span></div><span class="stage-label" id="labelA">原图 A</span><span class="stage-label b" id="labelB">当前 B</span><input type="range" id="split" min="0" max="100" value="50" aria-label="A/B 对比位置"></div></div><div class="zoomControls25" id="zoomControls25"><div class="zoomQuick25"><button id="zoomFit25" class="selected">适应</button><button id="zoom10025">100%</button><button id="zoom20025">200%</button><button id="zoom40025">400%</button><button id="zoom80025">800%</button><button id="zoom160025">1600%</button></div><div class="zoomFine25"><input id="zoomSlider25" type="range" min="0" max="100" step="0.1" value="0" aria-label="图片缩放倍率"><output id="zoomValue25">适应</output><span id="zoomQuality25">高清预览</span></div></div><div class="modes"><button data-mode="ab" class="selected">原图 / 当前</button><button data-mode="lb">基础 LUT / 当前</button><button data-mode="tb">目标 / 当前</button><button data-mode="b">仅当前</button></div><div class="stageTools23"><button id="holdBefore">按住原图</button><button id="pickColor23">取色</button><button id="fullView23">全屏 ⛶</button></div><div class="metrics"><div class="metric"><small>RGB MAE</small><b id="mae">—</b></div><div class="metric"><small>ΔE00 均值</small><b id="de">—</b></div><div class="metric"><small>ΔE00 P95</small><b id="p95">—</b></div><div class="metric"><small>网格</small><b id="grid">33³</b></div></div></div><div class="card statuscard"><div class="row spread"><h2>计算状态</h2><button id="cancel" class="hidden">取消</button></div><progress id="progress" max="100" value="0"></progress><div id="status">等待素材。全部处理在本机浏览器内进行。</div><div id="error" role="alert"></div></div></div><div class="right"><div id="home" class="panel"><h1 class="homeTitle23">LUT Studio <span>Pro</span></h1><p class="note">移动端专业 CUBE 色彩映射工作台</p><div class="homeGrid23"><button id="homePhoto" class="primary">导入照片<small>原始尺寸 · 本机处理</small></button><button id="homeCube">导入 CUBE<small>编辑滤镜内部颜色映射</small></button><button data-tab="fit">滤镜反推<small>原图与效果图拟合</small></button><button data-tab="records">历史项目<small>本机记录及备份</small></button></div><p class="note">导入照片后可直接进入调色，或进入滤镜库选择 LUT。</p><button data-tab="edit" class="full">继续当前调色</button></div><div id="filters" class="panel"><div class="card"><div class="row spread"><h2>我的 CUBE</h2><button id="libraryImport">＋ 导入</button></div><div class="filterControls"><button id="saveBase23">收藏基础 LUT</button><button id="saveCurrent23">保存当前 LUT</button><button id="favorite23">仅收藏</button></div><p id="libraryStatus" class="note">缩略图使用实际 LUT 计算。</p><div id="libraryGrid" class="filterGrid"></div></div></div><div id="assets" class="panel active"><div class="card"><h2>素材导入</h2><label class="filebox">原图（支持多选，原文件保存）<input id="srcFiles" type="file" multiple accept="image/*"></label><label class="filebox">参考效果图（支持多选）<input id="dstFiles" type="file" multiple accept="image/*"></label><label class="filebox">现有 CUBE（支持 1D / 3D / 组合）<input id="cubeFile" type="file" accept=".cube,text/plain"></label><label class="note"><input type="checkbox" id="autoExtract" checked> 导入后自动估算基础调色参数（保留原颜色映射）</label><div class="row"><button id="orderPair">按顺序补配</button><button id="clear" class="danger">清空素材</button></div><p class="note">同名（不含扩展名）自动配对；不同名可手动选择或按自然排序补配。请确保两图是同尺寸、同构图的同一照片。</p><div id="pairs"></div></div><div class="card"><h2>标准全色域采样</h2><p class="note">生成标准 Identity HALD（64³ / 512×512 PNG），在目标软件套 LUT 后无损保存，再导回这里。浏览器 PNG 为 8-bit sRGB，无法恢复超出该精度的值。</p><button id="haldMake">生成 Identity HALD</button><label class="filebox">导入已调色 HALD（64³）<input type="file" id="haldFile" accept="image/png,image/*"></label></div></div><div id="fit" class="panel"><div class="card"><h2>自动反推 / 校正</h2><div class="row"><label>最大拟合网格</label><select id="fitSize" class="fill"><option>17</option><option selected>33</option></select></div><div class="row" style="margin-top:8px"><label>平滑强度</label><select id="smooth" class="fill"><option value=".015">低</option><option value=".06" selected>中</option><option value=".2">高</option></select></div><div class="row" style="margin:10px 0"><label><input id="prior" type="checkbox"> 使用当前输出作先验（残差校正）</label></div><button id="fitBtn" class="primary full">分析并拟合 LUT</button><p class="note">原尺寸同位置抽样；颜色分箱降权、仿射先验、9→17→33³ 残差共轭梯度求解、验证集选择最佳密度。新拟合会将当前参数重置，避免重复套色。</p><div id="fitReport" class="note">尚未拟合。</div></div><div class="card"><h2>提取等效可编辑参数</h2><button id="extract" class="full">解析当前 LUT 为等效参数</button><p class="note">从当前输出拟合基础调色参数，保留三维残差；提取完成时颜色映射不变。之后调节滑块相对于提取参考值更新映射，而非恢复原作者的操作历史。</p></div></div><div id="edit" class="panel"><div class="card"><div class="editTop23"><span class="title23" id="compactName23">当前 LUT</span><button id="togglePro23">全部参数</button><button id="resetOne23">恢复本项</button></div><div class="edithead"><div><h2>编辑 LUT</h2><span class="pill" id="paramMode">后置调整</span></div><div class="row"><button id="undo" aria-label="撤销" title="撤销">↶</button><button id="redo" aria-label="重做" title="重做">↷</button><button id="resetParams" title="恢复 CUBE 参数；保留独立调色层和精确节点">重置 CUBE 参数</button></div></div><div class="lutstrip"><div><strong id="lutName">未导入 LUT</strong><small id="lutInfo">可从中性映射开始调色</small></div><div class="row"><button id="cubeLayerEye27" class="visibility-eye26" type="button" aria-label="显示当前 CUBE 层" title="关闭当前 CUBE 层效果"></button><button id="editExtract">解析参数</button></div></div><div id="cubeParseReport27" class="cubeParseReport27">等待导入 CUBE。导入后先确认，再解析文件结构和等效参数。</div><div class="visibility-note26"><b>参数小眼睛：</b>关闭时仅旁路该参数对当前图片 / Working LUT 的影响，原数值保留；再次点击恢复。不会删除参数，也不会修改原始 CUBE。</div><section class="lutMonitor26" id="lutMonitor26" aria-live="polite"><div><b>原始 LUT</b><span id="monitorOriginal26">等待导入</span></div><div><b>Working LUT</b><span id="monitorWorking26">等待编译</span></div><div><b>映射差异</b><span id="monitorDiff26">—</span></div><div><b>节点覆盖</b><span id="monitorNodes26">0</span></div></section><details class="advanced"><summary>引擎与插值设置</summary><div class="row" style="margin:6px 0"><label for="editEngine">编辑引擎</label><select id="editEngine" class="fill"><option value="increment">原 LUT 增量编辑</option><option value="residual">等效参数 + 残差</option></select></div><div class="row" style="margin:6px 0"><label for="interpolation">插值</label><select id="interpolation" class="fill"><option value="linear">三线性</option><option value="tetra">四面体</option></select></div><p class="note">基准为等效估算值；两种引擎的修改结果可能不同。重置恢复原始映射。插值设置不写入 CUBE 标准。</p></details><div id="liveState" aria-live="polite" class="liveState">就绪</div><div class="tabbar" id="editTabs"><button data-edit="basic" class="selected"><span>☼</span>光线</button><button data-edit="color"><span>◉</span>颜色</button><button data-edit="curve"><span>⌁</span>曲线</button><button data-edit="hsl"><span>◌</span>混色器</button><button data-edit="wheel"><span>◍</span>分级</button><button data-edit="node"><span>▦</span>节点</button><button data-edit="gradeLayer27"><span>▣</span>调色层</button></div><div id="basic" class="editpane simplePane"><div id="strengthParams"></div><h3 class="panelTitle">光线</h3><div id="params"></div></div><div id="color" class="editpane simplePane hidden"><h3 class="panelTitle">颜色 / 白平衡等效调整</h3><div id="colorParams"></div><details><summary>独立通道 Gamma</summary><div id="gammaParams"></div></details></div><div id="curve" class="editpane hidden"><section id="free24"><div class="row spread"><strong>自由曲线</strong><div class="row"><button id="freeEye26" class="visibility-eye26" type="button" aria-label="旁路当前曲线" title="旁路当前曲线"></button><button id="freeReset24">恢复本曲线</button></div></div><div class="row wrap" id="freeTabs24"></div><canvas id="freeCanvas24" class="chart" width="480" height="270" aria-label="自由曲线编辑图"></canvas><div class="row"><label>输入 <input id="fx24" type="number" min="0" max="100" step="0.1"></label><label>输出 <input id="fy24" type="number" step="0.1"></label><button id="deletePoint24">删除点</button></div><p class="note" id="curveHint24">点击新增点，拖动调整。坐标以百分比显示。</p></section>
 <details class="legacy24"><summary>导入等效曲线（原五点模型）</summary><div class="row"><div id="curveChips" class="colorChips channels"></div><select id="channel" class="hidden"><option value="0">RGB 主曲线</option><option value="1">R 红</option><option value="2">G 绿</option><option value="3">B 蓝</option></select><button id="curveReset">重置曲线</button></div><canvas class="chart" id="curveCanvas" width="480" height="300"></canvas><div id="curveParams"></div><p class="note">在图上拖动五个控制点，或输入精确数值；采用保形三次插值。</p></details></div><div id="hsl" class="editpane hidden"><select id="sector" class="hidden" aria-label="颜色选择"></select><div id="colorChips" class="colorChips"></div><div id="hslParams"></div><p class="note">连续色相邻域权重，避免硬切分边界。</p></div><div id="wheel" class="editpane hidden"><section id="grade24"><div class="row spread"><strong>专业颜色分级</strong><button id="gradeReset24">恢复分级</button></div><div id="gradeTabs24"></div><canvas id="gradeCanvas24" width="260" height="260" aria-label="颜色分级色轮"></canvas><div id="gradeParams24"></div><p class="note">独立四轮增量编辑；混合与平衡控制三个亮度区域，整体色轮不受区域权重影响。</p></section><details class="legacy24"><summary>导入等效分级（原三轮模型）</summary><div id="wheelChips" class="wheelChips"></div><select id="wheelSelect" class="hidden"><option value="0">阴影</option><option value="1">中间调</option><option value="2">高光</option></select><canvas id="wheelCanvas" class="chart" width="260" height="260" style="max-width:220px;margin:10px auto"></canvas><div id="wheelParams"></div></details></div><div id="node" class="editpane hidden"><section id="region24"><div class="row spread"><strong>三维色域区域</strong><button id="addRegion24">＋ 区域</button></div><canvas id="regionCube24" width="360" height="215" aria-label="旋转三维颜色网格"></canvas><p class="note">拖动旋转网格（9³采样）；下方切片点选输入颜色。原 LUT 不会被覆盖。</p><div class="visibility-inline26"><select id="regionList24" aria-label="编辑区域" class="fill"></select><button id="regionEye26" class="visibility-eye26" type="button" aria-label="旁路当前区域" title="旁路当前区域"></button></div><div class="row"><button id="delRegion24">删除区域</button><button id="resetRegion24">清空区域</button></div><canvas id="regionSlice24" width="300" height="220" aria-label="输入色域切片"></canvas><div id="regionParams24"></div><div class="row spread"><label class="row"><input type="checkbox" id="grayProtect24" checked> 保护输入灰轴</label><button id="regionProtectEye26" class="visibility-eye26" type="button" aria-label="旁路区域灰轴保护" title="旁路区域灰轴保护"></button></div><p class="note" id="regionHint24">添加区域后设置 RGB 位移、作用范围和羽化。</p></section>
 <section id="nodeLayer26" class="nodeLayer26">
@@ -18349,19 +18365,29 @@ function ends(t){
  setFlag(t,'uiNext-min',v<=min);
  setFlag(t,'uiNext-max',v>=max);
 }
+let pulsing=false;
 function pulse(el){
  if(!el||!H.classList.contains('uiNext-motion'))return;
- el.classList.remove('uiNext-morph');
- void el.offsetWidth;
- el.classList.add('uiNext-morph');
+ // The class writes below are observed by the subtree MutationObserver; ignore those records
+ // so the status morph cannot retrigger itself in an endless microtask loop.
+ pulsing=true;
+ try{
+  el.classList.remove('uiNext-morph');
+  void el.offsetWidth;
+  el.classList.add('uiNext-morph');
+ }finally{queueMicrotask(()=>{pulsing=false})}
  clearTimeout(pillTimer);
- pillTimer=setTimeout(()=>el.classList.remove('uiNext-morph'),280);
+ pillTimer=setTimeout(()=>{
+  pulsing=true;
+  try{el.classList.remove('uiNext-morph')}finally{queueMicrotask(()=>{pulsing=false})}
+ },280);
 }
 function onTap(e){
  if(H.classList.contains('cam344'))return;
  const b=e.target.closest?.('button');
  if(!b||b.disabled)return;
  if(b.closest('#dock32,#editTabs,#tabs37,#home,#shortcuts32,#lookTop35,#rail75'))haptic('tap');
+ clickSound(b);
 }
 function tamePress(e){
  if(!H.classList.contains('uiNext-motion'))return;
@@ -18405,7 +18431,65 @@ function shareOpen(node){
  ],{duration:240,easing:'cubic-bezier(.2,.75,.25,1)'});
  srcRect=null;
 }
-function sync(){apply();slides();cueDivider()}
+function clickSound(b){
+ // System click sound only for idle, non-camera editor/home button taps.
+ if(!b||!H.classList.contains('uiNext')||D.hidden)return;
+ if(H.classList.contains('cam344')||b.closest('#deck344,#stage344'))return;
+ if(degraded||reduced()||heavy())return;
+ if($('recordTime352'))return;
+ try{window.FeedbackUI?.click?.()}catch{}
+}
+let rim=null,tiltWanted=false;
+function editorIdle(){
+ if(!H.classList.contains('uiNext')||!H.classList.contains('uiNext-motion')||D.hidden)return false;
+ if(H.classList.contains('cam344')||degraded||reduced()||heavy())return false;
+ const tab=B.dataset.tab23;
+ if(tab!=='edit'&&tab!=='export'&&tab!=='filters'&&tab!=='assets')return false;
+ if($('recordTime352'))return false;
+ return !!window.Environment345?.setTiltWanted;
+}
+function placeRim(){
+ const panel=$('dock32');
+ if(!rim||!panel)return;
+ const r=panel.getBoundingClientRect();
+ if(r.width<8||r.height<8||panel.offsetParent===null){rim.style.opacity='0';return}
+ rim.style.width=r.width+'px';
+ rim.style.height=r.height+'px';
+ rim.dataset.x=String(r.left);
+ rim.dataset.y=String(r.top);
+ rim.style.opacity='1';
+ rim.style.transform='translate3d('+r.left+'px,'+r.top+'px,0)';
+}
+function ensureRim(){
+ if(rim)return rim;
+ rim=D.createElement('div');
+ rim.className='uiNextRim';
+ rim.setAttribute('aria-hidden','true');
+ H.appendChild(rim);
+ return rim;
+}
+function hideRim(){if(rim)rim.style.opacity='0'}
+window.uiNextTilt=function(x,y){
+ if(!tiltWanted||!editorIdle()){hideRim();return}
+ ensureRim();
+ placeRim();
+ if(!rim||rim.style.opacity==='0')return;
+ const left=+rim.dataset.x||0,top=+rim.dataset.y||0;
+ const px=Math.max(-1,Math.min(1,+x||0))*8;
+ const py=Math.max(-1,Math.min(1,+y||0))*6;
+ rim.style.transform='translate3d('+(left+px)+'px,'+(top+py)+'px,0)';
+};
+function syncTilt(){
+ const want=editorIdle();
+ if(want!==tiltWanted){
+  tiltWanted=want;
+  try{window.Environment345?.setTiltWanted?.(want)}catch{}
+ }
+ if(!want){hideRim();return}
+ ensureRim();
+ placeRim();
+}
+function sync(){apply();slides();cueDivider();syncTilt()}
 try{sync()}catch(e){console.warn('uiNext',e)}
 $('split')?.addEventListener('input',cueDivider);
 D.addEventListener('pointerdown',remember,true);
@@ -18424,6 +18508,7 @@ D.addEventListener('scroll',()=>{if(H.classList.contains('uiNext'))slides()},tru
 new MutationObserver(sync).observe(H,{attributes:true,attributeFilter:['class']});
 new MutationObserver(sync).observe(B,{attributes:true,attributeFilter:['class','data-tab23','data-drawer61']});
 const watch=new MutationObserver(rows=>{
+ if(pulsing)return;
  sync();
  for(const a of rows){
   if(a.target.id==='toast'||a.target.id==='status'||a.target.id==='job32'||a.target.id==='info344'||a.target.id==='note344'){
@@ -18444,6 +18529,8 @@ const watch=new MutationObserver(rows=>{
 });
 watch.observe(B,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','open','class','data-split']});
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',sync);
+D.addEventListener('visibilitychange',syncTilt);
+window.addEventListener('resize',()=>{if(tiltWanted)placeRim()});
 const prev=window.theme345;
 if(typeof prev==='function')window.theme345=function(){const r=prev.apply(this,arguments);sync();return r};
 window.uiNextEnv=applyEnv;

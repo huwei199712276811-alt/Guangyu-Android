@@ -106,6 +106,63 @@ def main():
         if token in js or token in cam or token in html:
             fail("added settings leaked: " + token)
 
+
+    # L3 polish: non-ducking editor click sound.
+    if "public void click()" not in feedback:
+        fail("FeedbackUI.click missing")
+    if "playSoundEffect(SoundEffectConstants.CLICK)" not in feedback:
+        fail("click sound must use View.playSoundEffect(SoundEffectConstants.CLICK)")
+    for bad in ["AudioManager", "requestAudioFocus", "AUDIOFOCUS", "SoundPool", "MediaPlayer", "AudioTrack"]:
+        if bad in feedback:
+            fail("click sound must not touch audio focus or playback: " + bad)
+    if "classList.contains('cam344')" not in feedback or "recordTime352" not in feedback:
+        fail("native click guard must refuse camera mode and recording")
+    if "FeedbackUI?.click" not in js:
+        fail("ui-next.js must call FeedbackUI.click")
+    click_fn = js[js.find("function clickSound"):js.find("let rim")]
+    for token in ["cam344", "degraded", "heavy()", "recordTime352", "#deck344"]:
+        if token not in click_fn:
+            fail("clickSound guard missing " + token)
+    if "click" in cam:
+        fail("camera presentation layer must not play click sounds")
+
+    # L3 polish: idle editor gyro specular rim.
+    if "TYPE_ROTATION_VECTOR" not in env or "setTiltWanted" not in env:
+        fail("idle gyro listener missing")
+    if "1.5f" not in env:
+        fail("gyro deadzone 1.5 degrees missing")
+    if "<55" not in env or "55000" not in env:
+        fail("gyro throttle must stay within 15-20 Hz")
+    if "unregisterListener(tiltListener)" not in env:
+        fail("gyro listener must unregister")
+    stop = env[env.find("void stop(){"):env.find("private void push(){")]
+    if "stopTilt()" not in stop:
+        fail("onPause stop() must unregister the gyro listener")
+    if "watching&&!closed&&tiltWanted" not in env:
+        fail("gyro must only run in foreground when the page asks")
+    if "THERMAL_STATUS_MODERATE" not in env or "isPowerSaveMode" not in env:
+        fail("gyro must stop on thermal/power-save degradation")
+    if "window.uiNextTilt" not in env:
+        fail("gyro must push window.uiNextTilt")
+    if "TYPE_GRAVITY" in env or "TYPE_ACCELEROMETER" in env:
+        fail("gyro rim must not reuse the camera level sensors")
+    if "LightCamera" in env:
+        fail("Environment345 must not touch LightCamera")
+    if "uiNextTilt" not in js or "setTiltWanted" not in js:
+        fail("ui-next.js must consume tilt updates")
+    idle = js[js.find("function editorIdle"):js.find("function placeRim")]
+    for token in ["cam344", "uiNext-motion", "degraded", "heavy()", "recordTime352", "'edit'"]:
+        if token not in idle:
+            fail("editorIdle guard missing " + token)
+    if "uiNextRim" not in css or "translate3d" not in js:
+        fail("specular rim layer missing")
+    if "backdrop-filter" in css[css.find(".uiNextRim"):css.find(".uiNextRim")+900]:
+        fail("rim must not animate backdrop-filter")
+    if "uiNextRim" in cam or "setTiltWanted" in cam:
+        fail("camera presentation layer must not drive the gyro rim")
+    if "setTiltWanted" in light or "uiNextTilt" in light:
+        fail("LightCamera sensor path must stay untouched")
+
     print("PASS check_l3")
 
 if __name__ == "__main__":

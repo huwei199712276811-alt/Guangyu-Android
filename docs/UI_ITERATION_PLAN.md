@@ -60,7 +60,8 @@
 - `Environment345.flags()` 名称、签名和 bit `1/2/4/8` 保持不变。新增只读 `snapshotUI()`，并通过 `window.uiNextEnv` 推送热状态、省电、内存压力。
 - 前端在热状态 ≥ MODERATE、省电、内存压力或降低动效时立即关闭装饰动效；恢复后约 3 秒滞回再开，避免闪烁。
 - 相机模式不与既有 `tick350()` / `pulse350()` 叠加重触觉。
-- 本轮按任务范围不做可选音效和空闲陀螺仪边缘；二者仍属后续真机项，且不得新增权限或设置面板。
+- 可选音效（已落地）：`FeedbackUI.click()` 调用 `View.playSoundEffect(SoundEffectConstants.CLICK)`，跟随系统“触摸提示音”、静音与勿扰，不申请也不压低音频焦点，零新增权限。页面只在非相机的首页/编辑按钮点按、且非录像、非 `solid345`/`still345`/`busy345`/`working`、非降级时调用；原生再次检查 `cam344`、`recordTime352` 与上述降级类。相机快门声与 Stage 1 音频链路不变。
+- 空闲编辑态陀螺仪边缘高光（已落地）：`Environment345.setTiltWanted(boolean)` 由页面在前台、空闲编辑标签（edit/export/filters/assets）、非相机、非降级、非降低动效时请求；原生使用独立 `TYPE_ROTATION_VECTOR` 监听（55ms 采样，回调再按 55ms 节流，约 ≤18Hz），1.5° 死区，归一化 `(x,y)` 经 `window.uiNextTilt(x,y)` 推送。`onPause()` 的 `stop()`、温控 ≥ MODERATE、省电、低内存、动画关闭时注销。只移动 `<html>` 下的一个装饰层 `.uiNextRim`（`transform`），不复用 `LightCamera` 的重力/加速度水平仪监听。二者均无新增权限或设置面板，真机效果待验收。
 
 ## 4. 设计令牌
 

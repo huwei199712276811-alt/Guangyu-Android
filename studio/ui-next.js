@@ -82,19 +82,29 @@ function ends(t){
  setFlag(t,'uiNext-min',v<=min);
  setFlag(t,'uiNext-max',v>=max);
 }
+let pulsing=false;
 function pulse(el){
  if(!el||!H.classList.contains('uiNext-motion'))return;
- el.classList.remove('uiNext-morph');
- void el.offsetWidth;
- el.classList.add('uiNext-morph');
+ // The class writes below are observed by the subtree MutationObserver; ignore those records
+ // so the status morph cannot retrigger itself in an endless microtask loop.
+ pulsing=true;
+ try{
+  el.classList.remove('uiNext-morph');
+  void el.offsetWidth;
+  el.classList.add('uiNext-morph');
+ }finally{queueMicrotask(()=>{pulsing=false})}
  clearTimeout(pillTimer);
- pillTimer=setTimeout(()=>el.classList.remove('uiNext-morph'),280);
+ pillTimer=setTimeout(()=>{
+  pulsing=true;
+  try{el.classList.remove('uiNext-morph')}finally{queueMicrotask(()=>{pulsing=false})}
+ },280);
 }
 function onTap(e){
  if(H.classList.contains('cam344'))return;
  const b=e.target.closest?.('button');
  if(!b||b.disabled)return;
  if(b.closest('#dock32,#editTabs,#tabs37,#home,#shortcuts32,#lookTop35,#rail75'))haptic('tap');
+ clickSound(b);
 }
 function tamePress(e){
  if(!H.classList.contains('uiNext-motion'))return;
@@ -138,7 +148,65 @@ function shareOpen(node){
  ],{duration:240,easing:'cubic-bezier(.2,.75,.25,1)'});
  srcRect=null;
 }
-function sync(){apply();slides();cueDivider()}
+function clickSound(b){
+ // System click sound only for idle, non-camera editor/home button taps.
+ if(!b||!H.classList.contains('uiNext')||D.hidden)return;
+ if(H.classList.contains('cam344')||b.closest('#deck344,#stage344'))return;
+ if(degraded||reduced()||heavy())return;
+ if($('recordTime352'))return;
+ try{window.FeedbackUI?.click?.()}catch{}
+}
+let rim=null,tiltWanted=false;
+function editorIdle(){
+ if(!H.classList.contains('uiNext')||!H.classList.contains('uiNext-motion')||D.hidden)return false;
+ if(H.classList.contains('cam344')||degraded||reduced()||heavy())return false;
+ const tab=B.dataset.tab23;
+ if(tab!=='edit'&&tab!=='export'&&tab!=='filters'&&tab!=='assets')return false;
+ if($('recordTime352'))return false;
+ return !!window.Environment345?.setTiltWanted;
+}
+function placeRim(){
+ const panel=$('dock32');
+ if(!rim||!panel)return;
+ const r=panel.getBoundingClientRect();
+ if(r.width<8||r.height<8||panel.offsetParent===null){rim.style.opacity='0';return}
+ rim.style.width=r.width+'px';
+ rim.style.height=r.height+'px';
+ rim.dataset.x=String(r.left);
+ rim.dataset.y=String(r.top);
+ rim.style.opacity='1';
+ rim.style.transform='translate3d('+r.left+'px,'+r.top+'px,0)';
+}
+function ensureRim(){
+ if(rim)return rim;
+ rim=D.createElement('div');
+ rim.className='uiNextRim';
+ rim.setAttribute('aria-hidden','true');
+ H.appendChild(rim);
+ return rim;
+}
+function hideRim(){if(rim)rim.style.opacity='0'}
+window.uiNextTilt=function(x,y){
+ if(!tiltWanted||!editorIdle()){hideRim();return}
+ ensureRim();
+ placeRim();
+ if(!rim||rim.style.opacity==='0')return;
+ const left=+rim.dataset.x||0,top=+rim.dataset.y||0;
+ const px=Math.max(-1,Math.min(1,+x||0))*8;
+ const py=Math.max(-1,Math.min(1,+y||0))*6;
+ rim.style.transform='translate3d('+(left+px)+'px,'+(top+py)+'px,0)';
+};
+function syncTilt(){
+ const want=editorIdle();
+ if(want!==tiltWanted){
+  tiltWanted=want;
+  try{window.Environment345?.setTiltWanted?.(want)}catch{}
+ }
+ if(!want){hideRim();return}
+ ensureRim();
+ placeRim();
+}
+function sync(){apply();slides();cueDivider();syncTilt()}
 try{sync()}catch(e){console.warn('uiNext',e)}
 $('split')?.addEventListener('input',cueDivider);
 D.addEventListener('pointerdown',remember,true);
@@ -157,6 +225,7 @@ D.addEventListener('scroll',()=>{if(H.classList.contains('uiNext'))slides()},tru
 new MutationObserver(sync).observe(H,{attributes:true,attributeFilter:['class']});
 new MutationObserver(sync).observe(B,{attributes:true,attributeFilter:['class','data-tab23','data-drawer61']});
 const watch=new MutationObserver(rows=>{
+ if(pulsing)return;
  sync();
  for(const a of rows){
   if(a.target.id==='toast'||a.target.id==='status'||a.target.id==='job32'||a.target.id==='info344'||a.target.id==='note344'){
@@ -177,6 +246,8 @@ const watch=new MutationObserver(rows=>{
 });
 watch.observe(B,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','open','class','data-split']});
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',sync);
+D.addEventListener('visibilitychange',syncTilt);
+window.addEventListener('resize',()=>{if(tiltWanted)placeRim()});
 const prev=window.theme345;
 if(typeof prev==='function')window.theme345=function(){const r=prev.apply(this,arguments);sync();return r};
 window.uiNextEnv=applyEnv;

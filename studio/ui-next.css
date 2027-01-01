@@ -164,3 +164,19 @@ html.still345.uiNext body :is(button,#job32,#hint345,#toast){animation:none!impo
 html.uiNext.solid345 body *,html.uiNext.busy345 body *,html.uiNext.cam344 body *,html.uiNext body.working *{
  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
 }
+
+/* Idle editor specular rim. One decorative layer on <html>, GPU transform only. */
+html.uiNext .uiNextRim{
+ position:fixed;left:0;top:0;pointer-events:none;z-index:4;opacity:0;
+ border-radius:var(--ui-capsule);padding:1.5px;box-sizing:border-box;
+ background:linear-gradient(115deg,rgb(255 255 255 / 0) 28%,rgb(255 255 255 / .42) 50%,rgb(255 255 255 / 0) 70%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;
+ will-change:transform;
+}
+html.uiNext:not(.uiNext-motion) .uiNextRim,
+html.uiNext.cam344 .uiNextRim,
+html.uiNext.solid345 .uiNextRim,
+html.uiNext.still345 .uiNextRim,
+html.uiNext.busy345 .uiNextRim,
+html.uiNext body.working ~ .uiNextRim{opacity:0!important}
