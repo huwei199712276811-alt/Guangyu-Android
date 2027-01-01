@@ -191,9 +191,38 @@ def main():
         if dead in css or dead in js or dead in cam:
             fail("dead marker class still present: " + dead)
 
+    def css_decl(selector, prop):
+        # Return declarations applicable to an exact selector in the consolidated stylesheet.
+        found = []
+        for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", re.sub(r"/\*.*?\*/", "", css, flags=re.S)):
+            selectors = split_top(m.group(1).strip())
+            for sel in selectors:
+                expanded = [sel]
+                group = re.fullmatch(r"(html\.uiNext(?:\.[\w-]+)*) :is\(([^()]+)\)(.*)", sel)
+                if group:
+                    expanded += [group.group(1) + " " + part.strip() + group.group(3) for part in group.group(2).split(",")]
+                if selector in expanded:
+                    for d in m.group(2).split(";"):
+                        if ":" in d:
+                            k, v = d.split(":", 1)
+                            if k.strip() == prop:
+                                found.append(v.strip())
+        return found[-1] if found else None
+
+    edit_tabs = "html.uiNext body #edit #editTabs"
+    if css_decl(edit_tabs, "position") != "relative!important" or css_decl(edit_tabs, "isolation") != "isolate":
+        fail("missing L5.1 CSS contract: edit tabs positioning and isolation")
+    halo = "html.uiNext .uiNextCurveHalo"
+    halo_expected = {"position": "fixed", "pointer-events": "none", "z-index": "2600"}
+    for prop, value in halo_expected.items():
+        if css_decl(halo, prop) != value:
+            fail(f"missing L5.2b curve halo CSS contract: {prop}={value}")
+    chips = "html.uiNext #hsl #colorChips"
+    if css_decl(chips, "display") != "flex!important" or css_decl(chips, "flex-wrap") != "nowrap!important":
+        fail("missing L5.3a CSS contract: HSL color chips layout")
+
     for tok in [
         "isolation:isolate",
-        "html.uiNext body #edit #editTabs{position:relative!important;isolation:isolate}",
         "position:fixed;left:10px;right:10px",
         "--ui-cap-bg:",
         "--ui-cap-bd:",
@@ -237,7 +266,7 @@ def main():
     for tok in ["html.uiNext.uiNext-has-rail body.editing[data-tab23=edit] main .right{padding-bottom:var(--ui-rail-clearance,0px)!important", "#rail75:not([hidden]){box-shadow:inset 0 1px"]:
         if tok not in css:
             fail("missing L5.2a CSS contract: " + tok)
-    for tok in ["function railClear()", "function revealDock()", "slides();revealDock();railClear();", "dr.bottom-rr.top+8", "dockSeen", "scrollBy("]:
+    for tok in ["function railClear()", "function revealTabs(id,sels)", "slides();revealTabs('dock32',dockSels);railClear();", "dr.bottom-rr.top+8", "tabSeen={dock32:'',tabs37:''}", "scrollBy("]:
         if tok not in js:
             fail("missing L5.2a JS contract: " + tok)
     if "railClear" not in html or "uiNext-has-rail" not in html:
@@ -253,14 +282,13 @@ def main():
         "#freeTabs24 button{flex:0 0 auto!important;min-width:44px;white-space:nowrap!important;height:34px",
         "html.uiNext #freeCanvas24{display:block;width:100%!important;height:var(--ui-curve-h",
         "border-radius:14px!important",
-        ".uiNextCurveHalo{position:fixed",
-        "pointer-events:none;z-index:2600",
+
         "font-variant-numeric:tabular-nums;text-align:center",
         "#curveHint24{font-size:11px",
     ]:
         if tok not in css:
             fail("missing L5.2b CSS contract: " + tok)
-    for tok in ["function revealFreeChip()", "function fitCurve()", "function clearCurveHalo()", "revealDock();railClear();revealFreeChip();fitCurve();", "clearCurveHalo();try{window.cameraUiNext", "uiNextCurveHalo", "'aria-hidden','true'"]:
+    for tok in ["function revealFreeChip()", "function fitCurve()", "function clearCurveHalo()", "revealTabs('dock32',dockSels);railClear();revealFreeChip();fitCurve();", "clearCurveHalo();try{window.cameraUiNext", "uiNextCurveHalo", "'aria-hidden','true'"]:
         if tok not in js:
             fail("missing L5.2b JS contract: " + tok)
     if "uiNextCurveHalo" not in html or "fitCurve" not in html:
@@ -275,7 +303,6 @@ def main():
         "--ui-fs-title:17px;--ui-fs-body:15px;--ui-fs-label:13px;--ui-fs-cap:11px",
         "font-variant-numeric:tabular-nums",
         '#colorParams input[type=range][style*="--track"].track345::-webkit-slider-runnable-track',
-        "#hsl #colorChips{display:flex!important;flex-wrap:nowrap!important",
         "repeating-linear-gradient(90deg,var(--ui-tick)",
         "#gradeTabs24{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important",
         ":is(#regionCube24,#regionSlice24){border-radius:var(--ui-r-ctrl)!important",

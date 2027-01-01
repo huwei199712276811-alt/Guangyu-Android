@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""L7.1: actual light theme, album contrast, HSL labels, legacy visibility fallback and original appearance."""
+"""L7.1 + L7.2: secondary screens, camera panel clearance, actual light theme, album contrast, HSL labels, legacy visibility fallback and original appearance."""
 from pathlib import Path
 import os, re
 
@@ -36,6 +36,80 @@ CONTRAST=r"""(sels)=>sels.map(sel=>{
  const x=lum(f),y=lum(bg);
  return {sel,ratio:+((Math.max(x,y)+.05)/(Math.min(x,y)+.05)).toFixed(2)};
 })"""
+
+SECONDARY=r'''()=>{
+ const out={missing:[],bad:[]};
+ const menu=document.getElementById('sheet32');
+ const menuWasOpen=menu.open;
+ if(!menuWasOpen)document.getElementById('more32').click();
+ const roots=['filters','records','export','sheet32','choose43','opts43','review44','cloud65','node69','tray71','warpDialog71','lab37','tray344','list344'];
+ for(const id of roots){
+   const e=document.getElementById(id);
+   if(!e){out.missing.push(id);continue;}
+   if(!e.classList.contains('uiNextPanel'))out.bad.push(id+' missing shared panel class');
+ }
+ const ids=['choose43','opts43','review44','blurBox65','cloud65','node69','tray71','warpDialog71','pane36','lab37'];
+ for(const id of ids){
+   const d=document.getElementById(id);
+   if(!d){out.missing.push(id);continue;}
+   const was=d.open;
+   if(!was)d.show();
+   const c=getComputedStyle(d);
+   if(id!=='lab37'&&id!=='pane36'&&parseFloat(c.paddingBottom)<16)out.bad.push(id+' bottom padding '+c.paddingBottom);
+   for(const t of d.querySelectorAll('h2,h4,.bar43>strong,.title69 strong,#title44,.head71>strong,.head36>strong,.bar37>b')){
+     const ts=getComputedStyle(t);
+     if(ts.fontSize!=='17px'||ts.fontWeight!=='650')out.bad.push(id+' title '+t.textContent.trim().slice(0,20)+' '+ts.fontSize+'/'+ts.fontWeight);
+   }
+   for(const f of d.querySelectorAll('select:not(.nativeChoice348),textarea,input[type=text],input[type=number]')){
+     if(f.closest('#edit'))continue;
+     const fc=getComputedStyle(f);
+     if(parseFloat(fc.minHeight)<40||fc.borderRadius!=='12px')out.bad.push(id+' field '+(f.id||f.tagName)+' '+fc.minHeight+'/'+fc.borderRadius);
+   }
+   for(const summary of d.querySelectorAll('details>summary')){
+     const sc=getComputedStyle(summary);
+     if(parseFloat(sc.minHeight)<44||sc.fontSize!=='13px')out.bad.push(id+' disclosure '+sc.minHeight+'/'+sc.fontSize);
+   }
+   for(const icon of d.querySelectorAll('button>svg.v32')){
+     const ic=getComputedStyle(icon);
+     if(ic.width!=='20px'||ic.height!=='20px')out.bad.push(id+' icon '+ic.width+'x'+ic.height);
+   }
+   if(!was)d.close();
+ }
+ for(const [sel,prop,want] of [
+   ['#filters h2','fontSize','17px'],['#records h2','fontSize','17px'],
+   ['#filters .card','borderRadius','20px'],['#records .card','borderRadius','20px'],
+   ['#export .card','borderRadius','20px'],['#sheet32 .menuGrid32 button','borderRadius','14px']
+ ]){
+   const e=document.querySelector(sel);
+   if(!e){out.missing.push(sel);continue;}
+   const actual=getComputedStyle(e)[prop];
+   if(actual!==want)out.bad.push(sel+' '+prop+' '+actual+' expected '+want);
+ }
+ if(!menuWasOpen&&menu.open)menu.close();
+ const options=document.getElementById('options37');
+ if(parseFloat(getComputedStyle(options).paddingBottom)<16)out.bad.push('darkroom bottom padding');
+ if(document.documentElement.classList.contains('uiNext-milk')){
+   for(const sel of ['#cloud65 #sendBox65','#cloud65 #routes66']){
+     const e=document.querySelector(sel);
+     if(!e){out.missing.push(sel);continue;}
+     const bg=getComputedStyle(e).backgroundColor;
+     const rgb=(bg.match(/[\d.]+/g)||[]).slice(0,3).map(Number);
+     if(rgb.length!==3||rgb.reduce((a,b)=>a+b,0)/3<180)out.bad.push(sel+' light background '+bg);
+   }
+ }
+ return out;
+}'''
+
+CLEARANCE=r'''()=>{
+ const right=document.querySelector('main .right'),rail=document.getElementById('rail75');
+ window.uiNext.apply();
+ const rs=getComputedStyle(right);
+ const rr=rail.getBoundingClientRect(),dr=right.getBoundingClientRect();
+ const open=!rail.hidden&&rail.childElementCount&&rr.height>1;
+ right.scrollTop=right.scrollHeight;
+ return {open,pad:parseFloat(rs.paddingBottom),expected:open?Math.ceil(dr.bottom-rr.top+8):16,
+         rightBottom:dr.bottom,railTop:rr.top};
+}'''
 
 def main():
     css=(STUDIO/"ui-next.css").read_text()
@@ -155,6 +229,57 @@ def main():
             }""")
             check(fallback["actual"] and abs(float(fallback["actual"].replace("px",""))-float((fallback["expected"] or "0px").replace("px","")))<=1,
                   f"{w} {theme} curve visibility fallback {fallback}")
+
+            # L7.2: consistent secondary screens, disclosures, forms and bottom clearance.
+            secondary=p.evaluate(SECONDARY)
+            check(not secondary["missing"] and not secondary["bad"],f"{w} {theme} secondary screens {secondary}")
+
+            click("#cat75_1")
+            opened=p.evaluate(CLEARANCE)
+            check(opened["open"] and opened["pad"]>=opened["expected"]-1,f"{w} {theme} floating toolbar clearance {opened}")
+            click("#cat75_1")
+            closed=p.evaluate(CLEARANCE)
+            check(not closed["open"] and closed["pad"]==16,f"{w} {theme} drawer bottom padding {closed}")
+
+            edit=p.evaluate("document.body.dataset.tab23")
+            cam_ctx=b.new_context(viewport={"width":w,"height":h},is_mobile=True,has_touch=True,color_scheme=theme)
+            cp=cam_ctx.new_page()
+            cp.set_default_timeout(15000)
+            cp.on("pageerror",lambda e:errors.append(str(e)))
+            cp.route("https://local.lut.invalid/**",asset)
+            cp.goto("https://local.lut.invalid/index.html")
+            cp.wait_for_function("window.init31 && !busy")
+            camera_src=(STUDIO/"check348ui.py").read_text().splitlines()
+            first=next(i for i,l in enumerate(camera_src) if l.startswith(" cam=dict"))
+            end=next(i for i,l in enumerate(camera_src) if l.startswith(" def shotimg"))
+            mock=next(l for l in camera_src if l.startswith(' ev("""()=>{window.grades'))
+            setup=[mock]+camera_src[first:end]
+            idx=next(i for i,l in enumerate(setup) if "#shot344" in l)
+            setup.insert(idx," ev("+repr("()=>{Object.assign(Camera344,{movie352(){},movieList352(){},audioReady352(){return false},play352(){}})}")+")")
+            setup.append(" ready()")
+            exec("\n".join(l[1:] if l.startswith(" ") else l for l in setup),{"p":cp,"ev":cp.evaluate})
+            cp.wait_for_timeout(400)
+            dims=cp.evaluate("""()=>['stage344','fire344'].map(id=>{const r=document.getElementById(id).getBoundingClientRect();return [r.width,r.height]})""")
+            check(dims[1]==[70,70] and (w!=390 or dims[0]==[390,633]),f"{w} {theme} camera dimensions {dims}")
+            for name in ["专业","片边","录像"]:
+                cp.locator("#deck344").get_by_role("button",name=name,exact=True).first.click()
+                cp.wait_for_timeout(350)
+                m=cp.evaluate("""()=>{
+                  const t=document.getElementById('tray344'),c=document.getElementById('categories347');
+                  t.querySelectorAll('details').forEach(d=>d.open=true);
+                  for(const e of [t,...t.querySelectorAll('*')])if(['auto','scroll'].includes(getComputedStyle(e).overflowY))e.scrollTop=e.scrollHeight;
+                  const a=t.getBoundingClientRect(),z=c.getBoundingClientRect();
+                  const native=[...document.querySelectorAll('.nativeChoice348')].filter(e=>e.getBoundingClientRect().width>3);
+                  const canvas=document.querySelector('#stage344 canvas');
+                  return {hidden:t.hidden,bottom:a.bottom,top:z.top,pad:parseFloat(getComputedStyle(t).paddingBottom),
+                    nativeChanged:native.length,canvasFilter:canvas?getComputedStyle(canvas).filter:'none'};
+                }""")
+                check(not m["hidden"] and m["bottom"]<=m["top"]-7 and m["pad"]>=24,f"{w} {theme} camera {name} clearance {m}")
+                check(m["nativeChanged"]==0 and m["canvasFilter"]=="none",f"{w} {theme} camera native choices or canvas changed {m}")
+                cp.locator("#deck344").get_by_role("button",name="收起参数",exact=True).first.click()
+                cp.wait_for_timeout(200)
+            cam_ctx.close()
+            print(f"PASS L7.2 {w}x{h} {theme}: secondary screens, toolbar clearance, camera panels")
 
             # Original appearance must leave the presentation layer completely.
             p.evaluate("""()=>{const s=document.querySelector('#settings345 [name=base]');s.value='off';s.dispatchEvent(new Event('change',{bubbles:true}));}""")

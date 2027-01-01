@@ -1,21 +1,16 @@
 /* UI-NEXT */
-html.uiNext,html.uiNext.uiNext-milk.g345 body #deck344#deck344{--ui-panel:#14202A;--ui-ink:#F5F7F8;--ui-soft:#C0CBD4;--ui-pill:#BFFF62;--ui-pill-ink:#13240E;--ui-cap-bg:#bfff6226;--ui-cap-bd:#98cf569e;--ui-cap-hi:#ffffff2e;--ui-cap-glow:#bfff6257;--ui-cap-ink:#BFFF62;--ui-line:#f5f7f82e;--ui-bd:.5px solid var(--ui-line);--ui-opacity:.9;--ui-blur:10px;--ui-spec:.28;--ui-radius:20px;--ui-inset:14px;--ui-capsule:28px;--ui-sp-1:4px;--ui-sp-2:8px;--ui-sp-3:12px;--ui-sp-4:16px;--ui-r-cap:28px;--ui-r-panel:20px;--ui-r-ctrl:14px;--ui-r-chip:12px;--ui-fs-title:17px;--ui-fs-body:15px;--ui-fs-label:13px;--ui-fs-cap:11px;--ui-l0:#080B0F;--ui-l1:rgb(20 32 42/var(--ui-opacity));--ui-l2:rgb(26 40 52/.94);--ui-l2-sh:inset 0 1px rgb(255 255 255/var(--ui-spec)),0 8px 22px #00000038;--ui-trk:#f5f7f82e;--ui-tick:#f5f7f84d;--ui-tick-m:#f5f7f8c7;--ui-tick-f:#bfff6242;--ui-fade:240ms;--ui-press:.97;--ui-slide:12px;--ui-ease:cubic-bezier(.2,.75,.25,1);--ui-spring:cubic-bezier(.2,.75,.25,1);--ink:var(--ui-ink);--soft:var(--ui-soft);--key:var(--ui-pill);--panel:var(--ui-l1);--surface:var(--ui-l1);--line:var(--ui-line)}
-@supports (transition-timing-function:linear(0,1)){html.uiNext{--ui-spring:linear(0,.12,.28,.46,.62,.75,.85,.92,.97,1)}
-}
+html.uiNext,html.uiNext.uiNext-milk.g345 body #deck344#deck344{--ui-panel:#14202A;--ui-ink:#F5F7F8;--ui-soft:#C0CBD4;--ui-pill:#BFFF62;--ui-pill-ink:#13240E;--ui-cap-bg:#bfff6226;--ui-cap-bd:#98cf569e;--ui-cap-hi:#ffffff2e;--ui-cap-glow:#bfff6257;--ui-cap-ink:#BFFF62;--ui-line:#f5f7f82e;--ui-bd:.5px solid var(--ui-line);--ui-opacity:.9;--ui-blur:10px;--ui-shadow:inset 0 1px rgb(255 255 255/var(--ui-spec)),0 8px 22px #00000029;--ui-dial:radial-gradient(farthest-side at 50% 100%,transparent calc(100% - 9px),#000 calc(100% - 8px),#000 100%);--ui-spec:.28;--ui-radius:20px;--ui-inset:14px;--ui-capsule:28px;--ui-sp-1:4px;--ui-sp-2:8px;--ui-sp-3:12px;--ui-sp-4:16px;--ui-r-cap:28px;--ui-r-panel:20px;--ui-r-ctrl:14px;--ui-r-chip:12px;--ui-fs-title:17px;--ui-fs-body:15px;--ui-fs-label:13px;--ui-fs-cap:11px;--ui-l0:#080B0F;--ui-l1:rgb(20 32 42/var(--ui-opacity));--ui-l2:rgb(26 40 52/.94);--ui-l2-sh:inset 0 1px rgb(255 255 255/var(--ui-spec)),0 8px 22px #00000038;--ui-trk:#f5f7f82e;--ui-tick:#f5f7f84d;--ui-tick-m:#f5f7f8c7;--ui-tick-f:#bfff6242;--ui-fade:240ms;--ui-press:.97;--ui-slide:12px;--ui-ease:cubic-bezier(.2,.75,.25,1);--ui-spring:cubic-bezier(.2,.75,.25,1);--ink:var(--ui-ink);--soft:var(--ui-soft);--key:var(--ui-pill);--panel:var(--ui-l1);--surface:var(--ui-l1);--line:var(--ui-line)}
+@supports (transition-timing-function:linear(0,1)){html.uiNext{--ui-spring:linear(0,.12,.28,.46,.62,.75,.85,.92,.97,1)}}
 html.uiNext.uiNext-milk,html.uiNext :is(body .milk345,#dock32.milk345,#settings345.milk345,#hint345.milk345){--ui-panel:#F4F7FA;--ui-ink:#14232E;--ui-soft:#3B5062;--ui-pill:#285B13;--ui-pill-ink:#FFFFFF;--ui-cap-bg:#285b1324;--ui-cap-bd:#285b137a;--ui-cap-hi:#ffffff80;--ui-cap-glow:#285b133d;--ui-cap-ink:#13240E;--ui-line:#14232e29;--ink:var(--ui-ink);--soft:var(--ui-soft);--key:var(--ui-pill);--panel:var(--ui-l1);--surface:var(--ui-l1);--line:var(--ui-line);--ui-l0:#E9EEF3;--ui-l1:rgb(244 247 250/var(--ui-opacity));--ui-l2:rgb(250 252 254/.96);--ui-l2-sh:inset 0 1px #ffffffb8,0 8px 22px #14232e24;--ui-trk:#14232e2e;--ui-tick:#14232e42;--ui-tick-m:#14232eb8;--ui-tick-f:#285b133d}
 html.uiNext :is(#home #hero32,#home #import32,#shortcuts32,#settings345,dialog[open],#job32,#toast,#hint345,#rail75,#panel40,#lab37,#panel43,#looks35,#tray71,main .right,#deck344 #tray344,#deck344 #more348,#deck344 .pickerPanel348,#dial350,#list344>div,#movieList352 details){color:var(--ui-ink)}
-html.uiNext body[data-tab23] :is(#home #hero32,#shortcuts32 button,#settings345,dialog[open],#job32,#toast,#rail75,#panel40,#lab37,#looks35,#tray71,#deck344 #more348,#dial350){background:var(--ui-l1)!important;border:var(--ui-bd)!important;border-radius:var(--ui-radius)!important;box-shadow:inset 0 1px rgb(255 255 255/var(--ui-spec)),0 8px 22px #00000029!important}
+html.uiNext body[data-tab23] :is(#home #hero32,#shortcuts32 button,#settings345,dialog[open],#job32,#toast,#rail75,#panel40,#lab37,#looks35,#tray71,#deck344 #more348,#dial350){background:var(--ui-l1)!important;border:var(--ui-bd)!important;border-radius:var(--ui-radius)!important;box-shadow:var(--ui-shadow)!important}
 html.uiNext .milk345:is(#hero32,#settings345,dialog[open],#job32,#toast,#rail75,#panel40,#lab37,#looks35,#hint345){background:var(--ui-l1)!important;color:#14232E!important;border-color:#14232e29!important}
-html.uiNext :is(output,.param input[type=number],#pct35,#val34,#val38,#hint345,#info37,#info344,#dimensions,#fx24,#fy24,#gradeOpacityValue27,.metric b,#home small,#home .muted,#heroTag32,.nodeIndexGrid26 input,#exactNodeCount27,#cubeNodeMeta27,#shaperMeta27,.values75 label input,#count71,#value71,.mount349 .field349){font-variant-numeric:tabular-nums}
 html.uiNext :is(#stage,#stage344,#picture,#after,#before,#afterLayer,#beforeLayer,canvas,#proofLab37,#hist344,.plot345,#swatches35 canvas,#swatches35 img,#looks35 img,#frame344,#list344 img){filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-html.uiNext :is(dialog:not(#node69):not(#warpDialog71),button,.cubeModalCard27,section,header,nav,aside,details,summary,article,.card,.turn32,.values75,.toolbar23,.sheet43,.pickerPanel348,#dock32,#floater32,#bottom37,#job32,#homePhoto,#batch34,#proofHint37,#tools36,#strip47,#keys58,#review44,#audit48,#rail75,#panel40,#looks35,#hero32,#caption349,#more348,#hint345,#layers40,#env345,#sheet32,#note61,#note344,#tray344,#list344,#editTabs,#settings345,#toast,#info344,#panel43,#tray71,#lab37){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-html.uiNext :is(#swatches35,#looks35,#list40,#rows75,#tray71,#rail75,#list344,#movieList352,#album34,#more348,.pickerList348) :is(button,.card,article,li,img,canvas,details){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.uiNext :is(dialog:not(#node69):not(#warpDialog71),button,.cubeModalCard27,section,header,nav,aside,details,summary,article,.card,.turn32,.values75,.toolbar23,.sheet43,.pickerPanel348,#dock32,#floater32,#bottom37,#job32,#homePhoto,#batch34,#proofHint37,#tools36,#strip47,#keys58,#review44,#audit48,#rail75,#panel40,#looks35,#hero32,#caption349,#more348,#hint345,#layers40,#env345,#sheet32,#note61,#note344,#tray344,#list344,#editTabs,#settings345,#toast,#info344,#panel43,#tray71,#lab37),html.uiNext :is(#swatches35,#looks35,#list40,#rows75,#tray71,#rail75,#list344,#movieList352,#album34,#more348,.pickerList348) :is(button,.card,article,li,img,canvas,details){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html.uiNext.uiNext-blur:not(.busy345):not(.solid345):not(.still345):not(.cam344) body.editing[data-tab23=edit]:not(.working):not(.old75):not(.fullview23) #dock32::before,html.uiNext.uiNext-blur:not(.busy345):not(.solid345):not(.still345):not(.cam344) body[data-tab23=home]:not(.working) #home #hero32{backdrop-filter:blur(var(--ui-blur))!important;-webkit-backdrop-filter:blur(var(--ui-blur))!important}
-html.uiNext #home :is(#hero32,#import32,#shortcuts32,#formats33){transition:opacity var(--ui-fade) var(--ui-ease),transform var(--ui-fade) var(--ui-spring)}
 html.uiNext body.editing[data-tab23=edit]:not(.old75) #dock32{position:relative;isolation:isolate;height:calc(var(--dock61) + env(safe-area-inset-bottom))!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
 html.uiNext body.editing[data-tab23=edit]:not(.old75):not(.fullview23) #dock32::before{content:'';position:fixed;left:10px;right:10px;bottom:calc(4px + env(safe-area-inset-bottom));height:calc(var(--dock61) - 8px);border-radius:var(--ui-capsule);background:var(--ui-l1);border:var(--ui-bd);box-shadow:inset 0 1px rgb(255 255 255/var(--ui-spec)),0 6px 18px #00000038;pointer-events:none;z-index:1}
 html.uiNext body.editing[data-tab23=edit]:not(.old75) #dock32 button{position:relative;z-index:3;min-width:48px;min-height:48px}
-html.uiNext :is(#dock32,#editTabs,#tabs37,#categories347),html.uiNext body #edit #editTabs{position:relative!important;isolation:isolate}
 html.uiNext #categories347.uiNext-snap::after{transition:none!important}
 html.uiNext :is(#dock32,#editTabs,#tabs37,#categories347)::after{content:'';position:absolute;left:0;top:0;width:100px;height:100px;transform-origin:0 0;transform:translate3d(var(--ui-cap-x,0px),var(--ui-cap-y,0px),0) scale(var(--ui-cap-sx,0),var(--ui-cap-sy,0));opacity:var(--ui-cap-o,0);border-radius:calc(14px / max(var(--ui-cap-sx,1),.01)) / calc(14px / max(var(--ui-cap-sy,1),.01));background:var(--ui-cap-bg);box-shadow:inset 0 0 0 1.5px var(--ui-cap-bd),inset 0 1.5px 0 var(--ui-cap-hi);pointer-events:none;z-index:2}
 html.uiNext.uiNext-motion :is(#dock32,#editTabs,#tabs37,#categories347)::after{transition:opacity 160ms var(--ui-ease)}
@@ -23,25 +18,24 @@ html.uiNext .uiNextTrail{position:absolute;left:0;top:0;border-radius:14px;point
 html.uiNext :is(#dock32,#editTabs,#tabs37,#categories347) button{position:relative;z-index:3}
 html.uiNext.g345 body[data-tab23] :is(#dock32#dock32,#editTabs#editTabs,#tabs37#tabs37,#categories347#categories347) button:not(#_):is(.cat75,.here75,.on32,.selected,.on37,.on344,[aria-expanded=true],[aria-pressed=true],[aria-selected=true]){background:transparent!important;box-shadow:none!important;border-color:transparent!important}
 html.uiNext.g345 body[data-tab23] :is(#dock32#dock32,#editTabs#editTabs,#tabs37#tabs37,#categories347#categories347) button:not(#_):not(.uiNext-cap-on){color:var(--ui-ink)!important}
-html.uiNext.g345 body[data-tab23] :is(#dock32#dock32,#editTabs#editTabs,#tabs37#tabs37,#categories347#categories347) button.uiNext-cap-on:not(#_),html.uiNext.g345 body[data-tab23] :is(#dock32#dock32,#editTabs#editTabs,#tabs37#tabs37,#categories347#categories347) button.uiNext-cap-on:not(#_) :is(span,small,svg){color:var(--ui-cap-ink)!important}
 html.uiNext.uiNext-motion :is(#rail75:not([hidden]),#panel40:not([hidden]),#lab37[open],#panel43,main .right,dialog[open],#more348,.pickerPanel348,#dial350,#movieList352 details[open]){animation:uiNextIn var(--ui-fade) var(--ui-spring) both}
 html.uiNext #tabs37{display:flex;gap:4px;overflow-x:auto}
-html.uiNext body.editing[data-tab23=edit] :is(main .right .card,#panel40 .bar40,#lab37 .bar37,#lookTop35,#panel43){border-radius:var(--ui-inset)!important}
 html.uiNext :is(#job32,#toast,#note344,#info344){border-radius:var(--ui-capsule)!important}
 html.uiNext.uiNext-motion :is(#job32,#toast,#status,#note344,#info344).uiNext-morph,html.uiNext.uiNext-motion body.working #job32{animation:uiNextPill var(--ui-fade) var(--ui-spring) both}
-html.uiNext.uiNext-motion body button:active:enabled{transform:scale(var(--ui-press));transition:transform 80ms var(--ui-ease),opacity var(--ui-fade) var(--ui-ease)}
 html.uiNext.uiNext-motion body button:active:enabled:not(#fire344){box-shadow:inset 0 1px 0 #ffffff4d,inset 0 12px 18px -12px #ffffff42}
 html.uiNext.uiNext-motion body button.uiNext-press:enabled:not(#fire344){transform:scale(var(--ui-press));box-shadow:inset 0 1px 0 #ffffff57,inset 0 14px 20px -12px #ffffff4d}
 html.uiNext.uiNext-motion input[type=range]:active::-webkit-slider-thumb{transform:scale(1);box-shadow:0 0 0 4px #bfff6247}
 html.uiNext input[type=range]:is(.uiNext-min,.uiNext-max)::-webkit-slider-thumb{box-shadow:0 0 0 3px #bfff6257,0 0 10px #bfff6238}
-html.uiNext #hint345{border-radius:var(--ui-inset)!important;font-variant-numeric:tabular-nums;--ui-tilt:0deg}
-html.uiNext.uiNext-motion #hint345{transform:scale(.96) rotate(var(--ui-tilt,0deg));opacity:0;transition:opacity var(--ui-fade) var(--ui-ease),transform var(--ui-fade) var(--ui-spring)}
+html.uiNext :is(output,.param input[type=number],#pct35,#val34,#val38,#hint345,#info37,#info344,#dimensions,#fx24,#fy24,#gradeOpacityValue27,.metric b,#home small,#home .muted,#heroTag32,.nodeIndexGrid26 input,#exactNodeCount27,#cubeNodeMeta27,#shaperMeta27,.values75 label input,#count71,#value71,.mount349 .field349),html.uiNext #hint345{font-variant-numeric:tabular-nums}
+html.uiNext body.editing[data-tab23=edit] :is(main .right .card,#panel40 .bar40,#lab37 .bar37,#lookTop35,#panel43),html.uiNext #hint345{border-radius:var(--ui-inset)!important}
+html.uiNext #hint345{--ui-tilt:0deg}
+html.uiNext #home :is(#hero32,#import32,#shortcuts32,#formats33),html.uiNext.uiNext-motion #hint345{transition:opacity var(--ui-fade) var(--ui-ease),transform var(--ui-fade) var(--ui-spring)}
+html.uiNext.uiNext-motion #hint345{transform:scale(.96) rotate(var(--ui-tilt,0deg));opacity:0}
 html.uiNext.uiNext-motion #hint345.show345{transform:scale(1) rotate(var(--ui-tilt,0deg));opacity:1}
 html.uiNext.uiNext-motion #hint345.uiNext-settle{transition:transform 180ms var(--ui-ease),opacity var(--ui-fade) var(--ui-ease)}
 html.uiNext input[type=range]:is(.uiNext-zero,.uiNext-mid)::-webkit-slider-thumb{box-shadow:0 0 0 3px #bfff624d,0 0 8px #bfff622e!important}
 html.uiNext #divider::after{content:'';position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%);background:#f5f7f88c;pointer-events:none}
 html.uiNext #divider.uiNext-mid::after{background:var(--ui-pill);animation:uiNextPulse 240ms var(--ui-ease)}
-html.uiNext #picture{position:relative}
 html.uiNext #picture.uiNext-beam::after{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;margin-left:-.5px;pointer-events:none;z-index:2;background:linear-gradient(#bfff6200,rgb(235 255 200 / .85) 50%,#bfff6200);animation:uiNextBeam 200ms var(--ui-ease) both}
 html.uiNext #split348.uiNext-mid{box-shadow:0 0 0 2px #bfff6273}
 html.uiNext #split348.uiNext-beam{animation:uiNextSplitBeam 200ms var(--ui-ease) both}
@@ -49,28 +43,27 @@ html.uiNext #focus344::after{content:'';position:absolute;inset:-7px;border:1.5p
 html.uiNext.uiNext-motion #focus344:not([hidden])::after{animation:uiNextFocus 240ms var(--ui-ease) both}
 html.uiNext.uiNext-motion #dial350{animation:uiNextDial var(--ui-fade) var(--ui-spring) both}
 html.uiNext #dial350 button.on344{box-shadow:0 0 0 2px #bfff628c,inset 0 1px #ffffff47}
-html.uiNext .pickerPanel348{background:var(--ui-l1)!important;border:var(--ui-bd)!important}
 html.uiNext.uiNext-motion :is(#more348,.pickerList348) button{animation:uiNextIn 240ms var(--ui-spring) both}
 html.uiNext.uiNext-motion :is(#more348,.pickerList348) :nth-child(2){animation-delay:30ms}
 html.uiNext.uiNext-motion :is(#more348,.pickerList348) :nth-child(3){animation-delay:60ms}
 html.uiNext.uiNext-motion :is(#more348,.pickerList348) :nth-child(4){animation-delay:90ms}
 html.uiNext.uiNext-motion :is(#more348,.pickerList348) :nth-child(n+5){animation-delay:120ms}
-html.uiNext #tray344 .group348{border:var(--ui-bd);border-radius:var(--ui-inset);background:rgb(20 32 42/.55);padding:8px 8px 6px;margin:6px 0}
+html.uiNext #tray344 .group348{margin:6px 0}
 html.uiNext #tray344 input[type=range].uiNext-mid::-webkit-slider-thumb{box-shadow:0 0 0 3px #bfff6266}
-html.uiNext.uiNext-motion :is(#list344>div,#movieList352 details,.strip345 button){transition:transform 80ms var(--ui-ease),opacity var(--ui-fade) var(--ui-ease)}
-html.uiNext.uiNext-motion :is(#list344 img,#list344 button,.strip345 button):active{transform:scale(var(--ui-press))}
+html.uiNext.uiNext-motion body button:active:enabled,html.uiNext.uiNext-motion :is(#list344>div,#movieList352 details,.strip345 button){transition:transform 80ms var(--ui-ease),opacity var(--ui-fade) var(--ui-ease)}
+html.uiNext.uiNext-motion body button:active:enabled,html.uiNext.uiNext-motion :is(#list344 img,#list344 button,.strip345 button):active{transform:scale(var(--ui-press))}
 html.uiNext .uiNextGhost{position:fixed;z-index:2147483645;pointer-events:none;overflow:hidden;border-radius:14px;box-shadow:0 8px 22px #00000047}
 html.uiNext .uiNextGhost img{width:100%;height:100%;object-fit:cover;display:block}
 html.uiNext.uiNext-motion #home :is(#hero32,#import32,#shortcuts32){animation:uiNextHomeIn var(--ui-fade) var(--ui-spring) both}
 html.uiNext.uiNext-motion #home #import32{animation-delay:35ms}
 html.uiNext.uiNext-motion #home #shortcuts32{animation-delay:70ms}
-html.uiNext #deck344 #fire344{position:relative}
+html.uiNext #picture,html.uiNext #deck344 #fire344{position:relative}
 html.uiNext.uiNext-motion #deck344 #fire344::before{content:'';position:absolute;inset:7px;border-radius:50%;border:2px solid #ffffff00;pointer-events:none;transition:transform 110ms var(--ui-ease),border-color 110ms var(--ui-ease)}
 html.uiNext.uiNext-motion #deck344 #fire344:active:enabled::before{transform:scale(.86);border-color:rgb(16 20 26 / .28)}
 html.uiNext.uiNext-motion #deck344 #fire344.uiNext-fire-pulse::before{animation:uiNextShutterPulse 240ms var(--ui-ease) both}
 html.uiNext.uiNext-motion #deck344 #fire344.video352.stop352::after{animation:uiNextRecStart 220ms var(--ui-spring) both}
 html.uiNext.uiNext-motion #deck344 #fire344.video352.uiNext-rec-end::after{content:'';position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;background:#fd454d;pointer-events:none;animation:uiNextRecEnd 220ms var(--ui-spring) both}
-html.uiNext .uiNextDialogExit{position:fixed;z-index:2147483644;pointer-events:none;border:var(--ui-bd);box-shadow:inset 0 1px rgb(255 255 255/var(--ui-spec)),0 8px 22px #00000029}
+html.uiNext .uiNextDialogExit{position:fixed;z-index:2147483644;pointer-events:none;border:var(--ui-bd);box-shadow:var(--ui-shadow)}
 @keyframes uiNextHomeIn{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
 @keyframes uiNextShutterPulse{from{inset:4px;border-color:#ffffff9e;transform:scale(.9);opacity:.9}to{inset:-5px;border-color:#ffffff00;transform:scale(1.12);opacity:0}}
 @keyframes uiNextRecStart{from{border-radius:50%;transform:scale(1.32)}to{border-radius:5px;transform:scale(1)}}
@@ -84,24 +77,24 @@ html.uiNext .uiNextDialogExit{position:fixed;z-index:2147483644;pointer-events:n
 @keyframes uiNextDial{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
 html.uiNext.still345 body :is(button,dialog,#job32,#rail75,#hint345,#dock32,#divider,#toast,#dial350,#more348,#hero32,#import32,#shortcuts32,#fire344,#edit .editpane,svg){animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){html.uiNext body :is(button,dialog,#job32,#rail75,#hint345,#dock32,#toast,#dial350,#more348,#focus344,#hero32,#import32,#shortcuts32,#fire344,#edit .editpane,svg){animation:none!important;transition:none!important}
-html.uiNext #dock32::before,html.uiNext #home #hero32{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-}
+html.uiNext #dock32::before,html.uiNext #home #hero32{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 html.uiNext:is(.solid345,.busy345,.cam344) #dock32::before,html.uiNext:is(.solid345,.busy345,.cam344) #home #hero32,html.uiNext body.working #dock32::before,html.uiNext body.working #home #hero32{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-html.uiNext .uiNextRim{position:fixed;left:0;top:0;pointer-events:none;z-index:4;opacity:0;border-radius:var(--ui-capsule);padding:1.5px;box-sizing:border-box;background:linear-gradient(115deg,#ffffff00 28%,#ffffff6b 50%,#ffffff00 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;will-change:transform}
+html.uiNext .uiNextRim{z-index:4;border-radius:var(--ui-capsule);padding:1.5px;box-sizing:border-box;background:linear-gradient(115deg,#ffffff00 28%,#ffffff6b 50%,#ffffff00 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;will-change:transform}
 html.uiNext:is(:not(.uiNext-motion),.cam344,.solid345,.still345,.busy345) .uiNextRim,html.uiNext body.working~.uiNextRim{opacity:0!important}
 html.uiNext.uiNext-has-rail body.editing[data-tab23=edit] main .right{padding-bottom:var(--ui-rail-clearance,0px)!important;scroll-padding-bottom:var(--ui-rail-clearance,0px)}
 html.uiNext body[data-tab23] #rail75:not([hidden]){box-shadow:inset 0 1px rgb(255 255 255/var(--ui-spec)),0 -6px 20px #00000047,0 8px 22px #00000038!important}
 html.uiNext #free24 #freeTabs24{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;gap:4px;margin:6px 0;padding:1px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-padding-inline:4px}
 html.uiNext #freeTabs24 button{flex:0 0 auto!important;min-width:44px;white-space:nowrap!important;height:34px;min-height:34px;padding:0 12px;border-radius:12px;font-size:12px;line-height:32px;transition:background-color 160ms,border-color 160ms,color 160ms}
 html.uiNext #free24>.row.spread>div.row{align-items:center;gap:8px;flex-wrap:nowrap}
-html.uiNext #freeCanvas24{display:block;width:100%!important;height:var(--ui-curve-h,min(42vw,28dvh))!important;margin:4px auto!important;border-radius:14px!important;border:var(--ui-bd)!important;box-sizing:border-box}
+html.uiNext #freeCanvas24{display:block;width:100%!important;height:var(--ui-curve-h,min(42vw,28dvh))!important;margin:4px auto!important;box-sizing:border-box}
 html.uiNext #free24>.row:has(>:is(#fx24,#deletePoint24)){min-height:44px;align-items:center;flex-wrap:nowrap;gap:8px;margin:0}
 html.uiNext #free24 label:has(>:is(#fx24,#fy24)){display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:13px;color:var(--ui-soft)}
 html.uiNext :is(#fx24,#fy24){height:36px;min-height:36px;border-radius:12px;font-variant-numeric:tabular-nums;text-align:center;font-size:14px;background:#ffffff0d;border:var(--ui-bd);color:var(--ui-ink);box-shadow:inset 0 1px 2px #0003}
 html.uiNext .milk345 :is(#fx24,#fy24){background:#14232e0d;box-shadow:inset 0 1px 2px #14232e14}
 html.uiNext #deletePoint24{min-height:36px;padding:0 14px;border-radius:12px;font-size:13px;white-space:nowrap}
 html.uiNext #curveHint24{font-size:11px;line-height:16px;margin:4px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-html.uiNext .uiNextCurveHalo{position:fixed;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;pointer-events:none;z-index:2600;border:1.5px solid var(--ui-cap-bd);background:radial-gradient(circle,var(--ui-cap-glow),#bfff621f 60%,transparent);box-shadow:0 0 0 4px #bfff621a;opacity:0;transition:opacity 160ms;will-change:transform,opacity}
+html.uiNext :is(.uiNextRim,.uiNextCurveHalo){position:fixed;left:0;top:0;pointer-events:none;opacity:0}
+html.uiNext .uiNextCurveHalo{width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;z-index:2600;border:1.5px solid var(--ui-cap-bd);background:radial-gradient(circle,var(--ui-cap-glow),#bfff621f 60%,transparent);box-shadow:0 0 0 4px #bfff621a;transition:opacity 160ms;will-change:transform,opacity}
 html.uiNext .uiNextCurveHalo.on{opacity:1}
 html.uiNext:not(.uiNext-motion) .uiNextCurveHalo{transition:none}
 html.uiNext body.editing[data-tab23=edit] main .right:has(#curve:not(.hidden)){flex:0 0 41dvh!important;flex-basis:41dvh!important;max-height:41dvh!important}
@@ -123,18 +116,17 @@ html.uiNext.g345 #edit input[type=range].track345{height:36px!important}
 html.uiNext.g345 #edit input[type=range].track345::-webkit-slider-runnable-track{height:4px!important;border-radius:4px!important;background:linear-gradient(90deg,var(--ui-trk) var(--lo),var(--ui-pill) var(--lo) var(--hi),var(--ui-trk) var(--hi))!important}
 html.uiNext.g345 #edit input[type=range].track345::-webkit-slider-thumb{width:16px!important;height:16px!important;margin-top:-6px!important;border:1px solid #ffffff99!important;background:var(--ui-ink)!important;box-shadow:0 1px 4px rgb(0 0 0/.34)!important;transition:scale 80ms var(--ui-ease)}
 html.uiNext.g345 #edit input[type=range].track345:active::-webkit-slider-thumb{scale:1.3!important;background:var(--ui-pill)!important}
-html.uiNext.g345 body[data-tab23] #colorParams input[type=range][style*="--track"].track345::-webkit-slider-runnable-track{height:4px!important;border-radius:4px!important;background:var(--track)!important}
-html.uiNext.g345 body[data-tab23] #colorParams input[type=range][style*="--track"].track345::-moz-range-track{height:4px!important;border-radius:4px!important;background:var(--track)!important}
-html.uiNext #edit details{margin:8px 0!important;border:var(--ui-bd)!important;border-radius:14px!important;background:#ffffff08;overflow:hidden}
+html.uiNext.g345 body[data-tab23] #colorParams input[type=range][style*="--track"].track345::-webkit-slider-runnable-track,html.uiNext.g345 body[data-tab23] #colorParams input[type=range][style*="--track"].track345::-moz-range-track{height:4px!important;border-radius:4px!important;background:var(--track)!important}
+html.uiNext #freeCanvas24,html.uiNext :is(#edit,.uiNextPanel) details{border-radius:14px!important;border:var(--ui-bd)!important}
+html.uiNext :is(#edit,.uiNextPanel) details{margin:8px 0!important;background:#ffffff08;overflow:hidden}
 html.uiNext .milk345 #edit details{background:#14232e08}
-html.uiNext #edit details>summary{list-style:none;display:flex!important;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 12px!important;font-size:13px!important;font-weight:600!important;color:var(--ui-ink)!important;text-align:left!important}
-html.uiNext #edit details>summary::-webkit-details-marker{display:none}
-html.uiNext #edit details>summary::after{content:'›'!important;margin-left:auto;font-size:16px;line-height:1;color:var(--ui-soft);transition:transform 180ms var(--ui-ease)}
-html.uiNext #edit details[open]>summary::after{content:'›'!important;transform:rotate(90deg);color:var(--ui-cap-ink)}
+html.uiNext :is(#edit,.uiNextPanel) details>summary{list-style:none;gap:8px;min-height:44px;padding:4px 12px!important;line-height:1.4;font-size:13px!important;font-weight:600!important;color:var(--ui-ink)!important;text-align:left!important}
+html.uiNext :is(#edit,.uiNextPanel) details>summary::after{content:'›'!important;margin-left:auto;font-size:16px;line-height:1;color:var(--ui-soft);transition:transform 180ms var(--ui-ease)}
+html.uiNext :is(#edit,.uiNextPanel) details[open]>summary::after{content:'›'!important;transform:rotate(90deg);color:var(--ui-cap-ink)}
 html.uiNext #edit details[open]>:not(summary){padding-inline:12px}
 html.uiNext #edit details[open]>:last-child{padding-bottom:8px}
-html.uiNext #hsl #colorChips{display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:space-between;gap:4px!important;margin:8px 0 12px!important;padding:4px 2px;overflow-x:auto;scrollbar-width:none}
-html.uiNext :is(#freeTabs24,#colorChips)::-webkit-scrollbar{display:none}
+html.uiNext :is(#edit,.uiNextPanel) details>summary,html.uiNext #hsl #colorChips{display:flex!important;align-items:center;justify-content:space-between}
+html.uiNext #hsl #colorChips{flex-wrap:nowrap!important;gap:4px!important;margin:8px 0 12px!important;padding:4px 2px;overflow-x:auto;scrollbar-width:none}
 html.uiNext #colorChips button{flex:0 0 auto!important;width:30px!important;height:30px!important;min-width:0!important;min-height:0!important;padding:0!important;border-radius:50%!important;font-size:0!important;border:2px solid #101820b8!important;box-shadow:0 0 0 1px #ffffff2e!important;transition:transform 140ms,box-shadow 140ms}
 html.uiNext .milk345 #colorChips button{border-color:#f4f7fae6!important;box-shadow:0 0 0 1px #14232e2e!important}
 html.uiNext #colorChips>:nth-child(1){--c:#d34f4f}
@@ -148,7 +140,7 @@ html.uiNext #colorChips>:nth-child(8){--c:#cd609d}
 html.uiNext #colorChips button.selected{background:var(--c)!important;box-shadow:0 0 0 2px var(--ui-pill),0 0 10px var(--ui-cap-glow)!important;transform:scale(1.08)}
 html.uiNext.g345 #hslParams input[type=range].track345::-webkit-slider-runnable-track{height:14px!important;border-radius:4px!important;background:linear-gradient(90deg,transparent calc(50% - 1px),var(--ui-tick-m) calc(50% - 1px),var(--ui-tick-m) calc(50% + 1px),transparent calc(50% + 1px)) center/100% 14px no-repeat,linear-gradient(90deg,transparent var(--lo),var(--ui-tick-f) var(--lo) var(--hi),transparent var(--hi)) center/100% 4px no-repeat,repeating-linear-gradient(90deg,var(--ui-tick) 0 1px,transparent 1px 7px) center/100% 8px no-repeat!important}
 html.uiNext.g345 #hslParams input[type=range].track345::-webkit-slider-thumb{margin-top:-1px!important}
-html.uiNext #hslParams .rangeWrap .zero{display:none}
+html.uiNext :is(#edit,.uiNextPanel) details>summary::-webkit-details-marker,html.uiNext :is(#freeTabs24,#colorChips)::-webkit-scrollbar,html.uiNext #hslParams .rangeWrap .zero{display:none}
 html.uiNext :is(#free24,#grade24,#region24)>.row.spread{min-height:44px;align-items:center;flex-wrap:nowrap;gap:8px;margin:0}
 html.uiNext :is(#freeReset24,#gradeReset24,#addRegion24){min-height:36px;padding:0 14px;border-radius:14px;font-size:13px;white-space:nowrap}
 html.uiNext #gradeTabs24{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;margin:8px 0!important;padding:3px;border-radius:14px;background:#ffffff0d;border:var(--ui-bd)}
@@ -162,7 +154,8 @@ html.uiNext #region24 .visibility-inline26{min-height:40px;align-items:center;ga
 html.uiNext #region24 :is(#regionList24,#delRegion24,#resetRegion24){height:38px;min-height:38px;padding:0 12px;border-radius:12px;font-size:13px;white-space:nowrap}
 html.uiNext :is(#region24 .visibility-eye26,#gradeLayerEye27,#freeEye26){flex:0 0 38px;width:38px;height:38px;min-width:38px;min-height:38px;border-radius:50%}
 html.uiNext :is(#region24>.row:has(>#delRegion24),#gradeLayer27 .cubeInspector27>.row:last-child){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
-html.uiNext #gradeLayer27 .cubeInspector27{background:var(--ui-l1)!important;border:var(--ui-bd)!important;border-radius:20px!important;padding:12px!important;margin:4px 0 8px!important}
+html.uiNext .pickerPanel348,html.uiNext #gradeLayer27 .cubeInspector27{background:var(--ui-l1)!important;border:var(--ui-bd)!important}
+html.uiNext #gradeLayer27 .cubeInspector27{border-radius:20px!important;padding:12px!important;margin:4px 0 8px!important}
 html.uiNext .cubeInspector27>.row.spread:first-child{align-items:flex-start;flex-wrap:nowrap;gap:8px;padding-bottom:8px;margin-bottom:8px;border-bottom:.5px solid var(--ui-line)}
 html.uiNext #gradeLayer27 h2{margin:0 0 2px}
 html.uiNext .cubeInspector27>.row.spread:first-child .note{margin:0}
@@ -195,25 +188,24 @@ html.uiNext.g345 body[data-tab23=home] #home #import32 #batch34,html.uiNext #hom
 html.uiNext #shot344{height:46px;border-color:var(--ui-cap-bd)!important;font-size:15px;font-weight:600}
 html.uiNext :is(#shot344,#shortcuts32 button,#note61){border-radius:14px!important}
 html.uiNext :is(#env345,#drafts62 button,#formats33 button,#shortcuts32 button){background:var(--ui-l1)!important;border:var(--ui-bd)!important;color:var(--ui-ink)!important;font-size:13px;justify-content:center}
-html.uiNext #env345{height:34px;min-height:34px;padding:0 12px;border-radius:28px!important;color:var(--ui-soft)!important}
+html.uiNext #env345{height:34px;min-height:34px;padding:0 12px;border-radius:28px!important}
 html.uiNext #drafts62{gap:8px;padding:0}
 html.uiNext #formats33{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;padding:0;border:0}
 html.uiNext :is(#drafts62,#formats33) button{height:40px;border-radius:12px!important;gap:6px}
-html.uiNext :is(#formats33 button,#drafts62 button:disabled){color:var(--ui-soft)!important}
+html.uiNext #env345,html.uiNext :is(#formats33 button,#drafts62 button:disabled){color:var(--ui-soft)!important}
 html.uiNext #drafts62 button:disabled{opacity:.55}
 html.uiNext #hero32{padding:12px}
 html.uiNext #hero32 .line32{margin:0 2px 8px;font-size:13px;font-weight:600}
 html.uiNext #heroTag32{color:var(--ui-cap-ink);font-size:11px}
 html.uiNext #shortcuts32{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
 html.uiNext #shortcuts32 button{height:44px;padding:0 8px;font-weight:550;gap:5px}
-html.uiNext #labHome37{border-color:var(--ui-cap-bd)!important;color:var(--ui-cap-ink)!important}
 html.uiNext #edit .param:has(.param-eye26){grid-template-columns:minmax(78px,auto) 22px minmax(40px,1fr) 42px!important;gap:0 4px!important}
 html.uiNext #edit .param:has(.param-eye26) label{grid-area:1/1!important}
 html.uiNext #edit .param:has(.param-eye26) .param-eye26{grid-area:1/2!important;justify-self:center;align-self:center;margin:0!important}
 html.uiNext #edit .param:has(.param-eye26) .rangeWrap{grid-area:1/3!important}
 html.uiNext #edit .param:has(.param-eye26) input[type=number]{grid-area:1/4!important;width:44px!important}
 html.uiNext #edit .param.uiNext-detent .rangeWrap .zero{background:var(--ui-cap-ink)!important;height:14px!important;box-shadow:0 0 8px var(--ui-cap-glow)}
-html.uiNext #edit .param.uiNext-detent input[type=number]{color:var(--ui-cap-ink)!important}
+html.uiNext.g345 body[data-tab23] :is(#dock32#dock32,#editTabs#editTabs,#tabs37#tabs37,#categories347#categories347) button.uiNext-cap-on:not(#_),html.uiNext.g345 body[data-tab23] :is(#dock32#dock32,#editTabs#editTabs,#tabs37#tabs37,#categories347#categories347) button.uiNext-cap-on:not(#_) :is(span,small,svg),html.uiNext #edit .param.uiNext-detent input[type=number]{color:var(--ui-cap-ink)!important}
 html.uiNext #focus344[data-state=ok]{border-color:#BFFF62!important;box-shadow:0 0 12px #bfff6266}
 html.uiNext #focus344[data-state=fail]{border-color:#FF9F43!important;box-shadow:0 0 12px #ff9f4366}
 html.uiNext.uiNext-milk :is(main .right,#rail75,#lab37,#node69,#warpDialog71,#settings345,dialog[open],#hero32,#panel40,#looks35,#hint345){background:var(--ui-l1)!important;color:#14232E!important;border-color:#14232e26!important}
@@ -226,28 +218,23 @@ html.uiNext.uiNext-milk #lab37 #tabs37 button.on37{background:transparent!import
 html.uiNext.uiNext-milk :is(#node69,#warpDialog71,#settings345,dialog[open]) :is(button:not(.primary):not(.yes71):not([class*=on]):not(.selected),select,input[type=text],input[type=number]){background:#14232e0e!important;color:#14232E!important;border-color:#14232e26!important}
 html.uiNext.uiNext-milk #edit .param input[type=number]:focus{background:#14232e0f!important}
 html.uiNext.uiNext-milk,html.uiNext.uiNext-milk body{--bg61:var(--ui-l1);--panel:var(--ui-l1);--surface:var(--ui-l1);--text:#14232E;--muted:#3B5062;--line:#14232e26;--labline:#14232e22}
-html.uiNext.uiNext-milk body.editing[data-tab23=edit] :is(main .right,#floater32){background:var(--ui-l1)!important;color:#14232E!important}
-html.uiNext.uiNext-milk body.editing[data-tab23=edit] :is(#edit,#edit>.card,#editTabs,#basic,#color,#curve,#hsl,#grade,#region,#layers,#free24,#hslParams,#colorParams){background:transparent!important;color:#14232E!important}
-html.uiNext.uiNext-milk #lab37[open]{background:var(--ui-l1)!important;color:#14232E!important}
-html.uiNext.uiNext-milk #lab37 :is(.bar37,.labInfo37,#bottom37,#options37){background:transparent!important;color:#14232E!important}
-html.uiNext.uiNext-milk #lab37 :is(.bar37 b,#info37,#options37 p,#options37 label){color:#14232E!important}
-html.uiNext.uiNext-milk :is(#tray40 button,#tray40 #layers40,#floater32 button,#floater32 span,#floater32 output,#freeTabs24 button:not(.selected),#resetCurve24){color:#14232E!important}
-html.uiNext.uiNext-milk #freeTabs24 button.selected{color:var(--ui-cap-ink)!important}
+html.uiNext.uiNext-milk body.editing[data-tab23=edit] :is(main .right,#floater32),html.uiNext.uiNext-milk #lab37[open]{background:var(--ui-l1)!important;color:#14232E!important}
+html.uiNext.uiNext-milk body.editing[data-tab23=edit] :is(#edit,#edit>.card,#editTabs,#basic,#color,#curve,#hsl,#grade,#region,#layers,#free24,#hslParams,#colorParams),html.uiNext.uiNext-milk #lab37 :is(.bar37,.labInfo37,#bottom37,#options37){background:transparent!important;color:#14232E!important}
+html.uiNext.uiNext-milk #lab37 :is(.bar37 b,#info37,#options37 p,#options37 label),html.uiNext.uiNext-milk :is(#tray40 button,#tray40 #layers40,#floater32 button,#floater32 span,#floater32 output,#freeTabs24 button:not(.selected),#resetCurve24){color:#14232E!important}
 html.uiNext :is(#strip32,#maskPanel29 #tools43,#strip71,.mount349 .rail349){scrollbar-width:none}
-html.uiNext :is(#strip32,#maskPanel29 #tools43,#strip71,.mount349 .rail349)::-webkit-scrollbar{display:none}
 html.uiNext #strip32{gap:10px!important;padding:4px 2px 8px!important;scroll-snap-type:x proximity}
-html.uiNext #strip32 button{border-radius:var(--ui-r-ctrl)!important;padding:3px!important;background:var(--ui-l2)!important;border:2px solid transparent!important;overflow:hidden;scroll-snap-align:center;transition:border-color 160ms var(--ui-ease),box-shadow 160ms var(--ui-ease),transform 140ms var(--ui-ease)}
+html.uiNext #strip32 button{padding:3px!important;background:var(--ui-l2)!important;overflow:hidden;scroll-snap-align:center;transition:border-color 160ms var(--ui-ease),box-shadow 160ms var(--ui-ease),transform 140ms var(--ui-ease)}
 html.uiNext #strip32 button canvas{border-radius:10px!important}
 html.uiNext #strip32 button span{border-radius:0 0 10px 10px;font-size:var(--ui-fs-cap)!important;font-weight:500;padding:14px 4px 5px!important}
 html.uiNext #strip32 button.selected{border-color:var(--ui-pill)!important;box-shadow:0 0 0 1px var(--ui-cap-bd),0 4px 14px var(--ui-cap-glow)!important}
 html.uiNext #strip32 button.selected span{color:#F5F7F8;font-weight:600}
 html.uiNext #layerPanel28 #swatches35 .look35{border-radius:var(--ui-r-ctrl)!important}
-html.uiNext #swatches35 .look35[aria-pressed=true]{outline:2px solid var(--ui-pill)!important;outline-offset:-2px!important;box-shadow:0 4px 14px var(--ui-cap-glow)}
+html.uiNext #swatches35 .look35[aria-pressed=true]{box-shadow:0 4px 14px var(--ui-cap-glow)}
 html.uiNext :is(#edit #layerList28,#tray40 #list40,#rows75){display:flex;flex-direction:column;gap:6px;padding:2px 0!important}
 html.uiNext :is(#edit #layerList28 .layerRow28,#tray40 .row40,#rows75 .row75){background:var(--ui-l2)!important;border:var(--ui-bd)!important;border-radius:var(--ui-r-ctrl)!important;padding:4px 6px!important;margin:0!important;color:var(--ui-ink)!important;transition:background 160ms var(--ui-ease),border-color 160ms var(--ui-ease)}
 html.uiNext :is(#edit #layerList28 .layerRow28.on,#tray40 .row40.active40){background:var(--ui-cap-bg)!important;border-color:var(--ui-cap-bd)!important;box-shadow:inset 3px 0 0 var(--ui-pill)!important}
 html.uiNext #rows75 .row75.here75{background:var(--ui-cap-bg)!important;border-color:var(--ui-cap-bd)!important;box-shadow:0 6px 18px #00000038}
-html.uiNext #rows75 .row75.drop75{outline:2px solid var(--ui-pill)!important;outline-offset:-2px!important}
+html.uiNext :is(#swatches35 .look35[aria-pressed=true],#rows75 .row75.drop75){outline:2px solid var(--ui-pill)!important;outline-offset:-2px!important}
 html.uiNext :is(#edit #layerList28 .layerRow28,#rows75 .row75) button{background:transparent!important;color:var(--ui-ink)!important}
 html.uiNext #rows75 .row75 button.here75{color:var(--ui-cap-ink)!important;font-weight:600}
 html.uiNext :is(#ops75 button,#maskPanel29 #panel43 :is(#view43,#auto46),dialog.values75 button,dialog.material71 button,.mount349 button){border-radius:var(--ui-r-chip)!important;background:var(--ui-l2)!important;border:var(--ui-bd)!important;color:var(--ui-ink)!important}
@@ -256,36 +243,38 @@ html.uiNext #maskPanel29 #panel43{gap:var(--ui-sp-2)!important;color:var(--ui-in
 html.uiNext #maskPanel29 #panel43 .bar43{gap:6px;min-height:40px}
 html.uiNext :is(#maskPanel29 #panel43 #done43,dialog.sheet43 #ok43,dialog.values75 button.yes71,dialog.material71 .bar71 button.yes71){background:var(--ui-pill)!important;color:var(--ui-pill-ink)!important;border-radius:var(--ui-r-chip)!important;border:0!important;font-weight:650}
 html.uiNext #maskPanel29 #tools43{gap:6px!important;padding:2px 0!important;scroll-snap-type:x proximity}
-html.uiNext #maskPanel29 #tools43 button{background:var(--ui-l2)!important;border:var(--ui-bd)!important;border-radius:var(--ui-r-chip)!important;color:var(--ui-soft)!important;min-height:50px!important;height:50px!important;padding:4px 2px!important;scroll-snap-align:start;transition:background 160ms var(--ui-ease),border-color 160ms var(--ui-ease),color 160ms var(--ui-ease),transform 140ms var(--ui-ease)}
-html.uiNext #maskPanel29 #tools43 button[aria-pressed=true]{background:var(--ui-cap-bg)!important;border-color:var(--ui-cap-bd)!important;color:var(--ui-cap-ink)!important;box-shadow:inset 0 1px var(--ui-cap-hi),0 0 0 1px var(--ui-cap-bd)!important}
+html.uiNext #maskPanel29 #tools43 button{color:var(--ui-soft)!important;min-height:50px!important;height:50px!important;padding:4px 2px!important;scroll-snap-align:start;transition:background 160ms var(--ui-ease),border-color 160ms var(--ui-ease),color 160ms var(--ui-ease),transform 140ms var(--ui-ease)}
+html.uiNext #maskPanel29 #tools43 button[aria-pressed=true]{background:var(--ui-cap-bg)!important;box-shadow:inset 0 1px var(--ui-cap-hi),0 0 0 1px var(--ui-cap-bd)!important}
 html.uiNext #maskPanel29 #tools43 svg{stroke-width:1.7!important;width:20px!important;height:20px!important}
 html.uiNext :is(#panel43,.sheet43) label.slider43{color:var(--ui-ink)!important}
-html.uiNext :is(#panel43,.sheet43) .slider43 output,html.uiNext :is(#count71,#value71){color:var(--ui-cap-ink)!important}
+html.uiNext.uiNext-milk #freeTabs24 button.selected,html.uiNext :is(#panel43,.sheet43) .slider43 output,html.uiNext :is(#count71,#value71){color:var(--ui-cap-ink)!important}
 html.uiNext :is(dialog.values75,dialog.material71,.frameDialog349){background:var(--ui-l1)!important;border:var(--ui-bd)!important;border-radius:var(--ui-r-panel)!important;color:var(--ui-ink)!important}
 html.uiNext dialog.values75 label{font-size:var(--ui-fs-label);color:var(--ui-soft);gap:var(--ui-sp-2)}
-html.uiNext dialog.values75 label input{border-radius:var(--ui-r-chip)!important;font-variant-numeric:tabular-nums!important;background:var(--ui-l2)!important;border:var(--ui-bd)!important;color:var(--ui-ink)!important;padding:0 12px!important;height:40px!important;outline:none;transition:border-color 150ms var(--ui-ease),box-shadow 150ms var(--ui-ease)}
+html.uiNext #maskPanel29 #tools43 button,html.uiNext dialog.values75 label input{background:var(--ui-l2)!important;border:var(--ui-bd)!important;border-radius:var(--ui-r-chip)!important}
+html.uiNext dialog.values75 label input{font-variant-numeric:tabular-nums!important;color:var(--ui-ink)!important;padding:0 12px!important;height:40px!important;outline:none;transition:border-color 150ms var(--ui-ease),box-shadow 150ms var(--ui-ease)}
 html.uiNext dialog.values75 label input:focus{border-color:var(--ui-cap-bd)!important;box-shadow:0 0 0 2px var(--ui-cap-bg)!important}
 html.uiNext :is(dialog.material71 button.active71,#strip71 button[aria-pressed=true]){background:var(--ui-cap-bg)!important;border:2px solid var(--ui-pill)!important;color:var(--ui-cap-ink)!important}
 html.uiNext :is(dialog.material71 select,.mount349 input:not([type=range]):not([type=color]):not([type=checkbox])){border-radius:var(--ui-r-chip)!important;background:var(--ui-l2)!important;border:var(--ui-bd)!important;color:var(--ui-ink)!important;padding:6px 10px!important;font-variant-numeric:tabular-nums}
 html.uiNext #strip71{background:var(--ui-l0)!important;border:var(--ui-bd)!important;border-radius:var(--ui-r-ctrl)!important;padding:8px!important;gap:8px!important}
-html.uiNext #strip71 button{border-radius:var(--ui-r-ctrl)!important;border:2px solid transparent!important}
-html.uiNext .mount349{color:var(--ui-ink)!important;font-size:var(--ui-fs-label)}
+html.uiNext :is(#strip32 button,#strip71 button){border-radius:var(--ui-r-ctrl)!important;border:2px solid transparent!important}
+html.uiNext .mount349{font-size:var(--ui-fs-label)}
 html.uiNext .mount349 details{border-top:var(--ui-bd)!important}
 html.uiNext .mount349 .rail349{gap:6px!important}
-html.uiNext .mount349 button.on37{background:var(--ui-cap-bg)!important;color:var(--ui-cap-ink)!important;border-color:var(--ui-cap-bd)!important}
-html.uiNext.uiNext-milk #tray40 :is(button,label,output,small,.bar40 b,.foot40 span,#tip40){color:var(--ui-ink)!important}
-html.uiNext.uiNext-milk :is(dialog.values75,dialog.material71,#dlg72,.frameDialog349) :is(h2,h3,strong,label,small,p,span:not(:empty)){color:var(--ui-ink)!important}
-html.uiNext #lab37 #tabs37{position:relative!important;isolation:isolate;scrollbar-width:none;padding:3px!important;border-radius:var(--ui-r-ctrl)!important;gap:4px!important}
-html.uiNext #lab37 #tabs37::-webkit-scrollbar{display:none}
-html.uiNext #lab37 #tabs37 button{position:relative;z-index:3;background:transparent!important;border-color:transparent!important;border-radius:var(--ui-r-chip)!important}
-html.uiNext #lab37 #tabs37::after{border-radius:var(--ui-r-chip)!important}
+html.uiNext #maskPanel29 #tools43 button[aria-pressed=true],html.uiNext #labHome37,html.uiNext .mount349 button.on37{border-color:var(--ui-cap-bd)!important;color:var(--ui-cap-ink)!important}
+html.uiNext .mount349 button.on37{background:var(--ui-cap-bg)!important}
+html.uiNext .mount349,html.uiNext.uiNext-milk #tray40 :is(button,label,output,small,.bar40 b,.foot40 span,#tip40),html.uiNext.uiNext-milk :is(dialog.values75,dialog.material71,#dlg72,.frameDialog349) :is(h2,h3,strong,label,small,p,span:not(:empty)){color:var(--ui-ink)!important}
+html.uiNext :is(#dock32,#editTabs,#tabs37,#categories347),html.uiNext body #edit #editTabs,html.uiNext #lab37 #tabs37{position:relative!important;isolation:isolate}
+html.uiNext #lab37 #tabs37{scrollbar-width:none;padding:3px!important;border-radius:var(--ui-r-ctrl)!important;gap:4px!important}
+html.uiNext :is(#strip32,#maskPanel29 #tools43,#strip71,.mount349 .rail349)::-webkit-scrollbar,html.uiNext #lab37 #tabs37::-webkit-scrollbar{display:none}
+html.uiNext #lab37 #tabs37 button{position:relative;z-index:3;background:transparent!important;border-color:transparent!important}
+html.uiNext #lab37 #tabs37 button,html.uiNext #lab37 #tabs37::after{border-radius:var(--ui-r-chip)!important}
 html.uiNext #options37 .range37 button{font-variant-numeric:tabular-nums!important}
 html.uiNext .uiNextToastExit{position:fixed;z-index:2999;pointer-events:none;margin:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;will-change:transform,opacity}
 html.uiNext #deck344 #zoomRail348{background:repeating-linear-gradient(90deg,#ffffff33 0 1px,transparent 1px 7px) center bottom 2px/calc(100% - 28px) 4px no-repeat,linear-gradient(180deg,#121c24e0,#0a1016eb)!important;border:.5px solid #ffffff2b!important;border-radius:999px!important;padding:3px 6px!important;box-shadow:0 4px 16px #00000059,inset 0 1px #ffffff20!important}
 html.uiNext #deck344 #zoomRail348 button{font-variant-numeric:tabular-nums!important;font-weight:600;transition:transform 140ms var(--ui-ease),color 140ms var(--ui-ease),border-color 140ms var(--ui-ease)}
 html.uiNext #deck344 #zoomRail348 button.on344{background:var(--ui-cap-bg)!important;color:#BFFF62!important;border:1px solid var(--ui-cap-bd)!important;box-shadow:inset 0 1px var(--ui-cap-hi),0 0 10px var(--ui-cap-glow)!important}
 html.uiNext #deck344 #dial350{background:radial-gradient(circle at 50% 105%,#162430f5,#080d12fa 72%)!important;border:.5px solid #ffffff2b!important;box-shadow:0 12px 32px #0009,inset 0 1px #ffffff24!important}
-html.uiNext #deck344 #dial350::before{border:0!important;background:repeating-conic-gradient(from -90deg at 50% 100%,#ffffff52 0 1.2deg,transparent 1.2deg 6deg)!important;-webkit-mask:radial-gradient(farthest-side at 50% 100%,transparent calc(100% - 9px),#000 calc(100% - 8px),#000 100%);mask:radial-gradient(farthest-side at 50% 100%,transparent calc(100% - 9px),#000 calc(100% - 8px),#000 100%)}
+html.uiNext #deck344 #dial350::before{border:0!important;background:repeating-conic-gradient(from -90deg at 50% 100%,#ffffff52 0 1.2deg,transparent 1.2deg 6deg)!important;-webkit-mask:var(--ui-dial);mask:var(--ui-dial)}
 html.uiNext #deck344 #dial350::after{content:"";position:absolute;top:36px;left:50%;width:1.5px;height:14px;transform:translateX(-50%);background:#BFFF62;border-radius:1px;box-shadow:0 0 6px #bfff6299;pointer-events:none}
 html.uiNext #deck344 #dial350 button[data-option]{font-variant-numeric:tabular-nums!important;font-weight:600;transition:transform 130ms var(--ui-ease),background 130ms var(--ui-ease),border-color 130ms var(--ui-ease)}
 html.uiNext #deck344 #dial350 button[data-option].on344{background:#BFFF62!important;color:#111d0c!important;outline:2px solid #ffffffd9!important;box-shadow:0 0 14px #bfff6280!important;transform:translate(-50%,-50%) scale(1.08)!important}
@@ -295,24 +284,39 @@ html.uiNext.uiNext-milk body[data-tab23] :is(main .right,dialog[open],#tray40,#f
 html.uiNext.uiNext-milk body[data-tab23] :is(main .right,dialog[open]) :is(.note,.muted,.caption43,small){color:#3B5062}
 html.uiNext.uiNext-milk body[data-tab23] :is(main .right,dialog[open]) :is(.selected,.on37,.active71,[aria-pressed=true]:not(.param-eye26),[aria-selected=true]){color:#285B13}
 html.uiNext.uiNext-milk body[data-tab23] :is(main .right,dialog[open]) :is(input:not([type=range],[type=checkbox],[type=radio],[type=color]),select,textarea,.filebox){background-color:var(--ui-l2);background-image:none;color:#14232E;color-scheme:light}
-html.uiNext.uiNext-milk.g345 body[data-tab23] :is(#album34 #atop34 *,#album34 #adesc34,#album34 #closeA34){color:#14232E!important}
-html.uiNext.uiNext-milk.g345 body[data-tab23] :is(#sheet32 *,#dismiss32){color:#14232E!important}
+html.uiNext.uiNext-milk.g345 body[data-tab23] :is(#album34 #atop34 *,#album34 #adesc34,#album34 #closeA34),html.uiNext.uiNext-milk.g345 body[data-tab23] :is(#sheet32 *,#dismiss32){color:#14232E!important}
 html.uiNext.uiNext-milk.g345 body[data-tab23] :is(.empty36,#scope35,#where35,#node69 #local69,#ai36,#choices33 button){background:#14232e0d!important;color:#3B5062!important}
-html.uiNext.uiNext-milk.g345 body[data-tab23] #strip32 button span{color:#fff!important}
 html.uiNext.uiNext-milk.g345 body[data-tab23] :is(#home #drafts62,#home #drafts62 button:not(:disabled)){color:#285B13!important}
 html.uiNext.uiNext-milk.g345 body[data-tab23] #home #drafts62 button:disabled{color:#3B5062!important}
-html.uiNext.uiNext-milk.g345 body:not([data-tab23=home]):not([data-tab23=edit]) header{background:#F4F7FA!important}
 html.uiNext.uiNext-milk.g345 body[data-tab23] :is(main .right,dialog[open],header) :is(button.primary,button.yes71,#homePhoto,#done345){color:#13240E!important;background:#BFFF62!important}
 html.uiNext.uiNext-milk.g345 body[data-tab23] :is(button.primary,button.yes71,#homePhoto,#done345) :is(span,small){color:inherit!important}
 html.uiNext.g345 body[data-tab23] #album34 :is(#choose35,#append35){background:#C1FA4F!important;border-radius:14px!important}
 html.uiNext #layerList28 .layerBase28{color:var(--ui-soft)!important}
 html.uiNext.uiNext-milk.g345 body[data-tab23] #deck344#deck344{--ink:#e8edf1!important;--soft:#b4c1cc!important;--text:#F5F7F8!important;--muted:#C0CBD4!important;--key:#bfff62!important;--accent:#bfff62!important;--cyan76:#bfff62!important;--panel:#19232df7!important;--surface:rgb(29 39 49/.92)!important;--line:#ffffff31!important;--fill:#bfff6224!important}
-html.uiNext.uiNext-milk.g345 body[data-tab23] #deck344 #categories347#categories347 button:not(#_){color:#F5F7F8!important}
 html.uiNext.uiNext-milk.g345 body[data-tab23] #deck344 #categories347#categories347 button.uiNext-cap-on:not(#_){color:#BFFF62!important}
-html.uiNext.uiNext-milk.g345 body[data-tab23] #deck344 #more348 :is(b,small,summary){color:#F5F7F8!important}
+html.uiNext.uiNext-milk.g345 body[data-tab23] #deck344 #categories347#categories347 button:not(#_),html.uiNext.uiNext-milk.g345 body[data-tab23] #deck344 #more348 :is(b,small,summary){color:#F5F7F8!important}
 html.uiNext.g345.g345 body[data-tab23] #album34#album34 :is(#choose35,#append35),html.uiNext.g345.g345 body[data-tab23] #album34#album34 :is(#choose35,#append35) *{color:#13240E!important}
 html.uiNext.uiNext-milk.g345 body[data-tab23]{color-scheme:light}
-html.uiNext.uiNext-milk.g345 body[data-tab23] #node69>footer{background:#F4F7FA!important}
+html.uiNext.uiNext-milk.g345 body:not([data-tab23=home]):not([data-tab23=edit]) header,html.uiNext.uiNext-milk.g345 body[data-tab23] #node69>footer{background:#F4F7FA!important}
 html.uiNext.uiNext-milk.g345 body[data-tab23] #choices33 button[aria-pressed=true]{background:#285b1324!important;border-color:#285B13!important}
-html.uiNext.uiNext-milk.g345 body[data-tab23] :is(#filmNo32,#review44 #zoom44,#proofHint37){color:#fff!important}
+html.uiNext.uiNext-milk.g345 body[data-tab23] #strip32 button span,html.uiNext.uiNext-milk.g345 body[data-tab23] :is(#filmNo32,#review44 #zoom44,#proofHint37){color:#fff!important}
 html.uiNext.uiNext-milk.g345 body[data-tab23] #layerList28 .layerBase28{color:#14232E!important;opacity:1!important}
+
+/* L7.2: unified secondary screens */
+html.uiNext .uiNextPanel{font-variant-numeric:tabular-nums}
+html.uiNext .uiNextPanel :is(h2,h4,#image33 .line32>span,.line32>strong,.bar43>strong,.title69 strong,#title44,.head71>strong,.head36>strong,.bar37>b,.sheetHead348>b){font-size:17px!important;font-weight:650!important;line-height:1.3!important;letter-spacing:-.01em}
+html.uiNext :is(.uiNextPanel :is(.bar43,.title69,.head71,.head36,.bar37,.title44),.uiNextPanel>.line32){align-items:center;gap:8px;min-height:40px;border-bottom:var(--ui-bd);padding-bottom:8px;margin-bottom:8px}
+html.uiNext.g345 body[data-tab23] :is(#filters,#records,#export) .card:not(#_){padding:16px!important;margin:8px 0 12px!important;background:var(--ui-l1)!important;border:var(--ui-bd)!important;border-radius:20px!important;gap:8px}
+html.uiNext .uiNextPanel :is(select:not(.nativeChoice348),textarea,input:is([type=text],[type=number],[type=search],[type=url],[type=email],[type=password],:not([type]))){box-sizing:border-box;max-width:100%;min-height:40px;padding:6px 10px!important;border:var(--ui-bd)!important;border-radius:12px!important;background-color:var(--ui-l2)!important;color:var(--ui-ink)!important;font-size:13px!important}
+html.uiNext .uiNextPanel :is(select,textarea,input):focus-visible{outline:2px solid var(--ui-pill);outline-offset:1px}
+html.uiNext .uiNextPanel :is(small,p.note,.caption43,#tip71,#msg71,#tip66,#dim69,#status69){font-size:11px!important;line-height:1.5!important}
+html.uiNext.g345 :is(#sheet32 .menuGrid32 button,.uiNextPanel :is(.option43,.record,.filebox,.empty36,details),#cloud65 :is(#sendBox65,#tune68,#routes66),#tray344 .group348,#list344>div):not(#_){border:var(--ui-bd)!important;border-radius:14px!important;background:var(--ui-l2)!important}
+html.uiNext.g345 body :is(#records .record,#records .filebox,#cloud65 :is(#sendBox65,#tune68),#tray344 .group348,#list344>div,#movieList352 details){padding:8px 12px!important}
+html.uiNext .uiNextPanel :is(.group348 h3,#list344>div>b){font-weight:600!important;color:var(--ui-ink)!important}
+html.uiNext.g345 .uiNextPanel button>svg.v32{width:20px!important;height:20px!important}
+html.uiNext #movieList352 details>.row344{align-items:center;gap:8px!important;padding-block:8px!important;border-top:var(--ui-bd)}
+html.uiNext:not(.uiNext-has-rail) body[data-tab23] main .right{padding-bottom:16px!important;scroll-padding-bottom:16px}
+html.uiNext.g345 body :is(dialog.uiNextPanel:not(#lab37,#pane36,#person36),#options37){padding-bottom:calc(16px + env(safe-area-inset-bottom))!important;scroll-padding-bottom:16px;overscroll-behavior:contain}
+html.uiNext.g345 body #deck344#deck344 #tray344{padding:0 12px 24px!important;scroll-padding:60px 0 24px;box-sizing:border-box}
+@media (orientation:portrait){html.uiNext.g345 body #deck344#deck344 #tray344:not([hidden]){margin-bottom:8px!important;border-bottom-left-radius:12px!important;border-bottom-right-radius:12px!important}}
+html.uiNext.g345 body #deck344#deck344 #list344{padding-bottom:calc(24px + env(safe-area-inset-bottom))!important;scroll-padding-bottom:24px;box-sizing:border-box}

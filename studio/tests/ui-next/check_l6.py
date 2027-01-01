@@ -293,7 +293,7 @@ def main():
     ]:
         if tok not in css:
             fail("missing L6.3 CSS token: " + tok)
-    for tok in ["slideOptions37", "revealTabs37", "syncToastExit", "uiNextToastExit", "duration:160"]:
+    for tok in ["slideOptions37", "revealTabs", "syncToastExit", "uiNextToastExit", "duration:160"]:
         if tok not in js:
             fail("missing L6.3 JS token: " + tok)
     for tok in ["syncCameraScales", "zoomRail348", "dial350"]:

@@ -92,8 +92,13 @@ def main():
         fail("ui-next.js must read snapshotUI")
     if "cam344" not in js:
         fail("ui-next.js must skip camera-mode duplicate haptics")
-    if "FeedbackUI" not in cam:
+    exports = js.split("window.uiNext={", 1)[-1].split("}", 1)[0].split(",")
+    imports = cam.split("}=window.uiNext", 1)[0].rsplit("const {", 1)[-1].split(",")
+    shared_haptic = "haptic" in exports and "haptic" in imports
+    if "FeedbackUI" not in cam and not (shared_haptic and "window.FeedbackUI?.play?.(kind)" in js):
         fail("camera-ui-next.js must call FeedbackUI for confirm/warn")
+    if "haptic('confirm')" not in cam or "haptic('warn')" not in cam:
+        fail("camera-ui-next.js must send confirm/warn haptics")
     if "tick350" in cam or "pulse350" in cam:
         fail("camera-ui-next.js must not wrap tick350/pulse350")
 
