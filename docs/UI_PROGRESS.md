@@ -9,7 +9,7 @@
 | 轨道 | UI 全应用呈现与微交互 |
 | 分支 | `cursor/ui-l1-glass-tokens-65d9` |
 | 基线 | `main` @ `7d30544c3f64bdfea8e6b7f63087dc3c4e4e8714` |
-| 当前阶段 | **L6.2 已完成全量回归与双主题截图核验并推送 PR #1（下一步 L6.3 + 覆盖安装 APK）** |
+| 当前阶段 | **L7.1 已完成全应用审计、计划与 L7.1 实现及验证（下一步 L7.2）；最近发布 APK：ui-test-l6** |
 | 计划 | [`docs/UI_ITERATION_PLAN.md`](UI_ITERATION_PLAN.md) |
 | PR | https://github.com/huwei199712276811-alt/Guangyu-Android/pull/1 |
 
@@ -420,3 +420,24 @@
   - `bash tools/test.sh host`：PASS
   - 14/14 项 Playwright 回归（`check345ui` 至 `check352state`）：全部 PASS
   - 390×844 与 360×800 深/浅（`uiNext-milk`）主题视觉核验图：已保存至 `/workspace/l6.3-verify.png`
+
+## L7 · 全应用审计与计划
+
+- **时间**：2027-01-02 (UTC+8)
+- **基线**：a960453，L6.3 无需重做。
+- **审计**：390×844 / 360×800、真实深浅主题 Playwright 截图与源码检查。最高优先级为真实浅色主题大面积文字隐身、相册导出按钮对比度、HSL 标签截断。详细证据与 Android WebView 兼容风险见 [UI_ITERATION_PLAN.md](UI_ITERATION_PLAN.md) 的 L7 章节。
+- [x] L7.1：压缩冗余 + 全应用浅色/相册对比度 + HSL 标签 + 伪元素与曲线兼容修复
+- [ ] L7.2：次级界面、弹窗、导出、记录、相机片边与录像片段统一排版
+- [ ] L7.3：旧 WebView 布局回退、反馈去重与 120Hz 性能优化
+
+### L7.1 实现与验证
+
+- 真实浅色主题向 body 传播浅色变量，统一首页、滤镜库、项目记录、导出、编辑器、菜单、相册、暗房及弹窗文字和表单；图片叠字保留白色，相机保持深色。
+- 两种主题下相册导出与添加照片按钮改为深色文字；HSL 标签列加宽并保持单行；修复底栏伪元素选择器；曲线可见性增加旧 WebView 回退。
+- 合并四处横向选中项自动滚动逻辑及重复 CSS；新增 check_l7.py。
+- 体积：**89,930 字节** ≤ 88 KiB（90,112），ui-next.css 49,405 + ui-next.js 30,794 + camera-ui-next.js 9,731。
+- 验证：assemble.py、check_l1–check_l7、tools/test.sh host、14/14 项标准 Playwright 回归全部 PASS；#stage344 390×633，快门 70×70。截图：/workspace/l7.1-verify.png。本轮未发布 APK。
+
+### L7 Next Resume Point
+
+下一步：**L7.2**。先合并冗余 CSS/JS 释放空间（当前预算 88 KiB，仅余 182 字节），再统一次级界面、弹窗、导出、记录、暗房、相机片边与录像片段的排版。
