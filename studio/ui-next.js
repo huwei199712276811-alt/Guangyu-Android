@@ -102,7 +102,7 @@ if(!want){hideRim();return}
 ensureRim();placeRim()}
 function railClear(){const rail=$('rail75'),right=D.querySelector('main .right');let on=false,pad=0;if(enabled()&&rail&&!rail.hidden&&rail.childElementCount&&right){const rr=rectOf(rail),dr=rectOf(right);if(rr.height>1&&dr.height>1&&rr.top<dr.bottom-1){on=true;pad=Math.ceil(dr.bottom-rr.top+8)}}setFlag(H,'uiNext-has-rail',on);setVar(H,'--ui-rail-clearance',pad+'px')}
 function revealBox(box,btn,edge=1,margin=8){if(!btn||box.scrollWidth<=box.clientWidth+1)return;const cr=rectOf(box),br=rectOf(btn);if(br.width<2)return;let d=0;if(br.left<cr.left+edge)d=br.left-cr.left-margin;else if(br.right>cr.right-edge)d=br.right-cr.right+margin;if(Math.abs(d)>1)box.scrollBy({left:d,behavior:canMove()?'smooth':'auto'})}
-const tabSeen={dock32:'',tabs37:''};function revealTabs(id,sels){const box=$(id);if(!box||!enabled())return;const btn=pickActive(box,sels),key=btn?btnKey(btn):'';if(key===tabSeen[id])return;tabSeen[id]=key;revealBox(box,btn)}
+const tabSeen={dock32:'',tabs37:''};function revealTabs(id,sels){const box=$(id);if(!box||!enabled())return;const btn=pickActive(box,sels),key=btn?btnKey(btn):'';if(key===tabSeen[id])return;tabSeen[id]=key;const edge=!has(B,'old75')&&(id==='tabs37'||id==='dock32'&&B.matches('.editing[data-tab23=edit]'))?(id==='dock32'?22:12):0;if(edge)revealBox(box,btn,edge,edge);else revealBox(box,btn)}
 let optsAnim=null;function slideOptions37(a,b){const opts=$('options37');if(!opts||!opts.animate||!canMove())return;const ia=parseInt(String(a||'').replace(/\D+/g,''),10),ib=parseInt(String(b||'').replace(/\D+/g,''),10),dx=(Number.isFinite(ia)&&Number.isFinite(ib)&&ib<ia)?-8:8;optsAnim?.cancel?.();optsAnim=opts.animate(slideFrames(dx),{duration:200,easing:EASE});const current=optsAnim,clr=()=>{if(optsAnim===current)optsAnim=null};current.onfinish=clr;current.oncancel=clr}
 
 
@@ -125,12 +125,38 @@ function pruneUi(){
  if(curveHaloId!==null){const c=$('freeCanvas24');if(!shownUi(c)||has(H,'cam344'))clearCurveHalo()}
 }
 function releasePress(b){if(pressTimers){clearTimeout(pressTimers.get(b));pressTimers.delete(b)}b.classList.remove('uiNext-press');if(pressState&&pressState.b===b)pressState=null}
-function sync(){pruneUi();markPanels();apply();groupSentences();setFlag(H,'uiNext-tools',enabled()&&B.matches('.editing[data-tab23=edit][data-drawer61=open][data-tool32=edit]:not(.single34,.brushMode43,.looks35,.fullview23)'));setFlag(H,'uiNext-west',!!$('tray40')?.classList.contains('west40'));slides();revealTabs('dock32',dockSels);railClear();revealFreeChip();fitCurve();revealStrips();revealTabs('tabs37',tab37Sels);cueDivider();cacheRim();syncTilt()}
+function sync(){pruneUi();markPanels();apply();groupSentences();setFlag(H,'uiNext-tools',enabled()&&B.matches('.editing[data-tab23=edit][data-drawer61=open][data-tool32=edit]:not(.single34,.brushMode43,.looks35,.fullview23)'));setFlag(H,'uiNext-west',!!$('tray40')?.classList.contains('west40'));slides();revealTabs('dock32',dockSels);railClear();revealFreeChip();fitCurve();revealStrips();revealTabs('tabs37',tab37Sels);cueDivider();cacheRim();syncTilt();drawDockEdges()}
 let syncQueued=false,pendingRows=[];let queuedEpoch=0;
 function scheduleSync(){if(syncQueued)return;syncQueued=true;queuedEpoch=motionEpoch;requestAnimationFrame(()=>{syncQueued=false;const rows=pendingRows;pendingRows=[];sync();if(!pulsing&&rows.length){const stale=queuedEpoch!==motionEpoch||suspended();suppressDecor=stale;try{handleRows(rows)}finally{suppressDecor=false}}})}
 var suppressDecor=false;
+// L10.1: mask only editor toolbar controls so the fixed dock capsule remains intact.
+function drawDockEdges(){
+ const d=$('dock32');if(!d)return;
+ const on=enabled()&&has(H,'g345')&&!has(H,'cam344')&&B.matches('.editing[data-tab23=edit]:not(.old75,.fullview23)')&&d.clientWidth>0&&d.scrollWidth>d.clientWidth+1;
+ const width=on?d.clientWidth:0,scroll=on?d.scrollLeft:0,values=[];
+ for(const e of d.children){
+  if(e.tagName!=='BUTTON')continue;
+  let v=null;
+  if(on&&has(e,'cat75')){
+   const x=e.offsetLeft-scroll,w=e.offsetWidth;
+   if(w>0&&(x<22||x+w>width-22))v=[10-x,22-x,width-22-x,width-10-x];
+  }
+  values.push([e,v]);
+ }
+ for(const [e,v] of values){
+  if(v){
+   for(let i=0;i<4;i++)setVar(e,'--ui-edge'+i,v[i].toFixed(1)+'px');
+   if(!e.hasAttribute('data-ui-edge'))e.setAttribute('data-ui-edge','');
+  }else if(e.hasAttribute('data-ui-edge')){
+   e.removeAttribute('data-ui-edge');
+   for(let i=0;i<4;i++)e.style.removeProperty('--ui-edge'+i);
+  }
+ }
+}
+var dockEdgeFrame=0;
+function queueDockEdges(){if(dockEdgeFrame)return;dockEdgeFrame=requestAnimationFrame(()=>{dockEdgeFrame=0;drawDockEdges()})}
 try{sync()}catch(e){console.warn('uiNext',e)}
-$('split')?.addEventListener('input',cueDivider);listen('pointerdown',e=>{if(e.target.closest?.('#split,#divider,#picture'))splitHeld=true});listen('pointermove',()=>{if(splitHeld)cueDivider()},true);listen('pointerup pointercancel',()=>{splitHeld=false},true);listen('pointerdown',remember);listen('click',e=>{onTap(e);tamePress(e)});listen('input',e=>{if(!e.target.matches?.('input[type=range]'))return;ends(e.target);if(has(H,'cam344'))return;const t=e.target,min=+t.min||0,max=t.max===''?100:+t.max,step=Math.max(1,(max-min)/10);if(Math.abs((+t.value-min)%step)<1e-6||+t.value===min||+t.value===max){const now=fbNow();if(!within(now,lastTick,50)){lastTick=now;haptic('tick')}}});listen('scroll',e=>{if(!enabled())return;const id=e.target?.id;if(['dock32','editTabs','tabs37','categories347'].includes(id))scheduleSync();});function isOwnClassMutation(r){if(r.type!=='attributes'||r.attributeName!=='class')return false;const prev=r.oldValue||'',cur=r.target.getAttribute?.('class')||'',strip=s=>s.split(/\s+/).filter(c=>c&&!c.startsWith('uiNext')).sort().join(' ');return strip(prev)===strip(cur)}
+$('split')?.addEventListener('input',cueDivider);listen('pointerdown',e=>{if(e.target.closest?.('#split,#divider,#picture'))splitHeld=true});listen('pointermove',()=>{if(splitHeld)cueDivider()},true);listen('pointerup pointercancel',()=>{splitHeld=false},true);listen('pointerdown',remember);listen('click',e=>{onTap(e);tamePress(e)});listen('input',e=>{if(!e.target.matches?.('input[type=range]'))return;ends(e.target);if(has(H,'cam344'))return;const t=e.target,min=+t.min||0,max=t.max===''?100:+t.max,step=Math.max(1,(max-min)/10);if(Math.abs((+t.value-min)%step)<1e-6||+t.value===min||+t.value===max){const now=fbNow();if(!within(now,lastTick,50)){lastTick=now;haptic('tick')}}});listen('scroll',e=>{if(!enabled())return;const id=e.target?.id;if(id==='dock32')queueDockEdges();if(['dock32','editTabs','tabs37','categories347'].includes(id))scheduleSync();});function isOwnClassMutation(r){if(r.type!=='attributes'||r.attributeName!=='class')return false;const prev=r.oldValue||'',cur=r.target.getAttribute?.('class')||'',strip=s=>s.split(/\s+/).filter(c=>c&&!c.startsWith('uiNext')).sort().join(' ');return strip(prev)===strip(cur)}
 new MutationObserver(rows=>{if(rows.some(r=>!isOwnClassMutation(r)))scheduleSync();}).observe(H,{attributes:true,attributeFilter:['class'],attributeOldValue:true});new MutationObserver(scheduleSync).observe(B,{attributes:true,attributeFilter:['class','data-tab23','data-drawer61']});const watch=new MutationObserver(rows=>{if(pulsing)return;let relevant=false;for(const a of rows){if(isOwnClassMutation(a))continue;if(a.target.classList?.contains('uiNextTrail')||a.target.classList?.contains('uiNextDialogExit'))continue;pendingRows.push(a);relevant=true}
 if(relevant)scheduleSync();});function handleRows(rows){const seenStatus=new Set();for(const a of rows){const tid=a.target.id;if(['toast','status','job32','info344','note344'].includes(tid)&&!seenStatus.has(tid)){seenStatus.add(tid);const el=tid==='job32'?$('job32'):a.target,clean=(el?.textContent||'').trim(),prevText=statusText.get(el)||'';if(clean&&clean!==prevText){statusText.set(el,clean);const soft=!!prevText&&(/\d+%/.test(clean)||el.offsetParent!==null);pulse(el,soft);if(/保存完成|已保存|导出完成/.test(clean)){const now=fbNow();if(!within(now,lastConfirmAt,120)){lastConfirmAt=now;haptic('confirm')}}
 if(/失败|出错|不可用|未授权|无法|错误/.test(clean)){const now=Date.now();if(clean!==lastWarnText||now-lastWarnAt>=3000){lastWarnText=clean;lastWarnAt=now;haptic('warn')}}}else if(!clean){statusText.delete(el)}}
@@ -176,7 +202,7 @@ listen('pointerdown',e=>{if(e.target?.id==='freeCanvas24'&&e.isPrimary!==false)s
 listen('pointermove',e=>{if(curveHalo&&curveHaloId===e.pointerId)moveCurveHalo(e)});
 listen('pointerup pointercancel',e=>{if(curveHalo&&(curveHaloId===e.pointerId||curveHaloId===null)){if(e.type==='pointercancel')clearCurveHalo();else hideCurveHalo()}},true);
 listen('lostpointercapture',e=>{if(curveHalo&&curveHaloId===e.pointerId)hideCurveHalo()});
-var freeSeen=null;function revealFreeChip(){const box=$('freeTabs24');if(!box||!enabled())return;const btn=box.querySelector('button.selected'),key=btn?btn.textContent:'';if(key===freeSeen)return;freeSeen=key;revealBox(box,btn,1,6)}
+var freeSeen=null;function revealFreeChip(){const box=$('freeTabs24');if(!box||!enabled())return;const btn=box.querySelector('button.selected'),key=btn?btn.textContent:'';if(key===freeSeen)return;freeSeen=key;revealBox(box,btn,has(B,'old75')?1:12,has(B,'old75')?6:12)}
 function fitCurve(){const c=$('freeCanvas24'),right=D.querySelector('main .right');if(!enabled()){if(H.style.getPropertyValue('--ui-curve-h'))H.style.removeProperty('--ui-curve-h');return}const shown=e=>e.checkVisibility?e.checkVisibility():!!e.getClientRects().length;if(!c||!right||!shown(c))return;const rr=rectOf(right),cr=rectOf(c);if(rr.height<1||cr.width<1)return;const dock=$('dock32');let limit=rr.bottom;if(dock&&shown(dock)){const dt=rectOf(dock).top;if(dt>rr.top)limit=Math.min(limit,dt)}
 const top=cr.top-rr.top+right.scrollTop,avail=Math.floor(limit-(rr.top+top)-8),pref=Math.min(innerHeight>innerWidth?Infinity:innerWidth*.42,innerHeight*.28,cr.width*270/480),h=Math.max(64,Math.min(pref,avail));setVar(H,'--ui-curve-h',h+'px')}
 const detentState=new WeakMap();listen('input',e=>{const t=e.target;if(!t||t.type!=='range'||!t.closest?.('#edit'))return;const min=+t.min||0,max=t.max===''?100:+t.max,span=Math.max(1e-6,max-min),neutral=(min<0&&max>0)?0:(t.defaultValue!==''?+t.defaultValue:(min+max)/2),atZero=Math.abs((+t.value)-neutral)<=span*0.012,prev=!!detentState.get(t);detentState.set(t,atZero);const row=t.closest('.param');setFlag(row,'uiNext-detent',atZero);if(atZero&&!prev&&canMove()){haptic('detent');clickSound(t)}});

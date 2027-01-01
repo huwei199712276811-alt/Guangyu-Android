@@ -510,3 +510,13 @@ html[u]:not([m]) :is(.uiNextTrail,.uiNextGhost,.uiNextToastExit,.uiNextDialogExi
 html[u]:not([m]) :is(#picture,#split348,#split348::after,#focus344,#focus344::after,#edit .editpane,.uiNextPanel,#home #hero32,#home #import32,#shortcuts32,#list344>div,.group348,.pickerPanel348,#movieList352 details,#fire344::before,#fire344::after,.uiNextCurveHalo),html[u]:not([m]) .uiNext-morph,html[u]:not([m]) #deck344 #fire344:active:enabled::before{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){html[u] body :is(.uiNextPanel,.editpane,.group348,#list344>div,#album34 *,#records *,#filters *,#export *,#lab37 *,#deck344 button,summary){animation:none!important;transition:none!important}}
 @supports not (scale:1.3){html[u][m].g345 #edit input[type=range].track345:not([disabled]):active::-webkit-slider-thumb{transform:scale(1.3)!important}html[u][m].g345 #edit input[type=range].track345::-webkit-slider-thumb{transition:transform 80ms var(--ui-ease)}html[u]:is([data-ui-cancel],[data-ui-suspended]) #edit input[type=range].track345:active::-webkit-slider-thumb{transform:none!important}}
+
+/* L10.1: light secondary navigation surfaces, horizontal edge fades and bottom clearance.
+   main ends above the secondary navigation; extend its surface to the bottom without covering controls. */
+html[u][l].g345:not(.cam344) body:is([data-tab23=records],[data-tab23=filters],[data-tab23=export]):not(.old75)>main{box-shadow:0 120px 0 0 #E0E4E6}
+html[u].g345 body:not(.old75) #freeTabs24#freeTabs24,html[u].g345 body:not(.old75) #lab37 #tabs37#tabs37{box-sizing:border-box;padding-left:12px!important;padding-right:12px!important;scroll-padding-left:12px;scroll-padding-right:12px;overscroll-behavior-x:contain;scrollbar-width:none;--ui-edge-fade:linear-gradient(to right,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%);-webkit-mask-image:var(--ui-edge-fade);mask-image:var(--ui-edge-fade)}
+html[u].g345 body.editing[data-tab23=edit]:not(.old75) #dock32#dock32{padding-left:22px!important;padding-right:22px!important;scroll-padding-left:22px;scroll-padding-right:22px}
+html[u].g345 body.editing[data-tab23=edit]:not(.old75) #dock32>button.cat75[data-ui-edge]{--ui-dock-fade:linear-gradient(to right,transparent var(--ui-edge0),#000 var(--ui-edge1),#000 var(--ui-edge2),transparent var(--ui-edge3));-webkit-mask-image:var(--ui-dock-fade);mask-image:var(--ui-dock-fade)}
+html[u].g345 body:not(.old75) :is(#freeTabs24,#tabs37,#dock32) button:focus-visible{outline:2px solid var(--ui-pill);outline-offset:-2px}
+html[u].g345 body[data-tab23=home]:not(.old75) #home#home{padding-bottom:40px!important}
+html[u].g345 body.editing[data-tab23=edit]:not(.old75) main .right[data-uih~=c]>#edit#edit{padding-bottom:24px!important}
