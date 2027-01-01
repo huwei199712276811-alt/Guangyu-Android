@@ -9,7 +9,7 @@
 | 轨道 | UI 全应用呈现与微交互 |
 | 分支 | `cursor/ui-l1-glass-tokens-65d9` |
 | 基线 | `main` @ `7d30544c3f64bdfea8e6b7f63087dc3c4e4e8714` |
-| 当前阶段 | **L1 / L2 / L3 + L4.1 / L4.2 代码已落地（实现提交 `63e28de`），待真机验收；下一步 L4.3** |
+| 当前阶段 | **L1–L4.3 + L5.1 代码已落地并完成 390×844 Playwright 视觉/几何/拖尾/音效全检，已推送 PR #1 与隔离测试包 `ui-test-l5.1`** |
 | 计划 | [`docs/UI_ITERATION_PLAN.md`](UI_ITERATION_PLAN.md) |
 | PR | https://github.com/huwei199712276811-alt/Guangyu-Android/pull/1 |
 
@@ -210,3 +210,32 @@
 ### 提交
 
 - L4.3 实现提交：`5d0e089`
+
+## 2027-01-01 · L5.1 真机视觉缺陷根治、原版质感玻璃胶囊、方向拖尾、触摸音与统一 120Hz 调度
+
+严格零功能变更、零新增控件/设置、零新增权限、无天气背景。只改 `studio/ui-next.css`、`studio/ui-next.js`、`studio/camera-ui-next.js`，`studio/assets/index.html` 仅由 `assemble.py` 重新生成；新增 `studio/tests/ui-next/check_l5.py`。
+
+### 根治真机截图全部 3 个严重缺陷 + 细化动效与交互
+
+1. **彻底消除亮绿胶囊遮挡文字/图标 + 还原原版精致玻璃胶囊质感**：
+   - 根因：`glass345.css:39` 因 `:is(..., #node69 #sites69, ...)` 带有双 ID 权重 `(2,3,3)`、`glass345.css:33` 因 `:not(#fire344)` 带有双 ID 权重 `(2,2,3)`，压过了原 `ui-next.css`，导致选中态文字/图标与实心亮绿胶囊同色“隐身”并残留宿主双绿框。
+   - 修复：在 `#dock32` / `#editTabs` / `#tabs37` / `#categories347` 上建立 `isolation: isolate` 层叠上下文（背景 `z-index:1` → 滑动胶囊与拖尾 `z-index:2` → 按钮 `z-index:3`），以三 ID 权重规则彻底压制宿主重复底色与边框；胶囊改用贴合原版风格的半透明青柠玻璃填充 + 1px 青柠细边 + 顶缘高光（深色配 `#BFFF62` 亮字，浅色 `.milk345` 配 `#13240E` 深字，对比度均 > 9:1）。
+2. **彻底消除 `#dock32` 双绿块 & 滚动背景滑走**：
+   - 根因：`querySelector` 按 DOM 顺序命中了第 2 项 `.here75`，而第 4 项“图层”因展开子栏带有 `aria-expanded="true"` 同时显示宿主绿底；`#dock32::before` 原为 `position:absolute`，横向滚动时随内容滑出屏幕。
+   - 修复：新增优先级选择器 `pickActive()`（`aria-expanded="true"` > `.here75` > `.on32`）并仅给唯一胶囊归属按钮加 `.uiNext-cap-on`；`#dock32::before` 改为 `position:fixed` 锁定视口底部，胶囊在 48px 悬浮底栏内严格垂直居中。
+3. **修正 `#editTabs` 9px 左偏 & 鬼影边框**：
+   - 用 `html.uiNext body #edit #editTabs{position:relative!important;isolation:isolate}` 覆盖 `canvas32.css:82` 的 `position:static!important`，实测对齐误差 `0.0px`，零重影边框。
+4. **可打断胶囊 + 方向拖尾（拖尾）+ 触摸音（声音）+ 统一 120Hz 调度底座**：
+   - `#dock32` / `#editTabs` / `#tabs37` / `#categories347` 统一走 `window.uiNext.slide`：快速连点通过读取 `::after` 实时计算 `transform` 平滑接续、绝不叠动画；切换时生成纯 GPU `transform/opacity` 方向青柠拖尾 `.uiNextTrail`，结束/取消/降级/切后台立即清理零残留；暗房重建按稳定键去重不误播。
+   - 合并全前端为单一 `scheduleSync` rAF 调度器，忽略自身 `uiNext-*` 类变更与无关列表滚动；清理 4 处漏写 `html.uiNext` 前缀的重复模糊规则与死类名；状态提示按文本变化去重并限制同帧 `confirm` 触感；完善按钮/页签/底栏/开关的 `FeedbackUI.click()` 75ms 节流音效（相机/录像/降级/后台自动静默）。
+
+### L5.1 验证
+
+| 命令 / 项 | 结果 |
+|---|---|
+| `python3 studio/assemble.py` | **PASS** |
+| `check_l1.py` / `check_l2.py` / `check_l3.py` / `check_l4.py` / `check_l5.py` | 全部 **PASS** |
+| `bash tools/test.sh host` | **PASS** |
+| 临时副本 14 项 Playwright 回归（`check345ui`、`check75bindings`、`check348*`、`check350*`、`check351*`、`check352*`） | 全部 **PASS**（14/14） |
+| 390×844 Playwright 实机状态视觉核验（深/浅主题、`#dock32` 滚动 0/120/240px、快速连点拖尾、音效计数） | **PASS**（`dockBgPills=0`、`tabsDeltaX=0`、`sawTrail=true`、`leftoverTrails=0`） |
+| 体积 | `ui-next.css` 16,680 + `ui-next.js` 21,563 + `camera-ui-next.js` 7,668 = **45,911 字节**（≤ 45 KiB / 46 KiB） |
