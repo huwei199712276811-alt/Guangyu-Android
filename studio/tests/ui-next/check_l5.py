@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""L5.1 + L5.2a static checks: capsule stacking/contrast/scoping, directional trail, touch sound, single rAF scheduler & Codex boundary."""
+"""L5.1 + L5.2a + L5.2b static checks: capsule stacking/contrast/scoping, directional trail, touch sound, single rAF scheduler & Codex boundary."""
 from pathlib import Path
 import re, subprocess, sys
 
@@ -25,6 +25,79 @@ def split_top(s):
             buf.append(ch)
     if buf: out.append("".join(buf).strip())
     return [x for x in out if x]
+
+def runtime():
+    """L5.2b browser checks (skipped with a notice when Playwright/Chromium are unavailable)."""
+    import os
+    try:
+        from playwright.sync_api import sync_playwright
+    except Exception:
+        print("SKIP L5.2b runtime checks: playwright unavailable"); return
+    chrome = os.getenv("CHROME", "/tmp/chromium")
+    if not Path(chrome).exists():
+        print("SKIP L5.2b runtime checks: chromium unavailable"); return
+    def asset(r):
+        f = r.request.url.split(".invalid/")[-1]
+        data = (STUDIO / "assets" / f).read_bytes()
+        r.fulfill(body=data, content_type={"html": "text/html; charset=UTF-8", "mjs": "text/javascript", "js": "text/javascript", "wasm": "application/wasm", "tflite": "application/octet-stream", "task": "application/octet-stream", "bin": "application/octet-stream"}[f.split(".")[-1]])
+    results = []
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(executable_path=chrome, args=["--no-sandbox", "--disable-gpu"])
+        for W, Hh in [(390, 844), (360, 800)]:
+            p = b.new_page(viewport={"width": W, "height": Hh}, is_mobile=True, has_touch=True, device_scale_factor=2)
+            p.set_default_timeout(45000)
+            p.route("https://local.lut.invalid/**", asset)
+            p.goto("https://local.lut.invalid/index.html"); p.wait_for_function("window.init31&&!busy")
+            with p.expect_file_chooser() as fc:
+                p.locator("#batch34").click()
+            fc.value.set_files([str(STUDIO / "sample.jpg")]); p.wait_for_function("sourceBitmap25&&!busy"); p.wait_for_timeout(1500)
+            ev = p.evaluate
+            ev("document.getElementById('fold61').click()"); p.wait_for_timeout(500)
+            ev("document.querySelector('#editTabs [data-edit=curve]').click()"); p.wait_for_timeout(900)
+            m = ev("""()=>{const t=$('freeTabs24');const tb=t.getBoundingClientRect();const chips=[...t.children];
+              const wrapped=chips.filter(c=>{const r=c.getBoundingClientRect();return r.height>36||c.scrollWidth>c.clientWidth+1}).length;
+              const rows=new Set(chips.map(c=>Math.round(c.getBoundingClientRect().top))).size;
+              const c=$('freeCanvas24').getBoundingClientRect(),d=$('dock32').getBoundingClientRect();
+              return {wrapped,rows,wrap:getComputedStyle(t).flexWrap,canvasBottom:c.bottom,dockTop:d.top,scrollTop:document.querySelector('main .right').scrollTop,labels:chips.map(c=>c.textContent)}}""")
+            if m["labels"] != ["RGB", "R", "G", "B", "色相→色相", "色相→饱和", "色相→明度"]:
+                fail(f"{W}: curve chip labels changed {m['labels']}")
+            if m["wrapped"] or m["rows"] != 1 or m["wrap"] != "nowrap":
+                fail(f"{W}: #freeTabs24 chips wrap {m}")
+            if m["scrollTop"] != 0 or m["canvasBottom"] > m["dockTop"] + 0.5:
+                fail(f"{W}: curve canvas cut off by dock on initial open {m}")
+            # drag the middle of the curve upward: same relative gesture must give the same input/output
+            box = ev("(()=>{const r=$('freeCanvas24').getBoundingClientRect();return [r.left,r.top,r.width,r.height]})()")
+            x0 = box[0] + box[2] * 0.5; y0 = box[1] + box[3] * 0.5
+            p.mouse.move(x0, y0); p.mouse.down(); p.wait_for_timeout(80)
+            halo_down = ev("(()=>{const h=document.querySelector('.uiNextCurveHalo');return h?[h.classList.contains('on'),getComputedStyle(h).pointerEvents,h.getAttribute('aria-hidden')]:null})()")
+            for i in range(1, 6):
+                p.mouse.move(x0 + box[2] * 0.1, y0 - box[3] * 0.2 * i / 5); p.wait_for_timeout(30)
+            p.mouse.up(); p.wait_for_timeout(450)
+            vals = ev("[+$('fx24').value,+$('fy24').value]")
+            halo_left = ev("document.querySelectorAll('.uiNextCurveHalo').length")
+            if vals != [60, 70]:
+                fail(f"{W}: curve drag produced {vals}, expected [60, 70]")
+            if not halo_down or not halo_down[0] or halo_down[1] != "none" or halo_down[2] != "true":
+                fail(f"{W}: touch halo missing or interactive {halo_down}")
+            if halo_left:
+                fail(f"{W}: touch halo left {halo_left} element(s) after pointerup")
+            ev("[...$('freeTabs24').children].find(b=>b.textContent==='色相→明度').click()"); p.wait_for_timeout(800)
+            chip = ev("(()=>{const t=$('freeTabs24');const b=t.querySelector('.selected');const cr=t.getBoundingClientRect(),br=b.getBoundingClientRect();return {text:b.textContent,inside:br.left>=cr.left-0.5&&br.right<=cr.right+0.5,wrapped:[...t.children].filter(x=>x.getBoundingClientRect().height>36).length}})()")
+            if chip["text"] != "色相→明度" or not chip["inside"] or chip["wrapped"]:
+                fail(f"{W}: active curve chip not revealed {chip}")
+            ev("[...$('freeTabs24').children].find(b=>b.textContent==='RGB').click()"); p.wait_for_timeout(700)
+            ev("document.getElementById('cat75_1').click()"); p.wait_for_timeout(700)
+            ev("document.querySelector('main .right').scrollTop=99999"); p.wait_for_timeout(500)
+            rail = ev("""()=>{const rail=$('rail75');if(rail.hidden)return {hidden:true,hits:['rail hidden']};const rr=rail.getBoundingClientRect();const dt=$('dock32').getBoundingClientRect().top;
+              const els=[$('fx24'),$('fy24'),$('deletePoint24'),...document.querySelectorAll('#curve details summary,#data32 summary')];
+              return {hidden:false,n:els.length,hits:els.filter(e=>{const b=e.getBoundingClientRect();return b.bottom>rr.top+0.5||b.bottom>dt+0.5}).map(e=>e.id||e.textContent.trim())}}""")
+            if rail["hits"] or rail["n"] != 5:
+                fail(f"{W}: curve bottom rows overlap #rail75/dock {rail}")
+            results.append(f"{W}x{Hh}: chips wrapped=0, canvas bottom {m['canvasBottom']:.1f} <= dock {m['dockTop']:.1f}, drag {vals}, halo cleaned, rail clear")
+            p.close()
+        b.close()
+    for line in results:
+        print("L5.2b runtime", line)
 
 def main():
     css = read(STUDIO / "ui-next.css")
@@ -100,9 +173,34 @@ def main():
     if re.search(r"new (MutationObserver|ResizeObserver)\([^)]*railClear", js):
         fail("rail clearance must ride the single scheduleSync loop")
 
+
+    # L5.2b: curve panel refinements
+    for tok in [
+        "html.uiNext #free24 #freeTabs24{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto",
+        "scrollbar-width:none",
+        "#freeTabs24 button{flex:0 0 auto!important;min-width:44px;white-space:nowrap!important;height:34px",
+        "html.uiNext #freeCanvas24{display:block;width:100%!important;height:var(--ui-curve-h",
+        "border-radius:14px!important",
+        ".uiNextCurveHalo{position:fixed",
+        "pointer-events:none;z-index:2600",
+        "font-variant-numeric:tabular-nums;text-align:center",
+        "#curveHint24{font-size:11px",
+    ]:
+        if tok not in css:
+            fail("missing L5.2b CSS contract: " + tok)
+    for tok in ["function revealFreeChip()", "function fitCurve()", "function clearCurveHalo()", "revealDock();railClear();revealFreeChip();fitCurve();", "clearCurveHalo();try{window.cameraUiNext", "uiNextCurveHalo", "'aria-hidden','true'"]:
+        if tok not in js:
+            fail("missing L5.2b JS contract: " + tok)
+    if "uiNextCurveHalo" not in html or "fitCurve" not in html:
+        fail("assembled index.html missing L5.2b payload")
+    if re.search(r"freeCanvas24[^;]{0,40}getContext", js):
+        fail("ui-next.js must not draw into the curve canvas")
+
     if 'id="uiNext"' not in html or "uiNextTrail" not in html:
         fail("assembled index.html missing L5.1 payload")
 
+    if "--no-runtime" not in sys.argv:
+        runtime()
     print("PASS check_l5")
 
 if __name__ == "__main__":
