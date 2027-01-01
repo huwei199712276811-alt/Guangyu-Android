@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""L5.1 static checks: capsule stacking/contrast/scoping, directional trail, touch sound, single rAF scheduler & Codex boundary."""
+"""L5.1 + L5.2a static checks: capsule stacking/contrast/scoping, directional trail, touch sound, single rAF scheduler & Codex boundary."""
 from pathlib import Path
 import re, subprocess, sys
 
@@ -33,9 +33,9 @@ def main():
     html = read(STUDIO / "assets" / "index.html")
 
     size = sum((STUDIO / f).stat().st_size for f in ["ui-next.css", "ui-next.js", "camera-ui-next.js"])
-    print("L5.1 ui-next bundle bytes", size)
-    if size > 46 * 1024:
-        fail(f"L5.1 bundle {size} exceeds 46 KiB")
+    print("L5 ui-next bundle bytes", size)
+    if size > 56 * 1024:
+        fail(f"L5.2 bundle {size} exceeds 56 KiB")
 
     for m in re.finditer(r"([^{}]+)\{([^{}]*backdrop-filter[^{}]*)\}", css):
         for sel in split_top(m.group(1)):
@@ -87,6 +87,18 @@ def main():
     for f in changed:
         if f in forbidden or f.startswith("evidence/"):
             fail("Codex-owned file touched: " + f)
+
+    # L5.2a: #rail75 clearance for drawer content + #dock32 active reveal
+    for tok in ["html.uiNext.uiNext-has-rail body.editing[data-tab23=edit] main .right{padding-bottom:var(--ui-rail-clearance,0px)!important", "#rail75:not([hidden]){box-shadow:inset 0 1px"]:
+        if tok not in css:
+            fail("missing L5.2a CSS contract: " + tok)
+    for tok in ["function railClear()", "function revealDock()", "slides();revealDock();railClear();", "dr.bottom-rr.top+8", "dockSeen", "scrollBy("]:
+        if tok not in js:
+            fail("missing L5.2a JS contract: " + tok)
+    if "railClear" not in html or "uiNext-has-rail" not in html:
+        fail("assembled index.html missing L5.2a payload")
+    if re.search(r"new (MutationObserver|ResizeObserver)\([^)]*railClear", js):
+        fail("rail clearance must ride the single scheduleSync loop")
 
     if 'id="uiNext"' not in html or "uiNextTrail" not in html:
         fail("assembled index.html missing L5.1 payload")
