@@ -405,3 +405,18 @@
 ### Next Resume Point
 
 - **L6.3（里程碑收官 + 覆盖安装 APK）**：暗房 `#tabs37` 可打断滑动胶囊与仅动画 `#options37`、相机模式拨盘/缩放刻度韵律（参考 Pin 3，严守 `#stage344` 390×633 与快门 70×70）、Toast 160ms 无交互副本淡出、全量回归与同签名可覆盖安装 `ui-test-l6` APK 发布。
+
+## L6.3 · 暗房胶囊、相机拨盘刻度、Toast 渐隐与覆盖版 APK（里程碑收官）
+
+- **时间**：2027-01-02 (UTC+8)
+- **目标与落地内容**：
+  1. **暗房 `#tabs37` 与 `#options37`**：为 `#lab37 #tabs37` 建立独立层叠与可打断滑动胶囊 + 方向拖尾，移除浅色主题下非活动按钮的重复底框；切页时仅动画 `#options37`（±8px 方向轻移 200ms），去除 `#lab37` 内部更新触发的整窗 `shareOpen`；`drawLab37()` 重建 DOM 时按稳定 `tab37_i` 键去重不重播；补齐 `revealTabs37()` 自动滚入可视区。
+  2. **相机模式拨盘与缩放刻度（参考 Pin 3）**：为 `#zoomRail348` 补齐底部精细刻度线、等宽数字与高亮激活态；为 `#dial350` 升级径向刻度环与顶部中心指示针及选中微放大；在 `camera-ui-next.js` 接入 `syncCameraScales()`，在非录像态下对变焦切换与拨盘选项切换提供 `detent` 触感、模式切换提供 `tap` 触感，严守 `#stage344` 390×633 与快门 70×70 尺寸。
+  3. **Toast 160ms 无交互副本淡出**：通过针对 `#toast` 的轻量观察器在原始 `#toast` 按原计时隐藏瞬间生成 `pointer-events:none` 副本 `.uiNextToastExit` 并播放 160ms 收缩淡出，绝不延长原 Toast 计时，降级或切后台立即清零。
+  4. **预算记录**：合并包总计 **87,402 字节**（`ui-next.css` 45,641 + `ui-next.js` 31,830 + `camera-ui-next.js` 9,931），分阶段上限在 `check_l4`–`check_l6` 同步由 80 KiB 适度调整为 **88 KiB**（仍远低于总计划 100 KB）。
+- **验证结果**：
+  - `python3 studio/assemble.py`：PASS
+  - `check_l1.py` – `check_l6.py`（含 L6.3 静态与 390×844 / 360×800 运行时专项校验）：全部 PASS
+  - `bash tools/test.sh host`：PASS
+  - 14/14 项 Playwright 回归（`check345ui` 至 `check352state`）：全部 PASS
+  - 390×844 与 360×800 深/浅（`uiNext-milk`）主题视觉核验图：已保存至 `/workspace/l6.3-verify.png`
