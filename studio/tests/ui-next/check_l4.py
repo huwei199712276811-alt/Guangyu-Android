@@ -113,9 +113,9 @@ def main():
     if "uiNextDialogExit" not in css or "exitDialog" not in js or "duration:180" not in js:
         fail("L4.3 smooth 180ms dialog close overlay missing")
 
-    # L4 cap was 45 KiB; superseded by the staged L5 budgets in check_l5.py (L5.2 <= 56 KiB).
-    if size > 56 * 1024:
-        fail("UI-next bundle exceeds L5.2 budget 56 KiB")
+    # L4 cap was 45 KiB; superseded by the staged L5 budgets in check_l5.py (L5.3 <= 64 KiB).
+    if size > 64 * 1024:
+        fail("UI-next bundle exceeds L5.3 budget 64 KiB")
 
     for banned in ["java/LightCamera.java", "AndroidManifest.xml"]:
         if "uiNext" in read(STUDIO / banned):

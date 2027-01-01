@@ -93,7 +93,57 @@ def runtime():
               return {hidden:false,n:els.length,hits:els.filter(e=>{const b=e.getBoundingClientRect();return b.bottom>rr.top+0.5||b.bottom>dt+0.5}).map(e=>e.id||e.textContent.trim())}}""")
             if rail["hits"] or rail["n"] != 5:
                 fail(f"{W}: curve bottom rows overlap #rail75/dock {rail}")
-            results.append(f"{W}x{Hh}: chips wrapped=0, canvas bottom {m['canvasBottom']:.1f} <= dock {m['dockTop']:.1f}, drag {vals}, halo cleaned, rail clear")
+            # L5.3a: tabular-nums on slider readouts, 8 HSL circles on one non-wrapping row, #gradeTabs24 uniform height, no horizontal overflow
+            ev("document.querySelector('#editTabs [data-edit=basic]').click()"); p.wait_for_timeout(300)
+            basic = ev("""()=>{const nums=[...document.querySelectorAll('#basic .param input[type=number]')];
+              const badTab=nums.filter(n=>getComputedStyle(n).fontVariantNumeric.indexOf('tabular-nums')<0).length;
+              const rows=[...document.querySelectorAll('#basic .param')].filter(r=>r.getBoundingClientRect().height>0);
+              const multiLine=rows.filter(r=>{const l=r.querySelector('label').getBoundingClientRect(),n=r.querySelector('input[type=number]').getBoundingClientRect();return Math.abs((l.top+l.bottom)/2-(n.top+n.bottom)/2)>8}).length;
+              const right=document.querySelector('main .right');
+              return {count:nums.length,badTab,multiLine,overflow:right.scrollWidth-right.clientWidth}}""")
+            if basic["count"] < 6 or basic["badTab"] or basic["multiLine"] or basic["overflow"] > 2:
+                fail(f"{W}: L5.3a basic panel failed {basic}")
+
+            ev("document.querySelector('#editTabs [data-edit=color]').click()"); p.wait_for_timeout(300)
+            color = ev("""()=>{const grad=[...document.querySelectorAll('#colorParams input[type=range][style*="--track"]')].length;
+              const right=document.querySelector('main .right');
+              return {grad,overflow:right.scrollWidth-right.clientWidth}}""")
+            if color["grad"] < 4 or color["overflow"] > 2:
+                fail(f"{W}: L5.3a color panel failed {color}")
+
+            ev("document.querySelector('#editTabs [data-edit=hsl]').click()"); p.wait_for_timeout(300)
+            hsl = ev("""()=>{const c=$('colorChips');const btns=[...c.children];
+              const tops=new Set(btns.map(b=>{const r=b.getBoundingClientRect();return Math.round((r.top+r.bottom)/2)})).size;
+              const wrapped=btns.filter(b=>{const r=b.getBoundingClientRect();return Math.abs(r.width-r.height)>1.5}).length;
+              const right=document.querySelector('main .right');
+              return {n:btns.length,tops,wrapped,wrap:getComputedStyle(c).flexWrap,overflow:right.scrollWidth-right.clientWidth}}""")
+            if hsl["n"] != 8 or hsl["tops"] != 1 or hsl["wrapped"] or hsl["wrap"] != "nowrap" or hsl["overflow"] > 2:
+                fail(f"{W}: L5.3a HSL chips failed {hsl}")
+
+            ev("document.querySelector('#editTabs [data-edit=wheel]').click()"); p.wait_for_timeout(300)
+            grade = ev("""()=>{const btns=[...$('gradeTabs24').children];
+              const hs=btns.map(b=>Math.round(b.getBoundingClientRect().height));
+              const tops=new Set(btns.map(b=>Math.round(b.getBoundingClientRect().top))).size;
+              const right=document.querySelector('main .right');
+              return {n:btns.length,hs,tops,overflow:right.scrollWidth-right.clientWidth}}""")
+            if grade["n"] != 4 or grade["tops"] != 1 or len(set(grade["hs"])) != 1 or grade["overflow"] > 2:
+                fail(f"{W}: L5.3a #gradeTabs24 failed {grade}")
+
+            ev("document.querySelector('#editTabs [data-edit=node]').click()"); p.wait_for_timeout(300)
+            node = ev("(()=>{const r=document.querySelector('main .right');return {overflow:r.scrollWidth-r.clientWidth,cubeR:getComputedStyle($('regionCube24')).borderRadius,sliceR:getComputedStyle($('regionSlice24')).borderRadius}})()")
+            if node["overflow"] > 2 or node["cubeR"] != "14px" or node["sliceR"] != "14px":
+                fail(f"{W}: L5.3a node panel failed {node}")
+
+            ev("document.querySelector('#editTabs [data-edit=gradeLayer27]').click()"); p.wait_for_timeout(300)
+            gl = ev("""()=>{const ds=[...document.querySelectorAll('#gradeLayer27 .cubeInspector27>details>summary')];
+              const hs=ds.map(s=>Math.round(s.getBoundingClientRect().height));
+              const b1=$('gradeReset27').getBoundingClientRect().height,b2=$('gradeLayerEyeAll27').getBoundingClientRect().height;
+              const right=document.querySelector('main .right');
+              return {n:ds.length,hs,bdiff:Math.abs(b1-b2),overflow:right.scrollWidth-right.clientWidth}}""")
+            if gl["n"] != 6 or len(set(gl["hs"])) != 1 or gl["bdiff"] > 1 or gl["overflow"] > 2:
+                fail(f"{W}: L5.3a gradeLayer27 failed {gl}")
+
+            results.append(f"{W}x{Hh}: chips wrapped=0, canvas bottom {m['canvasBottom']:.1f} <= dock {m['dockTop']:.1f}, drag {vals}, halo cleaned, rail clear, L5.3a 6 panels PASS")
             p.close()
         b.close()
     for line in results:
@@ -107,8 +157,8 @@ def main():
 
     size = sum((STUDIO / f).stat().st_size for f in ["ui-next.css", "ui-next.js", "camera-ui-next.js"])
     print("L5 ui-next bundle bytes", size)
-    if size > 56 * 1024:
-        fail(f"L5.2 bundle {size} exceeds 56 KiB")
+    if size > 64 * 1024:
+        fail(f"L5.3 bundle {size} exceeds 64 KiB")
 
     for m in re.finditer(r"([^{}]+)\{([^{}]*backdrop-filter[^{}]*)\}", css):
         for sel in split_top(m.group(1)):
@@ -195,6 +245,24 @@ def main():
         fail("assembled index.html missing L5.2b payload")
     if re.search(r"freeCanvas24[^;]{0,40}getContext", js):
         fail("ui-next.js must not draw into the curve canvas")
+
+    # L5.3a: unified tokens + 6 color-grading panels static contract
+    for tok in [
+        "--ui-sp-1:4px;--ui-sp-2:8px;--ui-sp-3:12px;--ui-sp-4:16px",
+        "--ui-r-cap:28px;--ui-r-panel:20px;--ui-r-ctrl:14px;--ui-r-chip:12px",
+        "--ui-fs-title:17px;--ui-fs-body:15px;--ui-fs-label:13px;--ui-fs-cap:11px",
+        "font-variant-numeric:tabular-nums",
+        '#colorParams input[type=range][style*="--track"].track345::-webkit-slider-runnable-track',
+        "#hsl #colorChips{display:flex!important;flex-wrap:nowrap!important",
+        "repeating-linear-gradient(90deg,var(--ui-tick)",
+        "#gradeTabs24{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important",
+        ":is(#regionCube24,#regionSlice24){border-radius:var(--ui-r-ctrl)!important",
+        "#gradeLayer27 .cubeInspector27{background:var(--ui-l1)!important",
+    ]:
+        if tok not in css:
+            fail("missing L5.3a CSS contract: " + tok)
+    if "--ui-sp-1:4px" not in html or "repeating-linear-gradient(90deg,var(--ui-tick)" not in html:
+        fail("assembled index.html missing L5.3a payload")
 
     if 'id="uiNext"' not in html or "uiNextTrail" not in html:
         fail("assembled index.html missing L5.1 payload")
