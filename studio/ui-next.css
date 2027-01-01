@@ -1,6 +1,5 @@
 /* UI-NEXT · full-app presentation and motion. No new controls. No weather.
    Loaded last by assemble.py. Master class: html.uiNext (tied to existing g345). */
-
 html.uiNext{
  --ui-panel:#14202A;--ui-ink:#F5F7F8;--ui-soft:#C0CBD4;--ui-pill:#BFFF62;--ui-pill-ink:#13240E;
  --ui-line:rgb(245 247 248 / .18);--ui-opacity:.9;--ui-blur:10px;--ui-spec:.28;
@@ -17,8 +16,6 @@ html.uiNext body .milk345,html.uiNext #dock32.milk345,html.uiNext #settings345.m
  --ui-line:rgb(20 35 46 / .16);--ink:var(--ui-ink);--soft:var(--ui-soft);--key:var(--ui-pill);
  --panel:rgb(244 247 250 / var(--ui-opacity));--surface:rgb(244 247 250 / var(--ui-opacity));--line:var(--ui-line);
 }
-
-/* Tokens on chrome only. Photos, canvases, LUT pixels, histograms stay clean. */
 html.uiNext :is(#home #hero32,#home #import32,#shortcuts32,#settings345,dialog[open],#job32,#toast,#hint345,#rail75,#panel40,#lab37,#panel43,#looks35,#materials71,main .right,#deck344 #tray344,#deck344 #more348,#deck344 .pickerPanel348,#dial350,#list344>div,#movieList352 details){
  color:var(--ui-ink);
 }
@@ -35,9 +32,7 @@ html.uiNext :is(output,#pct35,#val34,#val38,#hint345,#info37,#info344,#dimension
 html.uiNext :is(#stage,#stage344,#picture,#after,#before,#afterLayer,#beforeLayer,canvas,#proofLab37,#hist344,.plot345,#swatches35 canvas,#swatches35 img,#looks35 img,#frame344,#list344 img){
  filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
 }
-
-/* 120Hz: no per-card blur; at most two idle editor blurs. */
-html.uiNext body *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.uiNext dialog:not(#node69):not(#warpDialog71),:is(button,.cubeModalCard27,section,header,nav,aside,details,summary,article,.card,.turn32,.values75,.toolbar23,.sheet43,.pickerPanel348,#dock32,#floater32,#bottom37,#job32,#homePhoto,#batch34,#proofHint37,#tools36,#strip47,#keys58,#review44,#audit48,#rail75,#panel40,#looks35,#hero32,#caption349,#more348,#hint345,#layers40,#env345,#sheet32,#note61,#note344,#tray344,#list344,#editTabs,#settings345,#toast,#info344,#panel43,#materials71,#lab37){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html.uiNext :is(#swatches35,#looks35,#list40,#rows75,#materials71,#rail75,#list344,#movieList352,#album34,#more348,.pickerList348) :is(button,.card,article,li,img,canvas,details){
  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
 }
@@ -45,13 +40,9 @@ html.uiNext.uiNext-blur:not(.busy345):not(.solid345):not(.still345):not(.cam344)
 html.uiNext.uiNext-blur:not(.busy345):not(.solid345):not(.still345):not(.cam344) body[data-tab23=home]:not(.working) #home #hero32{
  backdrop-filter:blur(var(--ui-blur))!important;-webkit-backdrop-filter:blur(var(--ui-blur))!important;
 }
-
-/* Home */
 html.uiNext body[data-tab23=home] :is(#hero32,#import32,#shortcuts32,#formats33){transition:opacity var(--ui-fade) var(--ui-ease),transform var(--ui-fade) var(--ui-spring)}
 html.uiNext.uiNext-motion body[data-tab23=home] :is(#hero32,#import32,#shortcuts32){animation:uiNextIn var(--ui-fade) var(--ui-spring) both}
 html.uiNext body[data-tab23=home] :is(#import32 button,#shortcuts32 button,#hero32){border-radius:var(--ui-radius)}
-
-/* Editor dock capsule. Keep --dock61 height; no extra children. */
 html.uiNext body.editing[data-tab23=edit]:not(.old75) #dock32{
  position:relative;height:calc(var(--dock61) + env(safe-area-inset-bottom))!important;margin:0!important;
  background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;
@@ -63,61 +54,62 @@ html.uiNext body.editing[data-tab23=edit]:not(.old75) #dock32::before{
 }
 html.uiNext body.editing[data-tab23=edit]:not(.old75) #dock32.milk345::before{background:rgb(244 247 250 / var(--ui-opacity))}
 html.uiNext body.editing[data-tab23=edit]:not(.old75) #dock32 button{position:relative;z-index:1;min-width:48px;min-height:48px}
-
-/* Sliding capsule indicators via ::after + CSS vars. Never insert children. */
 html.uiNext :is(#dock32,#editTabs,#tabs37,#categories347){position:relative}
 html.uiNext #categories347.uiNext-snap::after{transition:none!important}
 html.uiNext :is(#dock32,#editTabs,#tabs37,#categories347)::after{
- content:'';position:absolute;left:0;top:0;width:var(--ui-cap-w,0);height:var(--ui-cap-h,0);
- transform:translate(var(--ui-cap-x,0),var(--ui-cap-y,0));opacity:var(--ui-cap-o,0);
- border-radius:var(--ui-capsule);background:var(--ui-pill);pointer-events:none;z-index:0;
+ content:'';position:absolute;left:0;top:0;width:100px;height:100px;transform-origin:0 0;
+ transform:translate3d(var(--ui-cap-x,0px),var(--ui-cap-y,0px),0) scale(var(--ui-cap-sx,0),var(--ui-cap-sy,0));opacity:var(--ui-cap-o,0);
+ border-radius:calc(var(--ui-capsule) / max(var(--ui-cap-sx,1),.01)) / calc(var(--ui-capsule) / max(var(--ui-cap-sy,1),.01));
+ background:var(--ui-pill);pointer-events:none;z-index:0;
 }
 html.uiNext.uiNext-motion :is(#dock32,#editTabs,#tabs37,#categories347)::after{
- transition:transform var(--ui-fade) var(--ui-spring),width var(--ui-fade) var(--ui-spring),height var(--ui-fade) var(--ui-spring),opacity 180ms var(--ui-ease);
+ transition:transform var(--ui-fade) var(--ui-spring),opacity 180ms var(--ui-ease);
 }
 html.uiNext :is(#dock32,#editTabs,#tabs37,#categories347) button{position:relative;z-index:1}
 html.uiNext :is(#dock32,#editTabs,#tabs37,#categories347) button:is(.here75,.on32,.selected,.on37,.on344,[aria-expanded=true],[aria-pressed=true],[aria-selected=true]){
  background:transparent!important;color:var(--ui-pill-ink)!important;box-shadow:none!important;
 }
-
-/* Panels, darkroom, layers, masks, materials, dialogs */
 html.uiNext.uiNext-motion :is(#rail75:not([hidden]),#panel40:not([hidden]),#lab37[open],#panel43,main .right,dialog[open],#more348,.pickerPanel348,#dial350){
  animation:uiNextIn var(--ui-fade) var(--ui-spring) both;
 }
 html.uiNext #tabs37{display:flex;gap:4px;overflow-x:auto}
 html.uiNext body.editing[data-tab23=edit] :is(main .right .card,#panel40 .bar40,#lab37 .bar37,#lookTop35,#panel43){border-radius:var(--ui-inset)!important}
-
-/* Status pills: transform/opacity only. Original text stays. */
 html.uiNext :is(#job32,#toast,#note344,#info344){border-radius:var(--ui-capsule)!important}
 html.uiNext.uiNext-motion :is(#job32,#toast,#status,#note344,#info344).uiNext-morph,
 html.uiNext.uiNext-motion body.working #job32{animation:uiNextPill var(--ui-fade) var(--ui-spring) both}
-
-/* Press, specular tap, sliders. Scale never exceeds 1. */
 html.uiNext.uiNext-motion body button:active:enabled{transform:scale(var(--ui-press));transition:transform 80ms var(--ui-ease),opacity var(--ui-fade) var(--ui-ease)}
-html.uiNext.uiNext-motion body button:active:enabled{background-image:radial-gradient(circle 42px at 50% 40%,rgb(255 255 255 / .22),transparent 70%)}
+html.uiNext.uiNext-motion body button:active:enabled:not(#fire344){box-shadow:inset 0 1px 0 rgb(255 255 255 / .3),inset 0 12px 18px -12px rgb(255 255 255 / .26)}
+html.uiNext.uiNext-motion body button.uiNext-press:enabled:not(#fire344){
+ transform:scale(var(--ui-press));
+ box-shadow:inset 0 1px 0 rgb(255 255 255 / .34),inset 0 14px 20px -12px rgb(255 255 255 / .3);
+}
 html.uiNext.uiNext-motion input[type=range]:active::-webkit-slider-thumb{transform:scale(1);box-shadow:0 0 0 4px rgb(191 255 98 / .28)}
 html.uiNext input[type=range].uiNext-min::-webkit-slider-thumb,html.uiNext input[type=range].uiNext-max::-webkit-slider-thumb{
  box-shadow:0 0 0 3px rgb(191 255 98 / .34),0 0 10px rgb(191 255 98 / .22);
 }
 html.uiNext #hint345{border-radius:var(--ui-inset)!important;font-variant-numeric:tabular-nums}
-html.uiNext.uiNext-motion #hint345{transform:scale(.96);opacity:0;transition:opacity var(--ui-fade) var(--ui-ease),transform var(--ui-fade) var(--ui-spring)}
-html.uiNext.uiNext-motion #hint345.show345{transform:scale(1);opacity:1}
-
-/* Dividers: visual 50% cue only. */
+html.uiNext #hint345{--ui-tilt:0deg}
+html.uiNext.uiNext-motion #hint345{transform:scale(.96) rotate(var(--ui-tilt,0deg));opacity:0;transition:opacity var(--ui-fade) var(--ui-ease),transform var(--ui-fade) var(--ui-spring)}
+html.uiNext.uiNext-motion #hint345.show345{transform:scale(1) rotate(var(--ui-tilt,0deg));opacity:1}
+html.uiNext.uiNext-motion #hint345.uiNext-settle{transition:transform 180ms var(--ui-ease),opacity var(--ui-fade) var(--ui-ease)}
+html.uiNext input[type=range].uiNext-zero::-webkit-slider-thumb,html.uiNext input[type=range].uiNext-mid::-webkit-slider-thumb{
+ box-shadow:0 0 0 3px rgb(191 255 98 / .3),0 0 8px rgb(191 255 98 / .18)!important;
+}
 html.uiNext #divider::after{
  content:'';position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;
  transform:translate(-50%,-50%);background:rgb(245 247 248 / .55);pointer-events:none;
 }
 html.uiNext #divider.uiNext-mid::after{background:var(--ui-pill);animation:uiNextPulse 240ms var(--ui-ease)}
 html.uiNext #picture{position:relative}
-html.uiNext body.editing #picture::after{
- content:'';position:absolute;left:50%;top:0;bottom:0;border-left:.5px dashed rgb(245 247 248 / .28);pointer-events:none;z-index:2;
+html.uiNext #picture.uiNext-beam::after{
+ content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;margin-left:-.5px;pointer-events:none;z-index:2;
+ background:linear-gradient(rgb(191 255 98 / 0),rgb(235 255 200 / .85) 50%,rgb(191 255 98 / 0));
+ animation:uiNextBeam 200ms var(--ui-ease) both;
 }
 html.uiNext #split348.uiNext-mid{box-shadow:0 0 0 2px rgb(191 255 98 / .45)}
-
-/* Camera presentation only. Do not change #stage344 bounds. */
+html.uiNext #split348.uiNext-beam{animation:uiNextSplitBeam 200ms var(--ui-ease) both}
 html.uiNext #focus344::after{
- content:'';position:absolute;inset:-7px;border:1.5px solid rgb(255 224 121 / .0);border-radius:14px;pointer-events:none;
+ content:'';position:absolute;inset:-7px;border:1.5px solid rgb(255 224 121 / .65);border-radius:14px;pointer-events:none;opacity:0;
 }
 html.uiNext.uiNext-motion #focus344:not([hidden])::after{animation:uiNextFocus 240ms var(--ui-ease) both}
 html.uiNext.uiNext-motion #dial350{animation:uiNextDial var(--ui-fade) var(--ui-spring) both}
@@ -137,8 +129,6 @@ html.uiNext #tray344 .group348{
 html.uiNext #tray344 input[type=range].uiNext-mid::-webkit-slider-thumb{
  box-shadow:0 0 0 3px rgb(191 255 98 / .4);
 }
-
-/* Album / clips: press and open only. Keep tap-export and 480ms Live hold. */
 html.uiNext.uiNext-motion :is(#list344>div,#movieList352 details,.strip345 button){transition:transform 80ms var(--ui-ease),opacity var(--ui-fade) var(--ui-ease)}
 html.uiNext.uiNext-motion :is(#list344 img,#list344 button,.strip345 button):active{transform:scale(var(--ui-press))}
 html.uiNext.uiNext-motion #movieList352 details[open]{animation:uiNextIn var(--ui-fade) var(--ui-spring) both}
@@ -147,25 +137,23 @@ html.uiNext .uiNextGhost{
  box-shadow:0 8px 22px rgb(0 0 0 / .28);
 }
 html.uiNext .uiNextGhost img{width:100%;height:100%;object-fit:cover;display:block}
-
 @keyframes uiNextIn{from{opacity:0;transform:translateY(var(--ui-slide))}to{opacity:1;transform:none}}
 @keyframes uiNextPill{from{opacity:0;transform:translateY(var(--ui-slide)) scale(.98)}to{opacity:1;transform:none}}
 @keyframes uiNextPulse{from{transform:translate(-50%,-50%) scale(.86);opacity:.4}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
-@keyframes uiNextFocus{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:scale(1)}}
+@keyframes uiNextFocus{from{opacity:.9;transform:scale(1.14)}to{opacity:0;transform:scale(1)}}
+@keyframes uiNextBeam{from{opacity:.95}to{opacity:0}}
+@keyframes uiNextSplitBeam{from{box-shadow:0 0 0 2px rgb(191 255 98 / .8),0 0 14px rgb(191 255 98 / .5)}to{box-shadow:0 0 0 2px rgb(191 255 98 / 0),0 0 14px rgb(191 255 98 / 0)}}
 @keyframes uiNextDial{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
-
-/* Existing degradation switches. */
 html.uiNext.still345 body :is(button,dialog,#job32,#rail75,#hint345,#dock32,#divider,#toast,#dial350,#more348),
 html.still345.uiNext body :is(button,#job32,#hint345,#toast){animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){
  html.uiNext body :is(button,dialog,#job32,#rail75,#hint345,#dock32,#toast,#dial350,#more348,#focus344){animation:none!important;transition:none!important}
- html.uiNext body *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ html.uiNext dialog:not(#node69):not(#warpDialog71),:is(button,.cubeModalCard27,section,header,nav,aside,details,summary,article,.card,.turn32,.values75,.toolbar23,.sheet43,.pickerPanel348,#dock32,#floater32,#bottom37,#job32,#homePhoto,#batch34,#proofHint37,#tools36,#strip47,#keys58,#review44,#audit48,#rail75,#panel40,#looks35,#hero32,#caption349,#more348,#hint345,#layers40,#env345,#sheet32,#note61,#note344,#tray344,#list344,#editTabs,#settings345,#toast,#info344,#panel43,#materials71,#lab37){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 }
-html.uiNext.solid345 body *,html.uiNext.busy345 body *,html.uiNext.cam344 body *,html.uiNext body.working *{
- backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
-}
-
-/* Idle editor specular rim. One decorative layer on <html>, GPU transform only. */
+html.uiNext.solid345 dialog:not(#node69):not(#warpDialog71),:is(button,.cubeModalCard27,section,header,nav,aside,details,summary,article,.card,.turn32,.values75,.toolbar23,.sheet43,.pickerPanel348,#dock32,#floater32,#bottom37,#job32,#homePhoto,#batch34,#proofHint37,#tools36,#strip47,#keys58,#review44,#audit48,#rail75,#panel40,#looks35,#hero32,#caption349,#more348,#hint345,#layers40,#env345,#sheet32,#note61,#note344,#tray344,#list344,#editTabs,#settings345,#toast,#info344,#panel43,#materials71,#lab37){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.uiNext.busy345 dialog:not(#node69):not(#warpDialog71),:is(button,.cubeModalCard27,section,header,nav,aside,details,summary,article,.card,.turn32,.values75,.toolbar23,.sheet43,.pickerPanel348,#dock32,#floater32,#bottom37,#job32,#homePhoto,#batch34,#proofHint37,#tools36,#strip47,#keys58,#review44,#audit48,#rail75,#panel40,#looks35,#hero32,#caption349,#more348,#hint345,#layers40,#env345,#sheet32,#note61,#note344,#tray344,#list344,#editTabs,#settings345,#toast,#info344,#panel43,#materials71,#lab37){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.uiNext.cam344 dialog:not(#node69):not(#warpDialog71),:is(button,.cubeModalCard27,section,header,nav,aside,details,summary,article,.card,.turn32,.values75,.toolbar23,.sheet43,.pickerPanel348,#dock32,#floater32,#bottom37,#job32,#homePhoto,#batch34,#proofHint37,#tools36,#strip47,#keys58,#review44,#audit48,#rail75,#panel40,#looks35,#hero32,#caption349,#more348,#hint345,#layers40,#env345,#sheet32,#note61,#note344,#tray344,#list344,#editTabs,#settings345,#toast,#info344,#panel43,#materials71,#lab37){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.uiNext body.working dialog:not(#node69):not(#warpDialog71),:is(button,.cubeModalCard27,section,header,nav,aside,details,summary,article,.card,.turn32,.values75,.toolbar23,.sheet43,.pickerPanel348,#dock32,#floater32,#bottom37,#job32,#homePhoto,#batch34,#proofHint37,#tools36,#strip47,#keys58,#review44,#audit48,#rail75,#panel40,#looks35,#hero32,#caption349,#more348,#hint345,#layers40,#env345,#sheet32,#note61,#note344,#tray344,#list344,#editTabs,#settings345,#toast,#info344,#panel43,#materials71,#lab37){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html.uiNext .uiNextRim{
  position:fixed;left:0;top:0;pointer-events:none;z-index:4;opacity:0;
  border-radius:var(--ui-capsule);padding:1.5px;box-sizing:border-box;
