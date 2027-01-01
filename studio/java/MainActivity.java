@@ -250,9 +250,9 @@ public final class MainActivity extends Activity {
   super.onConfigurationChanged(c);if(released351)return;if(cutout!=null)cutout.theme345();
   if(w!=null)w.evaluateJavascript("window.theme345?.()",null);
  }
- @Override protected void onResume(){super.onResume();if(released351)return;if(environment!=null)environment.start();if(camera!=null)camera.foreground();if(cutout!=null)cutout.nodeResume();}
+ @Override protected void onResume(){super.onResume();if(released351)return;if(environment!=null)environment.start();if(feedback!=null)feedback.lifecycle(true);if(camera!=null)camera.foreground();if(cutout!=null)cutout.nodeResume();}
  public void onRequestPermissionsResult(int code,String[] p,int[] result){super.onRequestPermissionsResult(code,p,result);if(!released351&&code==352)camera.note(-1,"warn",result.length>0&&result[0]==0?"麦克风已授权，请手动开启声音":"仍可静音录像");if(!released351&&code==344)camera.grant(result.length>0&&result[0]==0);}
- @Override protected void onPause(){if(released351){super.onPause();return;}if(environment!=null)environment.stop();if(cutout!=null)cutout.nodePause();if(w!=null)w.evaluateJavascript("if(window.saveSession62)window.saveSession62()",null);camera.stop(true);super.onPause();}
+ @Override protected void onPause(){if(released351){super.onPause();return;}if(feedback!=null)feedback.lifecycle(false);if(environment!=null)environment.stop();if(cutout!=null)cutout.nodePause();if(w!=null)w.evaluateJavascript("if(window.saveSession62)window.saveSession62()",null);camera.stop(true);super.onPause();}
  @Override public void onBackPressed(){if(released351){finish();return;}
   // Only the page knows whether Back dismisses a picker or exits the camera.
   // show() calls Camera344.close() on actual exit.

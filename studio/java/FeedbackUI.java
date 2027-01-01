@@ -9,25 +9,41 @@ import android.webkit.WebView;
 final class FeedbackUI {
  private final Activity a;
  private final WebView w;
- private long lastTick,lastDetent,lastClick;
+ private long lastTick=-1000,lastDetent=-1000,lastClick=-1000,lastHaptic=-1000;
+ private volatile boolean paused;
+ private volatile int generation;
+ private static boolean recent(long now,long previous,long interval){return now>=previous&&now-previous<interval;}
+ private boolean available(){
+  return !paused&&a!=null&&!a.isFinishing()&&!a.isDestroyed()&&w!=null&&w.isAttachedToWindow()&&w.hasWindowFocus();
+ }
+ void lifecycle(boolean active){
+  paused=!active;
+  generation++;
+  if(w!=null){
+   try{w.evaluateJavascript("window.uiNextLifecycle&&window.uiNextLifecycle("+(active?"true":"false")+")",null);}catch(Exception ignored){}
+  }
+ }
  FeedbackUI(Activity host,WebView editor){a=host;w=editor;}
  @JavascriptInterface public void play(String type){
   if(type==null||w==null)return;
   final String kind=type;
   try{
+   final int requested=generation;
+   if(paused)return;
    w.post(()->{
     try{
-     if(a==null||a.isFinishing()||a.isDestroyed()||w==null||!w.isAttachedToWindow()||!w.hasWindowFocus())return;
-     long now=System.currentTimeMillis();
+     if(requested!=generation||!available())return;
+     long now=android.os.SystemClock.uptimeMillis();
      if("tick".equals(kind)){
-      if(now-lastTick<50)return;
-      lastTick=now;
+      if(recent(now,lastTick,50))return;
      }else if("detent".equals(kind)){
-      if(now-lastDetent<45)return;
-      lastDetent=now;
+      if(recent(now,lastDetent,45))return;
      }
      int code=code(kind);
-     if(code<0)return;
+     if(code<0||recent(now,lastHaptic,70))return;
+     if("tick".equals(kind))lastTick=now;
+     else if("detent".equals(kind))lastDetent=now;
+     lastHaptic=now;
      w.performHapticFeedback(code);
     }catch(Exception ignored){}
    });
@@ -44,16 +60,18 @@ final class FeedbackUI {
  @JavascriptInterface public void click(){
   if(w==null)return;
   try{
+   final int requested=generation;
+   if(paused)return;
    w.post(()->{
     try{
-     if(a==null||a.isFinishing()||a.isDestroyed()||w==null||!w.isAttachedToWindow()||!w.hasWindowFocus())return;
-     long now=System.currentTimeMillis();
-     if(now-lastClick<80)return;
+     if(requested!=generation||!available())return;
+     long now=android.os.SystemClock.uptimeMillis();
+     if(recent(now,lastClick,80))return;
      lastClick=now;
      // Native guard: stay silent while the camera page (html.cam344) is open or the page is hidden.
-     w.evaluateJavascript("(function(){var h=document.documentElement,b=document.body;return document.hidden||h.classList.contains('cam344')||h.classList.contains('solid345')||h.classList.contains('still345')||h.classList.contains('busy345')||b.classList.contains('working')||b.classList.contains('old75')||!h.classList.contains('g345')||!!document.getElementById('recordTime352')})()",v->{
+     w.evaluateJavascript("(function(){var h=document.documentElement,b=document.body;return document.hidden||h.classList.contains('cam344')||h.classList.contains('solid345')||h.classList.contains('still345')||h.classList.contains('uiNext-degraded')||h.classList.contains('busy345')||b.classList.contains('working')||b.classList.contains('old75')||!h.classList.contains('g345')||!!document.getElementById('recordTime352')})()",v->{
       try{
-       if(!"false".equals(v)||w==null||!w.isAttachedToWindow()||!w.hasWindowFocus())return;
+       if(requested!=generation||!"false".equals(v)||!available())return;
        w.playSoundEffect(SoundEffectConstants.CLICK);
       }catch(Exception ignored){}
      });

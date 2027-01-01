@@ -248,7 +248,7 @@ def main():
     ]:
         if tok not in js:
             fail("missing L5.1 JS contract: " + tok)
-    if "anim.oncancel=clearGhost" not in cam:
+    if "window.uiNext.finishDecor(current,anim,dur,done)" not in cam:
         fail("camera-ui-next.js missing oncancel ghost cleanup")
 
     try:
