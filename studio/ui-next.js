@@ -528,7 +528,7 @@ function cameraCollectionEdges(){
  if(cameraCollectionFrame){cancelAnimationFrame(cameraCollectionFrame);cameraCollectionFrame=0}
  const deck=$('deck344'),tray=$('tray344'),list=$('list344');
  const visible=!!deck&&!deck.hidden&&cameraCollectionsActive;
- const boxes=[list,tray&&tray.hasAttribute('data-ui-records')?tray:null,
+ const boxes=[list&&(list.childElementCount||list.hasAttribute('data-ui-scroll'))?list:null,tray&&tray.hasAttribute('data-ui-records')?tray:null,
    list&&visible?list.querySelector('#hero345 .strip345'):null];
  if(list&&!visible)for(const s of list.querySelectorAll('.strip345[data-ui-scroll]'))cameraCollectionAttr(s,'data-ui-scroll','');
  if(tray&&!tray.hasAttribute('data-ui-records'))cameraCollectionAttr(tray,'data-ui-scroll','');
