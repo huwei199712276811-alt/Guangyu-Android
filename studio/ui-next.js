@@ -723,6 +723,7 @@ if($('toast'))new MutationObserver(syncToastExit).observe($('toast'),{attributes
 
 // L12.3: unified, non-blocking motion for dialogs and collapsible sections.
 const disclosureStarts=new WeakMap(),disclosureAnims=new Map(),disclosureExits=new Map(),foldBoxes=new WeakMap(),panelBoxes=new WeakMap();
+const disclosurePanelIds=new Set(['stackBody28','fp31','panel40','rail75','zoomControls25','list344']);
 const disclosureSkip=new WeakSet(),disclosurePanels='#stackBody28,#fp31,#panel40,#rail75,#zoomControls25,#list344';
 let disclosureContext='';
 const disclosureContextKey=()=>[B.dataset.tab23||'',has(H,'cam344'),$('deck344')?.hidden||false,$('deck344')?.dataset.page348||''].join('|');
@@ -731,11 +732,12 @@ function clearDisclosureTransient(){
  resetPresses();
  for(const el of liveTrails)el.remove();liveTrails.clear();
  for(const box of [$('dock32'),$('editTabs'),$('tabs37'),$('categories347')])capTrails.delete(box);
- clearCameraCap();clearCurveHalo();
+ clearCurveHalo();
  try{window.cameraUiNext?.cancel?.()}catch{}
 }
 function stopSurfaceAnimations(el,subtree=false){
  if(!el)return;
+ if(el.tagName!=='DIALOG'&&!disclosureAnims.size)return;
  for(const [target,an] of disclosureAnims){
    if(target===el||subtree&&el.contains(target)){
      try{an.cancel()}catch{}
@@ -837,10 +839,6 @@ function syncDisclosureContext(){
  disclosureContext=key;
  clearDisclosureTransient();clearDisclosureMotion();
  for(const el of liveExits)if(has(el,'uiNextDialogExit')){el.remove();liveExits.delete(el)}
- for(const d of D.querySelectorAll('dialog[open]')){
-   // An already open dialog may remain visible; leave its final state in place.
-   stopSurfaceAnimations(d,true);
- }
  return true;
 }
 function handleDisclosure(el,opened,kind){
@@ -871,7 +869,7 @@ function handleDisclosure(el,opened,kind){
    if(kind==='cube'){const card=el.querySelector('.cubeModalCard27');surfaceAnimate(card,false);captureSurface(el,panelBoxes,card);return}
    if(kind==='panel'){
      if((el.id==='stackBody28'||el.id==='fp31')&&shownUi(el))surfaceAnimate(el,false);
-     if(el.id!=='list344')captureSurface(el);
+     // Capture geometry when the user acts, avoiding layout reads during page switches.
    }
    return;
  }
@@ -908,9 +906,21 @@ listen('pointerdown click keydown',e=>{
    if(d)clearDisclosureTransient();
  }
  const summary=target.closest('summary');
- if(summary?.parentElement?.tagName==='DETAILS')captureFold(summary.parentElement);
- const dlg=target.closest('dialog[open]');
- if(dlg&&e.type==='click')cacheDialog(dlg);
+ if(summary?.parentElement?.tagName==='DETAILS'&&(e.type!=='pointerdown'||!foldBoxes.has(summary.parentElement)))captureFold(summary.parentElement);
+});
+listen('pointerdown',e=>{
+ if(e.isPrimary===false||!disclosureMotion())return;
+ const panel=e.target?.closest?.(disclosurePanels);
+ if(panel&&panel.id!=='list344'&&!panel.hidden)captureSurface(panel);
+});
+listen('click',e=>{
+ if(!disclosureMotion())return;
+ const t=e.target?.closest?.('button,[role=button]');
+ if(!t)return;
+ // Capture only panels directly associated with the activated control.
+ const ids=t.id==='toggleStack28'?['stackBody28']:t.id==='film31'?['fp31']:
+   t.id==='fold61'?['panel40','stackBody28']:t.classList.contains('cat75')?['rail75','panel40']:[];
+ for(const id of ids){const p=$(id);if(p&&!p.hidden)captureSurface(p)}
 });
 listen('cancel',e=>{
  const d=e.target;
@@ -938,7 +948,10 @@ new MutationObserver(rows=>{
  disclosureNavigated=changed;
  const first=new Map();
  for(const r of rows){
-   const key=r.attributeName;
+   const key=r.attributeName,node=r.target;
+   if(key==='hidden'){
+     if(!disclosurePanelIds.has(node.id))continue;
+   }else if(node.tagName!=='DIALOG'&&node.tagName!=='DETAILS')continue;
    if(!first.has(r.target))first.set(r.target,new Map());
    const attrs=first.get(r.target);
    if(attrs.has(key))continue;
