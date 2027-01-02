@@ -149,7 +149,17 @@ function collectSecondary(rows){
 }
 const secondaryWatch=window.MutationObserver?new MutationObserver(collectSecondary):null;
 if(secondaryWatch)secondaryWatch.observe(B,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','id','contenteditable'],attributeOldValue:true});
+// L11.1: Chrome 88-104 do not support :has(); track the existing tray contents.
+function markMaterialTray(){
+ const strip=$('strip71');if(!strip)return;
+ const first=strip.firstElementChild;
+ const empty=enabled()&&has(H,'g345')&&!has(B,'old75')&&(!first||(first.tagName==='P'&&!first.nextElementSibling));
+ if(empty!==strip.hasAttribute('data-ui-empty')){
+  if(empty)strip.setAttribute('data-ui-empty','');else strip.removeAttribute('data-ui-empty');
+ }
+}
 function groupSecondaryText(){
+ markMaterialTray();
  if(secondaryWatch)collectSecondary(secondaryWatch.takeRecords());
  const on=enabled()&&has(H,'g345')&&!has(B,'old75');
  if(!on){
