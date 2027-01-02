@@ -334,9 +334,9 @@ let optsAnim=null;function slideOptions37(a,b){const opts=$('options37');if(!opt
 function markPanels(){const tmp=new Map(),tag=(e,v)=>{if(e){const old=tmp.get(e)||'';if(!old.includes(v))tmp.set(e,old+(old?' ':'')+v)}};if(has(H,'g345')){for(const e of D.querySelectorAll('#free24>.row>:is(#fx24,#deletePoint24),#free24 label>:is(#fx24,#fy24),#region24>.row>#delRegion24,.row.spread>#gradeOpacityValue27'))tag(e.parentElement,'a');for(const p of D.querySelectorAll('#edit .param'))if(p.querySelector('.param-eye26'))tag(p,'e');const c=$('curve');if(c&&!has(c,'hidden'))tag(c.parentElement.closest('main .right'),'c')}for(const e of D.querySelectorAll('[data-uih]'))if(!tmp.has(e))e.removeAttribute('data-uih');for(const [e,v] of tmp)if(e.getAttribute('data-uih')!==v)e.setAttribute('data-uih',v);for(const e of D.querySelectorAll(':is(#filters,#records,#export,#sheet32,.sheet43,.sheet36,.material71,#review44,#lab37,#tray344,#list344):not(.uiNextPanel)'))e.classList.add('uiNextPanel')}
 function groupSentences(){for(const id of ['tip71','blurBox65']){const box=$(id);if(!box)continue;const el=id==='tip71'?box:box.querySelector(':scope>p');if(!el)continue;const spans=[...el.children].filter(e=>e.classList.contains('uiNextSentence'));if(!enabled()){if(spans.length){for(const s of spans)s.replaceWith(...s.childNodes);el.normalize()}continue}if(spans.length||el.children.length)continue;const text=el.textContent||'';const parts=text.match(/[^。！？]+[。！？]?/g);if(!parts||parts.length<2)continue;const frag=D.createDocumentFragment();for(const part of parts){const s=D.createElement('span');s.className='uiNextSentence';s.textContent=part;frag.append(s)}el.replaceChildren(frag)}}
 var lastContext=null;
-const descriptionSelector=':is(#assets,#fit,#export,#node,#node69,#nodes31,#detail31) p';
-const secondarySelector='#filters .empty36,:is(#home,#records,#filters,#assets,#fit,#export,#lab37,#node,#node69,#nodes31,#detail31) p,#strip71>p';
-const secondaryRoots='#home,#records,#filters,#assets,#fit,#export,#lab37,#strip71,#node,#node69,#nodes31,#detail31';
+const descriptionSelector=':is(#home,#records,#filters,#assets,#fit,#export,#lab37,#node,#node69,#nodes31,#detail31) p,#choose43 .option43 small,#opts43 p,#curveHint24';
+const secondarySelector='#filters .empty36,:is(#home,#records,#filters,#assets,#fit,#export,#lab37,#node,#node69,#nodes31,#detail31) p,#strip71>p,#choose43 .option43 small,#opts43 p,#curveHint24';
+const secondaryRoots='#choose43,#opts43,#free24,#home,#records,#filters,#assets,#fit,#export,#lab37,#strip71,#node,#node69,#nodes31,#detail31';
 const secondaryDirty=new Set(),secondaryAdded=new Set();
 var secondaryMode=null,secondaryFull=true;
 function collectSecondary(rows){
@@ -396,6 +396,8 @@ function markMaterialTray(){
  }
 }
 // L13.2: wrap long descriptions at clause boundaries while retaining every character.
+// L14.2: keep common Chinese phrases together without changing any characters.
+const descriptionPhrases=/(?:用画笔涂出需要的位置|用橡皮擦去多余区域|最终输出 RGB|重要工程请先备份|预览与图片导出|全局 LUT|当前素材列表|添加图层蒙版|衍生 LUT|设备解码支持|不会被覆盖|从原片渲染|保留透明度|先保留效果|先隐藏效果|光谱与冲印|原 ICC|原 LUT|原始输入域|常见浏览器|手机浏览器|浏览器数据|清除浏览器|点击新增点|独立覆盖层|输入与输出|降低分辨率|三维色域|下方切片|不被覆盖|中性映射|作用范围|保存工程|保存记录|保持只读|光谱暗房|全部参数|内存上限|冲印算法|单独配置|历史参数|原始照片|同一照片|图层蒙版|图片输出|增量编辑|多余区域|实时反馈|实时重算|实测信息|导出失败|导出照片|强度混合|当前照片|快速冲印|恢复工程|所选底色|所需位置|手动选择|持久存储|按需缩小|文件选择|旋转网格|无损保存|无法读取|旧版色表|明确报错|最终输出|本机解码|浮点输出|涂黑去掉|添加区域|画笔涂出|目标软件|等效参数|算法拟合|自动精算|自动配对|色域区域|蒙版选区|解码支持|调色笔记|输入坐标|输入颜色|透明区域|逐张导入|静态首帧|项目记录|不保留|低密度|同尺寸|同构图|手机端|超大图|超范围|跨软件|高密度|尺寸|锁定)[，；：。！？、]?/g;
 function appendDescriptionClauses(span,text){
  // Keep complete technical tokens, parenthetical phrases and sentence endings together.
  // A single left-to-right scan keeps every original character and avoids overlapping tokens.
@@ -443,6 +445,20 @@ function appendDescriptionClauses(span,text){
    }
  }
 
+ // Extend arbitrary ending fragments to complete phrase boundaries.
+ for(const m of text.matchAll(descriptionPhrases)){
+   const a=m.index,b=a+m[0].length;
+   const overlaps=ranges.filter(r=>r[1]>a&&r[0]<b);
+   if(!overlaps.length){
+     ranges.push([a,b,'uiNextQuote uiNextPhrase']);
+     ranges.sort((x,y)=>x[0]-y[0]);
+   }else if(!overlaps.some(r=>r[0]<=a&&r[1]>=b)){
+     const start=Math.min(a,...overlaps.map(r=>r[0])),end=Math.max(b,...overlaps.map(r=>r[1]));
+     if(end-start<=22&&!overlaps.some(r=>r[2]==='uiNextQuote'))
+       merge(start,end,'uiNextQuote uiNextPhrase');
+   }
+ }
+
  let last=0;
  for(const [a,b,cls] of ranges){
    if(a>last)span.append(D.createTextNode(text.slice(last,a)));
@@ -484,12 +500,12 @@ function groupSecondaryText(){
   if(el.children.length||el.closest('#tip71,#blurBox65,button,summary,[contenteditable],canvas'))continue;
   if(el.id&&/^(nodeOutputCompare26|nodeLayerStatus26)$/.test(el.id))continue;
   const text=el.textContent||'';
-  if(!text||text.length>1200||(!/[。！？]/.test(text)&&!(el.closest('#node,#node69,#nodes31,#detail31')&&el.matches('p.note')&&/[，；、：]/.test(text))))continue;
+  if(!text||text.length>1200||(!/[。！？]/.test(text)&&!el.matches('#choose43 .option43 small')&&!(el.closest('#node,#node69,#nodes31,#detail31')&&el.matches('p.note')&&/[，；、：]/.test(text))))continue;
   const parts=text.match(/[^。！？]+[。！？]?|[。！？]/g);
   if(!parts||parts.join('')!==text)continue;
   const quoted=/[「“][^」”]{1,12}[」”]/.test(text);
   const detailed=el.matches(descriptionSelector)&&!el.closest('#deck344,#stage344');
-  if(parts.length<2&&!quoted&&!(detailed&&/[，；、：]|\d/.test(text)))continue;
+  if(parts.length<2&&!quoted&&!(detailed&&(/[，；、：]|\d/.test(text)||text.length>=18&&[...text.matchAll(descriptionPhrases)].length>0)))continue;
   const frag=D.createDocumentFragment();
   for(const part of parts){
    const span=D.createElement('span');span.className='uiNextSentence uiNextSecondary';
