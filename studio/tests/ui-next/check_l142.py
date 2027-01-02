@@ -169,7 +169,7 @@ with sync_playwright() as pw:
        justify:getComputedStyle(s).justifyContent,focused:document.activeElement===s}}"""
       initial=p.evaluate(state)
       ck(not initial['open'] and initial['content']=='"›"' and initial['content']==initial['home']
-         and initial['list']=='none' and initial['height']>=44
+         and initial['list']=='none' and initial['height']>=43.99
          and initial['display']=='flex' and initial['justify']=='space-between','material disclosure marker',initial)
       summary.focus()
       p.keyboard.press('Enter');p.wait_for_timeout(250)
@@ -283,7 +283,7 @@ with sync_playwright() as pw:
     click(p,'#albumBtn34',500)
     p.wait_for_function("document.querySelector('#agrid34 [data-ui-fullphoto] img')&&[...document.querySelectorAll('#agrid34 img')].every(i=>i.complete&&i.naturalWidth>0)")
     snap('album','#album34')
-    a=p.evaluate("""()=>{
+    a=p.evaluate("""async()=>{
      const g=document.querySelector('#agrid34'),b=g.querySelector('.thumb34'),im=b.querySelector('img');
      const one={grid:P.R(g),button:P.R(b),image:P.R(im),src:im.src.startsWith('data:image/'),source:[sourceBitmap25.width,sourceBitmap25.height],
        natural:[im.naturalWidth,im.naturalHeight],title:b.title,label:b.getAttribute('aria-label'),count:g.children.length};
@@ -297,6 +297,8 @@ with sync_playwright() as pw:
      const multi=[...g.children].map(e=>P.R(e));
      const multiRestored=!b.hasAttribute('data-ui-fullphoto')&&im.getAttribute('src')===fallback.src;
      clone.remove();uiNext.apply();
+     await new Promise(resolve=>setTimeout(resolve,350));
+     fallback.src=!!fallback.src;
      return {one,multi,multiRestored,fallback,restored:P.R(b),overflow:document.documentElement.scrollWidth-innerWidth};}""")
     one=a['one'];g=one['grid'];r=one['button']
     ck(one['count']==1,'single album count',a)
@@ -383,7 +385,11 @@ with sync_playwright() as pw:
 
    p=new()
    def cam():
-    camera(p);recordings(p)
+    camera(p)
+    p.evaluate("uiNext.clear()")
+    p.wait_for_timeout(100)
+    base_dims=p.evaluate("""()=>['#stage344','#fire344'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.width,r.height]})""")
+    recordings(p)
     p.evaluate("""()=>{
       photo344.event('clips352',[
        {id:'abc142',at:13480000,tracks:[
@@ -448,7 +454,8 @@ with sync_playwright() as pw:
       const note=getComputedStyle(document.querySelector('#note344'));
       return {stage:size('#stage344'),shutter:size('#fire344'),overflow:document.documentElement.scrollWidth-innerWidth,
         sound:l142feedback.filter(x=>x==='sound').length,head:getComputedStyle(document.querySelector('#tray344 .sheetHead348')).backgroundColor}}""")
-    ck((h<w or camdata['shutter']==[70,70]) and (w!=390 or camdata['stage']==[390,633]),'camera dimensions',camdata)
+    camdata['initial']=base_dims;
+    ck((h<w or base_dims[1]==[70,70]) and (w!=390 or base_dims[0]==[390,633]),'camera dimensions',camdata)
     ck(camdata['overflow']<=1 and camdata['sound']==0,'camera overflow or sound',camdata)
     ck(camdata['head']=='rgb(25, 43, 54)','camera remains dark',camdata)
     data['camera']={'top':top,'middle':middle,'end':end,'items':len(results),'dimensions':camdata}

@@ -929,7 +929,9 @@ html[u].g345:not(.cam344) body:is([data-tab23=records],[data-tab23=filters],[dat
 html[u].g345:not(.cam344) body:is([data-tab23=records],[data-tab23=filters],[data-tab23=export],[data-tab23=assets],[data-tab23=fit]):not(.editing):not(.old75)>#dock32#dock32#dock32#dock32::before{left:calc(-1 * (100vw - 100%) / 2);right:calc(-1 * (100vw - 100%) / 2);top:-32px;height:32px;background:linear-gradient(to bottom,rgba(16,20,25,0),rgba(16,20,25,.18) 25%,rgba(16,20,25,.55) 50%,rgba(16,20,25,.86) 75%,#101419)}
 html[u][l].g345:not(.cam344) body:is([data-tab23=records],[data-tab23=filters],[data-tab23=export],[data-tab23=assets],[data-tab23=fit]):not(.editing):not(.old75)>#dock32#dock32#dock32#dock32::before{background:linear-gradient(to bottom,rgba(225,229,232,0),rgba(225,229,232,.18) 25%,rgba(225,229,232,.55) 50%,rgba(225,229,232,.86) 75%,#E1E5E8)}
 @media(orientation:landscape) and (max-height:520px){
-html[u].g345:not(.cam344) body:is([data-tab23=records],[data-tab23=filters],[data-tab23=export],[data-tab23=assets],[data-tab23=fit]):not(.editing):not(.old75)>main>div.right{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important;scroll-padding-bottom:76px}
+html[u].g345:not(.cam344) body:is([data-tab23=records],[data-tab23=filters],[data-tab23=export],[data-tab23=assets],[data-tab23=fit]):not(.editing):not(.old75)>main>div.right{padding-bottom:calc(20px + env(safe-area-inset-bottom))!important;scroll-padding-bottom:20px}
+html[u].g345:not(.cam344) body[data-tab23=home]:not(.editing):not(.old75)>main>div.right{padding-bottom:calc(8px + env(safe-area-inset-bottom))!important;scroll-padding-bottom:8px}
+html[u].g345:not(.cam344) body[data-tab23=home]:not(.editing):not(.old75) #home#home#home#home{padding-bottom:24px!important}
 }
 
 html[u].g345 body:not(.old75) #edit #free24 #curveHint24#curveHint24{max-width:100%;min-width:0;height:auto;white-space:normal!important;overflow:visible;text-overflow:clip;line-height:1.45!important;overflow-wrap:break-word}
