@@ -50,7 +50,7 @@ def cost(text):
 
 def hierarchical(encoded, words):
     """Encode repeated sequences using earlier dictionary entries."""
-    limit = 0x6ff - START + 1
+    limit = 0x7ff - START + 1
     for _ in range(8):
         counts = Counter()
         for n in (2, 3, 4):
@@ -83,13 +83,13 @@ def hierarchical(encoded, words):
 
 
 def decode(text, words):
-    return re.sub("[\u0100-\u06ff]", lambda m: words[ord(m.group()) - START], text)
+    return re.sub("[\u0100-\u07ff]", lambda m: words[ord(m.group()) - START], text)
 
 
 def expand_dictionary(words):
     expanded = []
     for i, word in enumerate(words):
-        if any(START <= ord(ch) <= 0x6ff and ord(ch) - START >= i for ch in word):
+        if any(START <= ord(ch) <= 0x7ff and ord(ch) - START >= i for ch in word):
             raise ValueError("UI dictionary contains a forward reference")
         expanded.append(decode(word, expanded))
     return expanded
@@ -99,7 +99,7 @@ def pack(css, js, camera):
     scripts = js + "\n" + camera + "\n"
     combined = css + "\n\x00\n" + scripts
     # Preserve exact source if a future source file uses the decoder's reserved range.
-    reserved = any(0x100 <= ord(ch) <= 0x6ff for ch in combined) or any(chr(0) in x for x in (css, scripts))
+    reserved = any(0x100 <= ord(ch) <= 0x7ff for ch in combined) or any(chr(0) in x for x in (css, scripts))
     if reserved:
         raise ValueError("UI source contains characters reserved by ui_pack")
 
@@ -123,7 +123,7 @@ def pack(css, js, camera):
     header = (
         CSS_OPEN
         + "(()=>{const s=document.getElementById('uiNext'),w=" + literal(words) + ";"
-        + r"const f=t=>t.replace(/[\u0100-\u06ff]/g,c=>w[c.charCodeAt(0)-256]);"
+        + r"const f=t=>t.replace(/[\u0100-\u07ff]/g,c=>w[c.charCodeAt(0)-256]);"
         + "for(let i=0;i<w.length;i++)w[i]=f(w[i]);s._uiNextDecode=f;s.textContent=f(" + literal(packed_css) + ");})();"
         + CSS_CLOSE
     )

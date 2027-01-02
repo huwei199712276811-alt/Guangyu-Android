@@ -48,7 +48,7 @@ function legacyFx(a){
 }
 function stopCssMotion(){if(!enabled())return;try{const list=D.getAnimations?D.getAnimations():[];for(const a of list){try{const name=a.animationName||'',target=a.effect?.target;if(legacyFx(a)){a.cancel()}else if(/^uiNext/.test(name)||name==='glassIn345'){const end=a.effect?.getComputedTiming?.().endTime;if(end===Infinity)a.cancel();else a.finish()}else if(a.transitionProperty&&target?.matches?.('button,button *,dialog,#job32,#rail75,#hint345,#dock32,#toast,#home #hero32,#home #import32,#shortcuts32,#formats33,#list344 *,input[type=range],.strip345 *'))a.finish()}catch{try{if(/^uiNext/.test(a.animationName||''))a.cancel()}catch{}}}}catch{}}
 function clearGesture(mark){resetPresses();clearCurveHalo();splitHeld=false;srcRect=null;hintDrag=false;const hint=$('hint345');if(hint){hint.classList.remove('uiNext-settle');hint.style.removeProperty('--ui-tilt')}clearTimeout(beamTimer);for(const e of D.querySelectorAll('.uiNext-beam'))e.classList.remove('uiNext-beam');if(mark)H.setAttribute('data-ui-cancel','')}
-function clearAllAnims(){motionEpoch++;dropFeedback();clearGesture(false);clearTimeout(pillTimer);for(const e of D.querySelectorAll('.uiNext-morph'))e.classList.remove('uiNext-morph');for(const an of livePanelAnims){try{an.cancel()}catch{}}livePanelAnims.clear();for(const box of [$('dock32'),$('editTabs'),$('tabs37'),$('categories347')])clearCap(box);
+function clearAllAnims(){motionEpoch++;dropFeedback();clearGesture(false);clearDisclosureMotion();clearTimeout(pillTimer);for(const e of D.querySelectorAll('.uiNext-morph'))e.classList.remove('uiNext-morph');for(const an of livePanelAnims){try{an.cancel()}catch{}}livePanelAnims.clear();for(const box of [$('dock32'),$('editTabs'),$('tabs37'),$('categories347')])clearCap(box);
 for(const set of [liveTrails,liveExits]){for(const el of set)el.remove();set.clear()}for(const el of D.querySelectorAll('.uiNextTrail,.uiNextGhost,.uiNextToastExit,.uiNextDialogExit,.uiNextCurveHalo'))el.remove();optsAnim?.cancel?.();optsAnim=null;clearCurveHalo();try{window.cameraUiNext?.clear?.()}catch{}if(!enabled()||reduced()||suspended())stopCssMotion();}
 function envBad(s){if(!s||typeof s!=='object')return false;return (s.thermal|0)>=2||!!s.powerSave||!!s.lowMemory||!!s.animatorsOff||!!((s.flags|0)&2)||!!((s.flags|0)&4)}
 var stoppedMotionKey=null;
@@ -692,8 +692,8 @@ for(const id in tabSels)tabIdx[id]=activeIdx(id);function dirPanel(id){if(id==='
 return D.querySelector('main .right')}
 listen('click',e=>{if(!enabled())return;const box=e.target.closest?.('#dock32,#editTabs,#tabs37,#categories347');if(!box||!e.target.closest('button'))return;for(const other of [$('dock32'),$('editTabs'),$('tabs37'),$('categories347')])if(other&&other!==box){const tr=capTrails.get(other);if(tr)clearCap(other)}});
 listen('click',e=>{const box=e.target.closest?.('#dock32,#editTabs,#tabs37');if(!box||!e.target.closest('button'))return;const id=box.id,before=tabIdx[id],epoch=motionEpoch;requestAnimationFrame(()=>{const after=activeIdx(id);tabIdx[id]=after;slides();cacheRim();if(epoch!==motionEpoch||id==='tabs37'||before<0||after<0||before===after||!canMove())return;const panel=dirPanel(id);if(!panel||!panel.animate||panel.id==='stage344'||panel.id==='deck344'||panel.closest('#stage344'))return;const dx=after>before?8:-8;panelAnims.get(panel)?.cancel();const an=panel.animate(slideFrames(dx),{duration:220,easing:EASE});panelAnims.set(panel,an);livePanelAnims.add(an);an.onfinish=an.oncancel=()=>{if(panelAnims.get(panel)===an)panelAnims.delete(panel);livePanelAnims.delete(an)};});});let hintX=0,hintT=0,hintDrag=false;listen('pointerdown',e=>{if(!e.target.matches?.('input[type=range]'))return;hintDrag=true;hintX=e.clientX;hintT=performance.now();ends(e.target)});listen('pointermove',e=>{if(!hintDrag||!canMove())return;const hint=$('hint345');if(!hint)return;const now=performance.now(),dt=Math.max(8,now-hintT),vx=(e.clientX-hintX)/dt*16;hintX=e.clientX;hintT=now;const deg=Math.max(-4,Math.min(4,vx*.12));hint.classList.remove('uiNext-settle');setVar(hint,'--ui-tilt',deg.toFixed(2)+'deg')});function settleHint(){hintDrag=false;const hint=$('hint345');if(!hint)return;hint.classList.add('uiNext-settle');setVar(hint,'--ui-tilt','0deg')}
-listen('pointerup pointercancel',settleHint,true);listen('change',e=>{if(e.target.matches?.('input[type=range]'))settleHint()});const dialogBoxes=new WeakMap();function cacheDialog(dlg){if(!dlg||dlg.tagName!=='DIALOG'||!dlg.open)return;const r=rectOf(dlg);if(r.width<16||r.height<16)return;const cs=getComputedStyle(dlg);let bg=cs.backgroundColor||'';if(!bg||bg==='transparent'||/^rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0\s*\)$/.test(bg))bg=has(H,'uiNext-milk')?'rgba(244,247,250,.92)':'rgba(20,32,42,.92)';dialogBoxes.set(dlg,{rect:r,bg,radius:cs.borderRadius||'20px'})}
-function exitDialog(dlg){if(!dlg||dlg.tagName!=='DIALOG')return;if(dlg.open)return;const box=dialogBoxes.get(dlg);dialogBoxes.delete(dlg);if(!box||suppressDecor||!canMove()||!B.animate)return;const el=decor('uiNextDialogExit');Object.assign(el.style,boxStyle(box.rect),{background:box.bg,borderRadius:box.radius});B.append(el);liveExits.add(el);const done=()=>{el.remove();liveExits.delete(el)};let an;try{an=el.animate([{opacity:.85,transform:'scale(1)'},{opacity:0,transform:'scale(.94)'}],{duration:180,easing:EASE})}catch{done();return}finishDecor(el,an,180,done)}
+listen('pointerup pointercancel',settleHint,true);listen('change',e=>{if(e.target.matches?.('input[type=range]'))settleHint()});const dialogBoxes=new WeakMap();function cacheDialog(dlg){if(!dlg||dlg.tagName!=='DIALOG'||!dlg.open)return;const r=rectOf(dlg);if(r.width<16||r.height<16)return;const cs=getComputedStyle(dlg);let bg=cs.backgroundColor||'';if(!bg||bg==='transparent'||/^rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0\s*\)$/.test(bg))bg=has(H,'uiNext-milk')?'rgba(244,247,250,.92)':'rgba(20,32,42,.92)';dialogBoxes.set(dlg,{rect:r,bg,radius:cs.borderRadius||'20px',context:typeof disclosureContextKey==='function'?disclosureContextKey():''})}
+function exitDialog(dlg){if(!dlg||dlg.tagName!=='DIALOG')return;if(dlg.open)return;const box=dialogBoxes.get(dlg);dialogBoxes.delete(dlg);if(typeof disclosureSkip!=='undefined'&&disclosureSkip.has(dlg))return;if(!box||suppressDecor||!canMove()||has(B,'old75')||!B.animate)return;if(box.context!==undefined&&box.context!==disclosureContextKey())return;if(typeof disclosureContext!=='undefined'&&disclosureContext&&disclosureContext!==disclosureContextKey())return;surfaceExit(dlg,box)}
 function flyLutSwatch(btn){if(!btn||!canMove()||has(H,'cam344'))return;const pic=$('picture'),cam=window.cameraUiNext;if(!pic||!cam?.fly)return;const thumb=cam.snapThumb?cam.snapThumb(btn):'';if(thumb)cam.fly(rectOf(btn),pic,thumb,{duration:200,opacity:.42});}
 listen('close',e=>exitDialog(e.target));listen('pointerdown',e=>{const d=e.target.closest?.('dialog[open]');if(d)cacheDialog(d)});listen('click',e=>{const sw=e.target.closest?.('#swatches35 button');if(sw&&!sw.disabled)flyLutSwatch(sw)});
 function clearCurveHalo(){clearTimeout(curveHaloTimer);curveHaloTimer=0;curveHalo?.remove();curveHalo=null;curveHaloId=null}
@@ -720,5 +720,262 @@ listen('click',e=>{const b=e.target?.closest?.('#up40,#down40,#upLayer28,#downLa
 let toastSnap=null,toastExitEl=null;function clearToastExit(){if(toastExitEl){toastExitEl.remove();liveExits.delete(toastExitEl);toastExitEl=null}}
 function syncToastExit(){const t=$('toast');if(!t||!enabled())return;const vis=t.style.display!=='none'&&getComputedStyle(t).display!=='none'&&!!(t.textContent||'').trim();if(vis){clearToastExit();const r=rectOf(t);if(r.width>4&&r.height>4){const cs=getComputedStyle(t);toastSnap={text:t.textContent,left:r.left,top:r.top,width:r.width,height:r.height,bg:cs.backgroundColor,color:cs.color,br:cs.borderRadius,pad:cs.padding,font:cs.font,bd:cs.border,sh:cs.boxShadow}}}else if(toastSnap){const s=toastSnap;toastSnap=null;if(!canMove())return;clearToastExit();const el=decor('uiNextToastExit');el.textContent=s.text;Object.assign(el.style,boxStyle(s),{background:s.bg,color:s.color,borderRadius:s.br,padding:s.pad,font:s.font,border:s.bd,boxShadow:s.sh});B.append(el);liveExits.add(el);toastExitEl=el;const an=el.animate&&el.animate([{opacity:1,transform:'translate3d(0,0,0) scale(1)'},{opacity:0,transform:'translate3d(0,4px,0) scale(.97)'}],{duration:160,easing:EASE}),done=()=>{el.remove();liveExits.delete(el);if(toastExitEl===el)toastExitEl=null};if(an)finishDecor(el,an,160,done);else setTimeout(done,160);}}
 if($('toast'))new MutationObserver(syncToastExit).observe($('toast'),{attributes:true,attributeFilter:['style'],childList:true,characterData:true});
+
+// L12.3: unified, non-blocking motion for dialogs and collapsible sections.
+const disclosureStarts=new WeakMap(),disclosureAnims=new Map(),disclosureExits=new Map(),foldBoxes=new WeakMap(),panelBoxes=new WeakMap();
+const disclosureSkip=new WeakSet(),disclosurePanels='#stackBody28,#fp31,#panel40,#rail75,#zoomControls25,#list344';
+let disclosureContext='';
+const disclosureContextKey=()=>[B.dataset.tab23||'',has(H,'cam344'),$('deck344')?.hidden||false,$('deck344')?.dataset.page348||''].join('|');
+const disclosureMotion=()=>enabled()&&canMove()&&!has(B,'old75');
+function clearDisclosureTransient(){
+ resetPresses();
+ for(const el of liveTrails)el.remove();liveTrails.clear();
+ for(const box of [$('dock32'),$('editTabs'),$('tabs37'),$('categories347')])capTrails.delete(box);
+ clearCameraCap();clearCurveHalo();
+ try{window.cameraUiNext?.cancel?.()}catch{}
+}
+function stopSurfaceAnimations(el,subtree=false){
+ if(!el)return;
+ for(const [target,an] of disclosureAnims){
+   if(target===el||subtree&&el.contains(target)){
+     try{an.cancel()}catch{}
+     livePanelAnims.delete(an);disclosureAnims.delete(target);
+   }
+ }
+ for(const a of el.getAnimations?.()||[]){
+   if(a.animationName==='uiNextPanelIn'||a.animationName==='uiNextIn'||a.animationName==='glassIn345'){
+     try{a.cancel()}catch{}
+   }else if(a===decorByElement.get(el)){
+     try{a.cancel()}catch{}livePanelAnims.delete(a);
+   }
+ }
+}
+function removeSurfaceExit(owner){
+ const old=disclosureExits.get(owner);
+ if(old){old.remove();liveExits.delete(old);disclosureExits.delete(owner)}
+ return !!old;
+}
+function interruptSurface(owner){
+ clearDisclosureTransient();
+ stopSurfaceAnimations(owner,true);
+ removeSurfaceExit(owner);
+ for(const el of liveExits){if(has(el,'uiNextDialogExit')){el.remove();liveExits.delete(el)}}
+ disclosureExits.clear();
+}
+function clearDisclosureMotion(){
+ for(const [target,an] of disclosureAnims){try{an.cancel()}catch{}livePanelAnims.delete(an)}
+ disclosureAnims.clear();
+ for(const el of disclosureExits.values()){el.remove();liveExits.delete(el)}
+ disclosureExits.clear();
+}
+function surfaceAnimate(el,closing=false){
+ if(!el||!el.animate||!disclosureMotion())return;
+ const camera=!!el.closest('#stage344,#deck344')&&el.id!=='list344';
+ const frames=camera?[{opacity:.4},{opacity:1}]:closing?
+   [{opacity:.55,transform:'translate3d(0,-4px,0)'},{opacity:1,transform:'none'}]:
+   [{opacity:.35,transform:'translate3d(0,5px,0)'},{opacity:1,transform:'none'}];
+ try{
+   const an=decorAnim(el,frames,{duration:closing?180:220,easing:EASE});
+   disclosureAnims.set(el,an);
+   const done=()=>{livePanelAnims.delete(an);if(decorByElement.get(el)===an)decorByElement.delete(el);if(disclosureAnims.get(el)===an)disclosureAnims.delete(el)};
+   an.onfinish=done;an.oncancel=done;
+ }catch{}
+}
+function captureSurface(target,map=panelBoxes,visual=target){
+ if(!target||!visual||!disclosureMotion()||!target.isConnected)return;
+ const r=rectOf(visual);if(r.width<2||r.height<2)return;
+ const cs=getComputedStyle(visual);
+ let bg=cs.backgroundColor||'';
+ if(!bg||bg==='transparent'||/^rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0\s*\)$/.test(bg))
+   bg=has(H,'uiNext-milk')?'rgba(244,247,250,.92)':'rgba(20,32,42,.92)';
+ map.set(target,{rect:{left:r.left,top:r.top,width:r.width,height:r.height},bg,radius:cs.borderRadius||'14px'});
+}
+function captureFold(d){
+ if(!d||!d.open||!disclosureMotion())return;
+ const summary=d.querySelector(':scope>summary'),r=rectOf(d);
+ if(r.width<2||r.height<2)return;
+ const sr=summary?rectOf(summary):r,top=Math.min(r.bottom,sr.bottom);
+ const height=r.bottom-top;
+ if(height<2){foldBoxes.delete(d);return}
+ const cs=getComputedStyle(d);let bg=cs.backgroundColor||'';
+ if(!bg||bg==='transparent'||/^rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0\s*\)$/.test(bg))
+   bg=has(H,'uiNext-milk')?'rgba(244,247,250,.88)':'rgba(20,32,42,.88)';
+ foldBoxes.set(d,{rect:{left:r.left,top,width:r.width,height},bg,radius:'0 0 14px 14px'});
+}
+function surfaceExit(owner,box,parent=B){
+ if(!box||!disclosureMotion()||!B.animate)return false;
+ removeSurfaceExit(owner);
+ const el=decor('uiNextDialogExit');
+ Object.assign(el.style,boxStyle(box.rect),{background:box.bg,borderRadius:box.radius});
+ parent.append(el);liveExits.add(el);disclosureExits.set(owner,el);
+ const done=()=>{el.remove();liveExits.delete(el);if(disclosureExits.get(owner)===el)disclosureExits.delete(owner)};
+ try{
+   const an=el.animate([{opacity:.85,transform:'translate3d(0,0,0) scale(1)'},{opacity:0,transform:'translate3d(0,5px,0) scale(.98)'}],{duration:180,easing:EASE});
+   finishDecor(el,an,180,done);
+ }catch{done()}
+ return true;
+}
+function foldExit(d){
+ const summary=d.querySelector(':scope>summary'),box=foldBoxes.get(d);foldBoxes.delete(d);
+ if(!disclosureMotion()||!d.isConnected)return;
+ const modal=d.closest('dialog[open]');
+ if(box&&(!modal||getComputedStyle(modal).transform==='none')){
+   // Keep the disappearing surface attached to the summary after the layout collapses.
+   if(summary){const sr=rectOf(summary);box.rect.top=sr.bottom;box.rect.left=sr.left;box.rect.width=sr.width||box.rect.width}
+   const parent=modal||B;
+   if(surfaceExit(d,box,parent))return;
+ }
+ if(summary&&shownUi(summary))surfaceAnimate(summary,true);
+}
+function isRecentSurface(el){
+ const t=disclosureStarts.get(el);
+ return t!==undefined&&fbNow()-t<220;
+}
+function syncDisclosureContext(){
+ const key=disclosureContextKey();
+ if(key===disclosureContext)return false;
+ disclosureContext=key;
+ clearDisclosureTransient();clearDisclosureMotion();
+ for(const el of liveExits)if(has(el,'uiNextDialogExit')){el.remove();liveExits.delete(el)}
+ for(const d of D.querySelectorAll('dialog[open]')){
+   // An already open dialog may remain visible; leave its final state in place.
+   stopSurfaceAnimations(d,true);
+ }
+ return true;
+}
+function handleDisclosure(el,opened,kind){
+ if(!el.isConnected)return;
+ const previousExit=disclosureExits.has(el);
+ if(opened){
+   if(previousExit||isRecentSurface(el)&&disclosureSkip.has(el)){
+     interruptSurface(el);
+     disclosureStarts.delete(el);
+     disclosureSkip.delete(el);
+     return;
+   }
+   removeSurfaceExit(el);disclosureSkip.delete(el);
+   if(!disclosureMotion())return;
+   disclosureStarts.set(el,fbNow());
+   if(kind==='dialog')return;
+   if(kind==='details'){
+     let count=0;
+     for(const child of el.children){
+       if(child.tagName==='SUMMARY'||child.hidden||has(child,'hidden')||has(child,'uiNextDialogExit'))continue;
+       if(child.tagName==='SCRIPT'||child.tagName==='STYLE')continue;
+       surfaceAnimate(child,false);
+       if(++count>=6)break;
+     }
+     if(!count)surfaceAnimate(el.querySelector(':scope>summary'),false);
+     return;
+   }
+   if(kind==='cube'){const card=el.querySelector('.cubeModalCard27');surfaceAnimate(card,false);captureSurface(el,panelBoxes,card);return}
+   if(kind==='panel'){
+     if((el.id==='stackBody28'||el.id==='fp31')&&shownUi(el))surfaceAnimate(el,false);
+     if(el.id!=='list344')captureSurface(el);
+   }
+   return;
+ }
+ const rapid=isRecentSurface(el)||previousExit;
+ disclosureStarts.delete(el);
+ const canceled=disclosureSkip.has(el);
+ if(rapid||canceled){
+   interruptSurface(el);
+   disclosureSkip.add(el);
+   dialogBoxes.delete(el);
+   panelBoxes.delete(el);foldBoxes.delete(el);
+   return;
+ }
+ stopSurfaceAnimations(el,true);
+ resetPresses();
+ if(!disclosureMotion())return;
+ if(kind==='dialog')return; // The existing dialog handler creates its exit overlay.
+ if(kind==='details'){foldExit(el);return}
+ const box=panelBoxes.get(el);panelBoxes.delete(el);
+ if(kind==='cube'){surfaceExit(el,box);return}
+ if(kind==='panel'){
+   // Camera page transitions already animate the surrounding camera view.
+   if(el.id==='list344')return;
+   surfaceExit(el,box);
+ }
+}
+
+listen('pointerdown click keydown',e=>{
+ if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' '&&e.key!=='Escape')return;
+ const target=e.target;
+ if(!target?.closest)return;
+ if(e.key==='Escape'){
+   const d=target.closest('dialog[open]')||D.querySelector('dialog[open]');
+   if(d)clearDisclosureTransient();
+ }
+ const summary=target.closest('summary');
+ if(summary?.parentElement?.tagName==='DETAILS')captureFold(summary.parentElement);
+ const dlg=target.closest('dialog[open]');
+ if(dlg&&e.type==='click')cacheDialog(dlg);
+});
+listen('cancel',e=>{
+ const d=e.target;
+ if(d?.tagName!=='DIALOG')return;
+ disclosureSkip.add(d);
+ clearDisclosureTransient();
+ stopSurfaceAnimations(d,true);
+ removeSurfaceExit(d);
+});
+
+const disclosureState=new WeakMap();
+let disclosureNavigated=false;
+function disclosureMutation(el,kind,wasOpen,isOpen){
+ if(wasOpen===isOpen)return;
+ if(disclosureNavigated&&!isOpen){
+   disclosureStarts.delete(el);disclosureSkip.add(el);
+   dialogBoxes.delete(el);panelBoxes.delete(el);foldBoxes.delete(el);
+   stopSurfaceAnimations(el,true);clearDisclosureTransient();return;
+ }
+ handleDisclosure(el,isOpen,kind);
+}
+new MutationObserver(rows=>{
+ // Process a page transition before any newly opened surface in the same batch.
+ const changed=syncDisclosureContext();
+ disclosureNavigated=changed;
+ const first=new Map();
+ for(const r of rows){
+   const key=r.attributeName;
+   if(!first.has(r.target))first.set(r.target,new Map());
+   const attrs=first.get(r.target);
+   if(attrs.has(key))continue;
+   attrs.set(key,true);
+   const el=r.target;
+   if(el.nodeType!==1)continue;
+   if(r.attributeName==='open'){
+     const was=r.oldValue!==null;
+     if(el.tagName==='DIALOG')disclosureMutation(el,'dialog',was,el.open);
+     else if(el.tagName==='DETAILS')disclosureMutation(el,'details',was,el.open);
+   }else if(r.attributeName==='hidden'&&el.matches(disclosurePanels)){
+     disclosureMutation(el,'panel',r.oldValue===null,!el.hidden);
+   }
+ }
+ disclosureNavigated=false;
+}).observe(B,{subtree:true,attributes:true,attributeFilter:['open','hidden'],attributeOldValue:true});
+const cubeSurface=$('cubeImportModal27');
+if(cubeSurface)new MutationObserver(rows=>{
+ syncDisclosureContext();
+ for(const r of rows){
+   const was=!/(?:^|\s)hidden(?:\s|$)/.test(r.oldValue||'');
+   // Recompute only transitions; capture an existing open modal before hiding is unnecessary.
+   disclosureMutation(cubeSurface,'cube',was,!has(cubeSurface,'hidden'));
+ }
+}).observe(cubeSurface,{attributes:true,attributeFilter:['class'],attributeOldValue:true});
+disclosureContext=disclosureContextKey();
+new MutationObserver(syncDisclosureContext).observe(B,{attributes:true,attributeFilter:['data-tab23']});
+new MutationObserver(syncDisclosureContext).observe(H,{attributes:true,attributeFilter:['class']});
+if($('deck344'))new MutationObserver(syncDisclosureContext).observe($('deck344'),{attributes:true,attributeFilter:['hidden','data-page348']});
+window.addEventListener('pointercancel',e=>{
+ if(e.isPrimary===false)return;
+ const surface=e.target?.closest?.('dialog[open],details[open]');
+ if(surface&&isRecentSurface(surface)){
+   stopSurfaceAnimations(surface,true);disclosureStarts.delete(surface);
+   clearDisclosureTransient();removeSurfaceExit(surface);
+ }
+},true);
+
 function cancelGesture(){clearCameraCap();clearGesture(true);dropFeedback();for(const box of [$('dock32'),$('editTabs'),$('tabs37'),$('categories347')]){const tr=box&&capTrails.get(box);if(tr){try{tr.an?.cancel()}catch{}tr.el?.remove();liveTrails.delete(tr.el);capTrails.delete(box)}}for(const el of liveTrails)el.remove();liveTrails.clear();try{window.cameraUiNext?.cancel?.()}catch{}}
 window.uiNext={clearCameraCap,suspended,decorAnim,finishDecor,epoch:()=>motionEpoch,apply:sync,slide,clear:clearAllAnims,own:isOwnClassMutation,setFlag,haptic,rectOf,EASE,listen,decor,boxStyle,nativeCamera:()=>!!(window.Camera344&&window.Camera344.tick350)}})();
