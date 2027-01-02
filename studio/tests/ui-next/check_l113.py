@@ -310,11 +310,14 @@ CAMERA = r"""async(kind)=>{
  const b=root.querySelector('button');assert(b,'camera button');
  b.disabled=true;await tap(b,[],'disabled '+kind);b.disabled=false;
  b.setAttribute('aria-disabled','true');await tap(b,[],'aria disabled '+kind);b.removeAttribute('aria-disabled');
- const saved=localStorage.getItem('lg344.ui350');
+ const setting=document.createElement('details');setting.className='config350';
+ setting.innerHTML='<label><input type="checkbox">轻触反馈</label>';
+ $('deck344').append(setting);
  try{
-   localStorage.setItem('lg344.ui350',JSON.stringify({buzz:false}));
    await tap(b,[],'camera vibration preference '+kind);
- }finally{if(saved===null)localStorage.removeItem('lg344.ui350');else localStorage.setItem('lg344.ui350',saved)}
+   setting.querySelector('input').checked=true;
+   await tap(b,b.hasAttribute('aria-pressed')&&window.Camera344?.tick350?[]:['tap'],'camera vibration enabled '+kind);
+ }finally{setting.remove()}
  await T.reset();uiNextLifecycle(false);
  await tap(b,[],'background '+kind);
  uiNextLifecycle(true);await sleep(150);
