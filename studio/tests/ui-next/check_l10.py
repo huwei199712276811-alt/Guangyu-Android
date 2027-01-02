@@ -173,7 +173,7 @@ def runtime():
                                       f"{label} dock control fade {m}")
                             else:
                                 check(m["mask"].startswith("linear-gradient"), f"{label} {sel} missing fade {m}")
-                            inset = 22 if sel == "#dock32" else 12
+                            inset = 22 if sel == "#dock32" else 2 if sel == "#tabs37" else 12
                             if pos == "start":
                                 first = m["first"]
                                 check(abs(m["scroll"]) <= 1 and first["left"] >= m["left"] + inset - 1,
@@ -290,6 +290,16 @@ def runtime():
                         click("#cat75_1", 350)
 
                     click("#openLab37", 500)
+                    # L12.2 fits all darkroom tabs at normal text size; enlarged text still scrolls.
+                    fitted = p.evaluate(MEASURE, "#tabs37")
+                    check(fitted["max"] <= 1 and fitted["mask"] == "none"
+                          and fitted["first"]["hit"] and fitted["last"]["hit"],
+                          f"{label} darkroom tabs do not fit {fitted}")
+                    p.evaluate("""()=>{for(const e of document.querySelectorAll('#tabs37 button'))
+                      e.setAttribute('data-test-tab','');}""")
+                    tab_style = p.add_style_tag(content="#tabs37 button{font-size:20px!important}")
+                    p.evaluate("uiNext.apply()")
+                    p.wait_for_timeout(200)
                     horizontal("#tabs37")
                     cap("darkroom-end")
                     p.locator("#tabs37 button").last.click()
@@ -304,6 +314,10 @@ def runtime():
                     check(p.locator("#tabs37 button").first.evaluate(
                         "e=>e.classList.contains('on37')||e.classList.contains('selected')||e.getAttribute('aria-selected')==='true'"),
                           f"{label} first darkroom tab not selected")
+                    tab_style.evaluate("e=>e.remove()")
+                    p.evaluate("""()=>{document.querySelectorAll('[data-test-tab]').forEach(e=>e.removeAttribute('data-test-tab'));
+                      document.querySelector('#tabs37').scrollLeft=0;uiNext.apply()}""")
+                    p.wait_for_timeout(200)
                     cap("darkroom")
                     p.evaluate("document.querySelectorAll('dialog[open]').forEach(d=>d.close())")
 

@@ -819,7 +819,7 @@ html[u].g345 body:not(.old75) #lab37#lab37 #bottom37{height:clamp(280px,49dvh,42
 }
 @media(orientation:portrait){
 html[u].g345 body:not(.old75) #lab37#lab37 #tabs37#tabs37{gap:0!important;padding-left:2px!important;padding-right:2px!important;scroll-padding-left:2px;scroll-padding-right:2px}
-html[u].g345 body:not(.old75) #lab37#lab37 #tabs37#tabs37>button{box-sizing:border-box;flex:1 0 auto;min-width:0;min-height:44px;padding-left:0!important;padding-right:0!important;font-size:13px;letter-spacing:0}
+html[u].g345 body:not(.old75) #lab37#lab37 #tabs37#tabs37>button{box-sizing:border-box;flex:1 0 auto;min-width:0;min-height:44px;padding-left:.25em!important;padding-right:.25em!important;font-size:13px;letter-spacing:0}
 }
 @media(orientation:portrait) and (max-width:380px){
 html[u].g345 body:not(.old75) #lab37#lab37 #tabs37#tabs37{margin-left:-6px;margin-right:-6px}
