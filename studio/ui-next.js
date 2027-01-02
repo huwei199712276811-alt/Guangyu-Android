@@ -401,10 +401,27 @@ function pruneUi(){
  if(curveHaloId!==null){const c=$('freeCanvas24');if(!shownUi(c)||has(H,'cam344'))clearCurveHalo()}
 }
 function releasePress(b){if(pressTimers){clearTimeout(pressTimers.get(b));pressTimers.delete(b)}b.classList.remove('uiNext-press');if(pressState&&pressState.b===b)pressState=null}
-function sync(){pruneUi();markPanels();apply();groupSentences();groupSecondaryText();setFlag(H,'uiNext-tools',enabled()&&B.matches('.editing[data-tab23=edit][data-drawer61=open][data-tool32=edit]:not(.single34,.brushMode43,.looks35,.fullview23)'));setFlag(H,'uiNext-west',!!$('tray40')?.classList.contains('west40'));dockSnapshot=null;dockCapture=true;try{slides();revealTabs('dock32',dockSels);railClear();revealFreeChip();fitCurve();revealStrips();revealTabs('tabs37',tab37Sels);cueDivider();cacheRim();}finally{dockCapture=false;dockSnapshot=null;}syncTilt();drawDockEdges();drawZoomEdges();groupAlbumText();syncCameraCollections()}
+function sync(){pruneUi();markPanels();apply();groupSentences();groupSecondaryText();setFlag(H,'uiNext-tools',enabled()&&B.matches('.editing[data-tab23=edit][data-drawer61=open][data-tool32=edit]:not(.single34,.brushMode43,.looks35,.fullview23)'));setFlag(H,'uiNext-west',!!$('tray40')?.classList.contains('west40'));dockSnapshot=null;dockCapture=true;try{slides();revealTabs('dock32',dockSels);railClear();revealFreeChip();fitCurve();revealStrips();revealTabs('tabs37',tab37Sels);cueDivider();cacheRim();}finally{dockCapture=false;dockSnapshot=null;}syncTilt();drawDockEdges();drawZoomEdges();drawLabEdges();groupAlbumText();syncCameraCollections()}
 let syncQueued=false,pendingRows=[];let queuedEpoch=0;
 function scheduleSync(){if(syncQueued)return;syncQueued=true;queuedEpoch=motionEpoch;requestAnimationFrame(()=>{syncQueued=false;const rows=pendingRows;pendingRows=[];sync();if(!pulsing&&rows.length){const stale=queuedEpoch!==motionEpoch||suspended();suppressDecor=stale;try{handleRows(rows)}finally{suppressDecor=false}}})}
 var suppressDecor=false;
+// L12.2: indicate only the darkroom tab edges that have more content.
+function drawLabEdges(){
+ const t=$('tabs37'),lab=$('lab37');if(!t)return;
+ let v='';
+ if(lab&&lab.open&&enabled()&&has(H,'g345')&&!has(B,'old75')){
+  const width=t.clientWidth;
+  if(width){
+   const x=t.scrollLeft,max=t.scrollWidth-width;
+   if(x>1)v='start';
+   if(max-x>1)v=v?'both':'end';
+   if(!v)v='none';
+  }
+ }
+ if(v){if(t.getAttribute('data-ui-lab-edge')!==v)t.setAttribute('data-ui-lab-edge',v)}
+ else if(t.hasAttribute('data-ui-lab-edge'))t.removeAttribute('data-ui-lab-edge');
+}
+
 // L10.1: mask only editor toolbar controls so the fixed dock capsule remains intact.
 var dockEdgeCache=null;
 function drawDockEdges(){
@@ -612,7 +629,7 @@ D.addEventListener('scroll',e=>{
    t.classList&&t.classList.contains('strip345')&&t.closest('#list344')))scheduleCameraCollectionEdges();
 },true);
 try{sync()}catch(e){console.warn('uiNext',e)}
-$('split')?.addEventListener('input',cueDivider);listen('pointerdown',e=>{if(e.target.closest?.('#split,#divider,#picture'))splitHeld=true});listen('pointermove',()=>{if(splitHeld)cueDivider()},true);listen('pointerup pointercancel',()=>{splitHeld=false},true);listen('pointerdown',remember);listen('click',e=>{onTap(e);tamePress(e)});listen('input',e=>{if(!e.target.matches?.('input[type=range]'))return;ends(e.target);if(has(H,'cam344'))return;const t=e.target,min=+t.min||0,max=t.max===''?100:+t.max,step=Math.max(1,(max-min)/10);if(Math.abs((+t.value-min)%step)<1e-6||+t.value===min||+t.value===max){const now=fbNow();if(!within(now,lastTick,50)){lastTick=now;haptic('tick')}}});listen('scroll',e=>{if(!enabled())return;const id=e.target?.id;if(id==='zoomRail348')scheduleZoomEdges();if(['dock32','editTabs','tabs37','categories347'].includes(id))scheduleSync();});function isOwnClassMutation(r){if(r.type!=='attributes'||r.attributeName!=='class')return false;const prev=r.oldValue||'',cur=r.target.getAttribute?.('class')||'',strip=s=>s.split(/\s+/).filter(c=>c&&!c.startsWith('uiNext')).sort().join(' ');return strip(prev)===strip(cur)}
+$('split')?.addEventListener('input',cueDivider);listen('pointerdown',e=>{if(e.target.closest?.('#split,#divider,#picture'))splitHeld=true});listen('pointermove',()=>{if(splitHeld)cueDivider()},true);listen('pointerup pointercancel',()=>{splitHeld=false},true);listen('pointerdown',remember);listen('click',e=>{onTap(e);tamePress(e)});listen('input',e=>{if(!e.target.matches?.('input[type=range]'))return;ends(e.target);if(has(H,'cam344'))return;const t=e.target,min=+t.min||0,max=t.max===''?100:+t.max,step=Math.max(1,(max-min)/10);if(Math.abs((+t.value-min)%step)<1e-6||+t.value===min||+t.value===max){const now=fbNow();if(!within(now,lastTick,50)){lastTick=now;haptic('tick')}}});listen('scroll',e=>{if(!enabled())return;const id=e.target?.id;if(id==='zoomRail348')scheduleZoomEdges();if(id==='tabs37')drawLabEdges();if(['dock32','editTabs','tabs37','categories347'].includes(id))scheduleSync();});function isOwnClassMutation(r){if(r.type!=='attributes'||r.attributeName!=='class')return false;const prev=r.oldValue||'',cur=r.target.getAttribute?.('class')||'',strip=s=>s.split(/\s+/).filter(c=>c&&!c.startsWith('uiNext')).sort().join(' ');return strip(prev)===strip(cur)}
 new MutationObserver(rows=>{if(rows.some(r=>!isOwnClassMutation(r)))scheduleSync();}).observe(H,{attributes:true,attributeFilter:['class'],attributeOldValue:true});new MutationObserver(scheduleSync).observe(B,{attributes:true,attributeFilter:['class','data-tab23','data-drawer61']});const watch=new MutationObserver(rows=>{if(pulsing)return;let relevant=false;for(const a of rows){if(isOwnClassMutation(a))continue;if(a.target.classList?.contains('uiNextTrail')||a.target.classList?.contains('uiNextDialogExit'))continue;pendingRows.push(a);relevant=true}
 if(relevant)scheduleSync();});function handleRows(rows){const seenStatus=new Set();for(const a of rows){const tid=a.target.id;if(['toast','status','job32','info344','note344'].includes(tid)&&!seenStatus.has(tid)){seenStatus.add(tid);const el=tid==='job32'?$('job32'):a.target,clean=(el?.textContent||'').trim(),prevText=statusText.get(el)||'';if(clean&&clean!==prevText){statusText.set(el,clean);const soft=!!prevText&&(/\d+%/.test(clean)||el.offsetParent!==null);pulse(el,soft);if(/保存完成|已保存|导出完成/.test(clean)){const now=fbNow();if(!within(now,lastConfirmAt,120)){lastConfirmAt=now;haptic('confirm')}}
 if(/失败|出错|不可用|未授权|无法|错误/.test(clean)){const now=Date.now();if(clean!==lastWarnText||now-lastWarnAt>=3000){lastWarnText=clean;lastWarnAt=now;haptic('warn')}}}else if(!clean){statusText.delete(el)}}

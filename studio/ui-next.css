@@ -800,3 +800,54 @@ html[u].g345 body:not(.old75) #deck344#deck344 #list344 .strip345[data-ui-scroll
 html[u].g345 body:not(.old75) #deck344#deck344 #list344 .strip345[data-ui-scroll=both]{--ui-collection-fade:linear-gradient(to right,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}
 html[u].g345 body:not(.old75) #deck344#deck344 :is(#tray344[data-ui-records],#list344,#list344 .strip345)[data-ui-scroll]{-webkit-mask-image:var(--ui-collection-fade);mask-image:var(--ui-collection-fade)}
 html[u].g345 body:not(.old75) #deck344#deck344 #tray344#tray344 #movieList352#movieList352 .uiNextClipPart{min-width:0!important;width:auto!important;margin:0!important;padding:0!important;font:inherit!important;letter-spacing:inherit;text-align:inherit}
+
+/* L12.2: consistent darkroom rows and tabs, album selection markers and light preview surrounds. */
+@media(orientation:portrait) and (max-width:420px){
+html[u].g345 body:not(.old75) #lab37#lab37 #options37 .sel37,
+html[u].g345 body:not(.old75) #lab37#lab37 #options37 .sel37[data-ui-wide]{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:2px;min-height:0;margin:0 0 6px;padding:0;font-size:13px;line-height:1.3;overflow-wrap:normal;word-break:normal}
+html[u].g345 body:not(.old75) #lab37#lab37 #options37 .sel37>select,
+html[u].g345 body:not(.old75) #lab37#lab37 #options37 .sel37[data-ui-wide]>select{box-sizing:border-box;grid-column:1;grid-row:auto;justify-self:stretch;width:100%!important;max-width:100%!important;min-width:0;height:40px;margin:0!important;padding-left:8px!important;padding-right:8px!important}
+html[u].g345 body:not(.old75) #lab37#lab37 #options37 .sel37:last-child{margin-bottom:0}
+}
+@media(orientation:portrait) and (max-width:420px) and (min-height:650px){
+html[u].g345 body:not(.old75) #lab37#lab37 #bottom37{height:clamp(280px,49vh,420px)!important}
+}
+@supports (height:1dvh){
+@media(orientation:portrait) and (max-width:420px) and (min-height:650px){
+html[u].g345 body:not(.old75) #lab37#lab37 #bottom37{height:clamp(280px,49dvh,420px)!important}
+}
+}
+@media(orientation:portrait){
+html[u].g345 body:not(.old75) #lab37#lab37 #tabs37#tabs37{gap:0!important;padding-left:2px!important;padding-right:2px!important;scroll-padding-left:2px;scroll-padding-right:2px}
+html[u].g345 body:not(.old75) #lab37#lab37 #tabs37#tabs37>button{box-sizing:border-box;flex:1 0 auto;min-width:0;min-height:44px;padding-left:0!important;padding-right:0!important;font-size:13px;letter-spacing:0}
+}
+@media(orientation:portrait) and (max-width:380px){
+html[u].g345 body:not(.old75) #lab37#lab37 #tabs37#tabs37{margin-left:-6px;margin-right:-6px}
+}
+html[u].g345 body:not(.old75) #lab37#lab37 #tabs37#tabs37[data-ui-lab-edge=none]{-webkit-mask-image:none;mask-image:none}
+html[u].g345 body:not(.old75) #lab37#lab37 #tabs37#tabs37[data-ui-lab-edge=end]{--ui-lab-fade:linear-gradient(to right,#000 0,#000 calc(100% - 12px),transparent 100%)}
+html[u].g345 body:not(.old75) #lab37#lab37 #tabs37#tabs37[data-ui-lab-edge=start]{--ui-lab-fade:linear-gradient(to right,transparent 0,#000 12px,#000 100%)}
+html[u].g345 body:not(.old75) #lab37#lab37 #tabs37#tabs37[data-ui-lab-edge=both]{--ui-lab-fade:linear-gradient(to right,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%)}
+html[u].g345 body:not(.old75) #lab37#lab37 #tabs37#tabs37:is([data-ui-lab-edge=start],[data-ui-lab-edge=end],[data-ui-lab-edge=both]){-webkit-mask-image:var(--ui-lab-fade);mask-image:var(--ui-lab-fade)}
+
+html[u].g345 body:not(.old75) #album34#album34 #agrid34 .thumb34>span,
+html[u].g345 body:not(.old75) #deck344#deck344 #list344 #hero345 .strip345>button.on344::after{box-sizing:border-box;position:absolute;top:6px;right:6px;left:auto;width:auto;min-width:28px;height:auto;min-height:28px;margin:0;padding:2px 5px;display:flex;align-items:center;justify-content:center;border:1.5px solid #ffffffd9!important;border-radius:999px;background:#10151be6!important;color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF;font-size:12px!important;font-weight:600;line-height:18px;font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap;box-shadow:0 1px 4px #00000040;z-index:4}
+html[u].g345 body:not(.old75) #album34#album34 #agrid34 .thumb34:is([aria-pressed=true],.checked35)>span,
+html[u].g345 body:not(.old75) #deck344#deck344 #list344 #hero345 .strip345>button.on344::after{background:#BFFF62!important;color:#13240E!important;-webkit-text-fill-color:#13240E;font-weight:700}
+html[u].g345 body:not(.old75) #album34#album34 #agrid34 .thumb34:is([aria-pressed=true],.checked35){outline:3px solid #9EDF45;outline-offset:-3px}
+html[u].g345 body:not(.old75) #deck344#deck344 #list344 #hero345 .strip345>button{position:relative}
+html[u].g345 body:not(.old75) #deck344#deck344 #list344 #hero345 .strip345>button.on344{box-shadow:inset 0 0 0 3px #9EDF45!important}
+html[u].g345 body:not(.old75) #deck344#deck344 #list344 #hero345 .strip345>button.on344::after{content:"✓";content:"✓" / "";pointer-events:none}
+
+html[u][l].g345:not(.cam344) body[data-tab23=records]:not(.old75)>main{box-shadow:0 120px 0 0 #E1E5E8}
+html[u][l].g345:not(.cam344) body[data-tab23=records]:not(.old75)>#dock32#dock32#dock32{box-shadow:inset 0 1px 0 #ffffffb8,0 3px 12px #14232e17!important}
+
+html[u][l].g345:not(.cam344) body:not(.old75) #lab37#lab37 #proofArea37{background:#E8EBED!important}
+@media(orientation:landscape) and (min-width:580px) and (max-height:520px){
+html[u].g345[t][l]:not(.cam344) body.editing.editing[data-tab23=edit][data-edit-pane=curve]:not(.old75):not(.fullview23):not(#_):not(#__)>main,
+html[u].g345[t][l]:not(.cam344) body.editing.editing[data-tab23=edit][data-edit-pane=curve]:not(.old75):not(.fullview23):not(#_):not(#__)>main>.left>.stagecard,
+html[u].g345[t][l]:not(.cam344) body.editing.editing[data-tab23=edit][data-edit-pane=curve]:not(.old75):not(.fullview23):not(#_):not(#__)>main>.left .stagecard>#stage,
+html[u].g345[t][l]:not(.cam344) body.editing.editing[data-tab23=edit][data-edit-pane=curve]:not(.old75):not(.fullview23):not(#_):not(#__)>main>.left .stagecard>#stage>#sky345.mat345{background:#E8EBED!important}
+html[u].g345[t][l]:not(.cam344) body.editing.editing[data-tab23=edit][data-edit-pane=curve]:not(.old75):not(.fullview23):not(#_):not(#__)>main>.left .stagecard>#stage>#sky345.mat345{transition:none!important}
+html[u].g345[t][l]:not(.cam344) body.editing.editing[data-tab23=edit][data-edit-pane=curve]:not(.old75):not(.fullview23):not(#_):not(#__)>main>.left .stagecard>#stage>#sky345.mat345::before{background:none!important}
+}
