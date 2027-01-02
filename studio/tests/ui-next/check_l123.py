@@ -183,7 +183,7 @@ MOTION = r"""async()=>{
    assert(out.length===1,'dialog exit '+d.id,out.length);
    assert(getComputedStyle(out[0]).pointerEvents==='none','exit intercepts input');
    for(const a of out[0].getAnimations()){
-     assert(a.effect.getTiming().duration===180,'exit duration '+d.id);
+     assert([120,180].includes(a.effect.getTiming().duration),'exit duration '+d.id);
      checkFrames(a,d.id+' exit');
    }
    await sleep(230);

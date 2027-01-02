@@ -838,3 +838,18 @@ html[u][m].g345 body[data-tab23]:not(.old75) :is(dialog[open],#sheet32[open]){an
 html[u].g345 body:not(.old75) #movieList352 details[open]{animation:none!important}
 @media(prefers-reduced-motion:reduce){html[u].g345 body[data-tab23] :is(dialog,#sheet32),html[u] body :is(details,details>*,#cubeImportModal27 .cubeModalCard27,#stackBody28,#fp31,.uiNextDialogExit){animation:none!important}}
 html[u]:not([m]).g345 body[data-tab23] :is(dialog,#sheet32,#cubeImportModal27 .cubeModalCard27,#stackBody28,#fp31),html[u][data-ui-suspended].g345 body[data-tab23] :is(dialog,#sheet32,#cubeImportModal27 .cubeModalCard27,#stackBody28,#fp31){animation:none!important}
+
+/* L13.1: smaller camera selection markers and aligned capture cards. */
+html[u].g345 body:not(.old75) #deck344#deck344 #list344#list344 #hero345 .strip345>button.on344::after{top:4px;right:4px;width:20px;min-width:20px;height:20px;min-height:20px;padding:0;border-width:1px;font-size:11px!important;line-height:18px}
+html[u].g345 body:not(.old75) #deck344#deck344 #list344#list344>div:not(#hero345){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+html[u].g345 body:not(.old75) #deck344#deck344 #list344#list344>div:not(#hero345)>*{box-sizing:border-box;min-width:0;max-width:100%;margin:0!important;grid-column:1/-1}
+html[u].g345 body:not(.old75) #deck344#deck344 #list344#list344>div:not(#hero345)>b{display:block;line-height:1.4;text-align:left;overflow-wrap:anywhere}
+html[u].g345 body:not(.old75) #deck344#deck344 #list344#list344 :is(div:not(#hero345)>.row344,details>.row344){display:flex;flex-wrap:wrap;align-items:center;box-sizing:border-box;width:100%;padding:0!important;gap:8px!important;background:transparent!important;overflow:visible}
+html[u].g345 body:not(.old75) #deck344#deck344 #list344#list344 .row344:not(.strip345)>img{box-sizing:border-box;display:block;flex:1 1 calc(50% - 4px);width:calc(50% - 4px);min-width:0;max-width:100%;height:160px;margin:0;border-radius:10px;object-fit:contain;background:#0b1219}
+html[u].g345 body:not(.old75) #deck344#deck344 #list344#list344 .row344:not(.strip345)>img[hidden]{display:none}
+html[u].g345 body:not(.old75) #deck344#deck344 #list344#list344 :is(div:not(#hero345)>.row344,details>.row344)>:is(b,small){flex:1 0 100%;margin:0}
+html[u].g345 body:not(.old75) #deck344#deck344 #list344#list344 :is(div:not(#hero345)>.row344,details>.row344)>button,
+html[u].g345 body:not(.old75) #deck344#deck344 #list344#list344>div:not(#hero345)>button{box-sizing:border-box;grid-column:auto;width:100%;min-width:0;max-width:100%;min-height:44px!important;height:auto;margin:0!important;padding:8px 6px!important;display:flex;align-items:center;justify-content:center;flex:1 1 calc(50% - 4px);white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.3;border:1px solid #ffffff24!important;border-radius:10px!important}
+html[u].g345 body:not(.old75) #deck344#deck344 #list344#list344>div:not(#hero345)>button:only-of-type{grid-column:1/-1}
+html[u].g345 body:not(.old75) #deck344#deck344 #list344#list344 #hero345>img{display:block;margin:0}
+html[u].g345 body:not(.old75) #deck344#deck344 #list344#list344 #hero345>b{padding:6px 0 2px;line-height:1.4}

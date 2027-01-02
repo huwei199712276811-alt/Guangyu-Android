@@ -804,16 +804,84 @@ function captureFold(d){
    bg=has(H,'uiNext-milk')?'rgba(244,247,250,.88)':'rgba(20,32,42,.88)';
  foldBoxes.set(d,{rect:{left:r.left,top,width:r.width,height},bg,radius:'0 0 14px 14px'});
 }
+// L13.1: keep dialog exit decoration off the revealed photo.
+function exitArea(l,t,r,b){return {left:l,top:t,width:Math.max(0,r-l),height:Math.max(0,b-t)}}
+function exitIntersect(a,b){return exitArea(Math.max(a.left,b.left),Math.max(a.top,b.top),
+ Math.min(a.left+a.width,b.left+b.width),Math.min(a.top+a.height,b.top+b.height))}
+function dialogExitPhoto(dlg){
+ let photos=[];
+ if(has(H,'cam344')||$('deck344')&&!$('deck344').hidden){
+   const c=$('stage344');if(c&&shownUi(c))photos.push(rectOf(c));
+ }else if(B.dataset.tab23==='edit'){
+   const stage=$('stage');
+   if(stage&&shownUi(stage)){
+     const r=rectOf(stage);
+     if(typeof sourceBitmap25!=='undefined'&&sourceBitmap25&&typeof view25!=='undefined'){
+       const w=sourceWidth25*view25.scale,h=sourceHeight25*view25.scale;
+       const p=exitArea(r.left+(r.width-w)/2+view25.panX,r.top+(r.height-h)/2+view25.panY,0,0);
+       p.width=w;p.height=h;photos.push(exitIntersect(p,r));
+     }else if($('after'))photos.push(rectOf($('after')));
+   }
+ }else{
+   for(const c of D.querySelectorAll('main img,main canvas')){
+     if(c.closest('dialog')||!shownUi(c))continue;
+     const r=rectOf(c);if(r.width>=80&&r.height>=60)photos.push(r);
+   }
+ }
+ return photos;
+}
 function surfaceExit(owner,box,parent=B){
  if(!box||!disclosureMotion()||!B.animate)return false;
  removeSurfaceExit(owner);
  const el=decor('uiNextDialogExit');
  Object.assign(el.style,boxStyle(box.rect),{background:box.bg,borderRadius:box.radius});
+ let photoExit=false,fallback=false;
+ if(owner.tagName==='DIALOG'){
+   const photos=dialogExitPhoto(owner);
+   const hit=a=>photos.some(p=>{const i=exitIntersect(a,p);return i.width>0&&i.height>0});
+   if(hit(box.rect)){
+     photoExit=true;
+     const r=box.rect,l=r.left,t=r.top,right=l+r.width,bottom=t+r.height;
+     const band=Math.min(56,r.height/3);
+     const bands=[exitArea(l,t,right,t+band),exitArea(l,bottom-band,right,bottom)];
+     let parts=[];
+     for(let a of bands){
+       let pieces=[a];
+       for(const p of photos){
+         const next=[];
+         for(const q of pieces){
+           const i=exitIntersect(q,p);
+           if(!i.width||!i.height){next.push(q);continue}
+           const ql=q.left,qt=q.top,qr=ql+q.width,qb=qt+q.height;
+           next.push(exitArea(ql,qt,qr,i.top),exitArea(ql,i.top+i.height,qr,qb),
+             exitArea(ql,i.top,i.left,i.top+i.height),exitArea(i.left+i.width,i.top,qr,i.top+i.height));
+         }
+         pieces=next;
+       }
+       pieces=pieces.filter(q=>q.width>=r.width*.5&&q.height>=12);
+       pieces.sort((a,b)=>b.width*b.height-a.width*a.height);
+       if(pieces.length)parts.push(pieces[0]);
+     }
+     Object.assign(el.style,{border:'0',boxShadow:'none'});
+     if(parts.length){
+       Object.assign(el.style,boxStyle(parts[0]),{borderRadius:'12px'});
+       if(parts[1]){
+         const second=decor('uiNextExitPart');
+         Object.assign(second.style,{position:'absolute'},boxStyle({...parts[1],left:parts[1].left-parts[0].left,top:parts[1].top-parts[0].top}),
+           {background:box.bg,borderRadius:'12px',pointerEvents:'none'});
+         el.append(second);
+       }
+     }else fallback=true;
+   }
+ }
  parent.append(el);liveExits.add(el);disclosureExits.set(owner,el);
  const done=()=>{el.remove();liveExits.delete(el);if(disclosureExits.get(owner)===el)disclosureExits.delete(owner)};
  try{
-   const an=el.animate([{opacity:.85,transform:'translate3d(0,0,0) scale(1)'},{opacity:0,transform:'translate3d(0,5px,0) scale(.98)'}],{duration:180,easing:EASE});
-   finishDecor(el,an,180,done);
+   const duration=photoExit?120:180;
+   const an=el.animate(photoExit?[{opacity:fallback?.08:.5},{opacity:0}]:
+     [{opacity:.85,transform:'translate3d(0,0,0) scale(1)'},{opacity:0,transform:'translate3d(0,5px,0) scale(.98)'}],
+     {duration,easing:EASE});
+   finishDecor(el,an,duration,done);
  }catch{done()}
  return true;
 }
