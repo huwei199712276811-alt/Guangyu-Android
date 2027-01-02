@@ -238,6 +238,12 @@ MOTION = r"""async()=>{
    for(const a of anims)checkFrames(a,'details');
    await sleep(300);
    const sum=d.querySelector(':scope>summary');
+   // L14.1 draws exit decorations only for visible content.
+   if(d!==fixture){
+     const c=d.closest('main .right');
+     if(c)c.scrollTop+=sum.getBoundingClientRect().top-c.getBoundingClientRect().top-8;
+     await sleep(50);uiNext.clear();
+   }
    if(d!==fixture)sum.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));
    d.open=false;assert(!d.open,'details close delayed');
    await micro();
