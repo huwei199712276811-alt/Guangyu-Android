@@ -40,8 +40,9 @@ watch.observe(B,{subtree:true,childList:true,attributes:true,attributeFilter:['h
 const cameraMotionContext=()=>[B.dataset.tab23||'',H.classList.contains('cam344'),$('deck344')?.hidden,$('deck344')?.dataset.page348||'',!!$('recordTime352')].join('|');
 let lastCameraMotionContext=cameraMotionContext();
 function cameraContextChanged(){const key=cameraMotionContext();if(key!==lastCameraMotionContext){lastCameraMotionContext=key;window.uiNext.clearCameraCap()}}
-new MutationObserver(cameraContextChanged).observe(B,{attributes:true,attributeFilter:['data-tab23']});
-new MutationObserver(cameraContextChanged).observe(H,{attributes:true,attributeFilter:['class']});
+const cameraContextWatch=new MutationObserver(cameraContextChanged);
+cameraContextWatch.observe(B,{attributes:true,attributeFilter:['data-tab23']});
+cameraContextWatch.observe(H,{attributes:true,attributeFilter:['class']});
 const cameraMotionDeck=$('deck344');
 if(cameraMotionDeck)new MutationObserver(rows=>{
  if(rows.some(r=>r.type==='attributes'||[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&(n.id==='recordTime352'||n.querySelector?.('#recordTime352')))))cameraContextChanged();

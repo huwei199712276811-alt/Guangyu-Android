@@ -71,9 +71,23 @@ H.toggleAttribute('data-ui-suspended',on&&suspended());}finally{applying=false}}
 function capT(p,kx,ky){return 'translate3d('+p.x.toFixed(1)+'px,'+p.y.toFixed(1)+'px,0) scale('+(p.w*kx/100).toFixed(4)+','+(p.h*ky/100).toFixed(4)+')'}
 function readLiveCap(box,fallback){try{const tf=getComputedStyle(box,'::after').transform;if(tf&&tf!=='none'){const m=tf.match(/^matrix\(([^)]+)\)$/);if(m){const v=m[1].split(',').map(Number);if(v.length===6&&v.every(Number.isFinite)&&v[0]>0.01&&v[3]>0.01){return{x:v[4],y:v[5],w:v[0]*100,h:v[3]*100}}}}}catch{}
 return fallback}
+// L13.3: one trailing light and one surface exit for the latest interaction.
+function clearPreviousTrails(){
+ if(!liveTrails.size)return;
+ for(const b of [$('dock32'),$('editTabs'),$('tabs37'),$('categories347')]){
+  const tr=b&&capTrails.get(b);
+  if(tr){
+   capTrails.delete(b);
+   try{tr.an?.cancel()}catch{}
+   tr.el.remove();liveTrails.delete(tr.el);
+  }
+ }
+ for(const el of liveTrails)el.remove();
+ liveTrails.clear();
+}
 function spawnTrail(box,a,b){if($('categories347')&&capTrails.has($('categories347')))removeCameraConflictingTrails(box);const prev=capTrails.get(box);if(prev){try{prev.an?.cancel?.()}catch{}prev.el?.remove();liveTrails.delete(prev.el);capTrails.delete(box)};if(!box.animate||!canMove())return;const dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy);if(dist<6)return;const right=dx>=0,span=Math.min(Math.max(a.w,b.w)+dist*.78,box.scrollWidth||999),x0=right?a.x:Math.max(0,a.x+a.w-span),y0=(a.y+b.y)/2,h0=Math.max(8,(a.h+b.h)/2-2),el=decor('uiNextTrail'),dir=right?'90deg':'270deg';Object.assign(el.style,{width:span.toFixed(1)+'px',height:h0.toFixed(1)+'px',
 background:'linear-gradient('+dir+',transparent 8%,var(--ui-cap-glow) 100%)',
-transformOrigin:right?'100% 50%':'0% 50%'});box.append(el);liveTrails.add(el);const txEnd=right?(b.x+b.w-span):b.x;let an;try{an=el.animate([
+transformOrigin:right?'100% 50%':'0% 50%'});clearPreviousTrails();box.append(el);liveTrails.add(el);const txEnd=right?(b.x+b.w-span):b.x;let an;try{an=el.animate([
 {opacity:.68,transform:'translate3d('+x0.toFixed(1)+'px,'+y0.toFixed(1)+'px,0) scaleX(1)'},
 {opacity:.42,transform:'translate3d('+((x0+txEnd)/2).toFixed(1)+'px,'+b.y.toFixed(1)+'px,0) scaleX(.62)',offset:.45},
 {opacity:0,transform:'translate3d('+txEnd.toFixed(1)+'px,'+b.y.toFixed(1)+'px,0) scaleX(.18)'}
@@ -98,6 +112,7 @@ function spawnCameraTrail(box,b,dir){
  Object.assign(el.style,{width:span.toFixed(1)+'px',height:Math.max(8,b.h-2).toFixed(1)+'px',
  background:'linear-gradient('+(dir>0?'90deg':'270deg')+',transparent 8%,var(--ui-cap-glow) 100%)',
  transformOrigin:dir>0?'100% 50%':'0% 50%'});
+ clearPreviousTrails();
  box.append(el);liveTrails.add(el);
  let an;
  try{an=el.animate([
@@ -134,7 +149,10 @@ function markCapOwner(box,active){for(const b of box.querySelectorAll('button.ui
 if(active)setFlag(active,'uiNext-cap-on',true);}
 var dockSnapshot=null,dockCapture=false;
 function readSlide(box,btn){
- const cr=rectOf(box),br=rectOf(btn),g={btn,cr,br,left:0,top:0,pb:0};
+ const br=rectOf(btn);
+ // A hidden control does not use its container geometry; the dock snapshot is still needed.
+ const cr=box.id==='dock32'||br.width>=2&&br.height>=2?rectOf(box):br;
+ const g={btn,cr,br,left:0,top:0,pb:0};
  if(dockCapture&&box.id==='dock32')dockSnapshot={box,r:cr};
  if(br.width>=2&&br.height>=2){
   g.left=box.scrollLeft;g.top=box.scrollTop;
@@ -553,13 +571,15 @@ function drawDockEdges(){
   if(width)dockEdgeCache={width,on:d.scrollWidth>width+1,items};
  }
  const c=active?dockEdgeCache:null,on=!!(c&&c.on),scroll=on?d.scrollLeft:0;
+ let dockScrollWidth=null;
  for(const e of d.children){
   if(e.tagName!=='BUTTON')continue;
   const item=on&&c.items.get(e),x=item?item.x-scroll:0;
   if(item&&item.w>0&&(x<22||x+item.w>c.width-22)){
    const v=[10-x,22-x,c.width-22-x,c.width-10-x];
    const directional=innerWidth>innerHeight&&B.dataset.editPane==='curve';
-   const left=scroll>1,right=d.scrollWidth-c.width-scroll>1;
+   if(dockScrollWidth===null)dockScrollWidth=d.scrollWidth;
+   const left=scroll>1,right=dockScrollWidth-c.width-scroll>1;
    if(directional&&!left){v[0]=-item.w-24;v[1]=-item.w-24}
    if(directional&&!right){v[2]=item.w+24;v[3]=item.w+24}
    const needsFade=!directional||(left&&x<22)||(right&&x+item.w>c.width-22);
@@ -758,7 +778,10 @@ D.addEventListener('scroll',e=>{
 },true);
 try{sync()}catch(e){console.warn('uiNext',e)}
 $('split')?.addEventListener('input',cueDivider);listen('pointerdown',e=>{if(e.target.closest?.('#split,#divider,#picture'))splitHeld=true});listen('pointermove',()=>{if(splitHeld)cueDivider()},true);listen('pointerup pointercancel',()=>{splitHeld=false},true);listen('pointerdown',remember);listen('click',e=>{onTap(e);tamePress(e)});listen('input',e=>{if(!e.target.matches?.('input[type=range]'))return;ends(e.target);if(has(H,'cam344'))return;const t=e.target,min=+t.min||0,max=t.max===''?100:+t.max,step=Math.max(1,(max-min)/10);if(Math.abs((+t.value-min)%step)<1e-6||+t.value===min||+t.value===max){const now=fbNow();if(!within(now,lastTick,50)){lastTick=now;haptic('tick')}}});listen('scroll',e=>{if(!enabled())return;const id=e.target?.id;if(id==='zoomRail348')scheduleZoomEdges();if(id==='tabs37')drawLabEdges();if(id==='freeTabs24')drawFreeEdges();if(['dock32','editTabs','tabs37','categories347'].includes(id))scheduleSync();});function isOwnClassMutation(r){if(r.type!=='attributes'||r.attributeName!=='class')return false;const prev=r.oldValue||'',cur=r.target.getAttribute?.('class')||'',strip=s=>s.split(/\s+/).filter(c=>c&&!c.startsWith('uiNext')).sort().join(' ');return strip(prev)===strip(cur)}
-new MutationObserver(rows=>{if(rows.some(r=>!isOwnClassMutation(r)))scheduleSync();}).observe(H,{attributes:true,attributeFilter:['class'],attributeOldValue:true});new MutationObserver(scheduleSync).observe(B,{attributes:true,attributeFilter:['class','data-tab23','data-drawer61']});const watch=new MutationObserver(rows=>{if(pulsing)return;let relevant=false;for(const a of rows){if(isOwnClassMutation(a))continue;if(a.target.classList?.contains('uiNextTrail')||a.target.classList?.contains('uiNextDialogExit'))continue;pendingRows.push(a);relevant=true}
+const rootSyncWatch=new MutationObserver(rows=>{for(const r of rows){if(r.target===B||r.target===H&&!isOwnClassMutation(r)){scheduleSync();break}}});
+rootSyncWatch.observe(H,{attributes:true,attributeFilter:['class'],attributeOldValue:true});
+rootSyncWatch.observe(B,{attributes:true,attributeFilter:['class','data-tab23','data-drawer61']});
+const watch=new MutationObserver(rows=>{if(pulsing)return;let relevant=false;for(const a of rows){if(isOwnClassMutation(a))continue;if(a.target.classList?.contains('uiNextTrail')||a.target.classList?.contains('uiNextDialogExit'))continue;pendingRows.push(a);relevant=true}
 if(relevant)scheduleSync();});function handleRows(rows){const seenStatus=new Set();for(const a of rows){const tid=a.target.id;if(['toast','status','job32','info344','note344'].includes(tid)&&!seenStatus.has(tid)){seenStatus.add(tid);const el=tid==='job32'?$('job32'):a.target,clean=(el?.textContent||'').trim(),prevText=statusText.get(el)||'';if(clean&&clean!==prevText){statusText.set(el,clean);const soft=!!prevText&&(/\d+%/.test(clean)||el.offsetParent!==null);pulse(el,soft);if(/保存完成|已保存|导出完成/.test(clean)){const now=fbNow();if(!within(now,lastConfirmAt,120)){lastConfirmAt=now;haptic('confirm')}}
 if(/失败|出错|不可用|未授权|无法|错误/.test(clean)){const now=Date.now();if(clean!==lastWarnText||now-lastWarnAt>=3000){lastWarnText=clean;lastWarnAt=now;haptic('warn')}}}else if(!clean){statusText.delete(el)}}
 for(const n of a.addedNodes){if(n.nodeType!==1)continue;if(n.matches?.('dialog[open],#rail75,#panel40,#lab37,#more348,.pickerPanel348,#dial350')){if(!cssEntrance(n))shareOpen(n);if(n.tagName==='DIALOG')cacheDialog(n)}}
@@ -972,6 +995,10 @@ function surfaceExit(owner,box,parent=B){
      }else fallback=true;
    }
  }
+  for(const old of liveExits){
+  if(has(old,'uiNextDialogExit')){old.remove();liveExits.delete(old)}
+ }
+ disclosureExits.clear();
  parent.append(el);liveExits.add(el);disclosureExits.set(owner,el);
  const done=()=>{el.remove();liveExits.delete(el);if(disclosureExits.get(owner)===el)disclosureExits.delete(owner)};
  try{
@@ -1108,7 +1135,8 @@ function disclosureMutation(el,kind,wasOpen,isOpen){
  }
  handleDisclosure(el,isOpen,kind);
 }
-new MutationObserver(rows=>{
+const cubeSurface=$('cubeImportModal27');
+const disclosureMain=rows=>{
  // Process a page transition before any newly opened surface in the same batch.
  const changed=syncDisclosureContext();
  disclosureNavigated=changed;
@@ -1133,20 +1161,33 @@ new MutationObserver(rows=>{
    }
  }
  disclosureNavigated=false;
-}).observe(B,{subtree:true,attributes:true,attributeFilter:['open','hidden'],attributeOldValue:true});
-const cubeSurface=$('cubeImportModal27');
-if(cubeSurface)new MutationObserver(rows=>{
- syncDisclosureContext();
+};
+// L13.3: dispatch disclosure and context mutations through one shared observer.
+const disclosureWatch=new MutationObserver(rows=>{
+ const cube=cubeSurface,deck=$('deck344');
+ let main=null,cubes=null,context=false;
  for(const r of rows){
-   const was=!/(?:^|\s)hidden(?:\s|$)/.test(r.oldValue||'');
-   // Recompute only transitions; capture an existing open modal before hiding is unnecessary.
-   disclosureMutation(cubeSurface,'cube',was,!has(cubeSurface,'hidden'));
+  const k=r.attributeName,t=r.target;
+  if(t!==H&&(k==='open'||k==='hidden'))(main||(main=[])).push(r);
+  if(cube&&t===cube&&k==='class')(cubes||(cubes=[])).push(r);
+  if(t===B&&k==='data-tab23'||t===H&&k==='class'||
+     deck&&t===deck&&(k==='hidden'||k==='data-page348'))context=true;
  }
-}).observe(cubeSurface,{attributes:true,attributeFilter:['class'],attributeOldValue:true});
+ if(main)disclosureMain(main);
+ if(cubes){
+  syncDisclosureContext();
+  for(const r of cubes){
+   const was=!/(?:^|\s)hidden(?:\s|$)/.test(r.oldValue||'');
+   disclosureMutation(cube,'cube',was,!has(cube,'hidden'));
+  }
+ }
+ if(context)syncDisclosureContext();
+});
+disclosureWatch.observe(B,{subtree:true,attributes:true,attributeFilter:['open','hidden','data-tab23'],attributeOldValue:true});
+if(cubeSurface)disclosureWatch.observe(cubeSurface,{attributes:true,attributeFilter:['class'],attributeOldValue:true});
+disclosureWatch.observe(H,{attributes:true,attributeFilter:['class']});
+if($('deck344'))disclosureWatch.observe($('deck344'),{attributes:true,attributeFilter:['data-page348']});
 disclosureContext=disclosureContextKey();
-new MutationObserver(syncDisclosureContext).observe(B,{attributes:true,attributeFilter:['data-tab23']});
-new MutationObserver(syncDisclosureContext).observe(H,{attributes:true,attributeFilter:['class']});
-if($('deck344'))new MutationObserver(syncDisclosureContext).observe($('deck344'),{attributes:true,attributeFilter:['hidden','data-page348']});
 window.addEventListener('pointercancel',e=>{
  if(e.isPrimary===false)return;
  const surface=e.target?.closest?.('dialog[open],details[open]');
