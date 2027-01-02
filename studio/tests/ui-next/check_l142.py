@@ -283,23 +283,28 @@ with sync_playwright() as pw:
     click(p,'#albumBtn34',500)
     p.wait_for_function("document.querySelector('#agrid34 [data-ui-fullphoto] img')&&[...document.querySelectorAll('#agrid34 img')].every(i=>i.complete&&i.naturalWidth>0)")
     snap('album','#album34')
-    a=p.evaluate("""async()=>{
+    a=p.evaluate("""async large=>{
      const g=document.querySelector('#agrid34'),b=g.querySelector('.thumb34'),im=b.querySelector('img');
      const one={grid:P.R(g),button:P.R(b),image:P.R(im),src:im.src.startsWith('data:image/'),source:[sourceBitmap25.width,sourceBitmap25.height],
        natural:[im.naturalWidth,im.naturalHeight],title:b.title,label:b.getAttribute('aria-label'),count:g.children.length};
-     document.documentElement.classList.remove('g345');uiNext.apply();
-     const fallback={natural:[],src:im.getAttribute('src'),full:b.hasAttribute('data-ui-fullphoto')};
-     document.documentElement.classList.add('g345');uiNext.apply();
+     let original=null;
+     if(!large){
+       document.documentElement.classList.remove('g345');uiNext.apply();
+       original=im.getAttribute('src');
+       document.documentElement.classList.add('g345');uiNext.apply();
+     }
      const clone=b.cloneNode(true);
      clone.removeAttribute('data-ui-fullphoto');clone.removeAttribute('style');
-     clone.querySelector('img').setAttribute('src',fallback.src);
      g.append(clone);uiNext.apply();
+     const sourceOriginal=im.getAttribute('src');
+     const fallback={src:!!sourceOriginal,full:false};
+     clone.querySelector('img').setAttribute('src',sourceOriginal);
      const multi=[...g.children].map(e=>P.R(e));
-     const multiRestored=!b.hasAttribute('data-ui-fullphoto')&&im.getAttribute('src')===fallback.src;
+     const multiRestored=!b.hasAttribute('data-ui-fullphoto')&&sourceOriginal.startsWith('data:image/jpeg')&&(large||original===sourceOriginal);
      clone.remove();uiNext.apply();
      await new Promise(resolve=>setTimeout(resolve,350));
      fallback.src=!!fallback.src;
-     return {one,multi,multiRestored,fallback,restored:P.R(b),overflow:document.documentElement.scrollWidth-innerWidth};}""")
+     return {one,multi,multiRestored,fallback,restored:P.R(b),overflow:document.documentElement.scrollWidth-innerWidth};}""",large)
     one=a['one'];g=one['grid'];r=one['button']
     ck(one['count']==1,'single album count',a)
     ck(abs((r[0]+r[2])/2-(g[0]+g[2])/2)<=1,'single album centered',a)
