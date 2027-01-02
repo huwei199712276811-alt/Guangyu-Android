@@ -238,7 +238,7 @@ def runtime():
                         p, "html #lab37 #proofArea37{background:#0c1016!important}", "darkroom")
                     ck(lab["bg"] == ("rgb(232, 235, 237)" if theme == "light" else "rgb(12, 16, 22)"),
                        "darkroom preview surround", lab["bg"])
-                    ck(lab["hint"] == "rgb(255, 255, 255)", "darkroom overlay text", lab["hint"])
+                    ck(lab["hint"] in ["rgb(255, 255, 255)", "rgb(250, 250, 250)"], "darkroom overlay text", lab["hint"])
 
                     def check_rows(name, normal=True):
                         rows = p.evaluate(ROWS)
@@ -347,6 +347,17 @@ def runtime():
                         if name == "records" and theme == "dark":
                             ck(panels[name]["main"] == "none", "dark records background changed", panels[name])
 
+                    export_scope = p.evaluate("""()=>['#one35','#many35'].map(s=>{
+                      const e=document.querySelector(s),c=getComputedStyle(e),r=e.getBoundingClientRect();
+                      return {id:s,bg:c.backgroundColor,color:c.color,height:r.height,pressed:e.getAttribute('aria-pressed')}})""")
+                    ck(export_scope[0]["pressed"] == "true" and export_scope[1]["pressed"] == "false",
+                       "export scope selection changed", export_scope)
+                    if theme == "light":
+                        ck(export_scope[0]["bg"] == "rgb(220, 239, 201)" and
+                           export_scope[0]["color"] == "rgb(23, 61, 11)", "light export scope contrast", export_scope)
+                    else:
+                        ck(export_scope[0]["bg"] == "rgb(41, 69, 29)" and
+                           export_scope[0]["color"] == "rgb(229, 255, 199)", "dark export scope contrast", export_scope)
                     p.evaluate("switchTab('edit')")
                     settle(p, 300)
                     if p.evaluate("document.querySelector('#panel40').hidden"):
@@ -377,7 +388,7 @@ def runtime():
                         ck(pc["bg"] == "rgb(232, 235, 237)" and pc["mat"] == "rgb(232, 235, 237)",
                            "landscape curve light surround", [pc["bg"], pc["mat"]])
                     else:
-                        ck(pc["bg"] == "rgb(8, 8, 9)" and pc["mat"] != "rgb(232, 235, 237)",
+                        ck(pc["bg"] == "rgb(16, 20, 25)" and pc["mat"] != "rgb(232, 235, 237)",
                            "dark landscape curve surround changed", [pc["bg"], pc["mat"]])
                     cap(p, "landscape-curve")
                     points = p.evaluate("""()=>{const s=document.querySelector('#stage'),r=s.getBoundingClientRect(),

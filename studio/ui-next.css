@@ -851,3 +851,7 @@ html[u].g345[t][l]:not(.cam344) body.editing.editing[data-tab23=edit][data-edit-
 html[u].g345[t][l]:not(.cam344) body.editing.editing[data-tab23=edit][data-edit-pane=curve]:not(.old75):not(.fullview23):not(#_):not(#__)>main>.left .stagecard>#stage>#sky345.mat345{transition:none!important}
 html[u].g345[t][l]:not(.cam344) body.editing.editing[data-tab23=edit][data-edit-pane=curve]:not(.old75):not(.fullview23):not(#_):not(#__)>main>.left .stagecard>#stage>#sky345.mat345::before{background:none!important}
 }
+
+html[u].g345 body:not(.old75) #export#export #outTools35 :is(#one35,#many35){background:var(--ui-l2)!important;color:var(--ui-ink)!important;-webkit-text-fill-color:var(--ui-ink);border:1px solid var(--ui-line)!important;border-radius:12px;min-height:44px;font-size:13px}
+html[u].g345 body:not(.old75) #export#export #outTools35 :is(#one35,#many35)[aria-pressed=true]{background:#29451d!important;color:#E5FFC7!important;-webkit-text-fill-color:#E5FFC7;border-color:#98cf569e!important;font-weight:600}
+html[u][l].g345 body:not(.old75) #export#export #outTools35 :is(#one35,#many35)[aria-pressed=true]{background:#DCEFC9!important;color:#173D0B!important;-webkit-text-fill-color:#173D0B;border-color:#285B13!important}
