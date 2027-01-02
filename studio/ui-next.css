@@ -981,3 +981,8 @@ html[u].g345[t] body.editing.editing[data-tab23=edit][data-edit-pane=node]:not(.
 html[u].g345[t] body.editing.editing[data-tab23=edit][data-edit-pane=node]:not(.old75):not(.fullview23):not(#_):not(#__) #node#node #region24#region24>#regionSlice24{grid-column:1/-1}
 html[u].g345[t] body.editing.editing[data-tab23=edit][data-edit-pane=node]:not(.old75):not(.fullview23):not(#_):not(#__) #node#node #region24#region24>p.note{margin:4px 0!important}
 }
+
+html[u].g345 body:not(.old75) #album34#album34#album34 #agrid34#agrid34>button.thumb34[data-ui-fullphoto]:only-child{width:var(--ui-fullphoto-width)!important;height:var(--ui-fullphoto-height)!important;aspect-ratio:auto;background:transparent}
+html[u].g345 body:not(.old75) #album34#album34#album34 #agrid34#agrid34>button.thumb34[data-ui-fullphoto]>img{display:block;width:100%;height:100%;object-fit:contain}
+html[u].g345 body:not(.old75) #lab37#lab37 #tabs37#tabs37#tabs37>button{white-space:nowrap}
+html[u].g345 body:not(.old75) #lab37#lab37 #tabs37#tabs37#tabs37{flex-wrap:nowrap;overflow-x:auto}

@@ -397,7 +397,7 @@ function markMaterialTray(){
 }
 // L13.2: wrap long descriptions at clause boundaries while retaining every character.
 // L14.2: keep common Chinese phrases together without changing any characters.
-const descriptionPhrases=/(?:用画笔涂出需要的位置|用橡皮擦去多余区域|最终输出 RGB|重要工程请先备份|预览与图片导出|全局 LUT|当前素材列表|添加图层蒙版|衍生 LUT|设备解码支持|不会被覆盖|从原片渲染|保留透明度|先保留效果|先隐藏效果|光谱与冲印|原 ICC|原 LUT|原始输入域|常见浏览器|手机浏览器|浏览器数据|清除浏览器|点击新增点|独立覆盖层|输入与输出|降低分辨率|三维色域|下方切片|不被覆盖|中性映射|作用范围|保存工程|保存记录|保持只读|光谱暗房|全部参数|内存上限|冲印算法|单独配置|历史参数|原始照片|同一照片|图层蒙版|图片输出|增量编辑|多余区域|实时反馈|实时重算|实测信息|导出失败|导出照片|强度混合|当前照片|快速冲印|恢复工程|所选底色|所需位置|手动选择|持久存储|按需缩小|文件选择|旋转网格|无损保存|无法读取|旧版色表|明确报错|最终输出|本机解码|浮点输出|涂黑去掉|添加区域|画笔涂出|目标软件|等效参数|算法拟合|自动精算|自动配对|色域区域|蒙版选区|解码支持|调色笔记|输入坐标|输入颜色|透明区域|逐张导入|静态首帧|项目记录|不保留|低密度|同尺寸|同构图|手机端|超大图|超范围|跨软件|高密度|尺寸|锁定)[，；：。！？、]?/g;
+const descriptionPhrases=/(?:保留原图及参数|导入已调色 HALD|浏览器 PNG|请确保两图是同尺寸|同一照片。|用画笔涂出需要的位置|用橡皮擦去多余区域|最终输出 RGB|重要工程请先备份|预览与图片导出|全局 LUT|当前素材列表|添加图层蒙版|衍生 LUT|设备解码支持|不会被覆盖|从原片渲染|保留透明度|先保留效果|先隐藏效果|光谱与冲印|原 ICC|原 LUT|原始输入域|常见浏览器|手机浏览器|浏览器数据|清除浏览器|点击新增点|独立覆盖层|输入与输出|降低分辨率|三维色域|下方切片|不被覆盖|中性映射|作用范围|保存工程|保存记录|保持只读|光谱暗房|全部参数|内存上限|冲印算法|单独配置|历史参数|原始照片|同一照片|图层蒙版|图片输出|增量编辑|多余区域|实时反馈|实时重算|实测信息|导出失败|导出照片|强度混合|当前照片|快速冲印|恢复工程|所选底色|所需位置|手动选择|持久存储|按需缩小|文件选择|旋转网格|无损保存|无法读取|旧版色表|明确报错|最终输出|本机解码|浮点输出|涂黑去掉|添加区域|画笔涂出|目标软件|等效参数|算法拟合|自动精算|自动配对|色域区域|蒙版选区|解码支持|调色笔记|输入坐标|输入颜色|透明区域|逐张导入|静态首帧|项目记录|不保留|低密度|同尺寸|同构图|手机端|超大图|超范围|跨软件|高密度|尺寸|锁定)[，；：。！？、]?/g;
 function appendDescriptionClauses(span,text){
  // Keep complete technical tokens, parenthetical phrases and sentence endings together.
  // A single left-to-right scan keeps every original character and avoids overlapping tokens.
@@ -497,7 +497,8 @@ function groupSecondaryText(){
  }
  secondaryMode=true;secondaryFull=false;secondaryDirty.clear();secondaryAdded.clear();
  for(const el of targets){
-  if(el.children.length||el.closest('#tip71,#blurBox65,button,summary,[contenteditable],canvas'))continue;
+  const maskDescription=el.matches('#choose43 .option43 small');
+  if(el.children.length||el.closest('#tip71,#blurBox65,summary,[contenteditable],canvas')||(!maskDescription&&el.closest('button')))continue;
   if(el.id&&/^(nodeOutputCompare26|nodeLayerStatus26)$/.test(el.id))continue;
   const text=el.textContent||'';
   if(!text||text.length>1200||(!/[。！？]/.test(text)&&!el.matches('#choose43 .option43 small')&&!(el.closest('#node,#node69,#nodes31,#detail31')&&el.matches('p.note')&&/[，；、：]/.test(text))))continue;
@@ -553,7 +554,7 @@ function drawFreeEdges(){
  if(v){if(t.getAttribute('data-ui-free-edge')!==v)t.setAttribute('data-ui-free-edge',v)}
  else if(t.hasAttribute('data-ui-free-edge'))t.removeAttribute('data-ui-free-edge');
 }
-function sync(){pruneUi();markPanels();apply();groupSentences();groupSecondaryText();setFlag(H,'uiNext-tools',enabled()&&B.matches('.editing[data-tab23=edit][data-drawer61=open][data-tool32=edit]:not(.single34,.brushMode43,.looks35,.fullview23)'));setFlag(H,'uiNext-west',!!$('tray40')?.classList.contains('west40'));dockSnapshot=null;dockCapture=true;try{slides();revealTabs('dock32',dockSels);railClear();revealFreeChip();fitCurve();revealStrips();revealTabs('tabs37',tab37Sels);cueDivider();cacheRim();}finally{dockCapture=false;dockSnapshot=null;}syncTilt();drawDockEdges();drawZoomEdges();drawLabEdges();drawFreeEdges();groupAlbumText();syncCameraCollections()}
+function sync(){pruneUi();markPanels();apply();groupSentences();groupSecondaryText();setFlag(H,'uiNext-tools',enabled()&&B.matches('.editing[data-tab23=edit][data-drawer61=open][data-tool32=edit]:not(.single34,.brushMode43,.looks35,.fullview23)'));setFlag(H,'uiNext-west',!!$('tray40')?.classList.contains('west40'));dockSnapshot=null;dockCapture=true;try{slides();revealTabs('dock32',dockSels);railClear();revealFreeChip();fitCurve();revealStrips();revealTabs('tabs37',tab37Sels);cueDivider();cacheRim();}finally{dockCapture=false;dockSnapshot=null;}syncTilt();drawDockEdges();drawZoomEdges();drawLabEdges();drawFreeEdges();groupAlbumText();syncSingleAlbum();groupBackupLabel();syncCameraCollections()}
 let syncQueued=false,pendingRows=[];let queuedEpoch=0;
 function scheduleSync(){if(syncQueued)return;syncQueued=true;queuedEpoch=motionEpoch;requestAnimationFrame(()=>{syncQueued=false;const rows=pendingRows;pendingRows=[];sync();if(!pulsing&&rows.length){const stale=queuedEpoch!==motionEpoch||suspended();suppressDecor=stale;try{handleRows(rows)}finally{suppressDecor=false}}})}
 var suppressDecor=false;
@@ -687,6 +688,91 @@ if(desc&&long){
   }
  }
 }
+// L14.2: show the complete source photo when the project album contains one photo.
+// The original square thumbnail and all selection handlers remain unchanged.
+var singleAlbumImage=null,fullAlbumCache=new WeakMap();
+function restoreSingleAlbum(){
+ const s=singleAlbumImage;if(!s)return;
+ singleAlbumImage=null;
+ if(s.img.src===s.full){
+  if(s.original===null)s.img.removeAttribute('src');else s.img.setAttribute('src',s.original);
+ }
+ s.button.removeAttribute('data-ui-fullphoto');
+ s.button.style.removeProperty('--ui-fullphoto-width');
+ s.button.style.removeProperty('--ui-fullphoto-height');
+}
+function syncSingleAlbum(){
+ const album=$('album34'),grid=$('agrid34');
+ const b=grid&&grid.children.length===1?grid.firstElementChild:null;
+ const img=b&&b.matches('.thumb34')?b.querySelector('img'):null;
+ const bitmap=typeof sourceBitmap25!=='undefined'?sourceBitmap25:null;
+ const on=enabled()&&has(H,'g345')&&!has(B,'old75');
+ if(!on||!album||!album.open||!img||typeof pairs==='undefined'||pairs.length!==1||
+    !bitmap||!bitmap.width||!bitmap.height||window.loadedPhoto33!==pairs[0].s){
+  restoreSingleAlbum();return;
+ }
+ if(singleAlbumImage&&(singleAlbumImage.img!==img||singleAlbumImage.bitmap!==bitmap))restoreSingleAlbum();
+ if(!singleAlbumImage){
+  try{
+   let full=fullAlbumCache.get(bitmap);
+   if(!full){
+    const scale=Math.min(1,720/Math.max(bitmap.width,bitmap.height));
+    const c=D.createElement('canvas');
+    c.width=Math.max(1,Math.round(bitmap.width*scale));
+    c.height=Math.max(1,Math.round(bitmap.height*scale));
+    c.getContext('2d').drawImage(bitmap,0,0,c.width,c.height);
+    full=c.toDataURL('image/webp',.9);
+    c.width=c.height=0;
+    fullAlbumCache.set(bitmap,full);
+   }
+   singleAlbumImage={button:b,img,bitmap,original:img.getAttribute('src'),full,width:0,height:0};
+  }catch(e){return;}
+ }
+ const s=singleAlbumImage;
+ if(img.src!==s.full){
+  // Keep a thumbnail supplied asynchronously by the original album as the fallback.
+  s.original=img.getAttribute('src');
+  img.src=s.full;
+ }
+ const cs=getComputedStyle(grid),land=innerWidth>innerHeight;
+ const aw=grid.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+ const ah=grid.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-(land?0:24);
+ if(aw<=0||ah<=0)return;
+ const ratio=bitmap.width/bitmap.height;
+ const width=Math.max(1,Math.floor(Math.min(aw,land?560:480,Math.max(ah,80)*ratio)));
+ const height=Math.max(1,width/ratio);
+ const ws=width+'px',hs=height.toFixed(2)+'px';
+ if(s.width!==ws||s.height!==hs){
+  s.width=ws;s.height=hs;
+  b.style.setProperty('--ui-fullphoto-width',ws);
+  b.style.setProperty('--ui-fullphoto-height',hs);
+ }
+ if(!b.hasAttribute('data-ui-fullphoto'))b.setAttribute('data-ui-fullphoto','');
+}
+listen('close',e=>{if(e.target&&e.target.id==='album34'&&!e.target.open)restoreSingleAlbum()},true);
+listen('load',e=>{if(e.target&&e.target.matches?.('#agrid34 img')&&singleAlbumImage===null&&$('album34')?.open)scheduleSync()},true);
+
+// Keep the parenthetical meaning of the backup restoration label together.
+function groupBackupLabel(){
+ const input=$('projectImport'),label=input&&input.closest('label');if(!label)return;
+ const on=enabled()&&has(H,'g345')&&!has(B,'old75');
+ const existing=label.querySelector(':scope>.uiNextBackupLabel');
+ if(!on){
+  if(existing){existing.replaceWith(D.createTextNode(existing.textContent));label.normalize();}
+  return;
+ }
+ if(existing)return;
+ const first=label.firstChild;
+ if(!first||first.nodeType!==3)return;
+ const text=first.nodeValue,at=text.indexOf('（');
+ if(at<0)return;
+ const wrap=D.createElement('span'),part=D.createElement('span');
+ wrap.className='uiNextBackupLabel';part.className='uiNextPhrase';
+ part.textContent=text.slice(at);
+ wrap.append(D.createTextNode(text.slice(0,at)),part);
+ first.replaceWith(wrap);
+}
+
 // L12.1: reversible presentation for camera recordings and captured photos.
 var cameraClipOriginals=new WeakMap(),cameraCollectionFrame=0,cameraCollectionsActive=false;
 function cameraCollectionAttr(e,k,v){
