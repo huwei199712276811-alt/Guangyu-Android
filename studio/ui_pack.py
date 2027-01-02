@@ -8,6 +8,7 @@ from collections import Counter
 import json
 import re
 import sys
+import zlib
 
 START = 0x100
 CSS_OPEN = '<style id="uiNext"></style><script id="uiNextCssPack">'
@@ -114,7 +115,7 @@ def expand_dictionary(words, start=START, ascii_chars="", unicode_chars=""):
     return expanded, decode
 
 
-def pack(css, js, camera):
+def pack_dictionary(css, js, camera):
     scripts = js + "\n" + camera + "\n"
     combined = css + "\n\x00\n" + scripts
     reserved = any(START <= ord(ch) <= 0x7ff for ch in combined) or any(chr(0) in x for x in (css, scripts))
@@ -214,7 +215,7 @@ def pack(css, js, camera):
     return header, script
 
 
-def extract(html):
+def extract_dictionary(html):
     if CSS_OPEN not in html:
         return None
     a = html.index(CSS_OPEN)
@@ -255,6 +256,93 @@ def extract(html):
     js = decode(get(script, "code=s._uiNextDecode("))
     return {"css": css, "js": js, "header": header, "script": script,
             "size": len(header.encode()) + len(script.encode())}
+
+
+# Synchronous raw-DEFLATE packing. Each four bytes are stored as five safe ASCII
+# characters. Decoding needs no eval, network access, or asynchronous browser API.
+ALPHABET = "".join(chr(i) for i in range(33, 127)
+                   if chr(i) not in '<>' + chr(38) + chr(92) + '"' + "'")
+DEFLATE_MARK = CSS_OPEN + "(()=>{const s=document.getElementById('uiNext'),w="
+DEFLATE_JS = "(()=>{const s=document.getElementById('uiNext'),w=ALPHABET,L=w.length,M={};for(let i=0;i<L;i++)M[w[i]]=i;\nconst LB=[],LE=[],DB=[],DE=[];\nfor(let i=0,l=3,d=1;i<30;i++){const e=i<8||i>=28?0:(i>>2)-1;LE[i]=e;LB[i]=i==28?258:l;l+=1<<e;const x=i<4?0:(i>>1)-1;DE[i]=x;DB[i]=d;d+=1<<x;}\nconst tree=a=>{const c=new Uint16Array(16),o=new Uint16Array(16),v=new Uint16Array(a.length);for(let i=0;i<a.length;i++)c[a[i]]++;c[0]=0;for(let i=1;i<15;i++)o[i+1]=o[i]+c[i];for(let i=0;i<a.length;i++)if(a[i])v[o[a[i]]++]=i;return[c,v];};\nconst fixedL=tree(Array.from({length:288},(_,i)=>i<144?8:i<256?9:i<280?7:8)),fixedD=tree(new Array(30).fill(5));\nconst f=(t,size)=>{const b=new Uint8Array(Math.ceil(t.length/5)*4);for(let i=0,j=0;i<t.length;i+=5,j+=4){let v=0;for(let k=0;k<5;k++)v=v*L+M[t[i+k]];b[j]=v>>>24;b[j+1]=v>>>16;b[j+2]=v>>>8;b[j+3]=v;}\nconst o=new Uint8Array(size);let p=0,buf=0,n=0,q=0,last=0;\nconst bits=k=>{while(n<k){if(p>=b.length)throw Error('Invalid UI data');buf|=b[p++]<<n;n+=8;}const v=buf&((1<<k)-1);buf>>>=k;n-=k;return v;};\nconst sym=h=>{const c=h[0];let code=0,first=0,index=0;for(let l=1;l<16;l++){code|=bits(1);const count=c[l];if(code-count<first)return h[1][index+code-first];index+=count;first=(first+count)*2;code*=2;}throw Error('Invalid UI code');};\ndo{last=bits(1);const type=bits(2);if(type==0){buf=n=0;const len=b[p]|b[p+1]<<8;p+=4;o.set(b.subarray(p,p+len),q);p+=len;q+=len;continue;}\nlet lt=fixedL,dt=fixedD;\nif(type==2){const nl=bits(5)+257,nd=bits(5)+1,nc=bits(4)+4,cl=new Array(19).fill(0),order=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];for(let i=0;i<nc;i++)cl[order[i]]=bits(3);const ct=tree(cl),a=[];while(a.length<nl+nd){const v=sym(ct);if(v<16)a.push(v);else{let prev=0,r=0;if(v==16){prev=a[a.length-1];r=3+bits(2);}else if(v==17)r=3+bits(3);else r=11+bits(7);while(r--)a.push(prev);}}lt=tree(a.slice(0,nl));dt=tree(a.slice(nl));}\nelse if(type!=1)throw Error('Invalid UI block');\nfor(;;){const v=sym(lt);if(v<256)o[q++]=v;else if(v==256)break;else{const z=v-257,len=LB[z]+bits(LE[z]),dc=sym(dt),dist=DB[dc]+bits(DE[dc]);for(let k=0;k<len;k++,q++)o[q]=o[q-dist];}}\n}while(!last);if(q!=size)throw Error('Incomplete UI data');return new TextDecoder().decode(o);};\ns._uiNextDecode=f;".replace("ALPHABET", literal(ALPHABET), 1)
+
+
+def encode_deflate(text):
+    raw = text.encode("utf-8")
+    c = zlib.compressobj(9, zlib.DEFLATED, -15, 9)
+    data = c.compress(raw) + c.flush()
+    out = []
+    base = len(ALPHABET)
+    for i in range(0, len(data), 4):
+        value = int.from_bytes(data[i:i + 4].ljust(4, b"\0"), "big")
+        chars = []
+        for _ in range(5):
+            value, rem = divmod(value, base)
+            chars.append(ALPHABET[rem])
+        out.extend(reversed(chars))
+    return literal("".join(out)) + "," + str(len(raw))
+
+
+def decode_deflate(encoded, size):
+    base = len(ALPHABET)
+    lookup = {c: i for i, c in enumerate(ALPHABET)}
+    if len(encoded) % 5:
+        raise ValueError("Invalid UI packed length")
+    data = bytearray()
+    for i in range(0, len(encoded), 5):
+        value = 0
+        for ch in encoded[i:i + 5]:
+            value = value * base + lookup[ch]
+        data.extend(value.to_bytes(4, "big"))
+    raw = zlib.decompress(bytes(data), -15)
+    if len(raw) != size:
+        raise ValueError("Invalid UI decoded length")
+    return raw.decode("utf-8")
+
+
+def pack(css, js, camera):
+    scripts = js + "\n" + camera + "\n"
+    header = (CSS_OPEN + DEFLATE_JS + "s.textContent=f(" + encode_deflate(css)
+              + ");})();" + CSS_CLOSE)
+    script = (
+        JS_OPEN
+        + "const D=document,s=D.getElementById('uiNext'),code=s._uiNextDecode("
+        + encode_deflate(scripts) + ");delete s._uiNextDecode;"
+        + "const e=D.createElement('script');e.id='uiNextRuntime';e.textContent=code;"
+        + "D.currentScript.parentNode.insertBefore(e,D.currentScript);"
+        + JS_CLOSE + "\n"
+    )
+    old_header, old_script = pack_dictionary(css, js, camera)
+    if len((old_header + old_script).encode()) < len((header + script).encode()):
+        return old_header, old_script
+    data = extract(header + script)
+    assert data["css"] == css, "CSS packing round trip failed"
+    assert data["js"] == scripts, "JS packing round trip failed"
+    return header, script
+
+
+def extract(html):
+    if not html[html.find(CSS_OPEN):].startswith(DEFLATE_MARK + literal(ALPHABET) + ",L=w.length,") if CSS_OPEN in html else True:
+        return extract_dictionary(html)
+    a = html.index(CSS_OPEN)
+    b = html.index(CSS_CLOSE, a) + len(CSS_CLOSE)
+    header = html[a:b]
+    c = html.index(JS_OPEN)
+    d = html.index(JS_CLOSE, c) + len(JS_CLOSE)
+    script = html[c:d]
+    if html[d:d + 1] == "\n":
+        script += "\n"
+
+    def get(text, marker):
+        i = text.rindex(marker) + len(marker)
+        encoded, end = json.JSONDecoder().raw_decode(text, i)
+        size, _ = json.JSONDecoder().raw_decode(text, end + 1)
+        return decode_deflate(encoded, size)
+
+    return {"css": get(header, "s.textContent=f("),
+            "js": get(script, "code=s._uiNextDecode("),
+            "header": header, "script": script,
+            "size": len(header.encode()) + len(script.encode())}
+
 
 def unpack_html(html):
     data = extract(html)
