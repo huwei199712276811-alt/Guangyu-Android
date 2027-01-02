@@ -24,7 +24,7 @@ def sha(data):
 
 
 DECODE = r"""async encoded=>{
- const bytes=Uint8Array.from(atob(encoded),c=>btoa===undefined?0:c.charCodeAt(0));
+ const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
  const bitmap=await createImageBitmap(new Blob([bytes]));
  const c=document.createElement('canvas');c.width=bitmap.width;c.height=bitmap.height;
  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(bitmap,0,0);
