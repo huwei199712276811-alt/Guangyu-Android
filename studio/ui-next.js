@@ -202,9 +202,6 @@ function cameraRecordTap(e,b){
  if(!area&&!openRecords)return false;
  const deck=$('deck344');
  if(!deck||deck.hidden||$('recordTime352')||has(B,'old75'))return true;
- const setting=[...deck.querySelectorAll('.config350 label')].find(l=>l.textContent.trim()==='轻触反馈');
- const vibration=setting&&setting.querySelector('input[type=checkbox]');
- if(vibration&&!vibration.checked)return true;
  // These camera buttons can already produce native haptics after activation.
  if(b.hasAttribute('aria-pressed')&&window.Camera344?.tick350)return true;
  if(cameraHeroPress&&cameraHeroPress.el===b&&fbNow()-cameraHeroPress.at>=480){cameraHeroPress=null;return true}
