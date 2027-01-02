@@ -923,7 +923,8 @@ function captureFold(d){
  const cs=getComputedStyle(d);let bg=cs.backgroundColor||'';
  if(!bg||bg==='transparent'||/^rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0\s*\)$/.test(bg))
    bg=has(H,'uiNext-milk')?'rgba(244,247,250,.88)':'rgba(20,32,42,.88)';
- foldBoxes.set(d,{rect:{left:r.left,top,width:r.width,height},bg,radius:'0 0 14px 14px'});
+ const rect={left:r.left,top,width:r.width,height},visible=foldClip(d,rect);
+ foldBoxes.set(d,{rect,bg,radius:'0 0 14px 14px',hiddenContent:visible.width<1||visible.height<1});
 }
 // L13.1: keep dialog exit decoration off the revealed photo.
 function exitArea(l,t,r,b){return {left:l,top:t,width:Math.max(0,r-l),height:Math.max(0,b-t)}}
@@ -999,24 +1000,45 @@ function surfaceExit(owner,box,parent=B){
   if(has(old,'uiNextDialogExit')){old.remove();liveExits.delete(old)}
  }
  disclosureExits.clear();
+ const fold=owner.tagName==='DETAILS';
+ if(fold)el.style.boxShadow='inset 0 1px rgb(255 255 255/var(--ui-spec))';
  parent.append(el);liveExits.add(el);disclosureExits.set(owner,el);
  const done=()=>{el.remove();liveExits.delete(el);if(disclosureExits.get(owner)===el)disclosureExits.delete(owner)};
  try{
    const duration=photoExit?120:180;
    const an=el.animate(photoExit?[{opacity:fallback?.08:.5},{opacity:0}]:
-     [{opacity:.85,transform:'translate3d(0,0,0) scale(1)'},{opacity:0,transform:'translate3d(0,5px,0) scale(.98)'}],
+     [{opacity:.85,transform:'translate3d(0,0,0) scale(1)'},{opacity:0,transform:fold?'translate3d(0,0,0) scale(.98)':'translate3d(0,5px,0) scale(.98)'}],
      {duration,easing:EASE});
    finishDecor(el,an,duration,done);
  }catch{done()}
  return true;
+}
+// L14.1: draw disclosure exits only within the viewport and clipping ancestors.
+function foldClip(d,rect){
+ let l=Math.max(0,rect.left),t=Math.max(0,rect.top),
+   r=Math.min(innerWidth,rect.left+rect.width),b=Math.min(innerHeight,rect.top+rect.height);
+ const clips=v=>v==='auto'||v==='scroll'||v==='hidden'||v==='clip';
+ for(let a=d.parentElement;a&&a!==B&&a!==H;a=a.parentElement){
+   const cs=getComputedStyle(a),x=clips(cs.overflowX),y=clips(cs.overflowY);
+   if(x||y){
+     const q=rectOf(a),left=q.left+a.clientLeft,top=q.top+a.clientTop;
+     if(x){l=Math.max(l,left);r=Math.min(r,left+a.clientWidth)}
+     if(y){t=Math.max(t,top);b=Math.min(b,top+a.clientHeight)}
+   }
+   if(a.tagName==='DIALOG'&&a.open)break;
+ }
+ return exitArea(l,t,r,b);
 }
 function foldExit(d){
  const summary=d.querySelector(':scope>summary'),box=foldBoxes.get(d);foldBoxes.delete(d);
  if(!disclosureMotion()||!d.isConnected)return;
  const modal=d.closest('dialog[open]');
  if(box&&(!modal||getComputedStyle(modal).transform==='none')){
+   if(box.hiddenContent||!shownUi(d))return;
    // Keep the disappearing surface attached to the summary after the layout collapses.
    if(summary){const sr=rectOf(summary);box.rect.top=sr.bottom;box.rect.left=sr.left;box.rect.width=sr.width||box.rect.width}
+   box.rect=foldClip(d,box.rect);
+   if(box.rect.width<1||box.rect.height<1)return;
    const parent=modal||B;
    if(surfaceExit(d,box,parent))return;
  }

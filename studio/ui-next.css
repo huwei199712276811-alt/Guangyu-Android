@@ -892,3 +892,8 @@ html[u].g345 body:not(.old75) #choose43#choose43#choose43[open] .option43>small,
 html[u].g345 body:not(.old75) #choose43#choose43#choose43[open] .option43 small{white-space:normal;overflow-wrap:break-word;line-height:1.45!important}
 }
 @media(orientation:landscape){html[u].g345 body:not(.old75) #choose43#choose43#choose43[open]{max-height:calc(100vh - 8px);padding-bottom:calc(12px + env(safe-area-inset-bottom))!important;scroll-padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
+
+/* L14.1: soft light editor preview transition. */
+html[u][l].g345:not(.cam344) body.editing[data-tab23=edit]:not(.old75):not(.fullview23)>header.milk345{background:#F4F7FA!important}
+html[u][l].g345:not(.cam344) body.editing[data-tab23=edit]:not(.old75):not(.fullview23)>header.milk345~main #stage>#sky345.mat345::after{content:'';position:absolute;left:0;right:0;top:var(--top61,49px);height:140px;pointer-events:none;background:linear-gradient(#F4F7FA,rgba(244,247,250,.72) 25%,rgba(244,247,250,.36) 55%,rgba(244,247,250,.1) 80%,rgba(244,247,250,0))}
+@media(orientation:portrait){html[u][t][l].g345:not(.cam344) body.editing[data-tab23=edit]:not(.old75):not(.fullview23)>header.milk345~main #stage>#sky345.mat345::after{top:0}}
