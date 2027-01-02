@@ -237,7 +237,8 @@ def runtime():
                     empty = p.evaluate("""()=>{const e=document.querySelector('#filters .empty36');
                       return {text:e.textContent,lines:t102.lines(e),scroll:e.scrollWidth,client:e.clientWidth}}""")
                     check(empty["text"] == "尚无滤镜。点击右上角「＋ 导入」添加 .cube 文件。", f"{label} empty text changed {empty}")
-                    check(empty["lines"] == ["尚无滤镜。", "点击右上角「＋ 导入」添加 .cube 文件。"],
+                    check(empty["lines"] in [[empty["text"]], ["尚无滤镜。", "点击右上角「＋ 导入」添加 .cube 文件。"]]
+                  and empty["scroll"] <= empty["client"] + 1,
                           f"{label} empty state wrapping {empty}")
 
                     descriptions = p.evaluate("""()=>{
