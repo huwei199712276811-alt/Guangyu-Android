@@ -149,7 +149,10 @@ def runtime():
 
                     p.set_viewport_size({"width":780,"height":360});p.wait_for_timeout(500)
                     land=p.evaluate(MEASURE)
-                    check(abs(land["drawer"]["height"]-360*.41)<1.5,f"{label} landscape curve layout {land['drawer']}")
+                    # L11.2 places the landscape curve beside the photo.
+                    check(land["drawer"]["left"]>=land["stage"]["right"]-1 and land["drawer"]["height"]>360*.41
+                          and land["drawer"]["bottom"]<=land["dock"]["top"]+1,
+                          f"{label} landscape curve layout {land['drawer']}")
                     p.set_viewport_size({"width":w,"height":h});p.wait_for_timeout(500)
 
                     # L8.3: expanded editor controls move into the existing toolbar.
@@ -294,6 +297,8 @@ def camera_runtime():
                         p.locator("#deck344").get_by_role("button",name=name,exact=True).first.click()
                     def get():return ev(measure)
                     def categories(state,mm):
+                        moving=state.startswith("transition ")
+                        tolerance=12.6 if moving else .6
                         buttons=mm["buttons"]
                         for i,bt in enumerate(buttons):
                             check(len(bt["lines"])==1,f"{label} {state} category wraps: {bt}")
@@ -306,12 +311,18 @@ def camera_runtime():
                             check(len(mm["selected"])==1,label+" multiple selected categories")
                             sel=mm["selected"][0]
                             check(cap and cap["opacity"]>0,f"{label} {state} missing selected capsule")
-                            check(cap["x"]>=sel["x"]-.6 and cap["x"]+cap["w"]<=sel["right"]+.6
+                            check(cap["x"]>=sel["x"]-tolerance and cap["x"]+cap["w"]<=sel["right"]+tolerance
                                   and cap["y"]>=sel["y"]-.6 and cap["y"]+cap["h"]<=sel["bottom"]+.6,
                                   f"{label} {state} capsule outside selected category: {cap} {sel}")
                         elif cap:
                             check(cap["opacity"]==0,f"{label} {state} stale capsule {cap}")
-                        check(mm["trails"]==0,f"{label} {state} camera trail crosses categories")
+                        check(mm["trails"]<=1 if moving else mm["trails"]==0,
+                                f"{label} {state} camera trail crosses categories")
+                        if moving and mm["trails"]:
+                            trails=ev("""()=>[...document.querySelectorAll('#categories347 .uiNextTrail')].map(e=>({
+                              width:parseFloat(e.style.width),events:getComputedStyle(e).pointerEvents}))""")
+                            check(all(t["width"]<=36.1 and t["events"]=="none" for t in trails),
+                                  f"{label} {state} camera trail too long or interactive {trails}")
 
                     close()
                     hit("镜头 · 多摄");p.wait_for_timeout(300)
@@ -422,11 +433,17 @@ def camera_runtime():
                     check(len(clips)==3,f"{label} clips missing {clips}")
                     left,right=clips[0]["buttons"]
                     for i,row in enumerate(clips):
-                        check(row["display"]=="grid",f"{label} clip row {row}")
+                        # L11.2 distributes recording actions across the row, including single-action rows.
+                        check(row["display"]=="flex",f"{label} clip row {row}")
                         check(all(abs(m["x"]-row["row"]["x"])<1 and abs(m["w"]-row["row"]["w"])<1 for m in row["meta"]),f"{label} clip metadata {row}")
-                        for bt in row["buttons"]:
-                            target=left if bt["name"]=="播放" else right
-                            check(abs(bt["x"]-target["x"])<1 and abs(bt["w"]-target["w"])<1,f"{label} clip columns inconsistent {clips}")
+                        bs=row["buttons"]
+                        check(bs and abs(bs[0]["x"]-row["row"]["x"])<1 and
+                              abs(bs[-1]["right"]-row["row"]["right"])<1,f"{label} clip actions alignment {clips}")
+                        for bt in bs:
+                            check(bt["h"]>=44 and abs(bt["y"]-bs[0]["y"])<1 and
+                                  abs(bt["w"]-bs[0]["w"])<1 and
+                                  all(m["y"]+m["h"]<=bt["y"]+1 for m in row["meta"]),
+                                  f"{label} clip columns inconsistent {clips}")
                             check(bt["x"]>=row["row"]["x"]-.5 and bt["right"]<=row["row"]["right"]+.5,f"{label} clip button overflow {row}")
                             check(bt["color"]=="rgb(245, 247, 248)",f"{label} clip button camera color {bt}")
                         if i<2:

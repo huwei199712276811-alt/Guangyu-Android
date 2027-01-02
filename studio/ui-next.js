@@ -313,7 +313,7 @@ function drawZoomEdges(){
  const width=active?rail.clientWidth:0,on=active&&width>0&&rail.scrollWidth>width+1;
  const buttons=rail?[...rail.children].filter(e=>e.tagName==='BUTTON'):[];
  const scroll=on?rail.scrollLeft:0;
- const positions=on?buttons.map(e=>({e,x:e.offsetLeft-scroll,w:e.offsetWidth})):[];
+ const positions=on?buttons.map(e=>({e,x:e.offsetLeft-scroll,w:e.clientWidth})):[];
  for(const e of buttons){
   const item=on&&positions.find(p=>p.e===e);
   if(item&&item.w>0&&(item.x<12||item.x+item.w>width-12)){
