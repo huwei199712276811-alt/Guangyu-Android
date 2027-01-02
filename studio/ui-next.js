@@ -161,12 +161,21 @@ let pulsing=false;const pulses=new WeakMap();function pulse(el,soft){if(suppress
 clearTimeout(pillTimer);pillTimer=setTimeout(()=>{pulsing=true;try{el.classList.remove('uiNext-morph')}finally{queueMicrotask(()=>{pulsing=false})}},280)}
 const tapEvents=new WeakSet(),labelSounds=new WeakSet();
 // L11.3: share cancellation state across pointer, file-picker and selection feedback.
-let fbGesture=null,fbCanceled=false;
+let fbGesture=null,fbCanceled=false,fbCancelTarget=null;
 const fbBlocked=b=>!b||!b.isConnected||!!b.disabled||!!b.closest('[hidden],[inert],[aria-disabled=true]')||b.matches(':disabled');
-function cancelTapFeedback(){fbCanceled=true;fbGesture=null;dropFeedback()}
+function cancelTapFeedback(){
+ dropFeedback();
+ if(fbGesture){fbCanceled=true;fbCancelTarget=fbGesture.b}
+ fbGesture=null;
+}
+function canceledTap(el){
+ if(!fbCanceled||!fbCancelTarget||!el)return false;
+ const c=fbCancelTarget,linked=c.tagName==='LABEL'?c.control:null;
+ return c===el||c.contains(el)||!!(linked&&(linked===el||linked.contains(el)));
+}
 window.addEventListener('pointerdown',e=>{
  if(e.isPrimary===false)return;
- fbCanceled=false;
+ fbCanceled=false;fbCancelTarget=null;
  const b=e.target?.closest?.('button,summary,[role=tab],[role=button],input[type=file],input[type=checkbox],input[type=range],select,label');
  fbGesture=b?{b,id:e.pointerId,x:e.clientX,y:e.clientY,at:fbNow()}:null;
 },true);
@@ -180,7 +189,7 @@ window.addEventListener('pointermove',e=>{if(fbOutside(e))cancelTapFeedback()},t
 window.addEventListener('pointerup',e=>{if(fbGesture&&fbGesture.id===e.pointerId){if(fbOutside(e))cancelTapFeedback();fbGesture=null}},true);
 window.addEventListener('pointercancel',e=>{if(e.isPrimary!==false||!fbGesture||fbGesture.id===e.pointerId)cancelTapFeedback()},true);
 window.addEventListener('dragstart',cancelTapFeedback,true);
-window.addEventListener('keydown',e=>{if(!e.repeat&&(e.key==='Enter'||e.key===' '||e.key==='Escape'||e.key==='Tab'||e.key.startsWith('Arrow'))){fbCanceled=e.key==='Escape';fbGesture=null;if(fbCanceled)dropFeedback()}},true);
+window.addEventListener('keydown',e=>{if(!e.repeat&&(e.key==='Enter'||e.key===' '||e.key==='Escape'||e.key==='Tab'||e.key.startsWith('Arrow'))){fbCanceled=false;fbCancelTarget=null;fbGesture=null;if(e.key==='Escape')dropFeedback()}},true);
 listen('cancel',e=>{if(e.target?.matches?.('input[type=file],#lab37,#album34'))dropFeedback()});
 
 let cameraHeroPress=null;
@@ -210,11 +219,12 @@ function onTap(e){
  const source=fileTrigger;
  if(!b||!b.matches('input[type=file]')){
    // Existing buttons may open a hidden file input synchronously.
-   const trigger={ok:feedbackOK()&&!fbCanceled&&e.button<=0&&(!b||!fbBlocked(b))};
+   const trigger={ok:feedbackOK()&&!canceledTap(b||target)&&e.button<=0&&(!b||!fbBlocked(b))};
    fileTrigger=trigger;
    queueMicrotask(()=>{if(fileTrigger===trigger)fileTrigger=null});
  }
- if(!feedbackOK()||fbCanceled)return;
+ if(!feedbackOK()||canceledTap(b||target))return;
+ if(b&&b.matches('input[type=file]')&&source&&!source.ok&&fbCanceled)return;
  if(!b){
    // A file label forwards activation to its input; that input supplies the feedback.
    return;
@@ -240,7 +250,7 @@ function onTap(e){
 listen('change',e=>{
  const t=e.target;
  if(!t?.matches?.('#lab37 select,#album34 select,#list344 select,#movieList352 select,#lab37 input[type=range]'))return;
- if(fbCanceled||fbBlocked(t)||!feedbackOK()||has(B,'old75'))return;
+ if(canceledTap(t)||fbBlocked(t)||!feedbackOK()||has(B,'old75'))return;
  const dialog=t.closest('dialog');if(dialog&&!dialog.open)return;
  if(t.closest('#deck344,#stage344')){
    cameraRecordTap(e,t);return;
