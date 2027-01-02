@@ -652,3 +652,10 @@ html[u].g345 body:not(.old75) #deck344#deck344 #picker348 .pickerPanel348{width:
 html[u].g345 body:not(.old75) #deck344#deck344 #tray344{scroll-padding-top:52px;scroll-padding-bottom:16px}
 }
 @media(orientation:portrait) and (max-width:380px){html[u].g345:not([t]) body.editing[data-tab23=edit]:not(.old75) #tray40 #panel40#panel40{width:calc(100% - 18px)!important}}
+
+/* L10.3: unify materials import file pickers without changing native controls. */
+html[u].g345 body[data-tab23]:not(.old75) :is(#assets,#fit) input[type=file]:not([hidden]){display:block;box-sizing:border-box;width:100%;max-width:100%;min-height:36px;margin:8px 0 0;padding:0;font-size:13px;line-height:36px;background:transparent!important;border:0!important;color:var(--ui-soft)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+html[u].g345 body[data-tab23]:not(.old75) :is(#assets,#fit) input[type=file]:not([hidden])::-webkit-file-upload-button{box-sizing:border-box;min-height:36px;margin:0 8px 0 0;padding:4px 12px;border:1px solid var(--ui-cap-bd);border-radius:12px;background:var(--ui-cap-bg);color:var(--ui-ink);font:inherit;font-size:13px;font-weight:600;line-height:20px;cursor:pointer}
+html[u].g345 body[data-tab23]:not(.old75) :is(#assets,#fit) input[type=file]:not([hidden])::file-selector-button{box-sizing:border-box;min-height:36px;margin:0 8px 0 0;padding:4px 12px;border:1px solid var(--ui-cap-bd);border-radius:12px;background:var(--ui-cap-bg);color:var(--ui-ink);font:inherit;font-size:13px;font-weight:600;line-height:20px;cursor:pointer}
+html[u].g345 body[data-tab23]:not(.old75) :is(#assets,#fit) input[type=file]:not([hidden]):focus-visible{outline:2px solid var(--ui-pill);outline-offset:1px}
+html[u].g345 body:not(.old75) :is(#lab37,#export,#assets,#tray71,#records) select:not(.nativeChoice348){padding-left:8px!important}
