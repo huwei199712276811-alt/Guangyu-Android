@@ -200,18 +200,31 @@ function cameraRecordTap(e,b){
  haptic('tap');return true;
 }
 
+let fileTrigger=null;
 function onTap(e){
  if(tapEvents.has(e))return;tapEvents.add(e);
- if(!feedbackOK()||fbCanceled)return;
  const target=e.target;
  let b=target.closest?.('button,summary,[role=tab],[role=button],input[type=checkbox],input[type=file]');
+ const source=fileTrigger;
+ if(!b||!b.matches('input[type=file]')){
+   // Existing buttons may open a hidden file input synchronously.
+   const trigger={ok:feedbackOK()&&!fbCanceled&&e.button<=0&&(!b||!fbBlocked(b))};
+   fileTrigger=trigger;
+   queueMicrotask(()=>{if(fileTrigger===trigger)fileTrigger=null});
+ }
+ if(!feedbackOK()||fbCanceled)return;
  if(!b){
    // A file label forwards activation to its input; that input supplies the feedback.
    return;
  }
  if(b.disabled||b.closest('[inert],[aria-disabled=true]')||b.matches(':disabled'))return;
  const file=b.matches('input[type=file]');
- if(file&&(fbBlocked(b)||has(B,'old75')))return;
+ if(file){
+   if(has(B,'old75')||!b.isConnected)return;
+   if(fbBlocked(b)){
+     if(!(source&&source.ok&&b.closest('[hidden]')&&!b.closest('[inert],[aria-disabled=true]')))return;
+   }
+ }
  if(e.button>0)return;
  const camera=b.closest('#deck344,#stage344');
  if(camera&&cameraRecordTap(e,b))return;
