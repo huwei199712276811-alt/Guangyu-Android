@@ -1,0 +1,94 @@
+{
+  "sourceCommit": "6eaad2f9cbf67fbd1eccb298c374814ff97b4309",
+  "recordedIn": "L14.3",
+  "browser": "Chrome 157.0.8103.78",
+  "input": "studio/tests/ui-next/export-fixture.png",
+  "inputSha256": "fa8f073a4dfcd1a0fa202afd22827f52e5977bf5c7d8eda0b5d93182faec56fa",
+  "parameters": "application defaults; no export settings changed",
+  "themes": {
+    "dark": {
+      "settings": [
+        {
+          "id": "size33",
+          "type": "select-one",
+          "value": "0"
+        },
+        {
+          "id": "slider33",
+          "type": "range",
+          "value": "98"
+        },
+        {
+          "id": "quality",
+          "type": "number",
+          "value": "98"
+        },
+        {
+          "id": "matte33",
+          "type": "color",
+          "value": "#ffffff"
+        },
+        {
+          "id": "format",
+          "type": "select-one",
+          "value": "image/png"
+        },
+        {
+          "id": "exportSize",
+          "type": "select-one",
+          "value": "33"
+        }
+      ],
+      "image": {
+        "filename": "export-fixture_LUT.png",
+        "bytes": 1386,
+        "sha256": "0447024922cbfc712c5aa30473b3a273ac47edf3300a49f41c8ab8b34c7fa569",
+        "width": 96,
+        "height": 64,
+        "rgbaSha256": "cf0a99c7e42a7bbe19a905e2feb5e095238a8e2e0e1a211eb4f4156c0daed8ae"
+      }
+    },
+    "light": {
+      "settings": [
+        {
+          "id": "size33",
+          "type": "select-one",
+          "value": "0"
+        },
+        {
+          "id": "slider33",
+          "type": "range",
+          "value": "98"
+        },
+        {
+          "id": "quality",
+          "type": "number",
+          "value": "98"
+        },
+        {
+          "id": "matte33",
+          "type": "color",
+          "value": "#ffffff"
+        },
+        {
+          "id": "format",
+          "type": "select-one",
+          "value": "image/png"
+        },
+        {
+          "id": "exportSize",
+          "type": "select-one",
+          "value": "33"
+        }
+      ],
+      "image": {
+        "filename": "export-fixture_LUT.png",
+        "bytes": 1386,
+        "sha256": "0447024922cbfc712c5aa30473b3a273ac47edf3300a49f41c8ab8b34c7fa569",
+        "width": 96,
+        "height": 64,
+        "rgbaSha256": "cf0a99c7e42a7bbe19a905e2feb5e095238a8e2e0e1a211eb4f4156c0daed8ae"
+      }
+    }
+  }
+}
