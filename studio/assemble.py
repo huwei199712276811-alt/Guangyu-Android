@@ -290,5 +290,8 @@ ui_next_js=read('ui-next.js')
 ui_next_camera=read('camera-ui-next.js')
 ui_next_header,ui_next_script=pack_ui_next(ui_next_css,ui_next_js,ui_next_camera)
 patch('</head>',ui_next_header+'</head>')
+# Read-only access to the existing camera preference; camera source files stay unchanged.
+patch('window.photo344={open,album,style,event,fx,gradeLayer348};',
+      'window.uiNextCameraBuzz=()=>typeof ui350!=="function"||!!ui350().buzz;window.photo344={open,album,style,event,fx,gradeLayer348};')
 patch('window.layerState28=()',ui_next_script+'window.layerState28=()')
 (root/'assets/index.html').write_text(s)

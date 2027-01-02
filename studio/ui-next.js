@@ -10,10 +10,18 @@ function reduced(){return matchMedia('(prefers-reduced-motion: reduce)').matches
 const panelAnims=new WeakMap(),livePanelAnims=new Set();let fbPending='',fbQueued=false,lastFbAt=-1000,lastFbRank=0;
 const fbRank={tick:1,tap:2,detent:3,confirm:4,warn:5};
 function feedbackOK(){return enabled()&&has(H,'g345')&&!suspended()&&!degraded&&!has(H,'uiNext-degraded')&&!reduced()&&!has(H,'busy345')&&!has(H,'solid345')&&!has(B,'working')}
-function haptic(kind){if(!feedbackOK()||!fbRank[kind])return;const rank=fbRank[kind]||0;
-if(!fbPending||rank>(fbRank[fbPending]||0))fbPending=kind;
-if(fbQueued)return;fbQueued=true;queueMicrotask(()=>{const k=fbPending;fbPending='';fbQueued=false;if(!k||!feedbackOK())return;
-try{const flags=window.Environment345?.flags?.()||0;if(has(H,'cam344')&&(flags&14))return;
+// L12.3: read the camera's existing preference through its assembly-time getter.
+function cameraHapticsAllowed(){
+ try{return typeof window.uiNextCameraBuzz==='function'?!!window.uiNextCameraBuzz():true}catch{return false}
+}
+var fbPendingCamera=false;
+function haptic(kind,cameraOnly=false){if(!feedbackOK()||!fbRank[kind])return;
+ const inCamera=cameraOnly===true||has(H,'cam344');
+ if(inCamera&&!cameraHapticsAllowed())return;
+ const rank=fbRank[kind]||0;
+if(!fbPending||rank>(fbRank[fbPending]||0)){fbPending=kind;fbPendingCamera=inCamera}
+if(fbQueued)return;fbQueued=true;queueMicrotask(()=>{const k=fbPending,cam=fbPendingCamera;fbPending='';fbPendingCamera=false;fbQueued=false;if(!k||!feedbackOK())return;
+try{if((cam||has(H,'cam344'))&&!cameraHapticsAllowed())return;const flags=window.Environment345?.flags?.()||0;if(has(H,'cam344')&&(flags&14))return;
 const t=fbNow(),r=fbRank[k]||0;if(within(t,lastFbAt,70))return;
 lastFbAt=t;lastFbRank=r;window.FeedbackUI?.play?.(k)}catch{}})}
 function dropFeedback(){fbPending=''}
@@ -175,7 +183,7 @@ function canceledTap(el){
 }
 window.addEventListener('pointerdown',e=>{
  if(e.isPrimary===false)return;
- fbCanceled=false;fbCancelTarget=null;
+ fbCanceled=false;fbCancelTarget=null;holdFeedback=null;
  const b=e.target?.closest?.('button,summary,[role=tab],[role=button],input[type=file],input[type=checkbox],input[type=range],select,label');
  fbGesture=b?{b,id:e.pointerId,x:e.clientX,y:e.clientY,at:fbNow()}:null;
 },true);
@@ -189,7 +197,7 @@ window.addEventListener('pointermove',e=>{if(fbOutside(e))cancelTapFeedback()},t
 window.addEventListener('pointerup',e=>{if(fbGesture&&fbGesture.id===e.pointerId){if(fbOutside(e))cancelTapFeedback();fbGesture=null}},true);
 window.addEventListener('pointercancel',e=>{if(e.isPrimary!==false||!fbGesture||fbGesture.id===e.pointerId)cancelTapFeedback()},true);
 window.addEventListener('dragstart',cancelTapFeedback,true);
-window.addEventListener('keydown',e=>{if(!e.repeat&&(e.key==='Enter'||e.key===' '||e.key==='Escape'||e.key==='Tab'||e.key.startsWith('Arrow'))){fbCanceled=false;fbCancelTarget=null;fbGesture=null;if(e.key==='Escape')dropFeedback()}},true);
+window.addEventListener('keydown',e=>{if(!e.repeat&&(e.key==='Enter'||e.key===' '||e.key==='Escape'||e.key==='Tab'||e.key.startsWith('Arrow'))){fbCanceled=false;fbCancelTarget=null;holdFeedback=null;fbGesture=null;if(e.key==='Escape')dropFeedback()}},true);
 listen('cancel',e=>{if(e.target?.matches?.('input[type=file],#lab37,#album34'))dropFeedback()});
 
 let cameraHeroPress=null;
@@ -205,8 +213,23 @@ function cameraRecordTap(e,b){
  // These camera buttons can already produce native haptics after activation.
  if(b.hasAttribute('aria-pressed')&&window.Camera344?.tick350)return true;
  if(cameraHeroPress&&cameraHeroPress.el===b&&fbNow()-cameraHeroPress.at>=480){cameraHeroPress=null;return true}
- haptic('tap');return true;
+haptic('tap',true);return true;
 }
+
+// L12.3: remaining editor controls outside the previous feedback containers.
+const editorFeedback='body>header,#compactHead34,#quickExport,#floater32,#zoomControls25,#edit,#layerPanel28,#person36,#cloud65,#pane36,#node,#node69,#nodes31,#detail31,#cubeImportModal27,#prev,#next,.toolbar23,#pickColor23,#fullView23,#clean61';
+let holdFeedback=null;
+D.addEventListener('pointerdown',e=>{
+const b=e.target?.closest?.('#holdBefore,#hold38');
+if(!b||e.isPrimary===false||e.button>0)return;
+holdFeedback=null;
+if(fbBlocked(b)||!feedbackOK()||has(H,'cam344')||has(B,'old75'))return;
+if(b.id==='holdBefore'&&b.getAttribute('aria-pressed')!=='true')return;
+if(b.id==='hold38'){
+try{if(b.hasPointerCapture&&!b.hasPointerCapture(e.pointerId))return}catch{return}
+}
+holdFeedback=b;haptic('tap');clickSound(b);
+});
 
 let fileTrigger=null;
 function onTap(e){
@@ -240,13 +263,20 @@ function onTap(e){
  if(has(H,'cam344'))return;
  const closed=b.closest('#lab37,#album34');
  if(closed&&closed.tagName==='DIALOG'&&!closed.open)return;
- if(closed&&fbBlocked(b))return;
- if(file||b.closest('#lab37,#album34,#dock32,#editTabs,#tabs37,#home,#shortcuts32,#lookTop35,#rail75,#settings345,dialog[open],#tray40,#layerList28')||(b.closest('#records,#filters,#export,#assets,#fit,#tray71,.material71')&&!camera))haptic('tap');
+if(closed&&fbBlocked(b))return;
+if(!file&&holdFeedback===b&&(b.id==='holdBefore'||b.id==='hold38')){
+holdFeedback=null;return;
+}
+const editor=!file&&!camera&&!has(B,'old75')&&!!b.closest(editorFeedback);
+if(editor&&!b.closest('#lab37,#album34,#dock32,#editTabs,#tabs37,#home,#shortcuts32,#lookTop35,#rail75,#settings345,dialog[open],#tray40,#layerList28')){
+if(fbBlocked(b)||b.closest('.hidden,#deck344,#stage344'))return;
+}
+if(file||editor||b.closest('#lab37,#album34,#dock32,#editTabs,#tabs37,#home,#shortcuts32,#lookTop35,#rail75,#settings345,dialog[open],#tray40,#layerList28')||(b.closest('#records,#filters,#export,#assets,#fit,#tray71,.material71')&&!camera))haptic('tap');
  clickSound(b);
 }
 listen('change',e=>{
  const t=e.target;
- if(!t?.matches?.('#lab37 select,#album34 select,#list344 select,#movieList352 select,#lab37 input[type=range]'))return;
+ if(!t?.matches?.('#lab37 select,#album34 select,#list344 select,#movieList352 select,#lab37 input[type=range]')&&!(t?.matches?.('select')&&t.closest(editorFeedback)&&!t.closest('#deck344,#stage344,.hidden')))return;
  if(canceledTap(t)||fbBlocked(t)||!feedbackOK()||has(B,'old75'))return;
  const dialog=t.closest('dialog');if(dialog&&!dialog.open)return;
  if(t.closest('#deck344,#stage344')){
