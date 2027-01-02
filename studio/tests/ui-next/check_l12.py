@@ -283,6 +283,14 @@ def runtime():
                     ck(p.evaluate(BUTTONS)[0]["hit"], "long filename action unreachable")
                     cap("long-filename")
 
+                    gaps = p.evaluate("""()=>[...document.querySelectorAll('#movieList352 .uiNextClipPart')].filter(s=>{
+                      const range=document.createRange();range.selectNodeContents(s);
+                      const a=s.getBoundingClientRect(),b=range.getBoundingClientRect(),c=getComputedStyle(s);
+                      return c.fontSize!==getComputedStyle(s.parentElement).fontSize ||
+                        (s.getClientRects().length===1&&a.height<parseFloat(c.lineHeight)*1.5&&Math.abs(a.width-b.width)>2);
+                    }).map(s=>s.textContent)""")
+                    ck(not gaps, "filename segments have extra spacing or different font", gaps)
+
                     # Preserve accessibility information already supplied by the application.
                     restore = p.evaluate("""([longname,unbroken])=>{
                       const e=document.querySelector('#movieList352 .row344>small');

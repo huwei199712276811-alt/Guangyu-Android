@@ -799,3 +799,4 @@ html[u].g345 body:not(.old75) #deck344#deck344 #list344 .strip345[data-ui-scroll
 html[u].g345 body:not(.old75) #deck344#deck344 #list344 .strip345[data-ui-scroll=start]{--ui-collection-fade:linear-gradient(to right,transparent 0,#000 10px,#000 100%)}
 html[u].g345 body:not(.old75) #deck344#deck344 #list344 .strip345[data-ui-scroll=both]{--ui-collection-fade:linear-gradient(to right,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}
 html[u].g345 body:not(.old75) #deck344#deck344 :is(#tray344[data-ui-records],#list344,#list344 .strip345)[data-ui-scroll]{-webkit-mask-image:var(--ui-collection-fade);mask-image:var(--ui-collection-fade)}
+html[u].g345 body:not(.old75) #deck344#deck344 #tray344#tray344 #movieList352#movieList352 .uiNextClipPart{min-width:0!important;width:auto!important;margin:0!important;padding:0!important;font:inherit!important;letter-spacing:inherit;text-align:inherit}
