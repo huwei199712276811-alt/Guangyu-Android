@@ -905,7 +905,7 @@ html[u].g345 body[data-tab23]:not(.old75) #assets#assets #help33#help33>summary:
 html[u].g345 body[data-tab23]:not(.old75) #assets#assets #help33#help33>summary::after{content:'›'!important;display:inline-block;flex:none;margin-left:auto;font-size:16px;line-height:1;color:var(--ui-soft);transform:none}
 html[u].g345 body[data-tab23]:not(.old75) #assets#assets #help33#help33[open]>summary::after{transform:rotate(90deg);color:var(--ui-cap-ink)}
 html[u][l].g345 body[data-tab23]:not(.old75) #assets#assets #help33#help33>summary::after{color:#3B5062!important}
-html[u].g345 body[data-tab23]:not(.old75) #assets#assets #help33#help33>summary:focus-visible{outline:2px solid var(--ui-pill);outline-offset:-2px}
+html[u].g345 body[data-tab23]:not(.old75) #assets#assets #help33#help33>summary:focus{outline:2px solid var(--ui-pill);outline-offset:-2px}
 html[u].g345 body[data-tab23]:not(.old75) #assets#assets #help33#help33[open]>summary{border-bottom:var(--ui-bd)}
 html[u].g345 body[data-tab23]:not(.old75) #assets#assets #help33#help33>p{margin:8px 0;color:var(--ui-ink);line-height:1.6;overflow-wrap:break-word}
 html[u][m].g345 body[data-tab23]:not(.old75) #assets#assets #help33#help33>summary::after{transition:transform 180ms var(--ui-ease)}
