@@ -401,7 +401,7 @@ function pruneUi(){
  if(curveHaloId!==null){const c=$('freeCanvas24');if(!shownUi(c)||has(H,'cam344'))clearCurveHalo()}
 }
 function releasePress(b){if(pressTimers){clearTimeout(pressTimers.get(b));pressTimers.delete(b)}b.classList.remove('uiNext-press');if(pressState&&pressState.b===b)pressState=null}
-function sync(){pruneUi();markPanels();apply();groupSentences();groupSecondaryText();setFlag(H,'uiNext-tools',enabled()&&B.matches('.editing[data-tab23=edit][data-drawer61=open][data-tool32=edit]:not(.single34,.brushMode43,.looks35,.fullview23)'));setFlag(H,'uiNext-west',!!$('tray40')?.classList.contains('west40'));dockSnapshot=null;dockCapture=true;try{slides();revealTabs('dock32',dockSels);railClear();revealFreeChip();fitCurve();revealStrips();revealTabs('tabs37',tab37Sels);cueDivider();cacheRim();}finally{dockCapture=false;dockSnapshot=null;}syncTilt();drawDockEdges();drawZoomEdges();groupAlbumText()}
+function sync(){pruneUi();markPanels();apply();groupSentences();groupSecondaryText();setFlag(H,'uiNext-tools',enabled()&&B.matches('.editing[data-tab23=edit][data-drawer61=open][data-tool32=edit]:not(.single34,.brushMode43,.looks35,.fullview23)'));setFlag(H,'uiNext-west',!!$('tray40')?.classList.contains('west40'));dockSnapshot=null;dockCapture=true;try{slides();revealTabs('dock32',dockSels);railClear();revealFreeChip();fitCurve();revealStrips();revealTabs('tabs37',tab37Sels);cueDivider();cacheRim();}finally{dockCapture=false;dockSnapshot=null;}syncTilt();drawDockEdges();drawZoomEdges();groupAlbumText();syncCameraCollections()}
 let syncQueued=false,pendingRows=[];let queuedEpoch=0;
 function scheduleSync(){if(syncQueued)return;syncQueued=true;queuedEpoch=motionEpoch;requestAnimationFrame(()=>{syncQueued=false;const rows=pendingRows;pendingRows=[];sync();if(!pulsing&&rows.length){const stale=queuedEpoch!==motionEpoch||suspended();suppressDecor=stale;try{handleRows(rows)}finally{suppressDecor=false}}})}
 var suppressDecor=false;
@@ -506,6 +506,111 @@ if(desc&&long){
   }
  }
 }
+// L12.1: reversible presentation for camera recordings and captured photos.
+var cameraClipOriginals=new WeakMap(),cameraCollectionFrame=0,cameraCollectionsActive=false;
+function cameraCollectionAttr(e,k,v){
+ if(!e)return;
+ v=v||'';
+ if((e.getAttribute(k)||'')!==v){if(v)e.setAttribute(k,v);else e.removeAttribute(k)}
+}
+function restoreCameraClip(e){
+ const original=cameraClipOriginals.get(e);
+ cameraClipOriginals.delete(e);e.removeAttribute('data-ui-clipname');
+ if(!original)return;
+ const children=[...e.childNodes];
+ const owned=children.length&&children.every(n=>n.nodeType===1&&n.classList.contains('uiNextClipPart')||n.nodeType===3&&n===original.suffix);
+ if(owned){
+  if(e.textContent!==original.node.textContent)original.node.textContent=e.textContent;
+  e.replaceChildren(original.node);
+ }
+}
+function cameraCollectionEdges(){
+ if(cameraCollectionFrame){cancelAnimationFrame(cameraCollectionFrame);cameraCollectionFrame=0}
+ const deck=$('deck344'),tray=$('tray344'),list=$('list344');
+ const visible=!!deck&&!deck.hidden&&cameraCollectionsActive;
+ const boxes=[list,tray&&tray.hasAttribute('data-ui-records')?tray:null,
+   list&&visible?list.querySelector('#hero345 .strip345'):null];
+ if(list&&!visible)for(const s of list.querySelectorAll('.strip345[data-ui-scroll]'))cameraCollectionAttr(s,'data-ui-scroll','');
+ if(tray&&!tray.hasAttribute('data-ui-records'))cameraCollectionAttr(tray,'data-ui-scroll','');
+ const states=[];
+ for(const e of boxes){
+  if(!e)continue;
+  let value='';
+  if(visible){
+   const horizontal=e.classList.contains('strip345');
+   const client=horizontal?e.clientWidth:e.clientHeight;
+   if(client>0){
+    const pos=horizontal?e.scrollLeft:e.scrollTop,max=(horizontal?e.scrollWidth:e.scrollHeight)-client;
+    if(pos>1)value='start';
+    if(max-pos>1)value=value?'both':'end';
+   }
+  }
+  states.push([e,value]);
+ }
+ for(const [e,v] of states)cameraCollectionAttr(e,'data-ui-scroll',v);
+}
+function scheduleCameraCollectionEdges(){
+ if(!cameraCollectionFrame)cameraCollectionFrame=requestAnimationFrame(cameraCollectionEdges);
+}
+function syncCameraCollections(){
+ const on=enabled()&&has(H,'g345')&&!has(B,'old75'),deck=$('deck344');
+ const movies=$('movieList352'),list=$('list344'),tray=$('tray344');
+ if(!on){
+  if(cameraCollectionsActive){
+   cameraCollectionsActive=false;
+   for(const e of D.querySelectorAll('[data-ui-clipname]'))restoreCameraClip(e);
+   for(const e of D.querySelectorAll('[data-ui-records],[data-ui-collection-empty],[data-ui-scroll]')){
+    e.removeAttribute('data-ui-records');e.removeAttribute('data-ui-collection-empty');e.removeAttribute('data-ui-scroll');
+   }
+   if(cameraCollectionFrame){cancelAnimationFrame(cameraCollectionFrame);cameraCollectionFrame=0}
+  }
+  return;
+ }
+ if(!deck||deck.hidden){
+  if(cameraCollectionFrame){cancelAnimationFrame(cameraCollectionFrame);cameraCollectionFrame=0}
+  return;
+ }
+ cameraCollectionsActive=true;
+ const populated=!!movies&&movies.childElementCount>0;
+ const parent=movies&&movies.closest('.group348');
+ const shown=populated&&!(parent&&parent.classList.contains('collapsed350'));
+ const opened=shown&&!!movies.querySelector(':scope>details[open]');
+ cameraCollectionAttr(tray,'data-ui-records',shown?(opened?'open':'list'):'');
+ for(const box of [movies,list]){
+  if(!box)continue;
+  for(const child of box.children){
+   if(child.tagName!=='SMALL')continue;
+   const empty=box.children.length===1&&(child.textContent==='尚无录像'||child.textContent==='尚无拍摄记录');
+   cameraCollectionAttr(child,'data-ui-collection-empty',empty?'true':'');
+  }
+ }
+ if(movies)for(const e of movies.querySelectorAll(':scope>details>.row344>small:first-child')){
+  const original=cameraClipOriginals.get(e);
+  if(original){
+   if(e.querySelector('.uiNextClipPart'))continue;
+   cameraClipOriginals.delete(e);e.removeAttribute('data-ui-clipname');
+  }
+  if(e.childNodes.length!==1||e.firstChild.nodeType!==3)continue;
+  const node=e.firstChild,text=node.textContent,at=text.lastIndexOf(' · ');
+  const name=at>=0?text.slice(0,at):text;
+  if(!/[_.\-\/\\]/.test(name)&&name.length<=32)continue;
+  const frag=D.createDocumentFragment();
+  const parts=name.match(/[^_.\-\/\\]+[_.\-\/\\]*|[_.\-\/\\]+/g)||[name];
+  for(const part of parts){
+   const s=D.createElement('span');s.className='uiNextClipPart';s.textContent=part;frag.appendChild(s);
+  }
+  const suffix=at>=0?D.createTextNode(text.slice(at)):null;
+  if(suffix)frag.appendChild(suffix);
+  cameraClipOriginals.set(e,{node,suffix});
+  e.replaceChildren(frag);e.setAttribute('data-ui-clipname','true');
+ }
+ cameraCollectionEdges();
+}
+D.addEventListener('scroll',e=>{
+ const t=e.target;
+ if(cameraCollectionsActive&&t&&(t.id==='list344'||t.id==='tray344'&&t.hasAttribute('data-ui-records')||
+   t.classList&&t.classList.contains('strip345')&&t.closest('#list344')))scheduleCameraCollectionEdges();
+},true);
 try{sync()}catch(e){console.warn('uiNext',e)}
 $('split')?.addEventListener('input',cueDivider);listen('pointerdown',e=>{if(e.target.closest?.('#split,#divider,#picture'))splitHeld=true});listen('pointermove',()=>{if(splitHeld)cueDivider()},true);listen('pointerup pointercancel',()=>{splitHeld=false},true);listen('pointerdown',remember);listen('click',e=>{onTap(e);tamePress(e)});listen('input',e=>{if(!e.target.matches?.('input[type=range]'))return;ends(e.target);if(has(H,'cam344'))return;const t=e.target,min=+t.min||0,max=t.max===''?100:+t.max,step=Math.max(1,(max-min)/10);if(Math.abs((+t.value-min)%step)<1e-6||+t.value===min||+t.value===max){const now=fbNow();if(!within(now,lastTick,50)){lastTick=now;haptic('tick')}}});listen('scroll',e=>{if(!enabled())return;const id=e.target?.id;if(id==='zoomRail348')scheduleZoomEdges();if(['dock32','editTabs','tabs37','categories347'].includes(id))scheduleSync();});function isOwnClassMutation(r){if(r.type!=='attributes'||r.attributeName!=='class')return false;const prev=r.oldValue||'',cur=r.target.getAttribute?.('class')||'',strip=s=>s.split(/\s+/).filter(c=>c&&!c.startsWith('uiNext')).sort().join(' ');return strip(prev)===strip(cur)}
 new MutationObserver(rows=>{if(rows.some(r=>!isOwnClassMutation(r)))scheduleSync();}).observe(H,{attributes:true,attributeFilter:['class'],attributeOldValue:true});new MutationObserver(scheduleSync).observe(B,{attributes:true,attributeFilter:['class','data-tab23','data-drawer61']});const watch=new MutationObserver(rows=>{if(pulsing)return;let relevant=false;for(const a of rows){if(isOwnClassMutation(a))continue;if(a.target.classList?.contains('uiNextTrail')||a.target.classList?.contains('uiNextDialogExit'))continue;pendingRows.push(a);relevant=true}

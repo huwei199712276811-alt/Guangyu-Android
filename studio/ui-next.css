@@ -765,3 +765,37 @@ html[u].g345 body:not(.old75) #lab37#lab37[open] #options37 .sel37[data-ui-wide]
 html[u].g345 body:not(.old75) #lab37#lab37[open] #options37 .sel37[data-ui-wide]>select{grid-column:2}
 }
 
+
+/* L12.1: compact camera recording records and consistent camera collection presentation. */
+@media(orientation:portrait){
+html[u].g345 body:not(.old75) #deck344#deck344 #tray344#tray344[data-ui-records]{overflow-x:hidden;overscroll-behavior:contain;padding-bottom:12px!important;scroll-padding-top:48px!important;scroll-padding-bottom:12px!important;margin-bottom:8px!important}
+html[u].g345 body:not(.old75) #deck344#deck344 #tray344#tray344[data-ui-records]>.sheetHead348{min-height:48px;padding-top:4px}
+html[u].g345 body:not(.old75) #deck344#deck344 #tray344#tray344[data-ui-records]>.sheetHead348 .grip348{top:3px;height:3px}
+html[u].g345 body:not(.old75) #deck344#deck344 #tray344#tray344[data-ui-records]>.group348[aria-label="录像设置"]{margin-top:2px!important;margin-bottom:4px!important;padding:4px 8px 8px!important;gap:2px}
+html[u].g345 body:not(.old75) #deck344#deck344 #tray344#tray344[data-ui-records]>.group348[aria-label="录像设置"]>h3{margin:0!important;padding:0 3px}
+html[u].g345 body:not(.old75) #deck344#deck344 #tray344#tray344[data-ui-records] [data-section="录像设置"]{padding:0!important;gap:4px!important}
+}
+html[u].g345 body:not(.old75) #deck344#deck344 #movieList352#movieList352#movieList352{display:flex;flex-direction:column;gap:8px;min-width:0;margin:0;padding:0!important;overflow-x:visible}
+html[u].g345 body:not(.old75) #deck344#deck344 #movieList352#movieList352#movieList352>details,
+html[u].g345 body:not(.old75) #deck344#deck344 #list344#list344>div{box-sizing:border-box;min-width:0;max-width:100%;margin:0!important;padding:8px!important;border:1px solid #ffffff24!important;border-radius:14px!important;background:#151f28!important;scroll-margin-top:8px;scroll-margin-bottom:12px!important}
+html[u].g345 body:not(.old75) #deck344#deck344 #movieList352#movieList352#movieList352>details{padding:2px 8px 4px!important;scroll-margin-top:52px}
+html[u].g345 body:not(.old75) #deck344#deck344 #movieList352#movieList352#movieList352>details>summary{box-sizing:border-box;min-height:44px!important;padding:4px 0!important;margin:0;word-break:normal;overflow-wrap:normal}
+html[u].g345 body:not(.old75) #deck344#deck344 #movieList352#movieList352#movieList352>details>.row344{padding:4px 0!important;gap:4px 8px!important;margin:0!important}
+html[u].g345 body:not(.old75) #deck344#deck344 #movieList352#movieList352#movieList352>details>.row344:last-child{padding-bottom:0!important}
+html[u].g345 body:not(.old75) #deck344#deck344 #movieList352#movieList352#movieList352 .row344>small:first-child{line-height:1.4!important;word-break:normal;overflow-wrap:normal}
+html[u].g345 body:not(.old75) #deck344#deck344 #movieList352#movieList352#movieList352 .row344>button{margin-top:0!important;padding:4px 8px!important;scroll-margin-top:56px!important;scroll-margin-bottom:12px!important}
+html[u].g345 body:not(.old75) #deck344#deck344 #movieList352#movieList352#movieList352 [data-ui-clipname]{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-height:2.8em;overflow:hidden;word-break:normal;overflow-wrap:normal}
+html[u].g345 body:not(.old75) #deck344#deck344 #movieList352#movieList352 .uiNextClipPart{display:inline-block;max-width:100%;white-space:normal;word-break:normal;overflow-wrap:anywhere;vertical-align:top}
+html[u].g345 body:not(.old75) #deck344#deck344 #list344#list344{padding:12px 12px calc(16px + env(safe-area-inset-bottom))!important;scroll-padding:12px 0 16px;overflow-x:hidden;overscroll-behavior:contain}
+html[u].g345 body:not(.old75) #deck344#deck344 #list344#list344>div{margin-bottom:8px!important}
+html[u].g345 body:not(.old75) #deck344#deck344 #list344#list344>h4{margin:12px 0 8px!important;padding:0 0!important;line-height:1.4;color:#C0CBD4;font-size:13px}
+html[u].g345 body:not(.old75) #deck344#deck344 #list344#list344>div>.row344{padding:4px 0!important;gap:8px!important}
+html[u].g345 body:not(.old75) #deck344#deck344 :is(#movieList352,#list344)>[data-ui-collection-empty]{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:80px;margin:0!important;padding:16px 12px!important;border:1px solid #ffffff24;border-radius:14px;background:#151f28;color:#C0CBD4!important;font-size:13px!important;line-height:1.5;text-align:center}
+html[u].g345 body:not(.old75) #deck344#deck344 :is(#tray344[data-ui-records],#list344)[data-ui-scroll=end]{--ui-collection-fade:linear-gradient(to bottom,#000 0,#000 calc(100% - 10px),transparent 100%)}
+html[u].g345 body:not(.old75) #deck344#deck344 #list344[data-ui-scroll=start]{--ui-collection-fade:linear-gradient(to bottom,transparent 0,#000 10px,#000 100%)}
+html[u].g345 body:not(.old75) #deck344#deck344 #list344[data-ui-scroll=both]{--ui-collection-fade:linear-gradient(to bottom,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}
+html[u].g345 body:not(.old75) #deck344#deck344 #tray344[data-ui-records][data-ui-scroll=both]{--ui-collection-fade:linear-gradient(to bottom,#000 0,#000 calc(100% - 10px),transparent 100%)}
+html[u].g345 body:not(.old75) #deck344#deck344 #list344 .strip345[data-ui-scroll=end]{--ui-collection-fade:linear-gradient(to right,#000 0,#000 calc(100% - 10px),transparent 100%)}
+html[u].g345 body:not(.old75) #deck344#deck344 #list344 .strip345[data-ui-scroll=start]{--ui-collection-fade:linear-gradient(to right,transparent 0,#000 10px,#000 100%)}
+html[u].g345 body:not(.old75) #deck344#deck344 #list344 .strip345[data-ui-scroll=both]{--ui-collection-fade:linear-gradient(to right,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}
+html[u].g345 body:not(.old75) #deck344#deck344 :is(#tray344[data-ui-records],#list344,#list344 .strip345)[data-ui-scroll]{-webkit-mask-image:var(--ui-collection-fade);mask-image:var(--ui-collection-fade)}
