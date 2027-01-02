@@ -858,7 +858,7 @@ function surfaceExit(owner,box,parent=B){
          }
          pieces=next;
        }
-       pieces=pieces.filter(q=>q.width>=r.width*.5&&q.height>=12);
+       pieces=pieces.filter(q=>q.width>=r.width*.5&&q.height>=28);
        pieces.sort((a,b)=>b.width*b.height-a.width*a.height);
        if(pieces.length)parts.push(pieces[0]);
      }
