@@ -35,6 +35,17 @@ if(t!==B&&!t.closest?.('#deck344,#recordTime352,#split348')&&![...a.addedNodes,.
 pendingRows.push(a);relevant=true}
 if(relevant)scheduleDecorate();});function handleRows(rows){for(const a of rows){if(a.target.id==='deck344'&&a.attributeName==='data-page348')onPage();if(a.target.id==='focus344')syncFocus();for(const n of a.addedNodes){if(n.nodeType!==1)continue;if(n.id==='focus344'||n.querySelector?.('#focus344'))watchFocus();if(n.id==='dial350'||n.id==='more348'||n.classList?.contains('pickerPanel348')||n.classList?.contains('group348'))fade(n);}}}
 watch.observe(B,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','class','data-page348','data-split','data-state'],attributeOldValue:true});let watchedFocus=null;const focusWatch=new MutationObserver(()=>syncFocus());function watchFocus(){const f=$('focus344');if(f===watchedFocus)return;focusWatch.disconnect();watchedFocus=f;if(f)focusWatch.observe(f,{attributes:true,attributeFilter:['style']})}watchFocus();decorate();function cancelCamera(){origin=null;splitHeld348=false;fireDownAt=0;clearTimeout(splitBeamTimer);clearTimeout(firePulseTimer);$('split348')?.classList.remove('uiNext-beam');$('fire344')?.classList.remove('uiNext-fire-pulse');removeGhost()}
+
+// Clear category motion as soon as the camera or application page changes.
+const cameraMotionContext=()=>[B.dataset.tab23||'',H.classList.contains('cam344'),$('deck344')?.hidden,$('deck344')?.dataset.page348||'',!!$('recordTime352')].join('|');
+let lastCameraMotionContext=cameraMotionContext();
+function cameraContextChanged(){const key=cameraMotionContext();if(key!==lastCameraMotionContext){lastCameraMotionContext=key;window.uiNext.clearCameraCap()}}
+new MutationObserver(cameraContextChanged).observe(B,{attributes:true,attributeFilter:['data-tab23']});
+new MutationObserver(cameraContextChanged).observe(H,{attributes:true,attributeFilter:['class']});
+const cameraMotionDeck=$('deck344');
+if(cameraMotionDeck)new MutationObserver(rows=>{
+ if(rows.some(r=>r.type==='attributes'||[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&(n.id==='recordTime352'||n.querySelector?.('#recordTime352')))))cameraContextChanged();
+}).observe(cameraMotionDeck,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','data-page348']});
 function clearCamera(){cancelCamera();clearGhost();clearTimeout(recEndTimer);const fire=$('fire344');fire?.classList.remove('uiNext-rec-end');if(fire&&!fire.classList.contains('stop352'))wasRec=false}
 listen('pointercancel',e=>{if(e.isPrimary!==false)cancelCamera()});
 window.cameraUiNext={apply:decorate,fly,snapThumb,clear:clearCamera,cancel:cancelCamera,idleClear(){if(origin||ghost||focusAnim||splitHeld348||fireDownAt){cancelCamera();clearGhost()}}}})();
