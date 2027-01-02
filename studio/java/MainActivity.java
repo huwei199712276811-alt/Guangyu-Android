@@ -14,7 +14,7 @@ import java.util.*;
 public final class MainActivity extends Activity {
  private static final String PAGE="https://local.lut.invalid/index.html";
  private WebView w;private LightCamera camera;
- @Override public void onTrimMemory(int level){ super.onTrimMemory(level); if(level>=10 && w!=null) w.post(()->{if(w!=null&&!isDestroyed())w.evaluateJavascript("window.trim75?.()",null);}); }
+ @Override public void onTrimMemory(int level){ super.onTrimMemory(level); if(environment!=null)environment.noteMemory(level); if(level>=10 && w!=null) w.post(()->{if(w!=null&&!isDestroyed())w.evaluateJavascript("window.trim75?.()",null);}); }
  private PhoneVision mobile;
  private CutoutBridge cutout;
  private ValueCallback<Uri[]> pick;
@@ -22,6 +22,7 @@ public final class MainActivity extends Activity {
  private final PhotoDecoder codec=new PhotoDecoder();
  private final OutputBridge output=new OutputBridge();
  private Environment345 environment;
+ private FeedbackUI feedback;
  private void say(String text){runOnUiThread(()->Toast.makeText(this,text,Toast.LENGTH_LONG).show());}
  @Override public void onCreate(Bundle b){
   super.onCreate(b);WebView.setWebContentsDebuggingEnabled(false);codec.cache=getCacheDir();
@@ -38,6 +39,8 @@ public final class MainActivity extends Activity {
   s.setAllowFileAccess(false);s.setAllowContentAccess(true);s.setBlockNetworkLoads(true);
   s.setJavaScriptCanOpenWindowsAutomatically(false);s.setSupportMultipleWindows(false);
   environment=new Environment345(this,w);w.addJavascriptInterface(environment,"Environment345");
+  feedback=new FeedbackUI(this,w);w.addJavascriptInterface(feedback,"FeedbackUI");
+  environment.start();
   camera=new LightCamera(this,w,box);w.addJavascriptInterface(camera,"Camera344");
   w.setWebViewClient(new WebViewClient(){
    @Override public boolean onRenderProcessGone(WebView view,RenderProcessGoneDetail detail){
@@ -247,9 +250,9 @@ public final class MainActivity extends Activity {
   super.onConfigurationChanged(c);if(released351)return;if(cutout!=null)cutout.theme345();
   if(w!=null)w.evaluateJavascript("window.theme345?.()",null);
  }
- @Override protected void onResume(){super.onResume();if(released351)return;if(camera!=null)camera.foreground();if(cutout!=null)cutout.nodeResume();}
+ @Override protected void onResume(){super.onResume();if(released351)return;if(environment!=null)environment.start();if(feedback!=null)feedback.lifecycle(true);if(camera!=null)camera.foreground();if(cutout!=null)cutout.nodeResume();}
  public void onRequestPermissionsResult(int code,String[] p,int[] result){super.onRequestPermissionsResult(code,p,result);if(!released351&&code==352)camera.note(-1,"warn",result.length>0&&result[0]==0?"麦克风已授权，请手动开启声音":"仍可静音录像");if(!released351&&code==344)camera.grant(result.length>0&&result[0]==0);}
- @Override protected void onPause(){if(released351){super.onPause();return;}if(cutout!=null)cutout.nodePause();if(w!=null)w.evaluateJavascript("if(window.saveSession62)window.saveSession62()",null);camera.stop(true);super.onPause();}
+ @Override protected void onPause(){if(released351){super.onPause();return;}if(feedback!=null)feedback.lifecycle(false);if(environment!=null)environment.stop();if(cutout!=null)cutout.nodePause();if(w!=null)w.evaluateJavascript("if(window.saveSession62)window.saveSession62()",null);camera.stop(true);super.onPause();}
  @Override public void onBackPressed(){if(released351){finish();return;}
   // Only the page knows whether Back dismisses a picker or exits the camera.
   // show() calls Camera344.close() on actual exit.

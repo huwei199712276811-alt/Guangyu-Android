@@ -281,4 +281,17 @@ patch("groupNames[j].forEach((s,i)=>row.append(button36(s,()=>{tool=i;draw()})))
 patch("b.classList.toggle('on344',!!on);","b.classList.toggle('on344',!!on);const glyph345=({'上下':'tb','左右':'lr','画中画':'pip','独立双图':'dual','主副交换':'swap','网格':'grid','仪表':'level','镜头 · 多摄':'camera','画幅':'ratio','专业':'sliders','风格':'aperture','拍摄记录':'history'})[t];if(glyph345)b.insertAdjacentHTML('afterbegin',icon(glyph345,18));")
 patch("window.layerState28=()",read("glass345.js")+"\nwindow.layerState28=()")
 patch('</head>','<style id="glass345">'+read("glass345.css")+read("camera347.css")+read("camera348.css")+'</style></head>')
+# UI-NEXT presentation layer (UI track). Keep last. Do not reorder before glass345.
+import sys
+sys.path.insert(0,str(root))
+from ui_pack import pack as pack_ui_next
+ui_next_css=read('ui-next.css')
+ui_next_js=read('ui-next.js')
+ui_next_camera=read('camera-ui-next.js')
+ui_next_header,ui_next_script=pack_ui_next(ui_next_css,ui_next_js,ui_next_camera)
+patch('</head>',ui_next_header+'</head>')
+# Read-only access to the existing camera preference; camera source files stay unchanged.
+patch('window.photo344={open,album,style,event,fx,gradeLayer348};',
+      'window.uiNextCameraBuzz=()=>typeof ui350!=="function"||!!ui350().buzz;window.photo344={open,album,style,event,fx,gradeLayer348};')
+patch('window.layerState28=()',ui_next_script+'window.layerState28=()')
 (root/'assets/index.html').write_text(s)
