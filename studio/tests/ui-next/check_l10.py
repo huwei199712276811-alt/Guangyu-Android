@@ -193,7 +193,9 @@ def runtime():
                     light = p.evaluate("document.documentElement.classList.contains('uiNext-milk')")
                     check(light == (theme == "light"), f"{label} unexpected theme")
                     home = surface("home")
-                    check(home["shadow"] == "none" and home["dock"]["mask"] == "none"
+                    # L11.1 extends the light Home surface below the content area.
+                    home_surface = (home["shadow"] != "none") if theme == "light" else (home["shadow"] == "none")
+                    check(home_surface and home["dock"]["mask"] == "none"
                           and home["dock"]["edges"] == 0, f"{label} home styling changed {home}")
                     p.evaluate("document.querySelector('#note61').open=true")
                     p.wait_for_timeout(250)
@@ -230,9 +232,12 @@ def runtime():
                         cap(name)
 
                     back = surface("home")
-                    check(back["shadow"] == dark["shadow"] == "none", f"{label} home surface changed after navigation")
+                    check(back["shadow"] == dark["shadow"] == home["shadow"], f"{label} home surface changed after navigation")
                     if theme == "light":
-                        check(all(sum(px) / 3 < 150 for px in back["pixels"]), f"{label} home background changed {back}")
+                        check(all(sum(px) / 3 >= 195 for px in back["pixels"]), f"{label} light home background {back}")
+                    else:
+                        check(back["shadow"] == "none" and all(sum(px) / 3 < 150 for px in back["pixels"]),
+                              f"{label} dark home background changed {back}")
 
                     tab("edit")
                     click("#goedit")
