@@ -298,8 +298,8 @@ def runtime():
                             buttons:[...bar.children].map(e=>({text:e.textContent,...t102.r(e),scroll:e.scrollWidth,client:e.clientWidth}))};
                         }""")
                         # L12.2 changes only the light-theme container behind the unchanged photo canvas.
-                            expected_proof = "rgb(232, 235, 237)" if theme == "light" else "rgb(12, 16, 22)"
-                            check(m["proofBg"] == expected_proof and m["filter"] == "none",
+                        expected_proof = "rgb(232, 235, 237)" if theme == "light" else "rgb(12, 16, 22)"
+                        check(m["proofBg"] == expected_proof and m["filter"] == "none",
                               f"{label} {name} photo background changed {m}")
                         check(m["hint"] in ["rgb(250, 250, 250)", "rgb(255, 255, 255)"], f"{label} {name} overlay {m}")
                         if theme == "light":
