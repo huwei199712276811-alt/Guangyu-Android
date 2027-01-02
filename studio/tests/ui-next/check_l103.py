@@ -48,7 +48,7 @@ TEST = r"""async()=>{
  const saved=window.FeedbackUI,fb=[];
  window.FeedbackUI={play:k=>fb.push(k),click:()=>fb.push('click')};
  const reset=async()=>{await sleep(120);fb.length=0};
- const selector='#filters .empty36,:is(#home,#records,#filters,#assets,#fit,#export,#lab37) p,#strip71>p';
+ const selector='#filters .empty36,:is(#home,#records,#filters,#assets,#fit,#export,#lab37,#node,#node69,#nodes31,#detail31) p,#strip71>p';
  const leftovers=()=>document.querySelectorAll('.uiNextTrail,.uiNextGhost,.uiNextToastExit,.uiNextDialogExit,.uiNextCurveHalo,.uiNext-press,.uiNext-morph');
  const results=[];
  let tested=0;

@@ -242,7 +242,7 @@ EDITOR = r"""async()=>{
 PERFORMANCE = r"""async()=>{
  const {$,H,B,sleep,assert}=T;
  switchTab('records');await sleep(200);uiNext.apply();
- const selector='#filters .empty36,:is(#home,#records,#filters,#assets,#fit,#export,#lab37) p,#strip71>p';
+ const selector='#filters .empty36,:is(#home,#records,#filters,#assets,#fit,#export,#lab37,#node,#node69,#nodes31,#detail31) p,#strip71>p';
  const matches=Element.prototype.matches,qa=Element.prototype.querySelectorAll;
  let scanned=0;
  Element.prototype.matches=function(s){
