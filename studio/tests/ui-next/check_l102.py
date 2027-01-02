@@ -205,7 +205,13 @@ def runtime():
                                 check(notes[s]["placeholder"] >= 4.5, f"{label} note placeholder {notes[s]}")
                     else:
                         check(max(notes["#text32"]["background"]) < 80, f"{label} dark note changed {notes['#text32']}")
-                    check(notes["dock"]["mainShadow"] == "none", f"{label} home navigation background changed {notes['dock']}")
+                    # L11.1 adds a light transition only below the Home content area.
+                    expected_shadow = "none" if theme == "dark" else (
+                        "rgb(224, 228, 230) 0px 12px 0px 0px, rgb(226, 230, 233) 0px 24px 0px 0px, "
+                        "rgb(229, 233, 235) 0px 36px 0px 0px, rgb(231, 235, 238) 0px 48px 0px 0px, "
+                        "rgb(234, 238, 240) 0px 60px 0px 0px, rgb(236, 240, 243) 0px 120px 0px 0px")
+                    check(notes["dock"]["mainShadow"] == expected_shadow,
+                          f"{label} home navigation background changed {notes['dock']}")
                     p.locator("#memo32").fill("光线测试：保留原文。")
                     check(p.locator("#memo32").input_value() == "光线测试：保留原文。", label + " note input")
                     p.evaluate("""()=>{const e=document.querySelector('#memo32');e.value='';
