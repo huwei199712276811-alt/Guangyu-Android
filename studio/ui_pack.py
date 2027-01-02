@@ -44,8 +44,55 @@ def candidates(text):
     return [word for _, word in sorted(out)[:1200]]
 
 
+def cost(text):
+    return len(literal(text).encode()) - 2
+
+
+def hierarchical(encoded, words):
+    """Encode repeated sequences using earlier dictionary entries."""
+    limit = 0x6ff - START + 1
+    for _ in range(8):
+        counts = Counter()
+        for n in (2, 3, 4):
+            for i in range(len(encoded) - n + 1):
+                part = encoded[i:i + n]
+                if "\x00" not in part:
+                    counts[part] += 1
+        options = []
+        for part, count in counts.items():
+            if count < 3:
+                continue
+            gain = (cost(part) - 2) * count - cost(part) - 3
+            if gain > 8:
+                options.append((-gain, part))
+        accepted = 0
+        for _, part in sorted(options):
+            if len(words) >= limit:
+                break
+            count = encoded.count(part)
+            gain = (cost(part) - 2) * count - cost(part) - 3
+            if gain <= 8:
+                continue
+            symbol = chr(START + len(words))
+            words.append(part)
+            encoded = encoded.replace(part, symbol)
+            accepted += 1
+        if not accepted or len(words) >= limit:
+            break
+    return encoded
+
+
 def decode(text, words):
     return re.sub("[\u0100-\u06ff]", lambda m: words[ord(m.group()) - START], text)
+
+
+def expand_dictionary(words):
+    expanded = []
+    for i, word in enumerate(words):
+        if any(START <= ord(ch) <= 0x6ff and ord(ch) - START >= i for ch in word):
+            raise ValueError("UI dictionary contains a forward reference")
+        expanded.append(decode(word, expanded))
+    return expanded
 
 
 def pack(css, js, camera):
@@ -67,15 +114,17 @@ def pack(css, js, camera):
         words.append(word)
         encoded = encoded.replace(word, symbol)
 
+    encoded = hierarchical(encoded, words)
     packed_css, packed_js = encoded.split("\n\x00\n")
-    assert decode(packed_css, words) == css, "CSS packing round trip failed"
-    assert decode(packed_js, words) == scripts, "JS packing round trip failed"
+    expanded = expand_dictionary(words)
+    assert decode(packed_css, expanded) == css, "CSS packing round trip failed"
+    assert decode(packed_js, expanded) == scripts, "JS packing round trip failed"
 
     header = (
         CSS_OPEN
         + "(()=>{const s=document.getElementById('uiNext'),w=" + literal(words) + ";"
         + r"const f=t=>t.replace(/[\u0100-\u06ff]/g,c=>w[c.charCodeAt(0)-256]);"
-        + "s._uiNextDecode=f;s.textContent=f(" + literal(packed_css) + ");})();"
+        + "for(let i=0;i<w.length;i++)w[i]=f(w[i]);s._uiNextDecode=f;s.textContent=f(" + literal(packed_css) + ");})();"
         + CSS_CLOSE
     )
     script = (
@@ -108,7 +157,7 @@ def extract(html):
         i = text.index(marker) + len(marker)
         return parser.raw_decode(text, i)[0]
 
-    words = get(header, "getElementById('uiNext'),w=")
+    words = expand_dictionary(get(header, "getElementById('uiNext'),w="))
     css = decode(get(header, "s.textContent=f("), words)
     js = decode(get(script, "code=s._uiNextDecode("), words)
     return {"css": css, "js": js, "header": header, "script": script,
